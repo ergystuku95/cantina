@@ -1,0 +1,5676 @@
+[
+ {
+  "id": "aglianico",
+  "nome": "Aglianico",
+  "varianti": [
+   "Aglianica"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Aglianico",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 5,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso scuro e potente, con profumo di prugna, mora e pepe. Tannino forte e buona freschezza: si migliora con gli anni. Da carni al sugo, arrosti e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      11
+     ],
+     "enoteca": [
+      12,
+      40
+     ]
+    },
+    "provaAnche": [
+     "taurasi",
+     "aglianico-del-vulture",
+     "aglianico-del-taburno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Aglianico",
+      "url": "https://it.wikipedia.org/wiki/Aglianico"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "albana",
+  "nome": "Albana",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "albarola",
+  "nome": "Albarola",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "aleatico",
+  "nome": "Aleatico",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "arneis",
+  "nome": "Arneis",
+  "varianti": [
+   "Bianchetta"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Arneis",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "miele"
+    ],
+    "parole": "Bianco piemontese morbido e profumato, con pera, fiori e mandorla. Pieno ma delicato, adatto ad antipasti, pesce e piatti di verdure.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      11
+     ],
+     "enoteca": [
+      11,
+      25
+     ]
+    },
+    "provaAnche": [
+     "gavi",
+     "langhe",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno arneis",
+      "url": "https://www.vino.com/vitigno/arneis"
+     },
+     {
+      "titolo": "Wikipedia - Arneis (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Arneis"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "asprinio",
+  "nome": "Asprinio",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "barbera",
+  "nome": "Barbera",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Barbera",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 5,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie"
+    ],
+    "parole": "Rosso di colore scuro, con ciliegia e prugna e una freschezza molto alta. Poco tannico, succoso e facile da bere. Va bene con salumi, pasta e pizza.",
+    "abbinamenti": [
+     "primi",
+     "pizza",
+     "carne-rossa"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      25
+     ]
+    },
+    "provaAnche": [
+     "barbera-d-asti",
+     "dolcetto-d-alba",
+     "freisa-d-asti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Barbera",
+      "url": "https://it.wikipedia.org/wiki/Barbera_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bellone",
+  "nome": "Bellone",
+  "varianti": [
+   "Cacchione"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Bellone",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "fiori",
+     "frutta-tropicale",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco del Lazio succoso e morbido, con profumo di fiori di campo e frutta esotica. Fresco con una nota minerale. Va bene con primi di pesce, verdure e aperitivi.",
+    "abbinamenti": [
+     "primi",
+     "pesce",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      15
+     ]
+    },
+    "provaAnche": [
+     "frascati",
+     "falanghina-del-sannio",
+     "offida",
+     "vermentino-di-sardegna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Bellone - Wikipedia",
+      "url": "https://wikipedia.com/wiki/Bellone"
+     },
+     {
+      "titolo": "Castore Bellone - Cincinnato",
+      "url": "https://cincinnato.it/en/portfolio/castore/"
+     },
+     {
+      "titolo": "Bellone - vino.com",
+      "url": "https://www.vino.com/en/vitigno/bellone"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bianchello",
+  "nome": "Bianchello",
+  "varianti": [
+   "Biancame"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "bianco-d-alessano",
+  "nome": "Bianco d'Alessano",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "biancolella",
+  "nome": "Biancolella",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "bombino-bianco",
+  "nome": "Bombino bianco",
+  "varianti": [
+   "Pagadebit"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Bombino bianco",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco pugliese fresco e fruttato, con profumo di mela e fiori. In bocca è pieno ma leggero. Va bene con pesce, crudi di mare e formaggi freschi.",
+    "abbinamenti": [
+     "pesce",
+     "formaggi",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "locorotondo",
+     "falanghina-del-sannio",
+     "trebbiano-d-abruzzo",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Castel del Monte Bombino Bianco Marese 2023 - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/prodotti/vino/castel-del-monte-bombino-bianco-marese-2023/"
+     },
+     {
+      "titolo": "Castel del Monte Bombino Bianco Marese Rivera 2025 - vino.com",
+      "url": "https://www.vino.com/dettaglio/castel-del-monte-bombino-bianco-doc-marese-rivera-2025.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bombino-nero",
+  "nome": "Bombino nero",
+  "varianti": [
+   "Buon vino"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Bombino nero",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso pugliese semplice e fruttato, di solito più leggero e spesso fatto rosato. Si beve fresco e sta bene con piatti di mare e primi.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "castel-del-monte",
+     "salice-salentino",
+     "primitivo-di-manduria"
+    ],
+    "fonti": [
+     {
+      "titolo": "Bombino nero - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Bombino_nero"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bosco",
+  "nome": "Bosco",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "bovale",
+  "nome": "Bovale",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "brachetto",
+  "nome": "Brachetto",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "cabernet-franc",
+  "nome": "Cabernet Franc",
+  "varianti": [
+   "Bordò"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Cabernet Franc",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "erbe",
+     "spezie"
+    ],
+    "parole": "Rosso più leggero e profumato del Cabernet Sauvignon, con lampone, erbe e peperone. Fresco e asciutto, bene con carni e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "carne-bianca",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      22
+     ]
+    },
+    "provaAnche": [
+     "friuli-colli-orientali",
+     "bolgheri",
+     "maremma-toscana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Cabernet franc - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Cabernet_franc"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cabernet-sauvignon",
+  "nome": "Cabernet Sauvignon",
+  "varianti": [
+   "Caberné"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Cabernet Sauvignon",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "erbe",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso scuro e strutturato, con more e mirtilli e una nota di peperone verde. Asciuga la bocca e dà il meglio con la carne.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      10,
+      30
+     ]
+    },
+    "provaAnche": [
+     "bolgheri",
+     "friuli-colli-orientali",
+     "maremma-toscana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Cabernet Sauvignon - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Cabernet_Sauvignon"
+     }
+    ]
+   },
+   {
+    "zona": "toscana",
+    "regioni": [
+     "Toscana"
+    ],
+    "etichetta": "Cabernet Sauvignon toscano (Bolgheri, Maremma)",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 5,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso pieno e profondo, con frutta nera matura, spezie e un tocco di legno. È un vino da carne importante, anche da lasciar riposare.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      14
+     ],
+     "enoteca": [
+      20,
+      80
+     ]
+    },
+    "provaAnche": [
+     "bolgheri",
+     "maremma-toscana",
+     "montecucco"
+    ],
+    "fonti": [
+     {
+      "titolo": "Cabernet Sauvignon - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Cabernet_Sauvignon"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "canaiolo",
+  "nome": "Canaiolo nero",
+  "varianti": [
+   "Canaiolo"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "cannonau",
+  "nome": "Cannonau",
+  "varianti": [
+   "Grenache",
+   "Garnacha",
+   "Granaccia"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Cannonau",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso sardo caldo e pieno, con ciliegia matura, prugna ed erbe mediterranee. Ha tanto alcol e tannino medio. Perfetto con arrosti, carni alla brace e formaggi pecorini.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "cannonau-di-sardegna",
+     "carignano-del-sulcis",
+     "mandrolisai"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Cannonau",
+      "url": "https://it.wikipedia.org/wiki/Cannonau"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "carignano",
+  "nome": "Carignano",
+  "varianti": [
+   "Carignan"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "carricante",
+  "nome": "Carricante",
+  "varianti": [
+   "Catanese bianco"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Carricante",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 5,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "agrumi",
+     "minerale",
+     "fiori",
+     "frutta-bianca"
+    ],
+    "parole": "Bianco dell'Etna molto fresco e salino, con limone, fiori e pietra bagnata. Leggero ma deciso: perfetto con crudi di pesce e frutti di mare.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      14,
+      35
+     ]
+    },
+    "provaAnche": [
+     "etna",
+     "verdicchio-di-matelica",
+     "greco-di-tufo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno carricante",
+      "url": "https://www.vino.com/vitigno/carricante"
+     },
+     {
+      "titolo": "Wikipedia - Carricante (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Carricante"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "casavecchia",
+  "nome": "Casavecchia",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "catalanesca",
+  "nome": "Catalanesca",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "catarratto",
+  "nome": "Catarratto",
+  "varianti": [
+   "Lucido",
+   "Bertolaro"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Catarratto",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "frutta-bianca"
+    ],
+    "parole": "Bianco siciliano fresco e leggero, con fiori bianchi e agrumi. Semplice e sapido, ottimo con pesce, verdure e antipasti.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "sicilia",
+     "vermentino-di-sardegna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno catarratto",
+      "url": "https://www.vino.com/vitigno/catarratto"
+     },
+     {
+      "titolo": "Wikipedia - Catarratto",
+      "url": "https://it.wikipedia.org/wiki/Catarratto"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cesanese",
+  "nome": "Cesanese",
+  "varianti": [
+   "Cesanese comune"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Cesanese",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso del Lazio morbido, di corpo medio, con frutti rossi maturi e un tocco di spezie. Facile da bere, sta bene con la cucina romana.",
+    "abbinamenti": [
+     "primi",
+     "carne-rossa",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "rosso-conero",
+     "lacrima-di-morro-d-alba"
+    ],
+    "fonti": [
+     {
+      "titolo": "Cesanese del Piglio - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Cesanese_del_Piglio"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chardonnay",
+  "nome": "Chardonnay",
+  "varianti": [
+   "Pinot Chardonnay"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Chardonnay",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "frutta-tropicale",
+     "fiori",
+     "legno-vaniglia"
+    ],
+    "parole": "Bianco rotondo e pieno, che ricorda mela matura, ananas e fiori. Se è passato in legno diventa più burroso e profuma di vaniglia. Ottimo con pesce al forno, carni bianche e formaggi non troppo forti.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "soave",
+     "friuli-colli-orientali",
+     "alto-adige",
+     "franciacorta"
+    ],
+    "fonti": [
+     {
+      "titolo": "Chardonnay - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Chardonnay_(vitigno)"
+     },
+     {
+      "titolo": "Guida al Chardonnay: stili e regioni - winetourism.com",
+      "url": "https://www.winetourism.com/it/chardonnay-guida-regioni-stili/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ciliegiolo",
+  "nome": "Ciliegiolo",
+  "varianti": [
+   "Ciliegiuolo",
+   "Morettone"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Ciliegiolo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso morbido e leggero, con tanta ciliegia e fiori. Si beve giovane e un po' fresco, buono con salumi e primi toscani.",
+    "abbinamenti": [
+     "primi",
+     "carne-bianca",
+     "formaggi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "maremma-toscana",
+     "val-di-cornia",
+     "chianti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Ciliegiolo - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Ciliegiolo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cococciola",
+  "nome": "Cococciola",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Cococciola",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "agrumi",
+     "fiori",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco abruzzese leggero e fresco, con profumi di limone, pompelmo e fiori. Ha una nota salata e un finale di mandorla. Ideale con pesce, crudi e formaggi freschi.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "formaggi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "offida",
+     "falanghina-del-sannio",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Cococciola, bianco abruzzese - Cacciapassione",
+      "url": "https://cacciapassione.com/cococciola-bianco-abruzzese"
+     },
+     {
+      "titolo": "Cococciola IGT - Tenuta Ulisse",
+      "url": "https://bottleofitaly.com/products/cococciola-igt-tenuta-ulisse"
+     },
+     {
+      "titolo": "Cococciola - Cantine Spinelli",
+      "url": "https://www.cantinespinelli.it/portfolio-item/cococciola/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coda-di-volpe",
+  "nome": "Coda di volpe",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Coda di volpe",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco campano morbido e rotondo, con profumo di pera, pesca e fiori gialli. Fresco senza essere tagliente. Con pesce al forno o alla griglia, formaggi freschi e primi.",
+    "abbinamenti": [
+     "pesce",
+     "formaggi",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "falanghina-del-sannio",
+     "greco-di-tufo",
+     "fiano-di-avellino",
+     "cori"
+    ],
+    "fonti": [
+     {
+      "titolo": "Coda di Volpe - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coda_di_Volpe"
+     },
+     {
+      "titolo": "Sannio Coda di Volpe - vino.com",
+      "url": "https://www.vino.com/dettaglio/sannio-coda-di-volpe-doc-il-poggio-2025.html"
+     },
+     {
+      "titolo": "Coda di volpe bianca - Vinorandum",
+      "url": "https://vinorandum.com/grapes/coda-di-volpe-bianca"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cortese",
+  "nome": "Cortese",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Cortese",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco piemontese fresco e leggero, con fiori bianchi, limone e una nota di pietra. Pulito e sapido, ottimo con pesce e piatti delicati.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "carne-bianca"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "roero",
+     "soave",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno cortese",
+      "url": "https://www.vino.com/vitigno/cortese"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "corvina",
+  "nome": "Corvina",
+  "varianti": [
+   "Cruina"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Corvina",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso fresco di ciliegia e un tocco di mandorla, con poco tannino. È l'uva di Valpolicella e Bardolino: leggero da giovane, più pieno se appassito. Si beve con salumi, pasta e carni bianche.",
+    "abbinamenti": [
+     "primi",
+     "carne-bianca",
+     "aperitivo"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      20
+     ]
+    },
+    "provaAnche": [
+     "valpolicella",
+     "bardolino",
+     "valpolicella-ripasso"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Corvina (vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Corvina_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "croatina",
+  "nome": "Croatina",
+  "varianti": [
+   "Bonarda",
+   "Uva vermiglia"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Bonarda (Croatina)",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "erbe"
+    ],
+    "parole": "Rosso lombardo viola scuro, spesso un po' frizzante, con ciliegia e mora. Fresco e vivace, perfetto con salumi e piatti ricchi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "bonarda-dell-oltrepo-pavese",
+     "gutturnio",
+     "barbera-d-asti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Croatina - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Croatina"
+     },
+     {
+      "titolo": "Croatina (grape) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Croatina"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dolcetto",
+  "nome": "Dolcetto",
+  "varianti": [
+   "Ormeasco"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Dolcetto",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 2,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso asciutto e leggermente amarognolo, con profumo di mora, ciliegia e mandorla. Poco acido e morbido. Da bere giovane con salumi, pasta e formaggi.",
+    "abbinamenti": [
+     "primi",
+     "formaggi",
+     "aperitivo"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      8,
+      15
+     ]
+    },
+    "provaAnche": [
+     "dolcetto-d-alba",
+     "dogliani",
+     "barbera-d-asti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Dolcetto",
+      "url": "https://it.wikipedia.org/wiki/Dolcetto_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "durella",
+  "nome": "Durella",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "enantio",
+  "nome": "Enantio",
+  "varianti": [
+   "Lambrusco a foglia frastagliata"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "erbaluce",
+  "nome": "Erbaluce",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Erbaluce di Caluso",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "minerale"
+    ],
+    "parole": "Bianco piemontese del Canavese, leggero e fresco, con profumo di mela croccante e fiori. Ha una bella acidità che pulisce la bocca. Con pesce, verdure e antipasti.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "gavi",
+     "colli-tortonesi",
+     "vernaccia-di-san-gimignano",
+     "lugana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Erbaluce di Caluso - Gambero Rosso guida 2025",
+      "url": "https://www.gamberorosso.it/vino/migliori-erbaluce-di-caluso-2025-guida/"
+     },
+     {
+      "titolo": "Caratteristiche Erbaluce - Gazzetta del Gusto",
+      "url": "https://www.gazzettadelgusto.it/vino/caratteristiche-erbaluce-vitigno-piemontese-dell-anno/?print=pdf"
+     },
+     {
+      "titolo": "Erbaluce - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Erbaluce"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "falanghina",
+  "nome": "Falanghina",
+  "varianti": [
+   "Falanchina"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Falanghina",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "agrumi",
+     "minerale"
+    ],
+    "parole": "Bianco fresco e profumato, con fiori e frutta bianca. Morbido e di buona beva, perfetto con piatti di mare e verdure.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "greco-di-tufo",
+     "fiano-di-avellino",
+     "abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno falanghina",
+      "url": "https://www.vino.com/vitigno/falanghina"
+     },
+     {
+      "titolo": "Wikipedia - Falanghina",
+      "url": "https://it.wikipedia.org/wiki/Falanghina"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fiano",
+  "nome": "Fiano",
+  "varianti": [
+   "Apianum",
+   "Latina bianca"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Fiano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "miele",
+     "minerale",
+     "erbe"
+    ],
+    "parole": "Bianco ricco e avvolgente, con fiori, pera e pesca, e un ricordo di miele e nocciola. Fresco ma con molto corpo, regge pesce saporito e carni bianche.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      11
+     ],
+     "enoteca": [
+      12,
+      28
+     ]
+    },
+    "provaAnche": [
+     "greco-di-tufo",
+     "verdicchio-di-matelica",
+     "falanghina-del-sannio"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno fiano",
+      "url": "https://www.vino.com/vitigno/fiano"
+     },
+     {
+      "titolo": "Wikipedia - Fiano_(vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Fiano_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forastera",
+  "nome": "Forastera",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "fortana",
+  "nome": "Fortana",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "frappato",
+  "nome": "Frappato",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Frappato",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Rosso leggero e fresco, con fragola, ciliegia e fiori. Poco tannico e facile da bere, anche un po' fresco di cantina. Ottimo con pesce saporito, pollo e salumi.",
+    "abbinamenti": [
+     "carne-bianca",
+     "pesce",
+     "aperitivo"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-di-vittoria",
+     "vittoria",
+     "bardolino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Frappato",
+      "url": "https://it.wikipedia.org/wiki/Frappato"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "freisa",
+  "nome": "Freisa",
+  "varianti": [
+   "Monferrina"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Freisa",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Rosso piemontese di colore chiaro, con fragola, lampone e violetta. Fresco e un po' ruvido, a volte leggermente frizzante: bene con salumi e piatti grassi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "barbera-d-asti",
+     "dolcetto-d-alba",
+     "grignolino-d-asti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Freisa - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freisa"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "friulano",
+  "nome": "Friulano",
+  "varianti": [
+   "Tocai friulano",
+   "Tai"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Friulano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "erbe",
+     "miele"
+    ],
+    "parole": "Bianco asciutto e delicato dal profumo di fiori di campo e pera, con un finale che ricorda la mandorla amara. È il vino tipico del Friuli. Perfetto con il prosciutto crudo, i formaggi e i risotti.",
+    "abbinamenti": [
+     "aperitivo",
+     "formaggi",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "collio",
+     "friuli-colli-orientali",
+     "alto-adige",
+     "soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Friulano (vitigno) - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Friulano_(vitigno)"
+     },
+     {
+      "titolo": "Collio DOC - vino.com",
+      "url": "https://www.vino.com/denominazione/collio"
+     },
+     {
+      "titolo": "Scheda tecnica Friulano - Tenuta Stella",
+      "url": "https://www.tenutastellacollio.it/cms/wp-content/uploads/SCHEDA-TECNICA-Friulano-ITA.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gaglioppo",
+  "nome": "Gaglioppo",
+  "varianti": [
+   "Magliocco",
+   "Arvino"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Gaglioppo (Cirò)",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso calabrese di colore chiaro ma con tanto carattere: fresco, asciutto e un po' austero. Profuma di frutti rossi e spezie e va bevuto con piatti saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      10,
+      22
+     ]
+    },
+    "provaAnche": [
+     "ciro",
+     "romagna",
+     "aglianico-del-vulture"
+    ],
+    "fonti": [
+     {
+      "titolo": "Gaglioppo - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Gaglioppo"
+     },
+     {
+      "titolo": "Gaglioppo (grape) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Gaglioppo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "garganega",
+  "nome": "Garganega",
+  "varianti": [
+   "Grecanico dorato",
+   "Garganega comune",
+   "Grecanico"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Garganega",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "miele"
+    ],
+    "parole": "Bianco delicato e morbido, con fiori, pera e mandorla. Leggero e di facile beva, si abbina bene a piatti semplici di pesce e verdure.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      22
+     ]
+    },
+    "provaAnche": [
+     "soave",
+     "gambellara",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno garganega",
+      "url": "https://www.vino.com/vitigno/garganega"
+     },
+     {
+      "titolo": "Wikipedia - Garganega (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Garganega"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "gewurztraminer",
+  "nome": "Gewürztraminer",
+  "varianti": [
+   "Traminer aromatico",
+   "Traminer"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Gewürztraminer",
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 2,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "fiori",
+     "frutta-tropicale",
+     "spezie",
+     "frutta-bianca"
+    ],
+    "parole": "Bianco molto profumato, con rosa, litchi e spezie dolci. Pieno e morbido, quasi dolce al naso: ottimo con piatti speziati e formaggi saporiti.",
+    "abbinamenti": [
+     "formaggi",
+     "carne-bianca",
+     "aperitivo",
+     "pesce"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      14,
+      32
+     ]
+    },
+    "provaAnche": [
+     "alto-adige",
+     "valle-isarco"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno gew%C3%BCrztraminer",
+      "url": "https://www.vino.com/vitigno/gew%C3%BCrztraminer"
+     },
+     {
+      "titolo": "Wikipedia - Gewurztraminer (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Gew%C3%BCrztraminer"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "giro",
+  "nome": "Girò",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "glera",
+  "nome": "Glera",
+  "varianti": [
+   "Prosecco bianco"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Glera (Prosecco)",
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 1,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Spumante leggero e fresco, con mela, pera e fiori bianchi. Semplice e delicato, è il vino da aperitivo e da brindisi per eccellenza.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "conegliano-valdobbiadene-prosecco",
+     "trento",
+     "franciacorta"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno glera",
+      "url": "https://www.vino.com/vitigno/glera"
+     },
+     {
+      "titolo": "Wikipedia - Glera (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Glera"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grechetto",
+  "nome": "Grechetto",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Grechetto",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "agrumi",
+     "fiori",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco umbro asciutto e fresco, che profuma di limone, fiori bianchi e mela gialla. Ha un po' di sapidità in fondo. Va con pesce leggero, verdure e carni bianche.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "carne-bianca"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "orvieto",
+     "verdicchio-dei-castelli-di-jesi",
+     "vernaccia-di-san-gimignano",
+     "trebbiano-d-abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Il Grechetto di Todi - Italia.it",
+      "url": "https://www.italia.it/it/umbria/cosa-fare/il-grechetto-di-todi"
+     },
+     {
+      "titolo": "Grechetto - Italian Wine Central",
+      "url": "https://www.italianwinecentral.com/grape/grechetto/"
+     },
+     {
+      "titolo": "Grechetto di Todi - Umbria Tourism",
+      "url": "https://www.umbriatourism.it/-/grechetto-di-todi"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "greco",
+  "nome": "Greco",
+  "varianti": [
+   "Grieco",
+   "Greco di Napoli"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Greco",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "erbe",
+     "minerale",
+     "agrumi"
+    ],
+    "parole": "Bianco pieno e fresco, con pesca, fiori e una nota di erba. Ha un sapore deciso e sapido che sta bene con pesce e formaggi.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      30
+     ]
+    },
+    "provaAnche": [
+     "fiano-di-avellino",
+     "falanghina-del-sannio",
+     "verdicchio-di-matelica"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno greco",
+      "url": "https://www.vino.com/vitigno/greco"
+     },
+     {
+      "titolo": "Wikipedia - Greco (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Greco_(grape)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grignolino",
+  "nome": "Grignolino",
+  "varianti": [
+   "Barbesino"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Grignolino",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso piemontese di colore chiarissimo, quasi rosato, con fragola, rosa e una punta di pepe. Leggero e fresco, ha un lieve fondo amarognolo.",
+    "abbinamenti": [
+     "primi",
+     "carne-bianca",
+     "aperitivo"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "freisa-d-asti",
+     "barbera-d-asti",
+     "dolcetto-d-alba"
+    ],
+    "fonti": [
+     {
+      "titolo": "Grignolino - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Grignolino"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "grillo",
+  "nome": "Grillo",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Grillo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "agrumi",
+     "frutta-tropicale",
+     "erbe",
+     "minerale",
+     "fiori"
+    ],
+    "parole": "Bianco siciliano fresco e sapido, con agrumi, frutta esotica ed erbe. Più morbido e caldo di altri bianchi, va bene con pesce e verdure.",
+    "abbinamenti": [
+     "pesce",
+     "verdure",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      22
+     ]
+    },
+    "provaAnche": [
+     "vermentino-di-gallura",
+     "sicilia",
+     "etna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno grillo",
+      "url": "https://www.vino.com/vitigno/grillo"
+     },
+     {
+      "titolo": "Wikipedia - Grillo_(vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Grillo_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "groppello",
+  "nome": "Groppello",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "impigno",
+  "nome": "Impigno",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "inzolia",
+  "nome": "Inzolia",
+  "varianti": [
+   "Ansonica",
+   "Insolia"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Inzolia",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "miele"
+    ],
+    "parole": "Bianco morbido e profumato, con fiori, frutta bianca e un ricordo di mandorla. Equilibrato e rotondo, si beve volentieri con il pesce.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "carne-bianca",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "sicilia",
+     "vermentino-di-sardegna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno inzolia",
+      "url": "https://www.vino.com/vitigno/inzolia"
+     },
+     {
+      "titolo": "Wikipedia - Ansonica (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Inzolia"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kerner",
+  "nome": "Kerner",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Kerner",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Bianco di montagna, fresco e aromatico, con profumo di pesca, albicocca, mandarino e un pizzico di noce moscata. Vivace e con un sapore pieno. Con pesce, verdure e formaggi freschi.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "formaggi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      10
+     ],
+     "enoteca": [
+      11,
+      20
+     ]
+    },
+    "provaAnche": [
+     "valle-isarco",
+     "alto-adige",
+     "valle-venosta"
+    ],
+    "fonti": [
+     {
+      "titolo": "Kerner Valle Isarco - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/notizie-vino/migliori-kerner-meno-di-20-euro-gambero-rosso"
+     },
+     {
+      "titolo": "Kerner - Abbazia di Novacella",
+      "url": "https://www.kloster-neustift.it/en/winery/wine/kerner/"
+     },
+     {
+      "titolo": "Kerner Bessererhof - Bottle of Italy",
+      "url": "https://bottleofitaly.com/products/valle-isarco-kerner-doc-2020-bessererhof"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lacrima",
+  "nome": "Lacrima",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Lacrima di Morro d'Alba",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso morbido e facile, famoso per il profumo intenso di rosa e viola. Ricorda anche i frutti rossi e si beve giovane, senza fretta.",
+    "abbinamenti": [
+     "primi",
+     "formaggi",
+     "carne-rossa"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      10,
+      18
+     ]
+    },
+    "provaAnche": [
+     "rosso-piceno",
+     "bardolino",
+     "rosso-conero"
+    ],
+    "fonti": [
+     {
+      "titolo": "Lacrima di Morro d'Alba - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lagrein",
+  "nome": "Lagrein",
+  "varianti": [
+   "Lagrain"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Lagrein",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia",
+     "fiori"
+    ],
+    "parole": "Rosso altoatesino scuro, con mora, prugna e un ricordo di violetta e cioccolato. Ha corpo e tannino abbastanza forti. Va con carni, selvaggina e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      28
+     ]
+    },
+    "provaAnche": [
+     "alto-adige",
+     "teroldego-rotaliano",
+     "santa-maddalena"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lagrein",
+      "url": "https://it.wikipedia.org/wiki/Lagrein"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "lambrusco",
+  "nome": "Lambrusco",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Lambrusco",
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": 1,
+     "corpo": 2,
+     "alcol": 1
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "frutta-nera"
+    ],
+    "parole": "Rosso frizzante, fresco e fruttato, con fragola, lampone e ciliegia. Leggero e poco alcolico. Perfetto con salumi, gnocco fritto e piatti grassi emiliani.",
+    "abbinamenti": [
+     "aperitivo",
+     "carne-rossa",
+     "pizza"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      6,
+      14
+     ]
+    },
+    "provaAnche": [
+     "lambrusco-di-sorbara",
+     "lambrusco-grasparossa-di-castelvetro",
+     "lambrusco-salamino-di-santa-croce"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lambrusco",
+      "url": "https://it.wikipedia.org/wiki/Lambrusco"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "magliocco",
+  "nome": "Magliocco",
+  "varianti": [
+   "Magliocco canino"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "malvasia",
+  "nome": "Malvasia",
+  "varianti": [
+   "Malvasia di Candia",
+   "Malvasia puntinata"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Malvasia",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Bianco morbido e profumato, con pesca, albicocca e fiori. Asciutto ma rotondo, buono con aperitivi, salumi leggeri e piatti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi",
+     "carne-bianca"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      18
+     ]
+    },
+    "provaAnche": [
+     "frascati",
+     "collio",
+     "friuli-isonzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno malvasia",
+      "url": "https://www.vino.com/vitigno/malvasia"
+     },
+     {
+      "titolo": "Wikipedia - Malvasia (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Malvasia"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "malvasia-nera",
+  "nome": "Malvasia nera",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "marzemino",
+  "nome": "Marzemino",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "merlot",
+  "nome": "Merlot",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Merlot",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "erbe"
+    ],
+    "parole": "Rosso morbido e rotondo, con prugna e ciliegia e poca asprezza. Piace quasi a tutti e va bene con tanti piatti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      18
+     ]
+    },
+    "provaAnche": [
+     "friuli-colli-orientali",
+     "bolgheri"
+    ],
+    "fonti": [
+     {
+      "titolo": "Merlot - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Merlot"
+     }
+    ]
+   },
+   {
+    "zona": "toscana",
+    "regioni": [
+     "Toscana"
+    ],
+    "etichetta": "Merlot toscano (Bolgheri, Maremma)",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Merlot di zona calda: più pieno, scuro e alcolico, con prugna matura, spezie e un po' di legno. Si beve a tavola con carni e piatti importanti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      14
+     ],
+     "enoteca": [
+      20,
+      60
+     ]
+    },
+    "provaAnche": [
+     "bolgheri",
+     "maremma-toscana",
+     "montecucco"
+    ],
+    "fonti": [
+     {
+      "titolo": "Merlot - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Merlot"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "monica",
+  "nome": "Monica",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "montepulciano",
+  "nome": "Montepulciano",
+  "varianti": [
+   "Uva abruzzese"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Montepulciano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso di colore intenso, morbido e pieno, con profumo di ciliegia scura e prugna. Ha tannini rotondi e non aggressivi. Facile da amare, si beve con piatti di carne e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "rosso-conero",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Montepulciano (vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Montepulciano_(vitigno)"
+     }
+    ]
+   },
+   {
+    "zona": "Abruzzo",
+    "regioni": [
+     "Abruzzo"
+    ],
+    "etichetta": "Montepulciano d'Abruzzo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso scuro, morbido e succoso, con profumo di ciliegia matura, prugna e un tocco di pepe. Tannini rotondi, poco aggressivi. Ottimo con arrosticini, sugo di carne e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      7
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "rosso-conero",
+     "rosso-piceno",
+     "cerasuolo-d-abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Montepulciano (vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Montepulciano_(vitigno)"
+     },
+     {
+      "titolo": "Wikipedia: Montepulciano d'Abruzzo",
+      "url": "https://it.wikipedia.org/wiki/Montepulciano_d%27Abruzzo"
+     }
+    ]
+   },
+   {
+    "zona": "Marche",
+    "regioni": [
+     "Marche"
+    ],
+    "etichetta": "Montepulciano delle Marche",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso intenso con ciliegia selvatica, prugna e liquirizia. Un po' più strutturato e tannico di quello abruzzese. Sta bene con carni arrosto, pasta al ragù e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "rosso-piceno",
+     "romagna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Rosso Conero",
+      "url": "https://it.wikipedia.org/wiki/Rosso_Conero"
+     },
+     {
+      "titolo": "Wikipedia: Montepulciano (vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Montepulciano_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "montonico",
+  "nome": "Montonico",
+  "varianti": [
+   "Montonico bianco"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Montonico",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco abruzzese raro e vivace, che ricorda pesca bianca, fiori d'arancio e mela verde. Fresco, con un finale di mandorla. Si beve volentieri con pesce, primi leggeri e formaggi freschi.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      10,
+      18
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "offida",
+     "abruzzo",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Montonico - Slow Food",
+      "url": "https://www.fondazioneslowfood.com/en/slow-food-presidia/montonico-grape/"
+     },
+     {
+      "titolo": "Montonico - Viniou",
+      "url": "https://www.viniou.com/grape-varieties/1019_montonico"
+     },
+     {
+      "titolo": "Abruzzo's whites - Decanter",
+      "url": "https://www.decanter.com/sponsored/abruzzos-whites-trebbiano-and-pecorino-take-centre-stage-558318/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "montuni",
+  "nome": "Montù",
+  "varianti": [
+   "Montuni"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "moscato-bianco",
+  "nome": "Moscato bianco",
+  "varianti": [
+   "Moscato di Canelli",
+   "Muscat blanc"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Moscato d'Asti",
+    "palato": {
+     "dolcezza": 3,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 1,
+     "alcol": 1
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "agrumi",
+     "frutta-tropicale"
+    ],
+    "parole": "Bianco dolce, appena frizzante e molto profumato, con fiori, pesca e uva. Leggerissimo, con poco alcol: va bene a fine pasto con dolci semplici.",
+    "abbinamenti": [
+     "dolci",
+     "aperitivo",
+     "formaggi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "asti",
+     "brachetto-d-acqui",
+     "loazzolo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno moscato-bianco",
+      "url": "https://www.vino.com/vitigno/moscato-bianco"
+     },
+     {
+      "titolo": "Wikipedia - Muscat Blanc a Petits Grains (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Muscat_blanc_%C3%A0_Petits_Grains"
+     }
+    ]
+   },
+   {
+    "zona": "Sicilia",
+    "regioni": [
+     "Sicilia"
+    ],
+    "etichetta": "Moscato di Sicilia (passito)",
+    "palato": {
+     "dolcezza": 5,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Vino dolce da meditazione, denso e profumato di miele, albicocca secca e fiori d'arancio. Si serve in piccoli bicchieri con dolci secchi e formaggi.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      20
+     ],
+     "enoteca": [
+      18,
+      40
+     ]
+    },
+    "provaAnche": [
+     "noto",
+     "pantelleria",
+     "malvasia-delle-lipari"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno moscato-bianco",
+      "url": "https://www.vino.com/vitigno/moscato-bianco"
+     },
+     {
+      "titolo": "Wikipedia - Muscat Blanc a Petits Grains (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Muscat_blanc_%C3%A0_Petits_Grains"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "moscato-di-scanzo",
+  "nome": "Moscato di Scanzo",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "moscato-giallo",
+  "nome": "Moscato giallo",
+  "varianti": [
+   "Goldmuskateller"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "muller-thurgau",
+  "nome": "Müller-Thurgau",
+  "varianti": [
+   "Rivaner",
+   "Riesling x Sylvaner"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Müller-Thurgau",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "agrumi",
+     "spezie"
+    ],
+    "parole": "Bianco di montagna fresco e profumato, con fiori di sambuco, pesca e un po' di noce moscata. Leggero e vivace, adatto ad aperitivo, pesce di lago e piatti delicati.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      11
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "valle-isarco",
+     "alto-adige"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia - Müller-Thurgau (inglese)",
+      "url": "https://en.wikipedia.org/wiki/M%C3%BCller-Thurgau"
+     },
+     {
+      "titolo": "Vino.com - Valle Isarco Müller Thurgau (Alois Lageder)",
+      "url": "https://www.vino.com/dettaglio/sudtirol-alto-adige-valle-isarco-doc-muller-thurgau-alois-lageder-2024.html"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nasco",
+  "nome": "Nasco",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "nebbiolo",
+  "nome": "Nebbiolo",
+  "varianti": [
+   "Spanna",
+   "Chiavennasca",
+   "Picotendro",
+   "Prunent"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Nebbiolo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 5,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso chiaro di colore ma molto potente, con profumo di rosa, ciliegia e spezie. Ha tannino forte e tanta freschezza: va bevuto con piatti ricchi, meglio dopo qualche anno.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      14
+     ],
+     "enoteca": [
+      15,
+      60
+     ]
+    },
+    "provaAnche": [
+     "barolo",
+     "barbaresco",
+     "gattinara"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Nebbiolo",
+      "url": "https://it.wikipedia.org/wiki/Nebbiolo"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "negroamaro",
+  "nome": "Negroamaro",
+  "varianti": [
+   "Negro amaro"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Negroamaro",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso pugliese scuro, con prugna, mora e un leggero ricordo di spezie e terra. Il gusto è pieno con una nota un po' amarognola. Buono con carne, ragù e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      18
+     ]
+    },
+    "provaAnche": [
+     "salice-salentino",
+     "primitivo-di-manduria",
+     "copertino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Negroamaro",
+      "url": "https://it.wikipedia.org/wiki/Negroamaro"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nerello-cappuccio",
+  "nome": "Nerello Cappuccio",
+  "varianti": [
+   "Nerello Mantellato"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "nerello-mascalese",
+  "nome": "Nerello Mascalese",
+  "varianti": [
+   "Nerello"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Nerello Mascalese",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "spezie",
+     "minerale",
+     "fiori"
+    ],
+    "parole": "Rosso dell'Etna di colore chiaro, con ciliegia, spezie e note di pietra vulcanica. Fresco ed elegante, con tannino medio. Si abbina a carni bianche, arrosti e pasta con sughi saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "carne-bianca",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      15
+     ],
+     "enoteca": [
+      15,
+      40
+     ]
+    },
+    "provaAnche": [
+     "etna",
+     "cerasuolo-di-vittoria",
+     "langhe"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Nerello mascalese",
+      "url": "https://it.wikipedia.org/wiki/Nerello_mascalese"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nero-buono",
+  "nome": "Nero Buono",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "nero-d-avola",
+  "nome": "Nero d'Avola",
+  "varianti": [
+   "Calabrese",
+   "Nero Pachino"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Nero d'Avola",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso siciliano pieno e morbido, con prugna, ciliegia matura e spezie. Caldo, con tannino medio. Va bene con carne alla griglia, pasta al sugo e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      20
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-di-vittoria",
+     "sicilia",
+     "primitivo-di-manduria"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Nero d'Avola",
+      "url": "https://it.wikipedia.org/wiki/Nero_d%27Avola_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nero-di-troia",
+  "nome": "Nero di Troia",
+  "varianti": [
+   "Uva di Troia"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "nosiola",
+  "nome": "Nosiola",
+  "varianti": [
+   "Groppello bianco"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Nosiola",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "agrumi",
+     "frutta-bianca",
+     "miele"
+    ],
+    "parole": "Bianco trentino leggero e profumato, con note di limone, pesca e una leggera nocciola. Fresco, a volte con un finale un po' amarognolo. Con pesce di lago, antipasti e formaggi freschi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "formaggi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "trentino",
+     "alto-adige",
+     "lugana",
+     "valle-isarco"
+    ],
+    "fonti": [
+     {
+      "titolo": "Nosiola - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nosiola"
+     },
+     {
+      "titolo": "Nosiola Trentino - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/notizie-vino/migliori-nosiola-trentino-gambero-rosso"
+     }
+    ]
+   },
+   {
+    "zona": "Valle dei Laghi",
+    "regioni": [
+     "Trentino-Alto Adige"
+    ],
+    "etichetta": "Vino Santo Trentino",
+    "palato": {
+     "dolcezza": 5,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 5,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "legno-vaniglia"
+    ],
+    "parole": "Vino dolce da meditazione, color ambra, fatto con uve fatte appassire per mesi. Sa di miele, albicocca secca, fichi e frutta secca. Si beve in piccoli bicchieri con dolci secchi e formaggi erborinati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      30,
+      40
+     ],
+     "enoteca": [
+      50,
+      110
+     ]
+    },
+    "provaAnche": [
+     "trentino",
+     "pantelleria",
+     "recioto-di-soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino Santo Trentino - Slow Food",
+      "url": "https://www.fondazioneslowfood.com/it/presidi-slow-food/vino-santo-trentino/"
+     },
+     {
+      "titolo": "Vino Santo Trentino DOC - Taste Trentino",
+      "url": "https://www.tastetrentino.it/en/products/vino-santo-trentino-doc"
+     },
+     {
+      "titolo": "Arele Vino Santo - Cavit",
+      "url": "https://www.cavit.it/wp-content/uploads/2022/12/arele-vino-santo.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nuragus",
+  "nome": "Nuragus",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Nuragus di Cagliari",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco sardo semplice e fresco, con profumo di pera, mela e una nota di mare. Leggero e sapido, da bere giovane e ben freddo. Con crudi di mare, pesce e formaggi freschi.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "vermentino-di-sardegna",
+     "vernaccia-di-san-gimignano",
+     "trebbiano-d-abruzzo",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Scheda Nuragus di Cagliari DOC - Philarmonica",
+      "url": "https://www.philarmonica.it/images/uploads/schede-tecniche/scheda_Nuragus_di_Cagliari_DOC.pdf"
+     },
+     {
+      "titolo": "Nuragus - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Nuragus_(grape)"
+     },
+     {
+      "titolo": "Nuragus di Cagliari - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/?p=175957"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ortrugo",
+  "nome": "Ortrugo",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "ottavianello",
+  "nome": "Ottavianello",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "passerina",
+  "nome": "Passerina",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Passerina",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "agrumi",
+     "fiori",
+     "frutta-bianca",
+     "erbe"
+    ],
+    "parole": "Bianco semplice e fresco, con profumi di agrumi e fiori. Leggero e facile da bere, ottimo d'estate con antipasti e pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "abruzzo",
+     "falerio",
+     "trebbiano-d-abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno passerina",
+      "url": "https://www.vino.com/vitigno/passerina"
+     },
+     {
+      "titolo": "Wikipedia - Passerina_(vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Passerina_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pecorino",
+  "nome": "Pecorino",
+  "varianti": [
+   "Vissanello",
+   "Pecorina",
+   "Norcino"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Pecorino",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "erbe",
+     "minerale"
+    ],
+    "parole": "Bianco vivace e sapido, con profumo di fiori bianchi, pesca e un tocco di salvia. Ha corpo e freschezza insieme, quindi regge anche piatti saporiti.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "formaggi",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "abruzzo",
+     "offida",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno pecorino",
+      "url": "https://www.vino.com/vitigno/pecorino"
+     },
+     {
+      "titolo": "Wikipedia - Pecorino_(vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Pecorino_(vitigno)"
+     }
+    ]
+   },
+   {
+    "zona": "Abruzzo",
+    "regioni": [
+     "Abruzzo"
+    ],
+    "etichetta": "Pecorino d'Abruzzo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "agrumi",
+     "frutta-bianca",
+     "erbe",
+     "fiori"
+    ],
+    "parole": "Bianco fresco e sapido con note di limone, pera ed erbe aromatiche. Si beve bene giovane, con pesce e piatti di mare.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      22
+     ]
+    },
+    "provaAnche": [
+     "offida",
+     "trebbiano-d-abruzzo",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno pecorino",
+      "url": "https://www.vino.com/vitigno/pecorino"
+     },
+     {
+      "titolo": "Wikipedia - Pecorino_(vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Pecorino_(vitigno)"
+     }
+    ]
+   },
+   {
+    "zona": "Marche",
+    "regioni": [
+     "Marche"
+    ],
+    "etichetta": "Pecorino delle Marche (Offida)",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "minerale",
+     "erbe"
+    ],
+    "parole": "Bianco di carattere, più pieno e più lungo in bocca, con frutta matura, fiori e una nota salina. Migliora con qualche mese in bottiglia ed è buono anche con carni bianche.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "9–11 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      30
+     ]
+    },
+    "provaAnche": [
+     "abruzzo",
+     "verdicchio-di-matelica",
+     "falerio"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno pecorino",
+      "url": "https://www.vino.com/vitigno/pecorino"
+     },
+     {
+      "titolo": "Wikipedia - Pecorino_(vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Pecorino_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pelaverga",
+  "nome": "Pelaverga",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "perricone",
+  "nome": "Perricone",
+  "varianti": [
+   "Pignatello"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "petit-rouge",
+  "nome": "Petit Rouge",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "picolit",
+  "nome": "Picolit",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "piedirosso",
+  "nome": "Piedirosso",
+  "varianti": [
+   "Per'e palummo",
+   "Piede di colombo",
+   "Palombina"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Piedirosso",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso campano leggero e fresco, con frutti rossi e un tocco speziato. Si beve giovane e anche un po' fresco, ottimo con la pizza.",
+    "abbinamenti": [
+     "pizza",
+     "primi",
+     "carne-bianca"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "campi-flegrei",
+     "vesuvio",
+     "aglianico-del-taburno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Piedirosso - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Piedirosso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pignoletto",
+  "nome": "Pignoletto",
+  "varianti": [
+   "Grechetto gentile"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "pinot-bianco",
+  "nome": "Pinot bianco",
+  "varianti": [
+   "Weissburgunder",
+   "Pinot blanc"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Pinot bianco",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "minerale"
+    ],
+    "parole": "Bianco pulito e fine, con profumo di mela, pera e un tocco di limone. In bocca è fresco ma con un corpo morbido. Va bene con antipasti, pesce e piatti delicati.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure",
+     "carne-bianca"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "alto-adige",
+     "collio",
+     "friuli-colli-orientali",
+     "trentino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Pinot Bianco: Italy's northern star - Decanter",
+      "url": "https://www.decanter.com/premium/pinot-bianco-italys-northern-star-406960/"
+     },
+     {
+      "titolo": "Pinot bianco - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Pinot_bianco"
+     },
+     {
+      "titolo": "Alto Adige DOC Pinot Bianco - Cantina San Michele Appiano",
+      "url": "https://www.stmichael.it/media/wine_fotos/pdf/it_Alto Adige DOC Pinot Bianco_2025.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pinot-grigio",
+  "nome": "Pinot grigio",
+  "varianti": [
+   "Pinot gris",
+   "Grauburgunder"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Pinot grigio",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco leggero e facile, che ricorda pera, mela verde e fiori bianchi. Ha una freschezza morbida e un finale un po' amarognolo di mandorla. Buono da solo come aperitivo o con piatti leggeri.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "soave",
+     "lugana",
+     "friuli-colli-orientali",
+     "alto-adige"
+    ],
+    "fonti": [
+     {
+      "titolo": "Pinot grigio - italysfinestwines.it",
+      "url": "https://www.italysfinestwines.it/pinot-grigio/"
+     },
+     {
+      "titolo": "Pinot grigio - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Pinot_grigio"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "pinot-nero",
+  "nome": "Pinot nero",
+  "varianti": [
+   "Pinot noir",
+   "Blauburgunder",
+   "Blauer Burgunder",
+   "Spätburgunder"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Pinot nero",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso chiaro, delicato ed elegante, con ciliegia, fragola e fiori. Fresco e poco tannico, sta bene con carni bianche e piatti non troppo pesanti.",
+    "abbinamenti": [
+     "carne-bianca",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      12
+     ],
+     "enoteca": [
+      12,
+      35
+     ]
+    },
+    "provaAnche": [
+     "alto-adige",
+     "pinot-nero-dell-oltrepo-pavese",
+     "trentino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Pinot nero - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Pinot_nero"
+     }
+    ]
+   },
+   {
+    "zona": "alto-adige",
+    "regioni": [
+     "Trentino-Alto Adige"
+    ],
+    "etichetta": "Blauburgunder dell'Alto Adige",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Pinot nero di montagna, chiaro e fresco, con piccoli frutti rossi e fiori. Elegante e leggero, ottimo con salumi e carni bianche.",
+    "abbinamenti": [
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      14,
+      40
+     ]
+    },
+    "provaAnche": [
+     "trentino",
+     "pinot-nero-dell-oltrepo-pavese",
+     "alto-adige"
+    ],
+    "fonti": [
+     {
+      "titolo": "Pinot nero - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Pinot_nero"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prie-blanc",
+  "nome": "Prié Blanc",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "primitivo",
+  "nome": "Primitivo",
+  "varianti": [
+   "Zinfandel"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Primitivo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 2,
+     "tannino": 3,
+     "corpo": 5,
+     "alcol": 5
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso scuro, caldo e pieno, con profumo di prugna matura, marmellata di more e spezie. Poco acido e morbido, con molto alcol. Va con carne alla griglia e formaggi saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "primitivo-di-manduria",
+     "gioia-del-colle",
+     "salice-salentino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Primitivo",
+      "url": "https://it.wikipedia.org/wiki/Primitivo_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "raboso",
+  "nome": "Raboso",
+  "varianti": [
+   "Raboso Piave"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Raboso del Piave",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 5,
+     "tannino": 4,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-nera",
+     "erbe",
+     "spezie"
+    ],
+    "parole": "Rosso veneto molto fresco e un po' aspro da giovane, con ciliegia nera e prugna. Va con piatti grassi e saporiti, e migliora con gli anni.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      20
+     ]
+    },
+    "provaAnche": [
+     "malanotte-del-piave",
+     "bagnoli-friularo",
+     "friuli-colli-orientali"
+    ],
+    "fonti": [
+     {
+      "titolo": "Raboso - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Raboso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "refosco",
+  "nome": "Refosco dal peduncolo rosso",
+  "varianti": [
+   "Refosco",
+   "Terrano"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Refosco dal peduncolo rosso",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "erbe",
+     "spezie"
+    ],
+    "parole": "Rosso friulano scuro e vivace, con prugna e more e una nota un po' amarognola. Ha un bel carattere e vuole piatti di carne o formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "friuli-colli-orientali",
+     "teroldego-rotaliano",
+     "valpolicella"
+    ],
+    "fonti": [
+     {
+      "titolo": "Refosco dal peduncolo rosso - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Refosco_dal_peduncolo_rosso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ribolla-gialla",
+  "nome": "Ribolla gialla",
+  "varianti": [
+   "Rebula"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Ribolla gialla",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco leggero e molto fresco, con profumo di fiori d'acacia, pompelmo e pera. Ha una nota salata che invita a un altro sorso. Bello come aperitivo o con pesce e fritture.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      11,
+      22
+     ]
+    },
+    "provaAnche": [
+     "collio",
+     "friuli-colli-orientali",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Ribolla gialla - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Ribolla_gialla"
+     },
+     {
+      "titolo": "Ribolla Gialla - vino.com",
+      "url": "https://www.vino.com/vitigno/ribolla-gialla"
+     },
+     {
+      "titolo": "Il fascino della Ribolla Gialla - Tenimenti Civa",
+      "url": "https://tenimenticiva.emistaging.19.coop/blog/il-fascino-della-ribolla-gialla-storia-caratteristiche-produzione-e-perfetti-abbinamenti/?pdf=1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ribona",
+  "nome": "Ribona",
+  "varianti": [
+   "Maceratino"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "riesling",
+  "nome": "Riesling",
+  "varianti": [
+   "Riesling renano"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "rossese",
+  "nome": "Rossese",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "ruche",
+  "nome": "Ruchè",
+  "varianti": [
+   "Rouchet"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Ruchè",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso piemontese molto profumato, con rosa, viola e spezie. Morbido, tannino leggero e un finale che ricorda il pepe: ottimo con formaggi e carni.",
+    "abbinamenti": [
+     "formaggi",
+     "carne-rossa",
+     "primi"
+    ],
+    "temperatura": "15–17 °C",
+    "prezzo": {
+     "supermercato": [
+      9,
+      13
+     ],
+     "enoteca": [
+      12,
+      25
+     ]
+    },
+    "provaAnche": [
+     "barbera-d-asti",
+     "grignolino-d-asti",
+     "dolcetto-d-alba"
+    ],
+    "fonti": [
+     {
+      "titolo": "Ruché - Visit Langhe Monferrato Roero (scheda vitigno)",
+      "url": "https://www.visitlmr.it/en/vitigni/ruche"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sagrantino",
+  "nome": "Sagrantino",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Sagrantino",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 5,
+     "corpo": 5,
+     "alcol": 5
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso umbro molto scuro e potente, con mora, spezie e note di terra. È tra i vini più tannici d'Italia: asciuga la bocca. Va con carni importanti, selvaggina e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      15,
+      22
+     ],
+     "enoteca": [
+      22,
+      50
+     ]
+    },
+    "provaAnche": [
+     "montefalco-sagrantino",
+     "montefalco",
+     "taurasi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Sagrantino",
+      "url": "https://it.wikipedia.org/wiki/Sagrantino"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sangiovese",
+  "nome": "Sangiovese",
+  "varianti": [
+   "Sangioveto",
+   "Brunello",
+   "Prugnolo gentile"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Sangiovese",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso fresco e asciutto, profuma di ciliegia e viola. Ha un tannino che asciuga la bocca e tanta freschezza. Perfetto con pasta al pomodoro, carne e pizza.",
+    "abbinamenti": [
+     "primi",
+     "pizza",
+     "carne-rossa"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "chianti-classico",
+     "romagna",
+     "rosso-di-montalcino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Sangiovese",
+      "url": "https://it.wikipedia.org/wiki/Sangiovese"
+     }
+    ]
+   },
+   {
+    "zona": "Toscana",
+    "regioni": [
+     "Toscana"
+    ],
+    "etichetta": "Sangiovese di Toscana",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso elegante di ciliegia, viola e spezie, con tanta freschezza e tannino ben presente. Più corposo e strutturato di quello di Romagna. Ottimo con bistecca, arrosti e pasta al ragù.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      10
+     ],
+     "enoteca": [
+      12,
+      30
+     ]
+    },
+    "provaAnche": [
+     "chianti-classico",
+     "vino-nobile-di-montepulciano",
+     "rosso-di-montalcino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Sangiovese",
+      "url": "https://it.wikipedia.org/wiki/Sangiovese"
+     },
+     {
+      "titolo": "Wikipedia: Chianti",
+      "url": "https://it.wikipedia.org/wiki/Chianti_(vino)"
+     }
+    ]
+   },
+   {
+    "zona": "Emilia-Romagna",
+    "regioni": [
+     "Emilia-Romagna"
+    ],
+    "etichetta": "Sangiovese di Romagna",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Rosso fresco e vivace, con ciliegia e fragola e un finale asciutto. Più morbido e fruttato dei toscani, si beve con facilità. Buono con piadina, tagliatelle e salumi.",
+    "abbinamenti": [
+     "primi",
+     "carne-bianca",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      8,
+      18
+     ]
+    },
+    "provaAnche": [
+     "chianti",
+     "rosso-conero",
+     "lambrusco-grasparossa-di-castelvetro"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Sangiovese",
+      "url": "https://it.wikipedia.org/wiki/Sangiovese"
+     },
+     {
+      "titolo": "Wikipedia: Romagna (DOC)",
+      "url": "https://it.wikipedia.org/wiki/Sangiovese_di_Romagna"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sauvignon",
+  "nome": "Sauvignon",
+  "varianti": [
+   "Sauvignon blanc"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Sauvignon",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "erbe",
+     "agrumi",
+     "frutta-tropicale",
+     "fiori"
+    ],
+    "parole": "Bianco molto profumato e fresco: sa di sambuco, pompelmo, frutto della passione e un po' di erba tagliata. Si beve giovane. Sta bene con verdure, formaggi freschi e pesce.",
+    "abbinamenti": [
+     "pesce",
+     "verdure",
+     "aperitivo",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      12,
+      22
+     ]
+    },
+    "provaAnche": [
+     "collio",
+     "alto-adige",
+     "friuli-colli-orientali",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Stone & Smoke: Italy's sensational Sauvignon Blancs - Decanter",
+      "url": "https://www.decanter.com/learn/stone-and-smoke-italys-sensational-sauvignon-blancs/"
+     },
+     {
+      "titolo": "Sauvignon - Turismo FVG",
+      "url": "https://www.turismofvg.it/vini/sauvignon"
+     },
+     {
+      "titolo": "Sauvignon blanc - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Sauvignon_blanc"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "schiava",
+  "nome": "Schiava",
+  "varianti": [
+   "Vernatsch",
+   "Trollinger"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Schiava",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 1,
+     "corpo": 1,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "miele"
+    ],
+    "parole": "Rosso chiaro leggerissimo, con fragola, ciliegia e un po' di mandorla. Quasi senza tannino, si beve fresco e facilmente. Ottimo con speck, salumi e piatti leggeri.",
+    "abbinamenti": [
+     "aperitivo",
+     "carne-bianca",
+     "primi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "santa-maddalena",
+     "lago-di-caldaro",
+     "bardolino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Schiava (vitigno)",
+      "url": "https://it.wikipedia.org/wiki/Schiava_(vitigno)"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "semidano",
+  "nome": "Semidano",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "silvaner",
+  "nome": "Silvaner",
+  "varianti": [
+   "Sylvaner"
+  ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "spergola",
+  "nome": "Spergola",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "susumaniello",
+  "nome": "Susumaniello",
+  "varianti": [
+   "Somarello nero",
+   "Zuzomaniello"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Susumaniello",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso pugliese colorato e fruttato, con prugna, marmellata di frutta e un tocco di pepe. Morbido e facile, bene con carne e primi saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "primitivo-di-manduria",
+     "salice-salentino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Susumaniello - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Susumaniello"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "syrah",
+  "nome": "Syrah",
+  "varianti": [
+   "Shiraz"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Syrah",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso scuro e speziato, con more, pepe nero e un po' di violetta. Pieno ma morbido, bene con carni alla griglia e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      25
+     ]
+    },
+    "provaAnche": [
+     "cortona",
+     "sicilia",
+     "maremma-toscana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Syrah - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Syrah"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "teroldego",
+  "nome": "Teroldego",
+  "varianti": [
+   "Teroldego Rotaliano"
+  ],
+  "colore": "rosso",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Teroldego",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "frutta-nera"
+    ],
+    "parole": "Rosso trentino viola scuro, con lampone, ciliegia e viola. Fresco, di corpo medio e poco tannico. Sta bene con salumi, polenta e carni.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      10
+     ],
+     "enoteca": [
+      12,
+      25
+     ]
+    },
+    "provaAnche": [
+     "teroldego-rotaliano",
+     "alto-adige",
+     "trentino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Teroldego",
+      "url": "https://it.wikipedia.org/wiki/Teroldego"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "timorasso",
+  "nome": "Timorasso",
+  "varianti": [
+   "Derthona"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Timorasso",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 5,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "agrumi",
+     "minerale",
+     "frutta-bianca",
+     "miele"
+    ],
+    "parole": "Bianco piemontese pieno e molto fresco, con profumo di pompelmo, pietra e miele. Quando è giovane punge, poi con gli anni diventa morbido e complesso. Bello con pesce, carni bianche e formaggi.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      20,
+      40
+     ]
+    },
+    "provaAnche": [
+     "gavi",
+     "erbaluce-di-caluso",
+     "lugana",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Timorasso - Gambero Rosso guida 2025",
+      "url": "https://www.gamberorosso.it/vino/migliori-timorasso-2025-guida/"
+     },
+     {
+      "titolo": "Timorasso: Piedmont's new flagship white? - Decanter",
+      "url": "https://www.decanter.com/premium/timorasso-piedmonts-new-flagship-white-515612"
+     },
+     {
+      "titolo": "Derthona Timorasso - Vietti",
+      "url": "https://www.vietti.com/en/wines/derthona-timorasso"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tintilia",
+  "nome": "Tintilia",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "trebbiano",
+  "nome": "Trebbiano",
+  "varianti": [
+   "Ugni blanc",
+   "Procanico"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Trebbiano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Bianco semplice, fresco e di facile beva, con profumi delicati di mela e limone. Non è molto intenso, per questo va bene per tutti i giorni e per l'aperitivo.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      15
+     ]
+    },
+    "provaAnche": [
+     "soave",
+     "verdicchio-dei-castelli-di-jesi",
+     "orvieto"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno trebbiano",
+      "url": "https://www.vino.com/vitigno/trebbiano"
+     },
+     {
+      "titolo": "Wikipedia - Trebbiano",
+      "url": "https://it.wikipedia.org/wiki/Trebbiano"
+     }
+    ]
+   },
+   {
+    "zona": "Abruzzo",
+    "regioni": [
+     "Abruzzo"
+    ],
+    "etichetta": "Trebbiano d'Abruzzo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco asciutto e un po' più strutturato della media, con frutta bianca e un finale leggermente di mandorla. Ha una freschezza piacevole e con gli anni diventa più complesso.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "carne-bianca",
+     "aperitivo"
+    ],
+    "temperatura": "9–11 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      9
+     ],
+     "enoteca": [
+      9,
+      25
+     ]
+    },
+    "provaAnche": [
+     "abruzzo",
+     "verdicchio-dei-castelli-di-jesi",
+     "soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno trebbiano",
+      "url": "https://www.vino.com/vitigno/trebbiano"
+     },
+     {
+      "titolo": "Vino.com - Trebbiano d'Abruzzo",
+      "url": "https://www.vino.com/en/denominazione/trebbiano-d'abruzzo"
+     }
+    ]
+   },
+   {
+    "zona": "Toscana",
+    "regioni": [
+     "Toscana"
+    ],
+    "etichetta": "Trebbiano toscano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Bianco leggero, neutro e rinfrescante, che sa di mela e limone. È facile da bere giovane e si abbina bene a piatti leggeri.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      15
+     ]
+    },
+    "provaAnche": [
+     "vernaccia-di-san-gimignano",
+     "orvieto",
+     "soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno trebbiano",
+      "url": "https://www.vino.com/vitigno/trebbiano"
+     },
+     {
+      "titolo": "Wikipedia - Trebbiano",
+      "url": "https://it.wikipedia.org/wiki/Trebbiano"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "trebbiano-spoletino",
+  "nome": "Trebbiano spoletino",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "turbiana",
+  "nome": "Turbiana",
+  "varianti": [
+   "Trebbiano di Lugana"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Lugana",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco del lago di Garda, fresco e sapido, con profumi di fiori bianchi, agrumi e mandorla. Facile da bere ma con un bel finale lungo. Con pesce di lago, antipasti e primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      11
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "soave",
+     "gavi",
+     "delle-venezie",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Lugana, il bianco del lago - Quotidiano.net",
+      "url": "https://www.quotidiano.net/itinerari/vini/lugana-bianco-lago-y4tzikgs"
+     },
+     {
+      "titolo": "Lugana DOC - Rivista di Agraria",
+      "url": "https://www.rivistadiagraria.org/articoli/anno-2022/lugana-doc-un-vino-sempre-piu-apprezzato-anche-italia/?print=pdf"
+     },
+     {
+      "titolo": "Lugana - vino.com",
+      "url": "https://www.vino.com/denominazione/lugana"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verdeca",
+  "nome": "Verdeca",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "verdicchio",
+  "nome": "Verdicchio",
+  "varianti": [
+   "Verdicchio bianco"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Verdicchio",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "frutta-bianca",
+     "minerale"
+    ],
+    "parole": "Bianco fresco e sapido, con fiori bianchi, limone e una punta di mandorla amara nel finale. È uno dei migliori bianchi italiani per il pesce.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "verdure",
+     "carne-bianca"
+    ],
+    "temperatura": "9–11 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      22
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-di-matelica",
+     "soave",
+     "fiano-di-avellino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno verdicchio",
+      "url": "https://www.vino.com/vitigno/verdicchio"
+     },
+     {
+      "titolo": "Wikipedia - Verdicchio",
+      "url": "https://it.wikipedia.org/wiki/Verdicchio"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "verduzzo",
+  "nome": "Verduzzo",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "vermentino",
+  "nome": "Vermentino",
+  "varianti": [
+   "Pigato",
+   "Favorita",
+   "Rolle"
+  ],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Vermentino",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "agrumi",
+     "frutta-bianca",
+     "erbe",
+     "minerale"
+    ],
+    "parole": "Bianco fresco e profumato, che ricorda pesca, agrumi ed erbe di mare. Ha un finale leggermente amarognolo ed è perfetto con il pesce.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      22
+     ]
+    },
+    "provaAnche": [
+     "vermentino-di-gallura",
+     "colli-di-luni",
+     "vermentino-di-sardegna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno vermentino",
+      "url": "https://www.vino.com/vitigno/vermentino"
+     },
+     {
+      "titolo": "Wikipedia - Vermentino (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Vermentino"
+     }
+    ]
+   },
+   {
+    "zona": "Sardegna",
+    "regioni": [
+     "Sardegna"
+    ],
+    "etichetta": "Vermentino di Sardegna/Gallura",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "erbe",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco solare con pesca, albicocca ed erbe della macchia mediterranea. Morbido ma fresco, con un lieve amaro finale. Il Gallura è più intenso.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      22
+     ]
+    },
+    "provaAnche": [
+     "vermentino-di-gallura",
+     "colli-di-luni",
+     "abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno vermentino",
+      "url": "https://www.vino.com/vitigno/vermentino"
+     },
+     {
+      "titolo": "Sardegna Turismo - Vermentino",
+      "url": "https://www.sardegnaturismo.it/it/vermentino-fragranza-di-mare-sole-e-vento"
+     }
+    ]
+   },
+   {
+    "zona": "Liguria+Toscana",
+    "regioni": [
+     "Liguria",
+     "Toscana"
+    ],
+    "etichetta": "Vermentino ligure e toscano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "agrumi",
+     "erbe",
+     "minerale",
+     "fiori"
+    ],
+    "parole": "Bianco teso e salino, che ricorda limone, erbe aromatiche e brezza di mare. Più leggero e vivace di quello sardo, ottimo con pesce e pesto.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "verdure",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      25
+     ]
+    },
+    "provaAnche": [
+     "colli-di-luni",
+     "riviera-ligure-di-ponente",
+     "vermentino-di-gallura"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vino.com - vitigno vermentino",
+      "url": "https://www.vino.com/vitigno/vermentino"
+     },
+     {
+      "titolo": "Wikipedia - Vermentino (inglese)",
+      "url": "https://en.wikipedia.org/wiki/Vermentino"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vernaccia",
+  "nome": "Vernaccia",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Vernaccia di San Gimignano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "minerale"
+    ],
+    "parole": "Bianco toscano asciutto e sapido, con profumo di mela verde, fiori e una punta di mandorla. Fresco e facile da bere. Sta bene con pesce, antipasti e primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "orvieto",
+     "vermentino-di-sardegna",
+     "soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vernaccia di San Gimignano - Dissapore",
+      "url": "https://www.dissapore.com/bere/vino/scoprire-la-vernaccia-di-san-gimignano/"
+     },
+     {
+      "titolo": "Vernaccia di San Gimignano DOCG - VisitTuscany",
+      "url": "https://www.visittuscany.com/it/sapori/vernaccia-di-san-gimignano/"
+     },
+     {
+      "titolo": "Migliori Vernaccia sotto 20 euro - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/notizie-vino/migliori-vernaccia-san-gimignano-sotto-20-euro/"
+     }
+    ]
+   },
+   {
+    "zona": "Oristano",
+    "regioni": [
+     "Sardegna"
+    ],
+    "etichetta": "Vernaccia di Oristano",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "miele",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Vino sardo molto particolare, color oro antico, che sa di mandorla e frutta secca. È secco ma molto forte e scaldante, un po' come uno sherry. Si beve a piccoli sorsi con formaggi stagionati, bottarga o dolci alle mandorle.",
+    "abbinamenti": [
+     "formaggi",
+     "aperitivo",
+     "dolci",
+     "primi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      15,
+      35
+     ]
+    },
+    "provaAnche": [
+     "vernaccia-di-san-gimignano",
+     "vermentino-di-sardegna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Vernaccia di Oristano - Dissapore",
+      "url": "https://www.dissapore.com/bere/vernaccia-di-oristano-cosa-rende-unico-il-vino-sardo-millenario/"
+     },
+     {
+      "titolo": "Vernaccia di Oristano - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Vernaccia_di_Oristano"
+     },
+     {
+      "titolo": "Antico Gregori - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/vino/degustazioni/vernaccia-di-oristano-antico-gregori-attilio-contini/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vernaccia-nera",
+  "nome": "Vernaccia nera",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "vespaiolo",
+  "nome": "Vespaiolo",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "vespolina",
+  "nome": "Vespolina",
+  "varianti": [
+   "Ughetta"
+  ],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "vitovska",
+  "nome": "Vitovska",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "zibibbo",
+  "nome": "Zibibbo",
+  "varianti": [
+   "Moscato d'Alessandria"
+  ],
+  "colore": "bianco",
+  "righe": []
+ }
+]
