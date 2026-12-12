@@ -216,6 +216,53 @@
       "url": "https://www.viviilvino.it/denominazioni/abruzzo-doc/"
      }
     ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "frutta-tropicale",
+     "fiori"
+    ],
+    "parole": "Vino dolce da uve bianche fatte appassire, dorato e profumato. Sa di miele, albicocca secca e fiori. Si beve in piccole dosi a fine pasto con dolci secchi e formaggi erborinati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      15
+     ],
+     "enoteca": [
+      15,
+      28
+     ]
+    },
+    "provaAnche": [
+     "controguerra",
+     "terre-di-offida",
+     "moscato-di-trani",
+     "recioto-di-soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Abruzzo DOC (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/abruzzo_doc_disciplinare.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
    }
   }
  },
@@ -1306,14 +1353,18 @@
      ]
     },
     "provaAnche": [
-     "vin-santo-di-montepulciano",
+     "verdicchio-di-matelica",
      "recioto-di-soave",
      "malvasia-delle-lipari"
     ],
     "fonti": [
      {
-      "titolo": "Bianchello del Metauro DOC - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/bianchello-del-metauro-doc/"
+      "titolo": "Bianchello del Metauro - La degustazione (cita il Passito) - Quattrocalici",
+      "url": "https://www.quattrocalici.it/schede-degustazione/bianchello-del-metauro/"
+     },
+     {
+      "titolo": "Disciplinare Bianchello del Metauro DOC - Regione Marche",
+      "url": "https://static.regione.marche.it/portals/0/Agricoltura/OCMVino/DM_2011_24457/DOC%20Bianchello%20del%20Metauro.pdf"
      }
     ]
    }
@@ -2306,7 +2357,7 @@
      "minerale",
      "miele"
     ],
-    "parole": "Bianco di grande struttura, fresco ma pieno e lungo in bocca, con note di frutta matura, fiori gialli e mandorla. Più serioso del Verdicchio normale: è un vino da tavola importante. Lo si apprezza con pesce al forno, carni bianche e formaggi.",
+    "parole": "Bianco corposo, fresco ma pieno e lungo in bocca, con frutta matura, fiori gialli e mandorla. È più importante del Verdicchio normale: prima di essere venduto riposa almeno 18 mesi. Sta bene con pesce al forno, carni bianche e formaggi non troppo stagionati.",
     "abbinamenti": [
      "pesce",
      "carne-bianca",
@@ -2905,12 +2956,12 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, color ciliegia chiaro, che profuma di fragola, ciliegia e fiori. È fresco e leggero nel tannino (la sensazione che asciuga la bocca). Buono con aperitivi, risotti, carni bianche e pizza.",
     "abbinamenti": [
      "aperitivo",
-     "pizza",
-     "pesce",
-     "formaggi"
+     "primi",
+     "carne-bianca",
+     "pizza"
     ],
     "temperatura": "8–10 °C",
     "prezzo": {
@@ -2930,12 +2981,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colli Aprutini IGT Rosato - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colli-aprutini-igt-rosato/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colli Aprutini IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colli-aprutini"
      }
     ]
    }
@@ -4501,12 +4552,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Pescaresi IGT Bianco - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-pescaresi-igt-bianco/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colline Pescaresi IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colline-pescaresi"
      }
     ]
    },
@@ -4947,6 +4998,49 @@
       "url": "https://it.wikipedia.org/wiki/Conero_(vino)"
      }
     ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosato di Montepulciano, di colore rosa intenso quasi ciliegia. Fresco e fruttato, ricorda fragola, ciliegia e un pizzico di pepe. Da bere giovane con salumi, pesce alla griglia e piatti estivi. Si trova poco.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "rosso-conero",
+     "colli-pesaresi",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Conero (vino) - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Conero_(vino)"
+     }
+    ]
    }
   }
  },
@@ -5228,6 +5322,58 @@
      {
       "titolo": "Controguerra DOC - Assovini Abruzzo",
       "url": "https://www.assovini.it/italia/abruzzo/item/101-controguerra-doc"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosato di Montepulciano del Teramano, di colore rosa carico. Fresco e pieno di frutti rossi, con un leggero tocco di pepe. Ottimo con salumi, piatti di pesce saporiti e pizza.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "pizza",
+     "verdure"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "terre-di-chieti",
+     "abruzzo",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Controguerra DOC (Vini d'Abruzzo)",
+      "url": "https://www.vinidabruzzo.it/wp-content/uploads/2024/04/CONTROGUERRA-DOC.pdf"
+     },
+     {
+      "titolo": "Disciplinare Controguerra (AIS)",
+      "url": "https://aisitalia.it/Disciplinari/Abruzzo/DOC/Controguerra.pdf"
+     },
+     {
+      "titolo": "Federdoc - Abruzzo",
+      "url": "https://www.federdoc.com/new/regioni/en/Abruzzo.pdf"
      }
     ]
    }
@@ -7080,17 +7226,19 @@
    "rosso": {
     "palato": {
      "dolcezza": 1,
-     "acidita": 3,
-     "tannino": 3,
+     "acidita": 4,
+     "tannino": 4,
      "corpo": 3,
      "alcol": 4
     },
     "profumi": [
      "frutta-rossa",
      "frutta-nera",
-     "spezie"
+     "spezie",
+     "erbe",
+     "fiori"
     ],
-    "parole": "Rosso di Montepulciano, Vernaccia nera e altre uve locali. Sa di frutti rossi e spezie, con corpo medio e finale sapido. Va con sughi ricchi, carni e il salume locale ciauscolo.",
+    "parole": "Rosso di Vernaccia nera, un'uva locale poco conosciuta, dal colore scuro. Sa di amarena, ribes e pepe, è fresco e asciuga un po' la bocca. Buono con salumi come il ciauscolo, carni e primi saporiti.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -7103,20 +7251,79 @@
       9
      ],
      "enoteca": [
-      9,
-      16
+      10,
+      18
      ]
     },
     "provaAnche": [
      "serrapetrona",
+     "vernaccia-di-serrapetrona",
      "rosso-piceno",
-     "rosso-conero",
-     "colli-maceratesi"
+     "lacrima-di-morro-d-alba"
     ],
     "fonti": [
      {
-      "titolo": "Wikipedia: I Terreni di Sanseverino",
+      "titolo": "Disciplinare I Terreni di Sanseverino (Regione Marche)",
+      "url": "https://www.regione.marche.it/portals/0/Agricoltura/OCMVino/DM_2011_24457/DOC%20I%20Terreni%20di%20Sanseverino.pdf"
+     },
+     {
+      "titolo": "I Terreni di Sanseverino - Wikipedia",
       "url": "https://it.wikipedia.org/wiki/I_Terreni_di_Sanseverino"
+     },
+     {
+      "titolo": "I Terreni di Sanseverino DOC - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/i-terreni-di-sanseverino-doc/"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "miele"
+    ],
+    "parole": "Passito rosso di Vernaccia nera, fatto con uve fatte appassire. È dolce ma non stucchevole, con sapore di amarena sotto spirito, prugna secca e spezie. Da fine pasto con crostate e dolci secchi, o con formaggi stagionati. Si trova poco, di solito dai produttori della zona.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      16,
+      30
+     ]
+    },
+    "provaAnche": [
+     "vernaccia-di-serrapetrona",
+     "aleatico-di-gradoli",
+     "recioto-della-valpolicella",
+     "elba-aleatico-passito"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare I Terreni di Sanseverino (Regione Marche)",
+      "url": "https://www.regione.marche.it/portals/0/Agricoltura/OCMVino/DM_2011_24457/DOC%20I%20Terreni%20di%20Sanseverino.pdf"
+     },
+     {
+      "titolo": "I Terreni di Sanseverino - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/I_Terreni_di_Sanseverino"
+     },
+     {
+      "titolo": "I Terreni di Sanseverino DOC - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/i-terreni-di-sanseverino-doc/"
      }
     ]
    }
@@ -9336,6 +9543,51 @@
       "url": "https://www.viviilvino.it/denominazioni/ortona-doc/"
      }
     ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Bianco semplice da uve Trebbiano, secco e fresco. Sa di mela, limone e fiori, senza troppo corpo. Un vino da tutti i giorni da bere giovane con pesce, antipasti e primi leggeri. Si trova poco fuori dalla zona.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-pescaresi",
+     "abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Federdoc - Abruzzo",
+      "url": "https://www.federdoc.com/new/regioni/en/Abruzzo.pdf"
+     }
+    ]
    }
   }
  },
@@ -9729,6 +9981,53 @@
      {
       "titolo": "Wikipedia: Pergola (vino)",
       "url": "https://it.wikipedia.org/wiki/Pergola_(vino)"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosato di Aleatico, un'uva molto profumata. Ricorda rosa, fragola e un po' di spezie, con corpo leggero. Da bere fresco con aperitivi, salumi e piatti di pesce speziati. È raro e si trova soprattutto dai produttori della zona.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      18
+     ]
+    },
+    "provaAnche": [
+     "aleatico-di-gradoli",
+     "cerasuolo-d-abruzzo",
+     "lacrima-di-morro-d-alba",
+     "colli-pesaresi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Pergola (Regione Marche)",
+      "url": "https://contenuti.regione.marche.it/portals/0/Agricoltura/OCMVino/DM_2011_24457/DOC%20Pergola.pdf"
+     },
+     {
+      "titolo": "Pergola DOC - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/pergola-doc/"
      }
     ]
    }
@@ -10640,7 +10939,7 @@
      "frutta-nera",
      "spezie"
     ],
-    "parole": "Rosso equilibrato e morbido, da Montepulciano e Sangiovese. Ricorda ciliegia e prugna, con un finale amabile di spezie. Un vino di tutti i giorni per carni alla griglia e primi saporiti.",
+    "parole": "Rosso secco, morbido e facile da bere, fatto con Montepulciano e Sangiovese. Ricorda ciliegia e prugna, con un tocco di spezie. È un vino di tutti i giorni, buono con carne alla griglia, arrosti e primi saporiti.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -10664,6 +10963,10 @@
      "chianti"
     ],
     "fonti": [
+     {
+      "titolo": "Rosso Piceno DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/rosso-piceno-doc/"
+     },
      {
       "titolo": "Wikipedia: Rosso Piceno",
       "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
@@ -11346,7 +11649,7 @@
      "acidita": 4,
      "tannino": 3,
      "corpo": 3,
-     "alcol": 4
+     "alcol": 3
     },
     "profumi": [
      "frutta-rossa",
@@ -11354,7 +11657,7 @@
      "spezie",
      "fiori"
     ],
-    "parole": "Rosso secco da Vernaccia nera, rarissimo e speziato. Sa di ciliegia, more e pepe, con un finale leggermente amarognolo. Va con carni, salumi e formaggi saporiti.",
+    "parole": "Rosso secco di Vernaccia nera, un'uva delle Marche coltivata in pochi comuni vicino a Macerata e prodotta da pochissime cantine. Sa di ciliegia, prugna e pepe nero ed è fresco in bocca. Buono con primi al ragù, carni arrosto e formaggi di media stagionatura.",
     "abbinamenti": [
      "carne-rossa",
      "formaggi",
@@ -11363,11 +11666,11 @@
     "temperatura": "16–18 °C",
     "prezzo": {
      "supermercato": [
-      8,
-      12
+      9,
+      13
      ],
      "enoteca": [
-      12,
+      13,
       22
      ]
     },
@@ -11379,8 +11682,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Wikipedia: Vernaccia di Serrapetrona",
-      "url": "https://it.wikipedia.org/wiki/Vernaccia_di_Serrapetrona"
+      "titolo": "Serrapetrona DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/serrapetrona-doc/"
+     },
+     {
+      "titolo": "Pepato Serrapetrona DOC - Fontezoppa (scheda negozio)",
+      "url": "https://www.bevendoonline.it/vernaccia-nera/pepato-serrapetrona-doc-vernaccia-nera-biologico-fontezoppa-cl75"
      }
     ]
    }
@@ -11847,7 +12154,201 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso di Montepulciano, morbido e fruttato. Sa di prugna, ciliegia e un po' di spezie, e asciuga poco la bocca. Vino facile per la tavola di tutti i giorni, con sughi, arrosti, pizza e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "pizza",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "colli-aprutini",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Bianco secco e fresco, di solito da Trebbiano, Pecorino o Passerina. Sa di mela, limone e fiori bianchi. Semplice e facile, da bere giovane con pesce, antipasti e primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-pescaresi",
+     "abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato fresco, di solito da Montepulciano, di colore rosa vivo. Profuma di fragola, ciliegia e fiori. Da bere ben freddo con aperitivi, salumi e piatti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      6,
+      10
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "abruzzo",
+     "terre-di-chieti",
+     "colli-pesaresi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "frutta-tropicale",
+     "fiori"
+    ],
+    "parole": "Vino dolce da uve fatte appassire, in genere bianche. Dorato, con sapore di miele, albicocca secca e fiori. Da fine pasto in piccole dosi con dolci secchi o formaggi erborinati. Si trova poco.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      15
+     ],
+     "enoteca": [
+      14,
+      26
+     ]
+    },
+    "provaAnche": [
+     "controguerra",
+     "terre-di-offida",
+     "moscato-di-trani",
+     "recioto-di-soave"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "terre-alfieri",
@@ -11889,7 +12390,154 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso di Montepulciano, morbido e fruttato. Sa di prugna, ciliegia e un po' di spezie, e asciuga poco la bocca. Vino facile per la tavola di tutti i giorni, con sughi, arrosti, pizza e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "pizza",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "colli-aprutini",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Bianco secco e fresco, di solito da Trebbiano, Pecorino o Passerina. Sa di mela, limone e fiori bianchi. Semplice e facile, da bere giovane con pesce, antipasti e primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      7
+     ],
+     "enoteca": [
+      8,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-pescaresi",
+     "abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato fresco, di solito da Montepulciano, di colore rosa vivo. Profuma di fragola, ciliegia e fiori. Da bere ben freddo con aperitivi, salumi e piatti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      7
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "abruzzo",
+     "terre-di-chieti",
+     "colli-pesaresi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare IGP Terre Abruzzesi / Terre d'Abruzzo (Regione Abruzzo)",
+      "url": "https://regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/igt-terre-abruzzesi-o-terre-dabruzzo.pdf"
+     },
+     {
+      "titolo": "IGP Terre Abruzzesi - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-terre-abruzzesi-terre-dabruzzo/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "terre-del-colleoni",
@@ -12090,8 +12738,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Terre di Chieti IGT Bianco - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-bianco/"
      },
      {
       "titolo": "Disciplinare Terre di Chieti IGT - Hellotaste",
@@ -12760,6 +13408,50 @@
      {
       "titolo": "Tullum DOCG: guida alle Terre Tollesi - Evvino",
       "url": "https://evvino.it/terre-tollesi-tullum.html"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "crosta-di-pane",
+     "frutta-bianca",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Spumante secco di uve bianche della zona di Tollo, con bollicine fini. Profuma di crosta di pane, mela e limone. È fresco e saporito: va bene come aperitivo, con fritture e piatti di pesce. Si produce in piccole quantità.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      9,
+      13
+     ],
+     "enoteca": [
+      14,
+      26
+     ]
+    },
+    "provaAnche": [
+     "trento",
+     "franciacorta",
+     "alta-langa",
+     "controguerra"
+    ],
+    "fonti": [
+     {
+      "titolo": "Terre Tollesi / Tullum - Wein.plus glossary",
+      "url": "https://glossary.wein.plus/terre-tollesi-5"
      }
     ]
    }
@@ -13609,7 +14301,7 @@
      ]
     },
     "provaAnche": [
-     "vin-santo-del-chianti",
+     "verdicchio-di-matelica",
      "recioto-di-soave",
      "malvasia-delle-lipari"
     ],
