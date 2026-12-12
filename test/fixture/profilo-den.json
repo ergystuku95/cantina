@@ -1,0 +1,314 @@
+[
+  {
+    "id": "verdicchio-dei-castelli-di-jesi",
+    "nome": "Verdicchio dei Castelli di Jesi",
+    "varianti": [
+      "Verdicchio dei Castelli di Jesi"
+    ],
+    "tipo": "DOC",
+    "regione": "Marche",
+    "tipologie": [
+      "bianco"
+    ],
+    "vitigni": [
+      "verdicchio"
+    ],
+    "vitignoPrincipale": "verdicchio",
+    "larga": false,
+    "schede": {
+      "bianco": {
+        "palato": {
+          "dolcezza": 1,
+          "acidita": 3,
+          "tannino": null,
+          "corpo": 3,
+          "alcol": 3
+        },
+        "profumi": [
+          "frutta-nera",
+          "spezie",
+          "erbe"
+        ],
+        "parole": "Scheda Verdicchio",
+        "abbinamenti": [
+          "carne-rossa",
+          "formaggi"
+        ],
+        "temperatura": "10–12 °C",
+        "prezzo": {
+          "supermercato": [
+            4,
+            8
+          ],
+          "enoteca": [
+            8,
+            20
+          ]
+        },
+        "provaAnche": [
+          "verdicchio-dei-castelli-di-jesi",
+          "chianti"
+        ],
+        "fonti": [
+          {
+            "titolo": "Esempio",
+            "url": "https://example.org/a"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "terre-di-chieti",
+    "nome": "Terre di Chieti",
+    "varianti": [
+      "Terre di Chieti"
+    ],
+    "tipo": "IGT",
+    "regione": "Abruzzo",
+    "tipologie": [
+      "rosso",
+      "bianco"
+    ],
+    "vitigni": [
+      "pecorino",
+      "montepulciano"
+    ],
+    "vitignoPrincipale": "pecorino",
+    "larga": true,
+    "schede": {
+      "bianco": {
+        "palato": {
+          "dolcezza": 1,
+          "acidita": 3,
+          "tannino": null,
+          "corpo": 3,
+          "alcol": 3
+        },
+        "profumi": [
+          "frutta-nera",
+          "spezie",
+          "erbe"
+        ],
+        "parole": "Scheda Terre bianco",
+        "abbinamenti": [
+          "carne-rossa",
+          "formaggi"
+        ],
+        "temperatura": "10–12 °C",
+        "prezzo": {
+          "supermercato": [
+            4,
+            8
+          ],
+          "enoteca": [
+            8,
+            20
+          ]
+        },
+        "provaAnche": [
+          "verdicchio-dei-castelli-di-jesi",
+          "chianti"
+        ],
+        "fonti": [
+          {
+            "titolo": "Esempio",
+            "url": "https://example.org/a"
+          }
+        ]
+      },
+      "rosso": {
+        "palato": {
+          "dolcezza": 1,
+          "acidita": 3,
+          "tannino": 3,
+          "corpo": 3,
+          "alcol": 3
+        },
+        "profumi": [
+          "frutta-nera",
+          "spezie",
+          "erbe"
+        ],
+        "parole": "Scheda Terre rosso",
+        "abbinamenti": [
+          "carne-rossa",
+          "formaggi"
+        ],
+        "temperatura": "10–12 °C",
+        "prezzo": {
+          "supermercato": [
+            4,
+            8
+          ],
+          "enoteca": [
+            8,
+            20
+          ]
+        },
+        "provaAnche": [
+          "verdicchio-dei-castelli-di-jesi",
+          "chianti"
+        ],
+        "fonti": [
+          {
+            "titolo": "Esempio",
+            "url": "https://example.org/a"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "chianti",
+    "nome": "Chianti",
+    "varianti": [
+      "Chianti"
+    ],
+    "tipo": "DOCG",
+    "regione": "Toscana",
+    "tipologie": [
+      "rosso"
+    ],
+    "vitigni": [
+      "sangiovese"
+    ],
+    "vitignoPrincipale": "sangiovese",
+    "larga": false
+  },
+  {
+    "id": "cerasuolo-d-abruzzo",
+    "nome": "Cerasuolo d'Abruzzo",
+    "varianti": [
+      "Cerasuolo d'Abruzzo"
+    ],
+    "tipo": "DOC",
+    "regione": "Abruzzo",
+    "tipologie": [
+      "rosato"
+    ],
+    "vitigni": [
+      "montepulciano"
+    ],
+    "vitignoPrincipale": "montepulciano",
+    "larga": false
+  },
+  {
+    "id": "prosecco",
+    "nome": "Prosecco",
+    "varianti": [
+      "Prosecco"
+    ],
+    "tipo": "DOC",
+    "regione": "Veneto",
+    "tipologie": [
+      "spumante"
+    ],
+    "vitigni": [
+      "glera"
+    ],
+    "vitignoPrincipale": "glera",
+    "larga": false,
+    "schede": {
+      "spumante": {
+        "palato": {
+          "dolcezza": 1,
+          "acidita": 3,
+          "tannino": null,
+          "corpo": 3,
+          "alcol": 3
+        },
+        "profumi": [
+          "frutta-nera",
+          "spezie",
+          "erbe"
+        ],
+        "parole": "Scheda Prosecco",
+        "abbinamenti": [
+          "carne-rossa",
+          "formaggi"
+        ],
+        "temperatura": "10–12 °C",
+        "prezzo": {
+          "supermercato": [
+            4,
+            8
+          ],
+          "enoteca": [
+            8,
+            20
+          ]
+        },
+        "provaAnche": [
+          "verdicchio-dei-castelli-di-jesi",
+          "chianti"
+        ],
+        "fonti": [
+          {
+            "titolo": "Esempio",
+            "url": "https://example.org/a"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "terre-minori",
+    "nome": "Terre Minori",
+    "varianti": [
+      "Terre Minori"
+    ],
+    "tipo": "IGT",
+    "regione": "Marche",
+    "tipologie": [
+      "bianco"
+    ],
+    "vitigni": [
+      "minore"
+    ],
+    "vitignoPrincipale": "minore",
+    "larga": true,
+    "schede": {
+      "bianco": {
+        "palato": {
+          "dolcezza": 1,
+          "acidita": 3,
+          "tannino": null,
+          "corpo": 3,
+          "alcol": 3
+        },
+        "profumi": [
+          "frutta-nera",
+          "spezie",
+          "erbe"
+        ],
+        "parole": "Scheda Terre minori",
+        "abbinamenti": [
+          "carne-rossa",
+          "formaggi"
+        ],
+        "temperatura": "10–12 °C",
+        "prezzo": {
+          "supermercato": [
+            4,
+            8
+          ],
+          "enoteca": [
+            8,
+            20
+          ]
+        },
+        "provaAnche": [
+          "verdicchio-dei-castelli-di-jesi",
+          "chianti"
+        ],
+        "fonti": [
+          {
+            "titolo": "Esempio",
+            "url": "https://example.org/a"
+          }
+        ]
+      }
+    }
+  }
+]
