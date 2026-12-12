@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { creaContesto } from '../js/catalogo.js';
-import { scaricaTutto, costruisciCatalogo, confronta, controllaRiduzione, USER_AGENT } from '../strumenti/aggiorna-catalogo.mjs';
+import { scaricaTutto, costruisciCatalogo, confronta, controllaRiduzione, daRicerca, USER_AGENT } from '../strumenti/aggiorna-catalogo.mjs';
 
 const leggi = (u) => JSON.parse(readFileSync(new URL(u, import.meta.url), 'utf8'));
 const ctx = creaContesto(leggi('../dati/denominazioni.json'), leggi('../dati/vitigni.json'));
@@ -38,52 +38,60 @@ test('confronta', () => {
   assert.deepEqual(confronta([a, b], [a]), { nuovi: 0, tolti: 1, cambiati: 0 });
 });
 
-test('scaricaTutto: pause, User-Agent, due ricerche, unione', async () => {
+test('daRicerca: categorie e marca', () => {
+  const p = daRicerca({ code: '1', categories: ['en:wines', 'it:x'], brands: ['xx:franco-ledda'], product_name: 'A' });
+  assert.deepEqual(p.categories_tags, ['en:wines', 'it:x']);
+  assert.equal(p.brands, 'Franco Ledda');
+  assert.equal(daRicerca({ brands: ['xx:Valdobbiadene', 'xx:b'] }).brands, 'Valdobbiadene');
+  assert.equal(daRicerca({ brands: ['it:Cantina Tollo'] }).brands, 'Cantina Tollo');
+  assert.equal(daRicerca({ brands: [] }).brands, undefined);
+  assert.equal(daRicerca({ brands: 'Solo, Testo' }).brands, 'Solo, Testo');
+  assert.equal(daRicerca({}).categories_tags, undefined);
+});
+
+const hit = (code) => ({ code, product_name: 'Vino ' + code, categories: ['en:wines'], brands: ['xx:franco-ledda'] });
+
+test('scaricaTutto: una ricerca, pause, User-Agent, pagine fino a page_count', async () => {
   const chiamate = [], pause = [];
-  const f = finta(chiamate, (url) => risp({ ...pagina, products: url.includes('wines-from-italy') ? [pagina.products[5]] : pagina.products }));
-  const prodotti = await scaricaTutto({ fetch: f, attendi: async (ms) => { pause.push(ms); }, pausaMs: 7000 });
+  const f = finta(chiamate, (url) => {
+    const p = Number(/page=(\d+)/.exec(url)[1]);
+    return risp({ count: 3, page_count: 2, hits: [hit('8001234567890'), hit(String(p))] });
+  });
+  const r = await scaricaTutto({ fetch: f, attendi: async (ms) => { pause.push(ms); }, pausaMs: 7000 });
   assert.equal(chiamate.length, 2);
   assert.equal(pause.length, 1);
   assert.ok(pause.every((ms) => ms >= 7000));
   assert.match(chiamate[0].headers['User-Agent'], /^Cantina\/1\.0/);
   assert.equal(chiamate[0].headers['User-Agent'], USER_AGENT);
-  assert.match(chiamate[0].url, /categories_tags=en%3Awines|categories_tags=en:wines/);
+  assert.match(chiamate[0].url, /^https:\/\/search\.openfoodfacts\.org\/search\?q=/);
   assert.match(chiamate[0].url, /page_size=100/);
   assert.match(chiamate[0].url, /fields=code,/);
-  assert.ok(prodotti.length >= pagina.products.length);
-});
-
-test('scaricaTutto: più pagine fino a page_count', async () => {
-  const chiamate = [];
-  const f = finta(chiamate, (url) => {
-    const p = Number(/page=(\d+)/.exec(url)[1]);
-    return risp({ count: 3, page: p, page_count: 2, page_size: 100, products: [{ code: String(p) }] });
-  });
-  const r = await scaricaTutto({ fetch: f, attendi: async () => {}, pausaMs: 1 });
-  assert.equal(chiamate.length, 4);
+  assert.ok(chiamate[0].url.includes(encodeURIComponent('categories:"en:wines-from-italy"')));
   assert.equal(r.length, 4);
+  assert.deepEqual(r[0].categories_tags, ['en:wines']);
+  assert.equal(r[0].brands, 'Franco Ledda');
 });
 
-test('scaricaTutto: pagina vuota ferma', async () => {
+test('scaricaTutto: hits vuoto ferma', async () => {
   const chiamate = [];
-  const f = finta(chiamate, () => risp({ page_count: 9, products: [] }));
+  const f = finta(chiamate, () => risp({ page_count: 9, hits: [] }));
   await scaricaTutto({ fetch: f, attendi: async () => {}, pausaMs: 1 });
-  assert.equal(chiamate.length, 2);
+  assert.equal(chiamate.length, 1);
 });
 
-test('scaricaTutto: ritenta 2 volte poi errore', async () => {
+test('scaricaTutto: ritenta 4 volte poi errore', async () => {
   const chiamate = [], pause = [];
   const f = finta(chiamate, () => risp({}, false, 503));
   await assert.rejects(scaricaTutto({ fetch: f, attendi: async (ms) => { pause.push(ms); }, pausaMs: 7000 }));
-  assert.equal(chiamate.length, 3);
-  assert.ok(pause.some((ms) => ms >= 30000));
+  assert.equal(chiamate.length, 5);
+  assert.ok(pause.every((ms) => ms >= 30000));
 });
 
 test('scaricaTutto: un errore poi ok', async () => {
   const chiamate = [];
-  const f = finta(chiamate, (url, n) => (n === 1 ? risp({}, false, 500) : risp({ page_count: 1, products: [{ code: '1' }] })));
+  const f = finta(chiamate, (url, n) => (n === 1 ? risp({}, false, 500) : risp({ page_count: 1, hits: [hit('1')] })));
   const r = await scaricaTutto({ fetch: f, attendi: async () => {}, pausaMs: 1 });
-  assert.equal(r.length, 2);
+  assert.equal(r.length, 1);
 });
 
 test('main: scrive, poi aggiorna solo controllato se invariato', async () => {
@@ -93,7 +101,8 @@ test('main: scrive, poi aggiorna solo controllato se invariato', async () => {
   const { main } = await import('../strumenti/aggiorna-catalogo.mjs');
   const dir = mkdtempSync(join(tmpdir(), 'cantina-'));
   for (const n of ['denominazioni', 'vitigni']) copyFileSync(new URL(`../dati/${n}.json`, import.meta.url), join(dir, `${n}.json`));
-  const f = async () => risp({ ...pagina, products: pagina.products });
+  const hits = pagina.products.map(({ categories_tags, ...r }) => ({ ...r, categories: categories_tags }));
+  const f = async () => risp({ page_count: 1, hits });
   const base = { cartella: dir, fetchFn: f, attendi: async () => {}, pausaMs: 1 };
   await main({ ...base, oggi: '2026-01-01' });
   assert.deepEqual(JSON.parse(rd(join(dir, 'meta.json'), 'utf8')), { aggiornato: '2026-01-01', controllato: '2026-01-01', vini: 3, nuovi: 3, tolti: 0 });

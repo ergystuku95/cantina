@@ -6,14 +6,30 @@ import { creaContesto, voceDaProdotto, eVino } from '../js/catalogo.js';
 
 export const USER_AGENT = 'Cantina/1.0 (+https://github.com/UTENTE/cantina)'; // TODO(utente): sostituire UTENTE con il nome GitHub
 
-const BASE = 'https://world.openfoodfacts.org/api/v2/search';
-const CAMPI = 'code,product_name,product_name_it,generic_name,generic_name_it,brands,quantity,categories_tags,image_front_small_url,image_small_url,nutriments';
-const RICERCHE = [
-  'categories_tags=en:wines&countries_tags=en:italy',
-  'categories_tags=en:wines-from-italy',
-];
-const TENTATIVI_EXTRA = 2;
+const BASE = 'https://search.openfoodfacts.org/search';
+const CAMPI = 'code,product_name,product_name_it,generic_name,generic_name_it,brands,quantity,categories,image_front_small_url,image_small_url,nutriments';
+const QUERY = '(categories:"en:wines" AND countries:"en:italy") OR categories:"en:wines-from-italy"';
+const TENTATIVI_EXTRA = 4;
 const PAUSA_ERRORE_MS = 30000;
+
+// Marca da tag ("xx:franco-ledda") a testo ("Franco Ledda"); un testo normale resta com'è.
+function marcaDaTag(tag) {
+  const t = String(tag).replace(/^[a-z]{2,3}:/i, '').trim();
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t)) return t.split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return t;
+}
+
+/** Da un risultato di search-a-licious alla forma ProdottoOff che usa voceDaProdotto. */
+export function daRicerca(hit) {
+  const { categories, brands, ...resto } = hit ?? {};
+  const p = { ...resto };
+  if (categories !== undefined) p.categories_tags = categories;
+  if (Array.isArray(brands)) {
+    const m = brands.length ? marcaDaTag(brands[0]) : '';
+    if (m) p.brands = m;
+  } else if (brands !== undefined) p.brands = brands;
+  return p;
+}
 
 export async function scaricaTutto({ fetch, attendi, pausaMs = 7000 }) {
   const prodotti = [];
@@ -31,15 +47,13 @@ export async function scaricaTutto({ fetch, attendi, pausaMs = 7000 }) {
       }
     }
   };
-  for (const ricerca of RICERCHE) {
-    for (let pagina = 1; ; pagina++) {
-      const url = `${BASE}?${ricerca}&page_size=100&page=${pagina}&fields=${CAMPI}`;
-      const r = await chiedi(url);
-      const lista = Array.isArray(r?.products) ? r.products : [];
-      if (lista.length === 0) break;
-      prodotti.push(...lista);
-      if (pagina >= (Number(r.page_count) || 1)) break;
-    }
+  for (let pagina = 1; ; pagina++) {
+    const url = `${BASE}?q=${encodeURIComponent(QUERY)}&page_size=100&page=${pagina}&fields=${CAMPI}`;
+    const r = await chiedi(url);
+    const lista = Array.isArray(r?.hits) ? r.hits : [];
+    if (lista.length === 0) break;
+    prodotti.push(...lista.map(daRicerca));
+    if (pagina >= (Number(r.page_count) || 1)) break;
   }
   return prodotti;
 }
