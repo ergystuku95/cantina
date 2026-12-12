@@ -19,22 +19,23 @@ export function creaIndice(voci) {
 }
 
 // Prima occorrenza della frase come parole intere; `escludi` = [da, a) da ignorare.
-function trovaFrase(testo, frase, escludi) {
+function trovaFrase(testo, frase, escludi, dentro = null) {
   let da = testo.indexOf(frase);
   while (da !== -1) {
     const a = da + frase.length;
     const bordoSx = da === 0 || testo[da - 1] === ' ';
     const bordoDx = a === testo.length || testo[a] === ' ';
-    const dentro = escludi && da < escludi[1] && a > escludi[0];
-    if (bordoSx && bordoDx && !dentro) return { da, a };
+    const fuori = !escludi || a <= escludi[0] || da >= escludi[1];
+    const interno = !dentro || (da >= dentro[0] && a <= dentro[1]);
+    if (bordoSx && bordoDx && fuori && interno) return { da, a };
     da = testo.indexOf(frase, da + 1);
   }
   return null;
 }
 
-function cercaNelTesto(testo, indice, escludi) {
+function cercaNelTesto(testo, indice, escludi, dentro = null) {
   for (const e of indice) {
-    const p = trovaFrase(testo, e.frase, escludi);
+    const p = trovaFrase(testo, e.frase, escludi, dentro);
     if (p) return { id: e.id, sicurezza: e.esatta ? 'certo' : 'probabile', ...p };
   }
   return null;
@@ -43,7 +44,11 @@ function cercaNelTesto(testo, indice, escludi) {
 export function collegaDenominazione(testo, categorie, indice) {
   const t = normalizza(testo);
   const r = cercaNelTesto(t, indice, null);
-  if (r) return r;
+  if (r) {
+    // certo se il nome esatto della stessa denominazione compare nel testo
+    const esatto = indice.some((e) => e.esatta && e.id === r.id && trovaFrase(t, e.frase, null));
+    return { ...r, sicurezza: esatto ? 'certo' : 'probabile' };
+  }
   for (const tag of categorie ?? []) {
     const i = String(tag).indexOf(':');
     if (i < 0) continue;
@@ -60,6 +65,13 @@ export function collegaVitigno(testo, den, trovataDen, indiceVit) {
   const escludi = trovataDen && trovataDen.da != null ? [trovataDen.da, trovataDen.a] : null;
   const r = cercaNelTesto(t, indiceVit, escludi);
   if (r) return { id: r.id, sicurezza: r.sicurezza };
+  if (escludi) {
+    const i = cercaNelTesto(t, indiceVit, null, escludi);
+    if (i && den?.vitigni?.includes(i.id)) {
+      const certo = i.sicurezza === 'certo' && trovataDen.sicurezza === 'certo';
+      return { id: i.id, sicurezza: certo ? 'certo' : 'probabile' };
+    }
+  }
   if (den?.vitignoPrincipale && trovataDen) {
     return { id: den.vitignoPrincipale, sicurezza: trovataDen.sicurezza };
   }

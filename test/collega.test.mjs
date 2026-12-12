@@ -120,3 +120,25 @@ test('tipologiaDa: parole del nome e priorità', () => {
 test('tipologiaDa: le categorie battono il nome', () => {
   assert.equal(tipologiaDa(['en:red-wines'], 'Bianco'), 'rosso');
 });
+
+test('R13: nome esatto presente insieme a una variante più lunga → certo', () => {
+  const r = collega('Verdicchio dei Castelli di Jesi Classico Superiore');
+  assert.equal(r.id, 'verdicchio-dei-castelli-di-jesi');
+  assert.equal(r.sicurezza, 'certo');
+  assert.equal(r.a, 'verdicchio dei castelli di jesi classico'.length);
+  assert.equal(collega('Verdicchio dei Castelli di Jesi').sicurezza, 'certo');
+  assert.equal(collega('MDA Montepulciano d Abruzzo').sicurezza, 'certo');
+  assert.equal(collega('MDA 2020').sicurezza, 'probabile');
+});
+
+test('R14: vitigno dentro il nome della denominazione, se tra i suoi vitigni', () => {
+  const t = 'Lambrusco di Sorbara DOC', d = collega(t);
+  assert.deepEqual(pick(collegaVitigno(t, den(d.id), d, indiceVit)), { id: 'lambrusco', sicurezza: 'certo' });
+  const dp = { ...d, sicurezza: 'probabile' };
+  assert.equal(collegaVitigno(t, den(d.id), dp, indiceVit).sicurezza, 'probabile');
+});
+
+test('R14: vitigno dentro il nome ma non tra i vitigni della denominazione → ignorato', () => {
+  const t = 'Vino Nobile di Montepulciano', d = collega(t);
+  assert.equal(collegaVitigno(t, den(d.id), d, indiceVit).id, 'sangiovese');
+});
