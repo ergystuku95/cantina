@@ -1,0 +1,10658 @@
+[
+ {
+  "id": "abruzzo",
+  "nome": "Abruzzo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "aglianico-del-taburno",
+  "nome": "Aglianico del Taburno",
+  "varianti": [
+   "Taburno Aglianico",
+   "Aglianico del Taburno o Taburno"
+  ],
+  "tipo": "DOCG",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico"
+  ],
+  "vitignoPrincipale": "aglianico",
+  "larga": false
+ },
+ {
+  "id": "aglianico-del-vulture",
+  "nome": "Aglianico del Vulture",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Basilicata",
+  "tipologie": [
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "aglianico"
+  ],
+  "vitignoPrincipale": "aglianico",
+  "larga": false
+ },
+ {
+  "id": "aglianico-del-vulture-superiore",
+  "nome": "Aglianico del Vulture Superiore",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Basilicata",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "aglianico"
+  ],
+  "vitignoPrincipale": "aglianico",
+  "larga": false
+ },
+ {
+  "id": "alba",
+  "nome": "Alba",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "barbera"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "albugnano",
+  "nome": "Albugnano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "barbera",
+   "freisa"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "alcamo",
+  "nome": "Alcamo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "catarratto",
+   "grillo",
+   "inzolia",
+   "nero-d-avola",
+   "chardonnay",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "aleatico-di-gradoli",
+  "nome": "Aleatico di Gradoli",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "dolce",
+   "rosso"
+  ],
+  "vitigni": [
+   "aleatico"
+  ],
+  "vitignoPrincipale": "aleatico",
+  "larga": false
+ },
+ {
+  "id": "aleatico-di-puglia",
+  "nome": "Aleatico di Puglia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "aleatico"
+  ],
+  "vitignoPrincipale": "aleatico",
+  "larga": false
+ },
+ {
+  "id": "alezio",
+  "nome": "Alezio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "alghero",
+  "nome": "Alghero",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "vermentino",
+   "sangiovese",
+   "cabernet-sauvignon",
+   "merlot",
+   "chardonnay",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "allerona",
+  "nome": "Allerona",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "alpi-retiche",
+  "nome": "Alpi Retiche",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "chardonnay",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "alta-langa",
+  "nome": "Alta Langa",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-nero",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "alta-valle-della-greve",
+  "nome": "Alta Valle della Greve",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "alto-adige",
+  "nome": "Alto Adige",
+  "varianti": [
+   "Südtirol",
+   "Alto Adige Südtirol",
+   "Südtiroler",
+   "Alto Adige/Südtirol"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce",
+   "rosato"
+  ],
+  "vitigni": [
+   "lagrein",
+   "schiava",
+   "pinot-bianco",
+   "pinot-grigio",
+   "gewurztraminer",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "alto-livenza",
+  "nome": "Alto Livenza",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "merlot",
+   "pinot-grigio",
+   "chardonnay",
+   "friulano",
+   "cabernet-sauvignon",
+   "refosco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "alto-mincio",
+  "nome": "Alto Mincio",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "chardonnay",
+   "pinot-grigio",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "alto-tirino",
+  "nome": "Alto Tirino",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "amarone-della-valpolicella",
+  "nome": "Amarone della Valpolicella",
+  "varianti": [
+   "Amarone"
+  ],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "amelia",
+  "nome": "Amelia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "ciliegiolo",
+   "merlot",
+   "grechetto",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "anagni",
+  "nome": "Anagni",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "cesanese",
+   "merlot",
+   "sangiovese",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ansonica-costa-dell-argentario",
+  "nome": "Ansonica Costa dell'Argentario",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "inzolia"
+  ],
+  "vitignoPrincipale": "inzolia",
+  "larga": false
+ },
+ {
+  "id": "aprilia",
+  "nome": "Aprilia",
+  "varianti": [
+   "Merlot di Aprilia",
+   "Sangiovese di Aprilia",
+   "Trebbiano di Aprilia"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "merlot",
+   "sangiovese",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "arborea",
+  "nome": "Arborea",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "arcole",
+  "nome": "Arcole",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "garganega",
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "arghilla",
+  "nome": "Arghillà",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "asolo-prosecco",
+  "nome": "Asolo Prosecco",
+  "varianti": [
+   "Colli Asolani Prosecco",
+   "Asolo-Prosecco"
+  ],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "spumante",
+   "bianco"
+  ],
+  "vitigni": [
+   "glera"
+  ],
+  "vitignoPrincipale": "glera",
+  "larga": false
+ },
+ {
+  "id": "assisi",
+  "nome": "Assisi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "grechetto",
+   "trebbiano",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "asti",
+  "nome": "Asti",
+  "varianti": [
+   "Asti Spumante",
+   "Moscato d'Asti"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "atina",
+  "nome": "Atina",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "cabernet-sauvignon",
+   "merlot",
+   "cabernet-franc"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "aversa",
+  "nome": "Aversa",
+  "varianti": [
+   "Asprinio di Aversa",
+   "Aversa Asprinio"
+  ],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "asprinio"
+  ],
+  "vitignoPrincipale": "asprinio",
+  "larga": false
+ },
+ {
+  "id": "avola",
+  "nome": "Avola",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "frappato",
+   "inzolia",
+   "grillo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "bagnoli",
+  "nome": "Bagnoli",
+  "varianti": [
+   "Bagnoli di Sopra"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "chardonnay",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "bagnoli-friularo",
+  "nome": "Bagnoli Friularo",
+  "varianti": [
+   "Friularo di Bagnoli"
+  ],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "raboso"
+  ],
+  "vitignoPrincipale": "raboso",
+  "larga": false
+ },
+ {
+  "id": "barbagia",
+  "nome": "Barbagia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "cannonau",
+   "vermentino",
+   "monica"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "barbaresco",
+  "nome": "Barbaresco",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "barbera-d-alba",
+  "nome": "Barbera d'Alba",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "barbera-d-asti",
+  "nome": "Barbera d'Asti",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "barbera-del-monferrato",
+  "nome": "Barbera del Monferrato",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "freisa",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "barbera-del-monferrato-superiore",
+  "nome": "Barbera del Monferrato Superiore",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "freisa",
+   "grignolino",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "barco-reale-di-carmignano",
+  "nome": "Barco Reale di Carmignano",
+  "varianti": [
+   "Barco Reale"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "canaiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "bardolino",
+  "nome": "Bardolino",
+  "varianti": [
+   "Bardolino Chiaretto",
+   "Chiaretto di Bardolino",
+   "Bardolino Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "bardolino-superiore",
+  "nome": "Bardolino Superiore",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "barletta",
+  "nome": "Barletta",
+  "varianti": [
+   "Rosso Barletta"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "montepulciano",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "nero-di-troia",
+  "larga": false
+ },
+ {
+  "id": "barolo",
+  "nome": "Barolo",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "basilicata",
+  "nome": "Basilicata",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Basilicata",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "primitivo",
+   "merlot",
+   "malvasia",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "benaco-bresciano",
+  "nome": "Benaco Bresciano",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "merlot",
+   "marzemino",
+   "cabernet-sauvignon",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "beneventano",
+  "nome": "Beneventano",
+  "varianti": [
+   "Benevento"
+  ],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "bergamasca",
+  "nome": "Bergamasca",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "bettona",
+  "nome": "Bettona",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "bianchello-del-metauro",
+  "nome": "Bianchello del Metauro",
+  "varianti": [
+   "Bianchello del Metauro Superiore"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "bianchello"
+  ],
+  "vitignoPrincipale": "bianchello",
+  "larga": false
+ },
+ {
+  "id": "bianco-capena",
+  "nome": "Bianco Capena",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "bianco-dell-empolese",
+  "nome": "Bianco dell'Empolese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "trebbiano",
+  "larga": false
+ },
+ {
+  "id": "bianco-di-castelfranco-emilia",
+  "nome": "Bianco di Castelfranco Emilia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "pignoletto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "bianco-di-pitigliano",
+  "nome": "Bianco di Pitigliano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "greco",
+   "malvasia",
+   "grechetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "biferno",
+  "nome": "Biferno",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Molise",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "aglianico",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "bivongi",
+  "nome": "Bivongi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "greco",
+   "montonico",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "boca",
+  "nome": "Boca",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "vespolina"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "bolgheri",
+  "nome": "Bolgheri",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "cabernet-sauvignon",
+   "merlot",
+   "cabernet-franc",
+   "syrah",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "bolgheri-sassicaia",
+  "nome": "Bolgheri Sassicaia",
+  "varianti": [
+   "Sassicaia"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "cabernet-sauvignon",
+   "cabernet-franc"
+  ],
+  "vitignoPrincipale": "cabernet-sauvignon",
+  "larga": false
+ },
+ {
+  "id": "bonarda-dell-oltrepo-pavese",
+  "nome": "Bonarda dell'Oltrepò Pavese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "croatina"
+  ],
+  "vitignoPrincipale": "croatina",
+  "larga": false
+ },
+ {
+  "id": "bosco-eliceo",
+  "nome": "Bosco Eliceo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "fortana",
+   "sauvignon",
+   "merlot",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "botticino",
+  "nome": "Botticino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "schiava",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "brachetto-d-acqui",
+  "nome": "Brachetto d'Acqui",
+  "varianti": [
+   "Acqui"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "brachetto"
+  ],
+  "vitignoPrincipale": "brachetto",
+  "larga": false
+ },
+ {
+  "id": "bramaterra",
+  "nome": "Bramaterra",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "croatina",
+   "vespolina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "breganze",
+  "nome": "Breganze",
+  "varianti": [
+   "Breganze Torcolato"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "chardonnay",
+   "pinot-bianco",
+   "vespaiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "brindisi",
+  "nome": "Brindisi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "brunello-di-montalcino",
+  "nome": "Brunello di Montalcino",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "buttafuoco-dell-oltrepo-pavese",
+  "nome": "Buttafuoco dell'Oltrepò Pavese",
+  "varianti": [
+   "Buttafuoco",
+   "Buttafuoco Storico"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "croatina",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "cacc-e-mmitte-di-lucera",
+  "nome": "Cacc'e mmitte di Lucera",
+  "varianti": [
+   "Cacce mmitte di Lucera"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "montepulciano",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "cagliari",
+  "nome": "Cagliari",
+  "varianti": [
+   "Malvasia di Cagliari",
+   "Monica di Cagliari",
+   "Moscato di Cagliari"
+  ],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "dolce",
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia",
+   "moscato-bianco",
+   "monica",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "calabria",
+  "nome": "Calabria",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "calosso",
+  "nome": "Calosso",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "barbera",
+   "cortese"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "camarro",
+  "nome": "Camarro",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "nerello-mascalese",
+   "catarratto",
+   "inzolia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "campania",
+  "nome": "Campania",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "campi-flegrei",
+  "nome": "Campi Flegrei",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "falanghina",
+   "piedirosso",
+   "coda-di-volpe",
+   "aglianico"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "campidano-di-terralba",
+  "nome": "Campidano di Terralba",
+  "varianti": [
+   "Terralba"
+  ],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "bovale"
+  ],
+  "vitignoPrincipale": "bovale",
+  "larga": false
+ },
+ {
+  "id": "canavese",
+  "nome": "Canavese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "barbera",
+   "erbaluce"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "candia-dei-colli-apuani",
+  "nome": "Candia dei Colli Apuani",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "vermentino",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "canelli",
+  "nome": "Canelli",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "cannara",
+  "nome": "Cannara",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "cannellino-di-frascati",
+  "nome": "Cannellino di Frascati",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Lazio",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "malvasia",
+  "larga": false
+ },
+ {
+  "id": "cannonau-di-sardegna",
+  "nome": "Cannonau di Sardegna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "cannonau"
+  ],
+  "vitignoPrincipale": "cannonau",
+  "larga": false
+ },
+ {
+  "id": "capalbio",
+  "nome": "Capalbio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "vermentino",
+   "sangiovese",
+   "cabernet-sauvignon",
+   "merlot",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "capri",
+  "nome": "Capri",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "falanghina",
+   "greco",
+   "piedirosso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "capriano-del-colle",
+  "nome": "Capriano del Colle",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "barbera",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "carema",
+  "nome": "Carema",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "carignano-del-sulcis",
+  "nome": "Carignano del Sulcis",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "carignano"
+  ],
+  "vitignoPrincipale": "carignano",
+  "larga": false
+ },
+ {
+  "id": "carmignano",
+  "nome": "Carmignano",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "canaiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "carso",
+  "nome": "Carso",
+  "varianti": [
+   "Carso-Kras",
+   "Kras"
+  ],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "refosco",
+   "vitovska",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "casavecchia-di-pontelatone",
+  "nome": "Casavecchia di Pontelatone",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "casavecchia"
+  ],
+  "vitignoPrincipale": "casavecchia",
+  "larga": false
+ },
+ {
+  "id": "casteggio",
+  "nome": "Casteggio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "castel-del-monte",
+  "nome": "Castel del Monte",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "aglianico",
+   "bombino-bianco",
+   "bombino-nero",
+   "chardonnay",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "castel-del-monte-bombino-nero",
+  "nome": "Castel del Monte Bombino Nero",
+  "varianti": [
+   "Castel del Monte Rosato Bombino Nero"
+  ],
+  "tipo": "DOCG",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosato"
+  ],
+  "vitigni": [
+   "bombino-nero"
+  ],
+  "vitignoPrincipale": "bombino-nero",
+  "larga": false
+ },
+ {
+  "id": "castel-del-monte-nero-di-troia-riserva",
+  "nome": "Castel del Monte Nero di Troia Riserva",
+  "varianti": [
+   "Castel del Monte Nero di Troia"
+  ],
+  "tipo": "DOCG",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-di-troia"
+  ],
+  "vitignoPrincipale": "nero-di-troia",
+  "larga": false
+ },
+ {
+  "id": "castel-del-monte-rosso-riserva",
+  "nome": "Castel del Monte Rosso Riserva",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "montepulciano",
+   "aglianico"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "castel-san-lorenzo",
+  "nome": "Castel San Lorenzo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "barbera",
+   "aglianico",
+   "sangiovese",
+   "moscato-bianco",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "casteller",
+  "nome": "Casteller",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "schiava",
+   "merlot",
+   "lagrein"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "castelli-di-jesi-verdicchio-riserva",
+  "nome": "Castelli di Jesi Verdicchio Riserva",
+  "varianti": [
+   "Verdicchio dei Castelli di Jesi Riserva",
+   "Verdicchio Castelli di Jesi Riserva",
+   "Castelli di Jesi Riserva"
+  ],
+  "tipo": "DOCG",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "verdicchio"
+  ],
+  "vitignoPrincipale": "verdicchio",
+  "larga": false
+ },
+ {
+  "id": "castelli-romani",
+  "nome": "Castelli Romani",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano",
+   "sangiovese",
+   "montepulciano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "catalanesca-del-monte-somma",
+  "nome": "Catalanesca del Monte Somma",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "catalanesca"
+  ],
+  "vitignoPrincipale": "catalanesca",
+  "larga": true
+ },
+ {
+  "id": "cellatica",
+  "nome": "Cellatica",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "schiava",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "cerasuolo-d-abruzzo",
+  "nome": "Cerasuolo d'Abruzzo",
+  "varianti": [
+   "Montepulciano d'Abruzzo Cerasuolo"
+  ],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "cerasuolo-di-vittoria",
+  "nome": "Cerasuolo di Vittoria",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "frappato"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "cerveteri",
+  "nome": "Cerveteri",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "montepulciano",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "cesanese-del-piglio",
+  "nome": "Cesanese del Piglio",
+  "varianti": [
+   "Piglio",
+   "Cesanese del Piglio Superiore"
+  ],
+  "tipo": "DOCG",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "cesanese"
+  ],
+  "vitignoPrincipale": "cesanese",
+  "larga": false
+ },
+ {
+  "id": "cesanese-di-affile",
+  "nome": "Cesanese di Affile",
+  "varianti": [
+   "Affile"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "cesanese"
+  ],
+  "vitignoPrincipale": "cesanese",
+  "larga": false
+ },
+ {
+  "id": "cesanese-di-olevano-romano",
+  "nome": "Cesanese di Olevano Romano",
+  "varianti": [
+   "Olevano Romano"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "cesanese"
+  ],
+  "vitignoPrincipale": "cesanese",
+  "larga": false
+ },
+ {
+  "id": "chianti",
+  "nome": "Chianti",
+  "varianti": [
+   "Chianti Rufina",
+   "Chianti Colli Senesi",
+   "Chianti Colli Fiorentini",
+   "Chianti Colli Aretini",
+   "Chianti Colline Pisane",
+   "Chianti Montalbano",
+   "Chianti Montespertoli",
+   "Chianti Superiore"
+  ],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "canaiolo",
+   "ciliegiolo",
+   "merlot",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "chianti-classico",
+  "nome": "Chianti Classico",
+  "varianti": [
+   "Chianti Classico Gran Selezione"
+  ],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "canaiolo",
+   "merlot",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "cilento",
+  "nome": "Cilento",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "sangiovese",
+   "fiano",
+   "greco",
+   "falanghina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "cinque-terre",
+  "nome": "Cinque Terre",
+  "varianti": [
+   "Cinque Terre Sciacchetrà",
+   "Sciacchetrà"
+  ],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "bosco",
+   "albarola",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "circeo",
+  "nome": "Circeo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ciro",
+  "nome": "Cirò",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "greco",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "gaglioppo",
+  "larga": false
+ },
+ {
+  "id": "cisterna-d-asti",
+  "nome": "Cisterna d'Asti",
+  "varianti": [
+   "Cisterna"
+  ],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "croatina",
+   "barbera",
+   "freisa"
+  ],
+  "vitignoPrincipale": "croatina",
+  "larga": false
+ },
+ {
+  "id": "civitella-d-agliano",
+  "nome": "Civitella d'Agliano",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "grechetto",
+   "trebbiano",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-albani",
+  "nome": "Colli Albani",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "colli-altotiberini",
+  "nome": "Colli Altotiberini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-amerini",
+  "nome": "Colli Amerini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "ciliegiolo",
+   "merlot",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-aprutini",
+  "nome": "Colli Aprutini",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-berici",
+  "nome": "Colli Berici",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "garganega",
+   "sauvignon",
+   "chardonnay",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-bolognesi",
+  "nome": "Colli Bolognesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "pignoletto",
+   "sauvignon",
+   "chardonnay",
+   "merlot",
+   "cabernet-sauvignon",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-bolognesi-classico-pignoletto",
+  "nome": "Colli Bolognesi Classico Pignoletto",
+  "varianti": [
+   "Colli Bolognesi Pignoletto Classico",
+   "Pignoletto Classico"
+  ],
+  "tipo": "DOCG",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "pignoletto"
+  ],
+  "vitignoPrincipale": "pignoletto",
+  "larga": false
+ },
+ {
+  "id": "colli-cimini",
+  "nome": "Colli Cimini",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "grechetto",
+   "trebbiano",
+   "sangiovese",
+   "merlot",
+   "syrah"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-d-imola",
+  "nome": "Colli d'Imola",
+  "varianti": [
+   "Colli di Imola"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "barbera",
+   "sangiovese",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "trebbiano",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-del-limbara",
+  "nome": "Colli del Limbara",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-del-sangro",
+  "nome": "Colli del Sangro",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-del-trasimeno",
+  "nome": "Colli del Trasimeno",
+  "varianti": [
+   "Trasimeno"
+  ],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "ciliegiolo",
+   "trebbiano",
+   "grechetto",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-dell-etruria-centrale",
+  "nome": "Colli dell'Etruria Centrale",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-della-sabina",
+  "nome": "Colli della Sabina",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "montepulciano",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-della-toscana-centrale",
+  "nome": "Colli della Toscana Centrale",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-di-conegliano",
+  "nome": "Colli di Conegliano",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "sauvignon",
+   "pinot-bianco",
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "colli-di-faenza",
+  "nome": "Colli di Faenza",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "chardonnay",
+   "trebbiano",
+   "pinot-bianco",
+   "cabernet-sauvignon",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-di-luni",
+  "nome": "Colli di Luni",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "vermentino",
+   "sangiovese",
+   "albarola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-di-parma",
+  "nome": "Colli di Parma",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "malvasia",
+   "barbera",
+   "croatina",
+   "merlot",
+   "chardonnay",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-di-rimini",
+  "nome": "Colli di Rimini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "trebbiano",
+   "bianchello"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-di-salerno",
+  "nome": "Colli di Salerno",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-di-scandiano-e-di-canossa",
+  "nome": "Colli di Scandiano e di Canossa",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "sauvignon",
+   "spergola",
+   "malvasia",
+   "chardonnay",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-etruschi-viterbesi",
+  "nome": "Colli Etruschi Viterbesi",
+  "varianti": [
+   "Tuscia"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "montepulciano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-euganei",
+  "nome": "Colli Euganei",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "chardonnay",
+   "pinot-bianco",
+   "moscato-giallo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-euganei-fior-d-arancio",
+  "nome": "Colli Euganei Fior d'Arancio",
+  "varianti": [
+   "Fior d'Arancio Colli Euganei",
+   "Fior d'Arancio"
+  ],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "moscato-giallo"
+  ],
+  "vitignoPrincipale": "moscato-giallo",
+  "larga": false
+ },
+ {
+  "id": "colli-lanuvini",
+  "nome": "Colli Lanuvini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "colli-maceratesi",
+  "nome": "Colli Maceratesi",
+  "varianti": [
+   "Colli Maceratesi Ribona"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "ribona",
+   "passerina",
+   "pecorino",
+   "sangiovese",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-martani",
+  "nome": "Colli Martani",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "grechetto",
+   "sangiovese",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-orientali-del-friuli-picolit",
+  "nome": "Colli Orientali del Friuli Picolit",
+  "varianti": [
+   "Friuli Colli Orientali Picolit"
+  ],
+  "tipo": "DOCG",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "picolit"
+  ],
+  "vitignoPrincipale": "picolit",
+  "larga": false
+ },
+ {
+  "id": "colli-perugini",
+  "nome": "Colli Perugini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "merlot",
+   "grechetto",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-pesaresi",
+  "nome": "Colli Pesaresi",
+  "varianti": [
+   "Colli Pesaresi Focara Rosso",
+   "Colli Pesaresi Roncaglia",
+   "Colli Pesaresi Sangiovese"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-piacentini",
+  "nome": "Colli Piacentini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina",
+   "malvasia",
+   "pinot-nero",
+   "sauvignon",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-romagna-centrale",
+  "nome": "Colli Romagna Centrale",
+  "varianti": [
+   "Colli di Romagna Centrale"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "chardonnay",
+   "cabernet-sauvignon",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-tortonesi",
+  "nome": "Colli Tortonesi",
+  "varianti": [
+   "Derthona"
+  ],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "timorasso",
+   "barbera",
+   "cortese",
+   "croatina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colli-trevigiani",
+  "nome": "Colli Trevigiani",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "glera",
+   "merlot",
+   "chardonnay",
+   "pinot-grigio",
+   "cabernet-sauvignon",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "collina-del-milanese",
+  "nome": "Collina del Milanese",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "croatina",
+   "barbera",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "collina-torinese",
+  "nome": "Collina Torinese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "barbera",
+   "freisa"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-del-genovesato",
+  "nome": "Colline del Genovesato",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "vermentino",
+   "dolcetto",
+   "ciliegiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-di-levanto",
+  "nome": "Colline di Levanto",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "vermentino",
+   "albarola",
+   "sangiovese",
+   "ciliegiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "colline-frentane",
+  "nome": "Colline Frentane",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-joniche-tarantine",
+  "nome": "Colline Joniche Tarantine",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "primitivo",
+   "negroamaro",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-lucchesi",
+  "nome": "Colline Lucchesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "merlot",
+   "vermentino",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "colline-novaresi",
+  "nome": "Colline Novaresi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "croatina",
+   "barbera",
+   "erbaluce",
+   "vespolina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-pescaresi",
+  "nome": "Colline Pescaresi",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-saluzzesi",
+  "nome": "Colline Saluzzesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "pelaverga",
+   "dolcetto",
+   "barbera",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-savonesi",
+  "nome": "Colline Savonesi",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "vermentino",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-teatine",
+  "nome": "Colline Teatine",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "colline-teramane-montepulciano-d-abruzzo",
+  "nome": "Colline Teramane Montepulciano d'Abruzzo",
+  "varianti": [
+   "Montepulciano d'Abruzzo Colline Teramane",
+   "Colline Teramane",
+   "Colline Teramane Riserva"
+  ],
+  "tipo": "DOCG",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "collio",
+  "nome": "Collio",
+  "varianti": [
+   "Collio Goriziano"
+  ],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "friulano",
+   "sauvignon",
+   "ribolla-gialla",
+   "pinot-grigio",
+   "malvasia",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "condoleo",
+  "nome": "Condoleo",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "conegliano-valdobbiadene-prosecco",
+  "nome": "Conegliano Valdobbiadene Prosecco",
+  "varianti": [
+   "Prosecco Superiore",
+   "Conegliano Valdobbiadene Prosecco Superiore",
+   "Valdobbiadene Prosecco Superiore",
+   "Conegliano Prosecco Superiore",
+   "Prosecco di Conegliano e Valdobbiadene",
+   "Prosecco di Conegliano-Valdobbiadene",
+   "Cartizze"
+  ],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "spumante",
+   "bianco"
+  ],
+  "vitigni": [
+   "glera"
+  ],
+  "vitignoPrincipale": "glera",
+  "larga": false
+ },
+ {
+  "id": "conero",
+  "nome": "Conero",
+  "varianti": [
+   "Cònero",
+   "Conero Riserva"
+  ],
+  "tipo": "DOCG",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "conselvano",
+  "nome": "Conselvano",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-bianco",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "contea-di-sclafani",
+  "nome": "Contea di Sclafani",
+  "varianti": [
+   "Valledolmo - Contea di Sclafani"
+  ],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "perricone",
+   "catarratto",
+   "inzolia",
+   "grillo",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "contessa-entellina",
+  "nome": "Contessa Entellina",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "inzolia",
+   "nero-d-avola",
+   "syrah",
+   "chardonnay",
+   "sauvignon",
+   "fiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "controguerra",
+  "nome": "Controguerra",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "passerina",
+   "cabernet-sauvignon",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "copertino",
+  "nome": "Copertino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "cori",
+  "nome": "Cori",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "bellone",
+   "nero-buono",
+   "montepulciano",
+   "cesanese",
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "cortese-dell-alto-monferrato",
+  "nome": "Cortese dell'Alto Monferrato",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "cortese"
+  ],
+  "vitignoPrincipale": "cortese",
+  "larga": false
+ },
+ {
+  "id": "corti-benedettine-del-padovano",
+  "nome": "Corti Benedettine del Padovano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-bianco",
+   "sauvignon",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "cortona",
+  "nome": "Cortona",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "syrah",
+   "sangiovese",
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "costa-d-amalfi",
+  "nome": "Costa d'Amalfi",
+  "varianti": [
+   "Costa d'Amalfi Furore",
+   "Costa d'Amalfi Ravello",
+   "Costa d'Amalfi Tramonti"
+  ],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "falanghina",
+   "piedirosso",
+   "aglianico",
+   "biancolella"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "costa-etrusco-romana",
+  "nome": "Costa Etrusco Romana",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "merlot",
+   "trebbiano",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "costa-toscana",
+  "nome": "Costa Toscana",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "merlot",
+   "cabernet-sauvignon",
+   "syrah"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "costa-viola",
+  "nome": "Costa Viola",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "coste-della-sesia",
+  "nome": "Coste della Sesia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "croatina",
+   "vespolina",
+   "erbaluce"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "curtefranca",
+  "nome": "Curtefranca",
+  "varianti": [
+   "Terre di Franciacorta"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "pinot-bianco",
+   "cabernet-franc",
+   "merlot",
+   "cabernet-sauvignon",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "custoza",
+  "nome": "Custoza",
+  "varianti": [
+   "Bianco di Custoza"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "garganega",
+   "trebbiano",
+   "friulano",
+   "cortese",
+   "chardonnay",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "daunia",
+  "nome": "Daunia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "montepulciano",
+   "sangiovese",
+   "bombino-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "del-vastese",
+  "nome": "Del Vastese",
+  "varianti": [
+   "Histonium",
+   "Del Vastese o Histonium"
+  ],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "delia-nivolelli",
+  "nome": "Delia Nivolelli",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "grillo",
+   "inzolia",
+   "garganega",
+   "nero-d-avola",
+   "syrah",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "delle-venezie",
+  "nome": "Delle Venezie",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": "pinot-grigio",
+  "larga": true
+ },
+ {
+  "id": "dogliani",
+  "nome": "Dogliani",
+  "varianti": [
+   "Dolcetto di Dogliani"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-d-acqui",
+  "nome": "Dolcetto d'Acqui",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-d-alba",
+  "nome": "Dolcetto d'Alba",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-d-asti",
+  "nome": "Dolcetto d'Asti",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-delle-langhe-monregalesi",
+  "nome": "Dolcetto delle Langhe Monregalesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-di-diano-d-alba",
+  "nome": "Dolcetto di Diano d'Alba",
+  "varianti": [
+   "Diano d'Alba"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-di-ovada",
+  "nome": "Dolcetto di Ovada",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dolcetto-di-ovada-superiore",
+  "nome": "Dolcetto di Ovada Superiore",
+  "varianti": [
+   "Ovada"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "dugenta",
+  "nome": "Dugenta",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "elba",
+  "nome": "Elba",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "vermentino",
+   "inzolia",
+   "sangiovese",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "elba-aleatico-passito",
+  "nome": "Elba Aleatico Passito",
+  "varianti": [
+   "Aleatico Passito dell'Elba",
+   "Passito Aleatico dell'Elba",
+   "Aleatico dell'Elba"
+  ],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "aleatico"
+  ],
+  "vitignoPrincipale": "aleatico",
+  "larga": false
+ },
+ {
+  "id": "eloro",
+  "nome": "Eloro",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "frappato"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "emilia",
+  "nome": "Emilia",
+  "varianti": [
+   "dell'Emilia"
+  ],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "trebbiano",
+   "malvasia",
+   "sangiovese",
+   "barbera",
+   "pignoletto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "emilia-romagna",
+  "nome": "Emilia Romagna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "pignoletto",
+   "trebbiano",
+   "sangiovese",
+   "barbera",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "epomeo",
+  "nome": "Epomeo",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "biancolella",
+   "forastera",
+   "piedirosso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "erbaluce-di-caluso",
+  "nome": "Erbaluce di Caluso",
+  "varianti": [
+   "Caluso"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "erbaluce"
+  ],
+  "vitignoPrincipale": "erbaluce",
+  "larga": false
+ },
+ {
+  "id": "erice",
+  "nome": "Erice",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "catarratto",
+   "nero-d-avola",
+   "grillo",
+   "inzolia",
+   "chardonnay",
+   "zibibbo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "esaro",
+  "nome": "Esaro",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "esino",
+  "nome": "Esino",
+  "varianti": [
+   "Esino Bianco",
+   "Esino Rosso"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "montepulciano",
+   "verdicchio",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "est-est-est-di-montefiascone",
+  "nome": "Est! Est!! Est!!! di Montefiascone",
+  "varianti": [
+   "Est Est Est",
+   "Est Est Est di Montefiascone",
+   "Est! Est!! Est!!!"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "etna",
+  "nome": "Etna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "nerello-mascalese",
+   "nerello-cappuccio",
+   "carricante",
+   "catarratto"
+  ],
+  "vitignoPrincipale": "nerello-mascalese",
+  "larga": false
+ },
+ {
+  "id": "falanghina-del-sannio",
+  "nome": "Falanghina del Sannio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "falanghina"
+  ],
+  "vitignoPrincipale": "falanghina",
+  "larga": false
+ },
+ {
+  "id": "falerio",
+  "nome": "Falerio",
+  "varianti": [
+   "Falerio dei Colli Ascolani",
+   "Colli Ascolani Falerio"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "pecorino",
+   "passerina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "falerno-del-massico",
+  "nome": "Falerno del Massico",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "primitivo",
+   "falanghina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "fara",
+  "nome": "Fara",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "vespolina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "faro",
+  "nome": "Faro",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nerello-mascalese",
+   "nerello-cappuccio",
+   "nero-d-avola",
+   "gaglioppo",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "fiano-di-avellino",
+  "nome": "Fiano di Avellino",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "fiano"
+  ],
+  "vitignoPrincipale": "fiano",
+  "larga": false
+ },
+ {
+  "id": "fontanarossa-di-cerda",
+  "nome": "Fontanarossa di Cerda",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "catarratto",
+   "grillo",
+   "inzolia",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "forli",
+  "nome": "Forlì",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "merlot",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "fortana-del-taro",
+  "nome": "Fortana del Taro",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "fortana"
+  ],
+  "vitignoPrincipale": "fortana",
+  "larga": true
+ },
+ {
+  "id": "franciacorta",
+  "nome": "Franciacorta",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Lombardia",
+  "tipologie": [
+   "spumante"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "pinot-nero",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "frascati",
+  "nome": "Frascati",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano",
+   "greco",
+   "bombino-bianco"
+  ],
+  "vitignoPrincipale": "malvasia",
+  "larga": false
+ },
+ {
+  "id": "frascati-superiore",
+  "nome": "Frascati Superiore",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "malvasia",
+  "larga": false
+ },
+ {
+  "id": "freisa-d-asti",
+  "nome": "Freisa d'Asti",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "freisa"
+  ],
+  "vitignoPrincipale": "freisa",
+  "larga": false
+ },
+ {
+  "id": "freisa-di-chieri",
+  "nome": "Freisa di Chieri",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "freisa"
+  ],
+  "vitignoPrincipale": "freisa",
+  "larga": false
+ },
+ {
+  "id": "friuli",
+  "nome": "Friuli",
+  "varianti": [
+   "Friuli Venezia Giulia DOC"
+  ],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "friulano",
+   "pinot-grigio",
+   "sauvignon",
+   "ribolla-gialla",
+   "merlot",
+   "refosco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "friuli-annia",
+  "nome": "Friuli Annia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-grigio",
+   "friulano",
+   "refosco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "friuli-aquileia",
+  "nome": "Friuli Aquileia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "refosco",
+   "merlot",
+   "friulano",
+   "pinot-grigio",
+   "chardonnay",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "friuli-colli-orientali",
+  "nome": "Friuli Colli Orientali",
+  "varianti": [
+   "Colli Orientali del Friuli"
+  ],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "friulano",
+   "ribolla-gialla",
+   "sauvignon",
+   "pinot-grigio",
+   "refosco",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "friuli-grave",
+  "nome": "Friuli Grave",
+  "varianti": [
+   "Grave del Friuli"
+  ],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "rosato"
+  ],
+  "vitigni": [
+   "pinot-grigio",
+   "merlot",
+   "friulano",
+   "chardonnay",
+   "refosco",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "friuli-isonzo",
+  "nome": "Friuli Isonzo",
+  "varianti": [
+   "Isonzo del Friuli"
+  ],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "friulano",
+   "pinot-grigio",
+   "sauvignon",
+   "malvasia",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "friuli-latisana",
+  "nome": "Friuli Latisana",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "refosco",
+   "friulano",
+   "chardonnay",
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "frusinate",
+  "nome": "Frusinate",
+  "varianti": [
+   "del Frusinate"
+  ],
+  "tipo": "IGT",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "cesanese",
+   "merlot",
+   "sangiovese",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "gabiano",
+  "nome": "Gabiano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "freisa",
+   "grignolino"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "galatina",
+  "nome": "Galatina",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro",
+   "chardonnay",
+   "malvasia",
+   "primitivo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "galluccio",
+  "nome": "Galluccio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "aglianico",
+  "larga": false
+ },
+ {
+  "id": "gambellara",
+  "nome": "Gambellara",
+  "varianti": [
+   "Gambellara Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "garganega"
+  ],
+  "vitignoPrincipale": "garganega",
+  "larga": false
+ },
+ {
+  "id": "garda",
+  "nome": "Garda",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "garganega",
+   "chardonnay",
+   "pinot-grigio",
+   "merlot",
+   "cabernet-sauvignon",
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "garda-colli-mantovani",
+  "nome": "Garda Colli Mantovani",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "merlot",
+   "pinot-grigio",
+   "sauvignon",
+   "garganega",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "gattinara",
+  "nome": "Gattinara",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "vespolina"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "gavi",
+  "nome": "Gavi",
+  "varianti": [
+   "Cortese di Gavi"
+  ],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "cortese"
+  ],
+  "vitignoPrincipale": "cortese",
+  "larga": false
+ },
+ {
+  "id": "genazzano",
+  "nome": "Genazzano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano",
+   "sangiovese",
+   "cesanese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "ghemme",
+  "nome": "Ghemme",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "vespolina"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "gioia-del-colle",
+  "nome": "Gioia del Colle",
+  "varianti": [
+   "Gioia del Colle Primitivo"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "primitivo",
+   "montepulciano",
+   "negroamaro",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": "primitivo",
+  "larga": false
+ },
+ {
+  "id": "giro-di-cagliari",
+  "nome": "Girò di Cagliari",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "giro"
+  ],
+  "vitignoPrincipale": "giro",
+  "larga": false
+ },
+ {
+  "id": "golfo-del-tigullio-portofino",
+  "nome": "Golfo del Tigullio-Portofino",
+  "varianti": [
+   "Portofino",
+   "Golfo del Tigullio"
+  ],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "vermentino",
+   "ciliegiolo",
+   "dolcetto",
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "grance-senesi",
+  "nome": "Grance Senesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "gravina",
+  "nome": "Gravina",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "greco",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "greco-di-bianco",
+  "nome": "Greco di Bianco",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "greco"
+  ],
+  "vitignoPrincipale": "greco",
+  "larga": false
+ },
+ {
+  "id": "greco-di-tufo",
+  "nome": "Greco di Tufo",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "greco"
+  ],
+  "vitignoPrincipale": "greco",
+  "larga": false
+ },
+ {
+  "id": "grignolino-d-asti",
+  "nome": "Grignolino d'Asti",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "grignolino"
+  ],
+  "vitignoPrincipale": "grignolino",
+  "larga": false
+ },
+ {
+  "id": "grignolino-del-monferrato-casalese",
+  "nome": "Grignolino del Monferrato Casalese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "grignolino",
+   "freisa"
+  ],
+  "vitignoPrincipale": "grignolino",
+  "larga": false
+ },
+ {
+  "id": "grottino-di-roccanova",
+  "nome": "Grottino di Roccanova",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Basilicata",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "montepulciano",
+   "aglianico"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "gutturnio",
+  "nome": "Gutturnio",
+  "varianti": [
+   "Colli Piacentini Gutturnio"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "i-terreni-di-sanseverino",
+  "nome": "I Terreni di Sanseverino",
+  "varianti": [
+   "Terreni di Sanseverino",
+   "Terreni di San Severino"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "verdicchio",
+   "sangiovese",
+   "vernaccia-nera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "irpinia",
+  "nome": "Irpinia",
+  "varianti": [
+   "Irpinia Campi Taurasini"
+  ],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "aglianico",
+   "fiano",
+   "greco",
+   "falanghina",
+   "coda-di-volpe",
+   "piedirosso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ischia",
+  "nome": "Ischia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "biancolella",
+   "forastera",
+   "piedirosso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "isola-dei-nuraghi",
+  "nome": "Isola dei Nuraghi",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "cannonau",
+   "vermentino",
+   "monica",
+   "carignano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lacrima-di-morro-d-alba",
+  "nome": "Lacrima di Morro d'Alba",
+  "varianti": [
+   "Lacrima di Morro"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "lacrima"
+  ],
+  "vitignoPrincipale": "lacrima",
+  "larga": false
+ },
+ {
+  "id": "lago-di-caldaro",
+  "nome": "Lago di Caldaro",
+  "varianti": [
+   "Caldaro",
+   "Kalterersee",
+   "Kalterer",
+   "Lago di Caldaro Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "schiava"
+  ],
+  "vitignoPrincipale": "schiava",
+  "larga": false
+ },
+ {
+  "id": "lago-di-corbara",
+  "nome": "Lago di Corbara",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "cabernet-sauvignon",
+   "merlot",
+   "sangiovese",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lambrusco-di-sorbara",
+  "nome": "Lambrusco di Sorbara",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "lambrusco-grasparossa-di-castelvetro",
+  "nome": "Lambrusco Grasparossa di Castelvetro",
+  "varianti": [
+   "Grasparossa di Castelvetro"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco"
+  ],
+  "vitignoPrincipale": "lambrusco",
+  "larga": false
+ },
+ {
+  "id": "lambrusco-mantovano",
+  "nome": "Lambrusco Mantovano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "lambrusco"
+  ],
+  "vitignoPrincipale": "lambrusco",
+  "larga": false
+ },
+ {
+  "id": "lambrusco-salamino-di-santa-croce",
+  "nome": "Lambrusco Salamino di Santa Croce",
+  "varianti": [
+   "Salamino di Santa Croce"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco"
+  ],
+  "vitignoPrincipale": "lambrusco",
+  "larga": false
+ },
+ {
+  "id": "lamezia",
+  "nome": "Lamezia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "nerello-mascalese",
+   "nerello-cappuccio",
+   "greco",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "langhe",
+  "nome": "Langhe",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "barbera",
+   "dolcetto",
+   "arneis",
+   "chardonnay",
+   "freisa"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lazio",
+  "nome": "Lazio",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "montepulciano",
+   "merlot",
+   "trebbiano",
+   "malvasia",
+   "cesanese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lessini-durello",
+  "nome": "Lessini Durello",
+  "varianti": [
+   "Monti Lessini"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "spumante",
+   "bianco"
+  ],
+  "vitigni": [
+   "durella"
+  ],
+  "vitignoPrincipale": "durella",
+  "larga": false
+ },
+ {
+  "id": "lessona",
+  "nome": "Lessona",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "vespolina"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "leverano",
+  "nome": "Leverano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro",
+   "malvasia",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "liguria-di-levante",
+  "nome": "Liguria di Levante",
+  "varianti": [
+   "Golfo dei Poeti",
+   "Golfo dei Poeti La Spezia"
+  ],
+  "tipo": "IGT",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "vermentino",
+   "sangiovese",
+   "ciliegiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lipuda",
+  "nome": "Lipuda",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lison",
+  "nome": "Lison",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "friulano"
+  ],
+  "vitignoPrincipale": "friulano",
+  "larga": false
+ },
+ {
+  "id": "lison-pramaggiore",
+  "nome": "Lison Pramaggiore",
+  "varianti": [
+   "Lison-Pramaggiore"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "chardonnay",
+   "pinot-grigio",
+   "refosco",
+   "cabernet-sauvignon",
+   "friulano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lizzano",
+  "nome": "Lizzano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "negroamaro",
+   "malvasia",
+   "trebbiano",
+   "primitivo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "loazzolo",
+  "nome": "Loazzolo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "locorotondo",
+  "nome": "Locorotondo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "verdeca",
+   "bianco-d-alessano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "locride",
+  "nome": "Locride",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "lugana",
+  "nome": "Lugana",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "turbiana"
+  ],
+  "vitignoPrincipale": "turbiana",
+  "larga": false
+ },
+ {
+  "id": "malanotte-del-piave",
+  "nome": "Malanotte del Piave",
+  "varianti": [
+   "Piave Malanotte",
+   "Malanotte"
+  ],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "raboso"
+  ],
+  "vitignoPrincipale": "raboso",
+  "larga": false
+ },
+ {
+  "id": "malvasia-delle-lipari",
+  "nome": "Malvasia delle Lipari",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "dolce",
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia"
+  ],
+  "vitignoPrincipale": "malvasia",
+  "larga": false
+ },
+ {
+  "id": "malvasia-di-bosa",
+  "nome": "Malvasia di Bosa",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "dolce",
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia"
+  ],
+  "vitignoPrincipale": "malvasia",
+  "larga": false
+ },
+ {
+  "id": "malvasia-di-casorzo-d-asti",
+  "nome": "Malvasia di Casorzo d'Asti",
+  "varianti": [
+   "Casorzo"
+  ],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "malvasia-nera"
+  ],
+  "vitignoPrincipale": "malvasia-nera",
+  "larga": false
+ },
+ {
+  "id": "malvasia-di-castelnuovo-don-bosco",
+  "nome": "Malvasia di Castelnuovo Don Bosco",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "malvasia-nera"
+  ],
+  "vitignoPrincipale": "malvasia-nera",
+  "larga": false
+ },
+ {
+  "id": "mamertino-di-milazzo",
+  "nome": "Mamertino di Milazzo",
+  "varianti": [
+   "Mamertino"
+  ],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "catarratto",
+   "grillo",
+   "inzolia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "mandrolisai",
+  "nome": "Mandrolisai",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "bovale",
+   "cannonau",
+   "monica"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "marca-trevigiana",
+  "nome": "Marca Trevigiana",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "glera",
+   "pinot-grigio",
+   "chardonnay",
+   "merlot",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "marche",
+  "nome": "Marche",
+  "varianti": [
+   "Marche IGT",
+   "Marche IGP"
+  ],
+  "tipo": "IGT",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "verdicchio",
+   "montepulciano",
+   "sangiovese",
+   "pecorino",
+   "passerina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "maremma-toscana",
+  "nome": "Maremma Toscana",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "ciliegiolo",
+   "cabernet-sauvignon",
+   "merlot",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "marino",
+  "nome": "Marino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "marmilla",
+  "nome": "Marmilla",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nuragus",
+   "cannonau",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "marsala",
+  "nome": "Marsala",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "grillo",
+   "catarratto",
+   "inzolia",
+   "nero-d-avola",
+   "nerello-mascalese",
+   "perricone"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "martina",
+  "nome": "Martina",
+  "varianti": [
+   "Martina Franca",
+   "Martinafranca"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "verdeca",
+   "bianco-d-alessano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "matera",
+  "nome": "Matera",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Basilicata",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "primitivo",
+   "sangiovese",
+   "greco",
+   "malvasia",
+   "cabernet-sauvignon",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "matino",
+  "nome": "Matino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "melissa",
+  "nome": "Melissa",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "greco",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "gaglioppo",
+  "larga": false
+ },
+ {
+  "id": "menfi",
+  "nome": "Menfi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "inzolia",
+   "garganega",
+   "chardonnay",
+   "catarratto",
+   "grillo",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "meranese",
+  "nome": "Meranese",
+  "varianti": [
+   "Meranese di Collina",
+   "Meraner",
+   "Meraner Hügel"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "schiava"
+  ],
+  "vitignoPrincipale": "schiava",
+  "larga": false
+ },
+ {
+  "id": "merlara",
+  "nome": "Merlara",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "raboso",
+   "garganega",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "mitterberg",
+  "nome": "Mitterberg",
+  "varianti": [
+   "Mitterberg tra Cauria e Tel",
+   "Mitterberg zwischen Gfrill und Tel"
+  ],
+  "tipo": "IGT",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-bianco",
+   "chardonnay",
+   "merlot",
+   "lagrein",
+   "gewurztraminer",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "modena",
+  "nome": "Modena",
+  "varianti": [
+   "Lambrusco di Modena",
+   "Modena Lambrusco"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "pignoletto",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "molise",
+  "nome": "Molise",
+  "varianti": [
+   "Del Molise"
+  ],
+  "tipo": "DOC",
+  "regione": "Molise",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "tintilia",
+   "aglianico",
+   "falanghina",
+   "trebbiano",
+   "greco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "monferrato",
+  "nome": "Monferrato",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "barbera",
+   "freisa",
+   "grignolino",
+   "dolcetto",
+   "nebbiolo",
+   "cortese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "monica-di-sardegna",
+  "nome": "Monica di Sardegna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "monica"
+  ],
+  "vitignoPrincipale": "monica",
+  "larga": false
+ },
+ {
+  "id": "monreale",
+  "nome": "Monreale",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "perricone",
+   "catarratto",
+   "inzolia",
+   "grillo",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "montecarlo",
+  "nome": "Montecarlo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "sangiovese",
+   "sauvignon",
+   "syrah",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "montecastelli",
+  "nome": "Montecastelli",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "ciliegiolo",
+   "merlot",
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "montecompatri-colonna",
+  "nome": "Montecompatri Colonna",
+  "varianti": [
+   "Montecompatri"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "montecucco",
+  "nome": "Montecucco",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "montecucco-sangiovese",
+  "nome": "Montecucco Sangiovese",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "montefalco",
+  "nome": "Montefalco",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "sagrantino",
+   "merlot",
+   "grechetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "montefalco-sagrantino",
+  "nome": "Montefalco Sagrantino",
+  "varianti": [
+   "Sagrantino di Montefalco"
+  ],
+  "tipo": "DOCG",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "sagrantino"
+  ],
+  "vitignoPrincipale": "sagrantino",
+  "larga": false
+ },
+ {
+  "id": "montello-colli-asolani",
+  "nome": "Montello Colli Asolani",
+  "varianti": [
+   "Montello e Colli Asolani"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "cabernet-sauvignon",
+   "merlot",
+   "cabernet-franc",
+   "chardonnay",
+   "pinot-bianco",
+   "glera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "montello-rosso",
+  "nome": "Montello Rosso",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "montenetto-di-brescia",
+  "nome": "Montenetto di Brescia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "barbera",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "montepulciano-d-abruzzo",
+  "nome": "Montepulciano d'Abruzzo",
+  "varianti": [
+   "Montepulciano d'Abruzzo Riserva",
+   "Montepulciano d'Abruzzo Alto Tirino",
+   "Montepulciano d'Abruzzo Terre dei Vestini",
+   "Montepulciano d'Abruzzo Teate",
+   "Montepulciano d'Abruzzo Casauria",
+   "Montepulciano d'Abruzzo Terre di Casauria"
+  ],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "monteregio-di-massa-marittima",
+  "nome": "Monteregio di Massa Marittima",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "ciliegiolo",
+   "cabernet-sauvignon",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "montescudaio",
+  "nome": "Montescudaio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "vermentino",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "morellino-di-scansano",
+  "nome": "Morellino di Scansano",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "moscadello-di-montalcino",
+  "nome": "Moscadello di Montalcino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "moscato-di-sardegna",
+  "nome": "Moscato di Sardegna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "moscato-di-scanzo",
+  "nome": "Moscato di Scanzo",
+  "varianti": [
+   "Scanzo"
+  ],
+  "tipo": "DOCG",
+  "regione": "Lombardia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-di-scanzo"
+  ],
+  "vitignoPrincipale": "moscato-di-scanzo",
+  "larga": false
+ },
+ {
+  "id": "moscato-di-sorso-sennori",
+  "nome": "Moscato di Sorso-Sennori",
+  "varianti": [
+   "Moscato di Sorso",
+   "Moscato di Sennori"
+  ],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "moscato-di-trani",
+  "nome": "Moscato di Trani",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "murgia",
+  "nome": "Murgia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "aglianico",
+   "primitivo",
+   "chardonnay",
+   "bombino-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "nardo",
+  "nome": "Nardò",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "narni",
+  "nome": "Narni",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "nasco-di-cagliari",
+  "nome": "Nasco di Cagliari",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "nasco"
+  ],
+  "vitignoPrincipale": "nasco",
+  "larga": false
+ },
+ {
+  "id": "nebbiolo-d-alba",
+  "nome": "Nebbiolo d'Alba",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "negroamaro-di-terra-d-otranto",
+  "nome": "Negroamaro di Terra d'Otranto",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "nettuno",
+  "nome": "Nettuno",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "bellone",
+   "nero-buono",
+   "trebbiano",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "nizza",
+  "nome": "Nizza",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "noto",
+  "nome": "Noto",
+  "varianti": [
+   "Moscato di Noto"
+  ],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "dolce",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "moscato-bianco",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "nuragus-di-cagliari",
+  "nome": "Nuragus di Cagliari",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "nuragus"
+  ],
+  "vitignoPrincipale": "nuragus",
+  "larga": false
+ },
+ {
+  "id": "nurra",
+  "nome": "Nurra",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "offida",
+  "nome": "Offida",
+  "varianti": [
+   "Offida Pecorino",
+   "Offida Passerina",
+   "Offida Rosso"
+  ],
+  "tipo": "DOCG",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "pecorino",
+   "passerina",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "ogliastra",
+  "nome": "Ogliastra",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "oltrepo-pavese",
+  "nome": "Oltrepò Pavese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina",
+   "pinot-nero",
+   "chardonnay",
+   "pinot-grigio",
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "oltrepo-pavese-metodo-classico",
+  "nome": "Oltrepò Pavese Metodo Classico",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Lombardia",
+  "tipologie": [
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-nero",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": "pinot-nero",
+  "larga": false
+ },
+ {
+  "id": "oltrepo-pavese-pinot-grigio",
+  "nome": "Oltrepò Pavese Pinot Grigio",
+  "varianti": [
+   "Pinot Grigio dell'Oltrepò Pavese"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": "pinot-grigio",
+  "larga": false
+ },
+ {
+  "id": "orcia",
+  "nome": "Orcia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "ormeasco-di-pornassio",
+  "nome": "Ormeasco di Pornassio",
+  "varianti": [
+   "Pornassio"
+  ],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "dolcetto"
+  ],
+  "vitignoPrincipale": "dolcetto",
+  "larga": false
+ },
+ {
+  "id": "orta-nova",
+  "nome": "Orta Nova",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "nero-di-troia",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "ortona",
+  "nome": "Ortona",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "ortrugo-dei-colli-piacentini",
+  "nome": "Ortrugo dei Colli Piacentini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "ortrugo"
+  ],
+  "vitignoPrincipale": "ortrugo",
+  "larga": false
+ },
+ {
+  "id": "orvieto",
+  "nome": "Orvieto",
+  "varianti": [
+   "Orvieto Classico",
+   "Orvieto Classico Superiore"
+  ],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "grechetto",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "osco",
+  "nome": "Osco",
+  "varianti": [
+   "Terre degli Osci",
+   "Osco o Terre degli Osci"
+  ],
+  "tipo": "IGT",
+  "regione": "Molise",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "aglianico",
+   "falanghina",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ostuni",
+  "nome": "Ostuni",
+  "varianti": [
+   "Ostuni Ottavianello"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "impigno",
+   "ottavianello"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "paestum",
+  "nome": "Paestum",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "palizzi",
+  "nome": "Palizzi",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "pantelleria",
+  "nome": "Pantelleria",
+  "varianti": [
+   "Moscato di Pantelleria",
+   "Passito di Pantelleria"
+  ],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "dolce",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "zibibbo"
+  ],
+  "vitignoPrincipale": "zibibbo",
+  "larga": false
+ },
+ {
+  "id": "parrina",
+  "nome": "Parrina",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "sangiovese",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "parteolla",
+  "nome": "Parteolla",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "pellaro",
+  "nome": "Pellaro",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "penisola-sorrentina",
+  "nome": "Penisola Sorrentina",
+  "varianti": [
+   "Gragnano della Penisola Sorrentina",
+   "Lettere della Penisola Sorrentina",
+   "Sorrento della Penisola Sorrentina",
+   "Penisola Sorrentina Gragnano"
+  ],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "piedirosso",
+   "aglianico",
+   "falanghina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "pentro-di-isernia",
+  "nome": "Pentro di Isernia",
+  "varianti": [
+   "Pentro d'Isernia"
+  ],
+  "tipo": "DOC",
+  "regione": "Molise",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "sangiovese",
+   "trebbiano",
+   "bombino-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "pergola",
+  "nome": "Pergola",
+  "varianti": [
+   "Pergola Aleatico",
+   "Pergola Rosso"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "aleatico"
+  ],
+  "vitignoPrincipale": "aleatico",
+  "larga": false
+ },
+ {
+  "id": "piave",
+  "nome": "Piave",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "raboso",
+   "pinot-grigio",
+   "chardonnay",
+   "friulano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "piemonte",
+  "nome": "Piemonte",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "barbera",
+   "moscato-bianco",
+   "chardonnay",
+   "cortese",
+   "pinot-nero",
+   "brachetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "pignoletto",
+  "nome": "Pignoletto",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "pignoletto"
+  ],
+  "vitignoPrincipale": "pignoletto",
+  "larga": false
+ },
+ {
+  "id": "pinerolese",
+  "nome": "Pinerolese",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "barbera",
+   "dolcetto",
+   "freisa"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "pinot-nero-dell-oltrepo-pavese",
+  "nome": "Pinot Nero dell'Oltrepò Pavese",
+  "varianti": [
+   "Oltrepò Pavese Pinot Nero"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "spumante",
+   "rosato"
+  ],
+  "vitigni": [
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": "pinot-nero",
+  "larga": false
+ },
+ {
+  "id": "planargia",
+  "nome": "Planargia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "malvasia",
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "pomino",
+  "nome": "Pomino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "pinot-bianco",
+   "sangiovese",
+   "pinot-nero",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "pompeiano",
+  "nome": "Pompeiano",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "primitivo-di-manduria",
+  "nome": "Primitivo di Manduria",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "primitivo"
+  ],
+  "vitignoPrincipale": "primitivo",
+  "larga": false
+ },
+ {
+  "id": "primitivo-di-manduria-dolce-naturale",
+  "nome": "Primitivo di Manduria Dolce Naturale",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Puglia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "primitivo"
+  ],
+  "vitignoPrincipale": "primitivo",
+  "larga": false
+ },
+ {
+  "id": "prosecco",
+  "nome": "Prosecco",
+  "varianti": [
+   "Prosecco Rosé"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "spumante",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "glera"
+  ],
+  "vitignoPrincipale": "glera",
+  "larga": false
+ },
+ {
+  "id": "provincia-di-mantova",
+  "nome": "Provincia di Mantova",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "chardonnay",
+   "merlot",
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "provincia-di-nuoro",
+  "nome": "Provincia di Nuoro",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "provincia-di-pavia",
+  "nome": "Provincia di Pavia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina",
+   "pinot-nero",
+   "chardonnay",
+   "pinot-grigio",
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "puglia",
+  "nome": "Puglia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "primitivo",
+   "negroamaro",
+   "nero-di-troia",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "quistello",
+  "nome": "Quistello",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ramandolo",
+  "nome": "Ramandolo",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "verduzzo"
+  ],
+  "vitignoPrincipale": "verduzzo",
+  "larga": false
+ },
+ {
+  "id": "ravenna",
+  "nome": "Ravenna",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "recioto-della-valpolicella",
+  "nome": "Recioto della Valpolicella",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "recioto-di-gambellara",
+  "nome": "Recioto di Gambellara",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "garganega"
+  ],
+  "vitignoPrincipale": "garganega",
+  "larga": false
+ },
+ {
+  "id": "recioto-di-soave",
+  "nome": "Recioto di Soave",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "garganega"
+  ],
+  "vitignoPrincipale": "garganega",
+  "larga": false
+ },
+ {
+  "id": "reggiano",
+  "nome": "Reggiano",
+  "varianti": [
+   "Lambrusco Reggiano",
+   "Reggiano Lambrusco"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "lambrusco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "reno",
+  "nome": "Reno",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "montuni",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "riesi",
+  "nome": "Riesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "cabernet-sauvignon",
+   "inzolia",
+   "chardonnay",
+   "nerello-mascalese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "riviera-del-brenta",
+  "nome": "Riviera del Brenta",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "chardonnay",
+   "pinot-bianco",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "riviera-del-garda-classico",
+  "nome": "Riviera del Garda Classico",
+  "varianti": [
+   "Garda Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "groppello",
+   "marzemino",
+   "sangiovese",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "riviera-ligure-di-ponente",
+  "nome": "Riviera Ligure di Ponente",
+  "varianti": [
+   "Riviera dei Fiori"
+  ],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "rossese",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "roccamonfina",
+  "nome": "Roccamonfina",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "roero",
+  "nome": "Roero",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "arneis",
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "arneis",
+  "larga": false
+ },
+ {
+  "id": "roma",
+  "nome": "Roma",
+  "varianti": [
+   "Roma Rosso",
+   "Roma Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "sangiovese",
+   "cesanese",
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "romagna",
+  "nome": "Romagna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "albana",
+   "cabernet-sauvignon",
+   "merlot"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": true
+ },
+ {
+  "id": "romagna-albana",
+  "nome": "Romagna Albana",
+  "varianti": [
+   "Albana di Romagna"
+  ],
+  "tipo": "DOCG",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "albana"
+  ],
+  "vitignoPrincipale": "albana",
+  "larga": false
+ },
+ {
+  "id": "romangia",
+  "nome": "Romangia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ronchi-di-brescia",
+  "nome": "Ronchi di Brescia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "chardonnay",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "ronchi-varesini",
+  "nome": "Ronchi Varesini",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "chardonnay",
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "rosazzo",
+  "nome": "Rosazzo",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "friulano",
+   "sauvignon",
+   "pinot-bianco",
+   "chardonnay",
+   "ribolla-gialla",
+   "refosco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "rossese-di-dolceacqua",
+  "nome": "Rossese di Dolceacqua",
+  "varianti": [
+   "Dolceacqua"
+  ],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "rossese"
+  ],
+  "vitignoPrincipale": "rossese",
+  "larga": false
+ },
+ {
+  "id": "rosso-canosa",
+  "nome": "Rosso Canosa",
+  "varianti": [
+   "Canusium",
+   "Rosso Canosa o Canusium"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "montepulciano",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "rosso-conero",
+  "nome": "Rosso Conero",
+  "varianti": [
+   "Rosso Cònero"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "rosso-di-cerignola",
+  "nome": "Rosso di Cerignola",
+  "varianti": [
+   "Cerignola"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "negroamaro",
+   "sangiovese",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "rosso-di-montalcino",
+  "nome": "Rosso di Montalcino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "rosso-di-montepulciano",
+  "nome": "Rosso di Montepulciano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "rosso-orvietano",
+  "nome": "Rosso Orvietano",
+  "varianti": [
+   "Orvietano Rosso"
+  ],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "ciliegiolo",
+   "montepulciano",
+   "merlot",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "rosso-piceno",
+  "nome": "Rosso Piceno",
+  "varianti": [
+   "Rosso Piceno Superiore"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "rotae",
+  "nome": "Rotae",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Molise",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "sangiovese",
+   "falanghina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "rubicone",
+  "nome": "Rubicone",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "merlot",
+   "chardonnay",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "rubino-di-cantavenna",
+  "nome": "Rubino di Cantavenna",
+  "varianti": [
+   "Cantavenna"
+  ],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "barbera",
+   "grignolino"
+  ],
+  "vitignoPrincipale": "barbera",
+  "larga": false
+ },
+ {
+  "id": "ruche-di-castagnole-monferrato",
+  "nome": "Ruchè di Castagnole Monferrato",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "ruche"
+  ],
+  "vitignoPrincipale": "ruche",
+  "larga": false
+ },
+ {
+  "id": "sabbioneta",
+  "nome": "Sabbioneta",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "lambrusco",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "salaparuta",
+  "nome": "Salaparuta",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "catarratto",
+   "inzolia",
+   "grillo",
+   "chardonnay",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "salemi",
+  "nome": "Salemi",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "catarratto",
+   "grillo",
+   "inzolia",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "salento",
+  "nome": "Salento",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "primitivo",
+   "negroamaro",
+   "susumaniello",
+   "malvasia",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "salice-salentino",
+  "nome": "Salice Salentino",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "negroamaro",
+   "chardonnay",
+   "pinot-bianco",
+   "malvasia"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "salina",
+  "nome": "Salina",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "malvasia",
+   "inzolia",
+   "catarratto",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "sambuca-di-sicilia",
+  "nome": "Sambuca di Sicilia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "inzolia",
+   "chardonnay",
+   "cabernet-sauvignon",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "san-colombano-al-lambro",
+  "nome": "San Colombano al Lambro",
+  "varianti": [
+   "San Colombano"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "croatina",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "san-gimignano",
+  "nome": "San Gimignano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vernaccia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "san-ginesio",
+  "nome": "San Ginesio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "vernaccia-nera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "san-martino-della-battaglia",
+  "nome": "San Martino della Battaglia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "friulano"
+  ],
+  "vitignoPrincipale": "friulano",
+  "larga": false
+ },
+ {
+  "id": "san-severo",
+  "nome": "San Severo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "bombino-bianco",
+   "trebbiano",
+   "montepulciano",
+   "sangiovese",
+   "nero-di-troia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "san-torpe",
+  "nome": "San Torpè",
+  "varianti": [
+   "Bianco Pisano di San Torpè"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "sangue-di-giuda-dell-oltrepo-pavese",
+  "nome": "Sangue di Giuda dell'Oltrepò Pavese",
+  "varianti": [
+   "Sangue di Giuda"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "croatina",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "sannio",
+  "nome": "Sannio",
+  "varianti": [
+   "Sannio Taburno",
+   "Sannio Sant'Agata dei Goti",
+   "Sannio Solopaca",
+   "Sannio Guardia Sanframondi",
+   "Sannio Guardiolo"
+  ],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "falanghina",
+   "aglianico",
+   "greco",
+   "fiano",
+   "coda-di-volpe",
+   "piedirosso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "sant-anna-di-isola-capo-rizzuto",
+  "nome": "Sant'Anna di Isola Capo Rizzuto",
+  "varianti": [
+   "Sant'Anna Isola Capo Rizzuto"
+  ],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "sant-antimo",
+  "nome": "Sant'Antimo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "merlot",
+   "syrah",
+   "pinot-nero",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "santa-maddalena",
+  "nome": "Santa Maddalena",
+  "varianti": [
+   "Sankt Magdalener",
+   "Colli di Bolzano",
+   "Santa Maddalena Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "schiava",
+   "lagrein",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": "schiava",
+  "larga": false
+ },
+ {
+  "id": "santa-margherita-di-belice",
+  "nome": "Santa Margherita di Belice",
+  "varianti": [
+   "Santa Margherita del Belice"
+  ],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "nero-d-avola",
+   "garganega",
+   "inzolia",
+   "catarratto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "sardegna-semidano",
+  "nome": "Sardegna Semidano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "semidano"
+  ],
+  "vitignoPrincipale": "semidano",
+  "larga": false
+ },
+ {
+  "id": "savuto",
+  "nome": "Savuto",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "sangiovese",
+   "magliocco",
+   "nerello-cappuccio"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "scavigna",
+  "nome": "Scavigna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "nerello-cappuccio",
+   "magliocco",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "sciacca",
+  "nome": "Sciacca",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "inzolia",
+   "garganega",
+   "chardonnay",
+   "catarratto",
+   "nero-d-avola",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "scilla",
+  "nome": "Scilla",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "sebino",
+  "nome": "Sebino",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "serrapetrona",
+  "nome": "Serrapetrona",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "vernaccia-nera"
+  ],
+  "vitignoPrincipale": "vernaccia-nera",
+  "larga": false
+ },
+ {
+  "id": "sforzato-di-valtellina",
+  "nome": "Sforzato di Valtellina",
+  "varianti": [
+   "Sfursat di Valtellina",
+   "Sfurzat di Valtellina"
+  ],
+  "tipo": "DOCG",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "sibiola",
+  "nome": "Sibiola",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "sicilia",
+  "nome": "Sicilia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "grillo",
+   "catarratto",
+   "inzolia",
+   "frappato",
+   "nerello-mascalese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "sillaro",
+  "nome": "Sillaro",
+  "varianti": [
+   "Bianco del Sillaro"
+  ],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "albana",
+   "pignoletto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "siracusa",
+  "nome": "Siracusa",
+  "varianti": [
+   "Moscato di Siracusa"
+  ],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "dolce",
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "moscato-bianco",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "sizzano",
+  "nome": "Sizzano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "vespolina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "soave",
+  "nome": "Soave",
+  "varianti": [
+   "Soave Classico",
+   "Soave Colli Scaligeri"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "garganega"
+  ],
+  "vitignoPrincipale": "garganega",
+  "larga": false
+ },
+ {
+  "id": "soave-superiore",
+  "nome": "Soave Superiore",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "garganega"
+  ],
+  "vitignoPrincipale": "garganega",
+  "larga": false
+ },
+ {
+  "id": "sovana",
+  "nome": "Sovana",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "ciliegiolo",
+   "merlot",
+   "cabernet-sauvignon",
+   "aleatico"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "spello",
+  "nome": "Spello",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "spoleto",
+  "nome": "Spoleto",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano-spoletino",
+   "grechetto",
+   "sangiovese",
+   "sagrantino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "squinzano",
+  "nome": "Squinzano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro"
+  ],
+  "vitignoPrincipale": "negroamaro",
+  "larga": false
+ },
+ {
+  "id": "strevi",
+  "nome": "Strevi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "moscato-bianco"
+  ],
+  "vitignoPrincipale": "moscato-bianco",
+  "larga": false
+ },
+ {
+  "id": "suvereto",
+  "nome": "Suvereto",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "cabernet-sauvignon",
+   "merlot",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "tarantino",
+  "nome": "Tarantino",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "primitivo",
+   "negroamaro",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "tarquinia",
+  "nome": "Tarquinia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "sangiovese",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "taurasi",
+  "nome": "Taurasi",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "aglianico"
+  ],
+  "vitignoPrincipale": "aglianico",
+  "larga": false
+ },
+ {
+  "id": "tavoliere-delle-puglie",
+  "nome": "Tavoliere delle Puglie",
+  "varianti": [
+   "Tavoliere"
+  ],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-di-troia",
+   "sangiovese",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "terlano",
+  "nome": "Terlano",
+  "varianti": [
+   "Terlaner",
+   "Südtirol Terlaner",
+   "Terlano Classico"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-bianco",
+   "sauvignon",
+   "chardonnay",
+   "pinot-grigio",
+   "muller-thurgau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "teroldego-rotaliano",
+  "nome": "Teroldego Rotaliano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "teroldego"
+  ],
+  "vitignoPrincipale": "teroldego",
+  "larga": false
+ },
+ {
+  "id": "terra-d-otranto",
+  "nome": "Terra d'Otranto",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Puglia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "negroamaro",
+   "primitivo",
+   "chardonnay",
+   "malvasia",
+   "susumaniello"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terracina",
+  "nome": "Terracina",
+  "varianti": [
+   "Moscato di Terracina"
+  ],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco",
+   "dolce",
+   "spumante",
+   "rosso"
+  ],
+  "vitigni": [
+   "moscato-bianco",
+   "sangiovese",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terratico-di-bibbona",
+  "nome": "Terratico di Bibbona",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terrazze-dell-imperiese",
+  "nome": "Terrazze dell'Imperiese",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "vermentino",
+   "rossese",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terrazze-retiche-di-sondrio",
+  "nome": "Terrazze Retiche di Sondrio",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "pinot-nero",
+   "chardonnay",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-alfieri",
+  "nome": "Terre Alfieri",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Piemonte",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "arneis",
+   "nebbiolo",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "terre-del-colleoni",
+  "nome": "Terre del Colleoni",
+  "varianti": [
+   "Colleoni"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-del-volturno",
+  "nome": "Terre del Volturno",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Campania",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "aglianico",
+   "piedirosso",
+   "falanghina",
+   "fiano",
+   "greco",
+   "coda-di-volpe"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-dell-alta-val-d-agri",
+  "nome": "Terre dell'Alta Val d'Agri",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Basilicata",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "terre-di-casauria",
+  "nome": "Terre di Casauria",
+  "varianti": [
+   "Casauria"
+  ],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "montonico"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-di-casole",
+  "nome": "Terre di Casole",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-di-chieti",
+  "nome": "Terre di Chieti",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-di-cosenza",
+  "nome": "Terre di Cosenza",
+  "varianti": [
+   "Terre di Cosenza Donnici",
+   "Terre di Cosenza Pollino",
+   "Terre di Cosenza Verbicaro",
+   "Terre di Cosenza Esaro",
+   "Terre di Cosenza Colline del Crati",
+   "Terre di Cosenza San Vito di Luzzi"
+  ],
+  "tipo": "DOC",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "rosato",
+   "bianco"
+  ],
+  "vitigni": [
+   "magliocco",
+   "gaglioppo",
+   "greco",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-di-offida",
+  "nome": "Terre di Offida",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "dolce",
+   "spumante",
+   "rosso"
+  ],
+  "vitigni": [
+   "passerina",
+   "pecorino",
+   "montepulciano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "terre-di-pisa",
+  "nome": "Terre di Pisa",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "trebbiano",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-di-veleja",
+  "nome": "Terre di Veleja",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina",
+   "malvasia",
+   "ortrugo",
+   "sauvignon",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-lariane",
+  "nome": "Terre Lariane",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "chardonnay",
+   "pinot-nero",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "terre-siciliane",
+  "nome": "Terre Siciliane",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "grillo",
+   "catarratto",
+   "inzolia",
+   "syrah",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "tharros",
+  "nome": "Tharros",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vernaccia",
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "tintilia-del-molise",
+  "nome": "Tintilia del Molise",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Molise",
+  "tipologie": [
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "tintilia"
+  ],
+  "vitignoPrincipale": "tintilia",
+  "larga": false
+ },
+ {
+  "id": "todi",
+  "nome": "Todi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "grechetto",
+   "trebbiano",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "torgiano",
+  "nome": "Torgiano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "chardonnay",
+   "pinot-grigio",
+   "cabernet-sauvignon",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "torgiano-rosso-riserva",
+  "nome": "Torgiano Rosso Riserva",
+  "varianti": [
+   "Torgiano Riserva"
+  ],
+  "tipo": "DOCG",
+  "regione": "Umbria",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "canaiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "toscana",
+  "nome": "Toscana",
+  "varianti": [
+   "Toscano"
+  ],
+  "tipo": "IGT",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "merlot",
+   "cabernet-sauvignon",
+   "syrah",
+   "vermentino",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "trebbiano-d-abruzzo",
+  "nome": "Trebbiano d'Abruzzo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "trebbiano"
+  ],
+  "vitignoPrincipale": "trebbiano",
+  "larga": false
+ },
+ {
+  "id": "trentino",
+  "nome": "Trentino",
+  "varianti": [
+   "Trentino Superiore",
+   "Vino Santo Trentino"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce",
+   "spumante",
+   "rosato"
+  ],
+  "vitigni": [
+   "pinot-grigio",
+   "chardonnay",
+   "muller-thurgau",
+   "teroldego",
+   "lagrein",
+   "nosiola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "trento",
+  "nome": "Trento",
+  "varianti": [
+   "Trentodoc",
+   "Trento DOC"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "spumante"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "pinot-nero",
+   "pinot-bianco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "trevenezie",
+  "nome": "Trevenezie",
+  "varianti": [
+   "Tre Venezie"
+  ],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-grigio",
+   "chardonnay",
+   "merlot",
+   "cabernet-sauvignon",
+   "sauvignon",
+   "glera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "trexenta",
+  "nome": "Trexenta",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "nuragus",
+   "cannonau",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "tullum",
+  "nome": "Tullum",
+  "varianti": [
+   "Terre Tollesi",
+   "Terre Tollesi o Tullum",
+   "Tullum o Terre Tollesi"
+  ],
+  "tipo": "DOCG",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "pecorino",
+   "passerina",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "umbria",
+  "nome": "Umbria",
+  "varianti": [
+   "Trebbiano Umbria"
+  ],
+  "tipo": "IGT",
+  "regione": "Umbria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "trebbiano",
+   "grechetto",
+   "merlot",
+   "sagrantino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "val-d-arbia",
+  "nome": "Val d'Arbia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "dolce",
+   "spumante"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "val-d-arno-di-sopra",
+  "nome": "Val d'Arno di Sopra",
+  "varianti": [
+   "Valdarno di Sopra"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "merlot",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "val-di-cornia",
+  "nome": "Val di Cornia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "vermentino",
+   "cabernet-sauvignon",
+   "merlot",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "val-di-cornia-rosso",
+  "nome": "Val di Cornia Rosso",
+  "varianti": [
+   "Rosso della Val di Cornia"
+  ],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "val-di-magra",
+  "nome": "Val di Magra",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "sangiovese",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "val-di-neto",
+  "nome": "Val di Neto",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "val-polcevera",
+  "nome": "Val Polcevera",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Liguria",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "vermentino",
+   "ciliegiolo",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "val-tidone",
+  "nome": "Val Tidone",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "barbera",
+   "croatina",
+   "malvasia",
+   "ortrugo",
+   "pinot-nero",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valcalepio",
+  "nome": "Valcalepio",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "valcamonica",
+  "nome": "Valcamonica",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "merlot",
+   "chardonnay",
+   "barbera",
+   "cabernet-sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valdadige",
+  "nome": "Valdadige",
+  "varianti": [
+   "Etschtaler"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "pinot-grigio",
+   "schiava",
+   "pinot-bianco",
+   "chardonnay",
+   "lagrein",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valdadige-terradeiforti",
+  "nome": "Valdadige Terradeiforti",
+  "varianti": [
+   "Terradeiforti"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "enantio",
+   "merlot",
+   "chardonnay",
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valdamato",
+  "nome": "Valdamato",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valdichiana-toscana",
+  "nome": "Valdichiana Toscana",
+  "varianti": [
+   "Bianco Vergine della Valdichiana"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "sangiovese",
+   "vermentino",
+   "grechetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valdinievole",
+  "nome": "Valdinievole",
+  "varianti": [
+   "Bianco della Valdinievole"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "sangiovese",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vallagarina",
+  "nome": "Vallagarina",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-grigio",
+   "teroldego",
+   "lagrein"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-belice",
+  "nome": "Valle Belice",
+  "varianti": [
+   "Valle del Belice"
+  ],
+  "tipo": "IGT",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "catarratto",
+   "inzolia",
+   "grillo",
+   "nero-d-avola"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-d-aosta",
+  "nome": "Valle d'Aosta",
+  "varianti": [
+   "Vallée d'Aoste",
+   "Valle d'Aosta Vallée d'Aoste",
+   "Torrette",
+   "Donnas",
+   "Enfer d'Arvier",
+   "Arnad-Montjovet",
+   "Chambave",
+   "Blanc de Morgex et de La Salle"
+  ],
+  "tipo": "DOC",
+  "regione": "Valle d'Aosta",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "petit-rouge",
+   "pinot-nero",
+   "chardonnay",
+   "prie-blanc",
+   "moscato-bianco",
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-d-itria",
+  "nome": "Valle d'Itria",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Puglia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "bombino-bianco",
+   "primitivo",
+   "negroamaro",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-dei-crati",
+  "nome": "Valle dei Crati",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "gaglioppo",
+   "magliocco",
+   "greco",
+   "nerello-cappuccio",
+   "merlot"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-del-tirso",
+  "nome": "Valle del Tirso",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "vermentino",
+   "cannonau"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-isarco",
+  "nome": "Valle Isarco",
+  "varianti": [
+   "Eisacktaler",
+   "Südtirol Eisacktaler"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "silvaner",
+   "kerner",
+   "muller-thurgau",
+   "gewurztraminer",
+   "pinot-grigio"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-peligna",
+  "nome": "Valle Peligna",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valle-venosta",
+  "nome": "Valle Venosta",
+  "varianti": [
+   "Vinschgau",
+   "Südtirol Vinschgau"
+  ],
+  "tipo": "DOC",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso"
+  ],
+  "vitigni": [
+   "riesling",
+   "pinot-bianco",
+   "pinot-nero",
+   "muller-thurgau",
+   "schiava"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valli-di-porto-pino",
+  "nome": "Valli di Porto Pino",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Sardegna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "carignano",
+   "vermentino"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valli-ossolane",
+  "nome": "Valli Ossolane",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nebbiolo",
+   "croatina",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "valpolicella",
+  "nome": "Valpolicella",
+  "varianti": [
+   "Valpolicella Classico",
+   "Valpolicella Valpantena"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "valpolicella-ripasso",
+  "nome": "Valpolicella Ripasso",
+  "varianti": [
+   "Ripasso della Valpolicella",
+   "Ripasso Valpolicella"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "valsusa",
+  "nome": "Valsusa",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "barbera",
+   "dolcetto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "valtellina-rosso",
+  "nome": "Valtellina Rosso",
+  "varianti": [
+   "Rosso di Valtellina"
+  ],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "valtellina-superiore",
+  "nome": "Valtellina Superiore",
+  "varianti": [
+   "Sassella",
+   "Grumello",
+   "Valgella",
+   "Maroggia",
+   "Stagafassli"
+  ],
+  "tipo": "DOCG",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "nebbiolo",
+  "larga": false
+ },
+ {
+  "id": "valtenesi",
+  "nome": "Valtenesi",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lombardia",
+  "tipologie": [
+   "rosato",
+   "rosso"
+  ],
+  "vitigni": [
+   "groppello",
+   "marzemino",
+   "sangiovese",
+   "barbera"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "velletri",
+  "nome": "Velletri",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "montepulciano",
+   "cesanese",
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "veneto",
+  "nome": "Veneto",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "glera",
+   "pinot-grigio",
+   "chardonnay",
+   "merlot",
+   "garganega",
+   "corvina"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "veneto-orientale",
+  "nome": "Veneto Orientale",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "spumante"
+  ],
+  "vitigni": [
+   "merlot",
+   "cabernet-sauvignon",
+   "chardonnay",
+   "pinot-grigio",
+   "glera",
+   "raboso"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "venezia",
+  "nome": "Venezia",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "pinot-grigio",
+   "glera",
+   "chardonnay",
+   "merlot",
+   "cabernet-sauvignon",
+   "friulano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "venezia-giulia",
+  "nome": "Venezia Giulia",
+  "varianti": [],
+  "tipo": "IGT",
+  "regione": "Friuli-Venezia Giulia",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "friulano",
+   "pinot-grigio",
+   "chardonnay",
+   "merlot",
+   "refosco",
+   "sauvignon"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "verdicchio-dei-castelli-di-jesi",
+  "nome": "Verdicchio dei Castelli di Jesi",
+  "varianti": [
+   "Verdicchio Castelli di Jesi",
+   "Castelli di Jesi Verdicchio",
+   "Verdicchio dei Castelli di Jesi Classico",
+   "Verdicchio dei Castelli di Jesi Classico Superiore",
+   "Verdicchio Classico dei Castelli di Jesi"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "verdicchio"
+  ],
+  "vitignoPrincipale": "verdicchio",
+  "larga": false
+ },
+ {
+  "id": "verdicchio-di-matelica",
+  "nome": "Verdicchio di Matelica",
+  "varianti": [
+   "Matelica Verdicchio"
+  ],
+  "tipo": "DOC",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "verdicchio"
+  ],
+  "vitignoPrincipale": "verdicchio",
+  "larga": false
+ },
+ {
+  "id": "verdicchio-di-matelica-riserva",
+  "nome": "Verdicchio di Matelica Riserva",
+  "varianti": [
+   "Matelica Verdicchio Riserva"
+  ],
+  "tipo": "DOCG",
+  "regione": "Marche",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "verdicchio"
+  ],
+  "vitignoPrincipale": "verdicchio",
+  "larga": false
+ },
+ {
+  "id": "verduno-pelaverga",
+  "nome": "Verduno Pelaverga",
+  "varianti": [
+   "Verduno",
+   "Pelaverga di Verduno"
+  ],
+  "tipo": "DOC",
+  "regione": "Piemonte",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "pelaverga"
+  ],
+  "vitignoPrincipale": "pelaverga",
+  "larga": false
+ },
+ {
+  "id": "vermentino-di-gallura",
+  "nome": "Vermentino di Gallura",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "vermentino"
+  ],
+  "vitignoPrincipale": "vermentino",
+  "larga": false
+ },
+ {
+  "id": "vermentino-di-sardegna",
+  "nome": "Vermentino di Sardegna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "vermentino"
+  ],
+  "vitignoPrincipale": "vermentino",
+  "larga": false
+ },
+ {
+  "id": "vernaccia-di-oristano",
+  "nome": "Vernaccia di Oristano",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sardegna",
+  "tipologie": [
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "vernaccia"
+  ],
+  "vitignoPrincipale": "vernaccia",
+  "larga": false
+ },
+ {
+  "id": "vernaccia-di-san-gimignano",
+  "nome": "Vernaccia di San Gimignano",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "bianco",
+   "spumante"
+  ],
+  "vitigni": [
+   "vernaccia"
+  ],
+  "vitignoPrincipale": "vernaccia",
+  "larga": false
+ },
+ {
+  "id": "vernaccia-di-serrapetrona",
+  "nome": "Vernaccia di Serrapetrona",
+  "varianti": [
+   "Vernaccia di Serrapetrona Spumante"
+  ],
+  "tipo": "DOCG",
+  "regione": "Marche",
+  "tipologie": [
+   "spumante"
+  ],
+  "vitigni": [
+   "vernaccia-nera"
+  ],
+  "vitignoPrincipale": "vernaccia-nera",
+  "larga": false
+ },
+ {
+  "id": "verona",
+  "nome": "Verona",
+  "varianti": [
+   "Provincia di Verona",
+   "Veronese"
+  ],
+  "tipo": "IGT",
+  "regione": "Veneto",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "corvina",
+   "garganega",
+   "merlot",
+   "cabernet-sauvignon",
+   "pinot-grigio",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "vesuvio",
+  "nome": "Vesuvio",
+  "varianti": [
+   "Lacryma Christi",
+   "Lacryma Christi del Vesuvio",
+   "Vesuvio Lacryma Christi",
+   "Lacrima Christi"
+  ],
+  "tipo": "DOC",
+  "regione": "Campania",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "coda-di-volpe",
+   "piedirosso",
+   "aglianico",
+   "falanghina",
+   "greco"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vicenza",
+  "nome": "Vicenza",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
+  ],
+  "vitigni": [
+   "garganega",
+   "merlot",
+   "cabernet-sauvignon",
+   "cabernet-franc",
+   "pinot-nero",
+   "chardonnay"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "vignanello",
+  "nome": "Vignanello",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "ciliegiolo",
+   "trebbiano",
+   "greco",
+   "malvasia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vigneti-della-serenissima",
+  "nome": "Vigneti della Serenissima",
+  "varianti": [
+   "Serenissima"
+  ],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "spumante"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "pinot-bianco",
+   "pinot-nero"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vigneti-delle-dolomiti",
+  "nome": "Vigneti delle Dolomiti",
+  "varianti": [
+   "Dolomiten",
+   "Weinberg Dolomiten"
+  ],
+  "tipo": "IGT",
+  "regione": "Trentino-Alto Adige",
+  "tipologie": [
+   "bianco",
+   "rosso",
+   "rosato",
+   "spumante"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "pinot-grigio",
+   "muller-thurgau",
+   "teroldego",
+   "merlot",
+   "lagrein"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
+  "id": "villamagna",
+  "nome": "Villamagna",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false
+ },
+ {
+  "id": "vin-santo-del-chianti",
+  "nome": "Vin Santo del Chianti",
+  "varianti": [
+   "Vin Santo del Chianti Occhio di Pernice"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vin-santo-del-chianti-classico",
+  "nome": "Vin Santo del Chianti Classico",
+  "varianti": [
+   "Vin Santo del Chianti Classico Occhio di Pernice"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vin-santo-di-carmignano",
+  "nome": "Vin Santo di Carmignano",
+  "varianti": [
+   "Vin Santo di Carmignano Occhio di Pernice"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vin-santo-di-montepulciano",
+  "nome": "Vin Santo di Montepulciano",
+  "varianti": [
+   "Vin Santo di Montepulciano Occhio di Pernice"
+  ],
+  "tipo": "DOC",
+  "regione": "Toscana",
+  "tipologie": [
+   "dolce"
+  ],
+  "vitigni": [
+   "trebbiano",
+   "malvasia",
+   "grechetto",
+   "sangiovese"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "vino-nobile-di-montepulciano",
+  "nome": "Vino Nobile di Montepulciano",
+  "varianti": [
+   "Nobile di Montepulciano",
+   "Vino Nobile"
+  ],
+  "tipo": "DOCG",
+  "regione": "Toscana",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "sangiovese"
+  ],
+  "vitignoPrincipale": "sangiovese",
+  "larga": false
+ },
+ {
+  "id": "vittoria",
+  "nome": "Vittoria",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Sicilia",
+  "tipologie": [
+   "rosso",
+   "bianco"
+  ],
+  "vitigni": [
+   "nero-d-avola",
+   "frappato",
+   "inzolia"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ },
+ {
+  "id": "zagarolo",
+  "nome": "Zagarolo",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Lazio",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "malvasia",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
+ }
+]
