@@ -1,0 +1,20 @@
+{
+  "count": 7,
+  "page": 1,
+  "page_count": 1,
+  "page_size": 100,
+  "products": [
+    {"code": "8001234567890", "product_name": "Pecorino Terre di Chieti IGT", "brands": "Cantina Tollo, Altro", "quantity": "75 cl",
+     "categories_tags": ["en:alcoholic-beverages", "en:wines", "en:white-wines"],
+     "nutriments": {"alcohol_100g": 13},
+     "image_front_small_url": "https://images.openfoodfacts.org/images/products/800/123/456/7890/front.200.jpg"},
+    {"code": "8001234567890", "product_name": "Pecorino Terre di Chieti IGT", "categories_tags": ["en:wines", "en:white-wines"]},
+    {"code": "5412345678901", "product_name": "Birra chiara", "categories_tags": ["en:beers"]},
+    {"code": "8009999999991", "product_name": "", "categories_tags": ["en:wines"]},
+    {"code": "12AB", "product_name": "Vino strano", "categories_tags": ["en:wines"]},
+    {"code": "8002222222222", "product_name_it": "Chianti Classico", "product_name": "Chianti Classico DOCG", "generic_name_it": "Vino rosso",
+     "brands": " Castello ", "quantity": "750 ml", "categories_tags": ["en:wines", "en:red-wines"],
+     "nutriments": {"alcohol": 99}, "image_small_url": "http://esempio.it/x.jpg"},
+    {"code": "8003333333333", "product_name": "Vino della casa", "categories_tags": ["en:wines"]}
+  ]
+}
