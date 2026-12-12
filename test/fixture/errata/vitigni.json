@@ -1,0 +1,15 @@
+[
+  {
+    "id": "montepulciano", "nome": "Montepulciano", "varianti": ["Montepulciano d'Abruzzo"], "colore": "rosso",
+    "righe": [
+      { "zona": null, "regioni": [], "etichetta": "In generale",
+        "palato": { "dolcezza": 1, "acidita": 3, "tannino": 4, "corpo": 4, "alcol": 4 },
+        "profumi": ["frutta-nera", "spezie", "erbe"], "parole": "Rosso pieno e succoso. Ricorda la prugna.",
+        "abbinamenti": ["carne-rossa", "formaggi"], "temperatura": "16–18 °C",
+        "prezzo": { "supermercato": [4, 8], "enoteca": [8, 20] },
+        "provaAnche": ["montepulciano-d-abruzzo", "chianti"],
+        "fonti": [{ "titolo": "Esempio", "url": "https://example.org/a" }] }
+    ]
+  },
+  { "id": "minore", "nome": "Uva minore", "varianti": [], "colore": "bianco", "righe": [] }
+]

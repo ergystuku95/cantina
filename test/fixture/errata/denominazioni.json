@@ -1,0 +1,6 @@
+[
+  { "id": "montepulciano-d-abruzzo", "nome": "Montepulciano d'Abruzzo", "varianti": [], "tipo": "DOP", "regione": "Abruzzo",
+    "tipologie": ["rosso"], "vitigni": ["montepulciano"], "vitignoPrincipale": "montepulciano", "larga": true },
+  { "id": "chianti", "nome": "Chianti", "varianti": ["Chianti Classico"], "tipo": "DOCG", "regione": "Toscana",
+    "tipologie": ["rosso"], "vitigni": ["montepulciano"], "vitignoPrincipale": null, "larga": false }
+]

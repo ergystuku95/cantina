@@ -11,6 +11,12 @@ function congela(o) {
 export const CARATTERISTICHE = congela(['dolcezza', 'acidita', 'tannino', 'corpo', 'alcol']);
 export const TIPOLOGIE = congela(['rosso', 'bianco', 'rosato', 'spumante', 'dolce']);
 
+export const REGIONI = congela([
+  'Abruzzo', 'Basilicata', 'Calabria', 'Campania', 'Emilia-Romagna', 'Friuli-Venezia Giulia',
+  'Lazio', 'Liguria', 'Lombardia', 'Marche', 'Molise', 'Piemonte', 'Puglia', 'Sardegna',
+  'Sicilia', 'Toscana', 'Trentino-Alto Adige', 'Umbria', "Valle d'Aosta", 'Veneto',
+]);
+
 export const VOTI = congela({ adoro: 2, 'mi-piace': 1, 'cosi-cosi': -0.5, no: -2 });
 export const ETICHETTE_VOTO = congela({
   adoro: 'Lo adoro',

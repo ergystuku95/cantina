@@ -1,0 +1,4 @@
+[
+  { "codice": "8000000000017", "nome": "Chianti Esempio", "marca": null, "formato": "75 cl", "gradi": 13, "tipologia": "rosso",
+    "den": { "id": "chianti", "sicurezza": "certo" }, "vit": null, "foto": "https://example.org/f.jpg" }
+]

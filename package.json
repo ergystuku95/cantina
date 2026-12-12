@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Cantina: app per scegliere e ricordare i vini",
   "scripts": {
-    "test": "node --test \"test/**/*.test.mjs\""
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "controlla": "node strumenti/controlla-dati.mjs"
   }
 }
