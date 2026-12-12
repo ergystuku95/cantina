@@ -231,7 +231,7 @@
      "frutta-tropicale",
      "fiori"
     ],
-    "parole": "Vino dolce da uve bianche fatte appassire, dorato e profumato. Sa di miele, albicocca secca e fiori. Si beve in piccole dosi a fine pasto con dolci secchi e formaggi erborinati.",
+    "parole": "Vino dolce da uve bianche fatte appassire, dorato e profumato. Sa di miele, albicocca secca e fiori. Si beve in piccole dosi a fine pasto con dolci secchi e formaggi con la muffa blu.",
     "abbinamenti": [
      "dolci",
      "formaggi"
@@ -1249,7 +1249,7 @@
      "agrumi",
      "minerale"
     ],
-    "parole": "Bianco leggero e fresco, di quelli che si bevono senza pensarci. Ricorda i fiori bianchi, la mela e un po' di limone, con un finale sapido e leggermente amarognolo. Va bene giovane, con il pesce e l'aperitivo.",
+    "parole": "Bianco leggero e fresco, di quelli che si bevono senza pensarci. Ricorda i fiori bianchi, la mela e un po' di limone, con un finale leggermente salato e amarognolo. Va bene giovane, con il pesce e l'aperitivo.",
     "abbinamenti": [
      "pesce",
      "aperitivo",
@@ -2119,7 +2119,7 @@
      "spezie",
      "fiori"
     ],
-    "parole": "Rosso del Pescarese fatto di Montepulciano. Morbido, con profumi di prugna e ciliegia e un po' di spezie. Facile e buono con piatti di carne e formaggi.",
+    "parole": "Rosso di Montepulciano della zona di Pescara. Morbido, con profumi di prugna e ciliegia e un po' di spezie. Buono con carne alla griglia, arrosticini e formaggi stagionati.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -2128,12 +2128,12 @@
     "temperatura": "16–18 °C",
     "prezzo": {
      "supermercato": [
-      4,
-      8
+      6,
+      10
      ],
      "enoteca": [
-      8,
-      16
+      10,
+      20
      ]
     },
     "provaAnche": [
@@ -2144,8 +2144,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Montepulciano d'Abruzzo Terre di Casauria - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/montepulciano-d-abruzzo-doc-sottozona-casauria/"
+      "titolo": "Casauria DOCG - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/casauria-docg/"
      },
      {
       "titolo": "Viticoltura in Abruzzo - Wikipedia",
@@ -2466,7 +2466,7 @@
      "acidita": 4,
      "tannino": 2,
      "corpo": 3,
-     "alcol": 4
+     "alcol": 3
     },
     "profumi": [
      "frutta-rossa",
@@ -2474,7 +2474,7 @@
      "spezie",
      "erbe"
     ],
-    "parole": "Rosato di un bel rosso ciliegia, da uve Montepulciano. Fresco, con un po' di corpo e un pizzico di tannino, sa di ciliegia, fragola e pepe. Sta bene con tutto un pasto, dal brodetto ai salumi.",
+    "parole": "Rosato di un bel rosso ciliegia, da uve Montepulciano. Fresco, con un po' di corpo e un leggero effetto che asciuga la bocca. Sa di ciliegia, fragola e pepe. Sta bene con tutto un pasto, dal brodetto ai salumi.",
     "abbinamenti": [
      "pesce",
      "carne-bianca",
@@ -2883,16 +2883,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colli Aprutini IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colli-aprutini-igt-rosso/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+      "titolo": "Disciplinare Colli Aprutini IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colli-aprutini"
      }
     ]
    },
@@ -2934,12 +2930,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colli Aprutini IGT Bianco - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colli-aprutini-igt-bianco/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colli Aprutini IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colli-aprutini"
      }
     ]
    },
@@ -3176,16 +3172,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colli del Sangro IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colli-del-sangro-igt-rosso/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+      "titolo": "Disciplinare Colli del Sangro IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colli-del-sangro"
      }
     ]
    },
@@ -3227,12 +3219,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colli del Sangro IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colli-del-sangro-igt/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colli del Sangro IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colli-del-sangro"
      }
     ]
    },
@@ -3249,7 +3241,7 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco, con un po' più di corpo di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
     "abbinamenti": [
      "aperitivo",
      "pizza",
@@ -3274,12 +3266,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colli del Sangro IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colli-del-sangro-igt/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colli del Sangro IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colli-del-sangro"
      }
     ]
    }
@@ -3618,7 +3610,7 @@
      "agrumi",
      "erbe"
     ],
-    "parole": "Bianco semplice, in genere da uve Ribona (Maceratino): fresco, secco e un po' sapido, con mela, fiori e un tocco di mandorla. Da bere giovane con antipasti, pesce e primi leggeri.",
+    "parole": "Bianco semplice, in genere da uve Ribona (Maceratino): fresco, secco, con un gusto leggermente salato. Ricorda mela, fiori e un tocco di mandorla. Da bere giovane con antipasti, pesce e primi leggeri.",
     "abbinamenti": [
      "aperitivo",
      "pesce",
@@ -3663,7 +3655,7 @@
      "spezie",
      "erbe"
     ],
-    "parole": "Rosso di Sangiovese, asciutto e fresco, con ciliegia e un po' di spezie. Leggero e facile, da tutti i giorni. Va con pasta al ragù, salumi e carni alla griglia.",
+    "parole": "Rosso a base di Sangiovese, secco e fresco, con ciliegia e un po' di spezie. Corpo medio, facile da bere e da tutti i giorni. Va con pasta al ragù, salumi e carni alla griglia.",
     "abbinamenti": [
      "primi",
      "carne-rossa",
@@ -3916,7 +3908,7 @@
      "acidita": 3,
      "tannino": null,
      "corpo": 2,
-     "alcol": 3
+     "alcol": 2
     },
     "profumi": [
      "frutta-bianca",
@@ -4002,7 +3994,7 @@
      "acidita": 4,
      "tannino": null,
      "corpo": 2,
-     "alcol": 3
+     "alcol": 2
     },
     "profumi": [
      "frutta-bianca",
@@ -4268,16 +4260,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Frentane IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-frentane-igt-rosso/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+      "titolo": "Disciplinare Colline Frentane IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colline-frentane"
      }
     ]
    },
@@ -4319,12 +4307,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Frentane IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-frentane-igt/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colline Frentane IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colline-frentane"
      }
     ]
    },
@@ -4341,7 +4329,7 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco, con un po' più di corpo di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
     "abbinamenti": [
      "aperitivo",
      "pizza",
@@ -4366,12 +4354,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Frentane IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-frentane-igt/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colline Frentane IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colline-frentane"
      }
     ]
    }
@@ -4501,16 +4489,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Pescaresi IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-pescaresi-igt-rosso/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+      "titolo": "Disciplinare Colline Pescaresi IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colline-pescaresi"
      }
     ]
    },
@@ -4574,7 +4558,7 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco, con un po' più di corpo di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
     "abbinamenti": [
      "aperitivo",
      "pizza",
@@ -4599,12 +4583,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Pescaresi IGT Rosato - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-pescaresi-igt-rosato/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colline Pescaresi IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/colline-pescaresi"
      }
     ]
    }
@@ -4707,16 +4691,12 @@
     ],
     "fonti": [
      {
+      "titolo": "Colline Teatine IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-teatine-igt-rosso/"
+     },
+     {
       "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
       "url": "https://www.disciplinare.it/colline-teatine-igt.html"
-     },
-     {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
      }
     ]
    },
@@ -4758,12 +4738,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Teatine IGT Bianco - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-teatine-igt-bianco/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
      }
     ]
    },
@@ -4780,7 +4760,7 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco, con un po' più di corpo di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
     "abbinamenti": [
      "aperitivo",
      "pizza",
@@ -4805,12 +4785,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Colline Teatine IGT Rosato - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/colline-teatine-igt-rosato/"
      },
      {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
      }
     ]
    }
@@ -4849,7 +4829,7 @@
      "legno-vaniglia",
      "fiori"
     ],
-    "parole": "Rosso importante e profondo, da Montepulciano delle colline di Teramo. Sa di prugna matura, spezie e un po' di legno, ed è pieno e caldo in bocca. Da bere con carni arrosto e formaggi stagionati, meglio dopo qualche anno.",
+    "parole": "Rosso importante e profondo, da Montepulciano delle colline di Teramo. Sa di prugna matura, spezie e un po' di legno, ed è pieno e potente in bocca. Da bere con carni arrosto e formaggi stagionati, meglio dopo qualche anno.",
     "abbinamenti": [
      "carne-rossa",
      "formaggi",
@@ -4969,7 +4949,7 @@
      "legno-vaniglia",
      "erbe"
     ],
-    "parole": "Rosso pieno e strutturato da Montepulciano, scuro e intenso. Ricorda mora, pepe, cacao e tabacco, con tannini decisi ma levigati. Da bere con carni rosse, arrosti e formaggi stagionati.",
+    "parole": "Rosso pieno e intenso da Montepulciano, di colore scuro. Ricorda mora, pepe e cacao; in bocca asciuga un po' la bocca (come il tè) ma senza durezza. Da bere con carni rosse, arrosti e formaggi stagionati.",
     "abbinamenti": [
      "carne-rossa",
      "formaggi",
@@ -5245,7 +5225,7 @@
      "agrumi",
      "fiori"
     ],
-    "parole": "Spumante secco fatto con la rifermentazione in bottiglia, di solito da uve bianche locali. Bollicine fini, profumo di crosta di pane, mela e limone. Da aperitivo o con il pesce.",
+    "parole": "Spumante secco, di solito da uve bianche locali, con le bollicine formate dentro la bottiglia. Bollicine fini, profumo di crosta di pane, mela e limone. Da aperitivo o con il pesce.",
     "abbinamenti": [
      "aperitivo",
      "pesce",
@@ -5285,14 +5265,14 @@
      "acidita": 3,
      "tannino": null,
      "corpo": 4,
-     "alcol": 5
+     "alcol": 4
     },
     "profumi": [
      "miele",
      "frutta-bianca",
      "fiori"
     ],
-    "parole": "Vino dolce da uve appassite, di solito bianco. Dolce e ricco, con profumo di miele, albicocca secca e fiori. Si beve in piccole dosi con i dolci secchi o i formaggi erborinati.",
+    "parole": "Vino dolce da uve appassite, di solito bianco. Dolce e ricco, con profumo di miele, albicocca secca e fiori. Si beve in piccole dosi con i dolci secchi o i formaggi con la muffa blu.",
     "abbinamenti": [
      "dolci",
      "formaggi"
@@ -5684,7 +5664,7 @@
      "dolcezza": 1,
      "acidita": 3,
      "tannino": 3,
-     "corpo": 4,
+     "corpo": 3,
      "alcol": 4
     },
     "profumi": [
@@ -5693,7 +5673,7 @@
      "spezie",
      "fiori"
     ],
-    "parole": "Rosso morbido e pieno, di solito da uve Montepulciano, che sa di prugna, ciliegia e un pizzico di pepe. Più caldo e rotondo degli altri della zona. Buono con carne alla griglia e piatti saporiti.",
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di prugna, ciliegia e un pizzico di pepe. Da bere giovane con carne alla griglia e piatti saporiti.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -5718,16 +5698,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
-     },
-     {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+      "titolo": "IGP Del Vastese / Histonium - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-del-vastese-histonium/"
      }
     ]
    },
@@ -5737,14 +5709,14 @@
      "acidita": 3,
      "tannino": null,
      "corpo": 3,
-     "alcol": 4
+     "alcol": 3
     },
     "profumi": [
      "frutta-bianca",
      "fiori",
      "agrumi"
     ],
-    "parole": "Bianco secco e morbido, spesso da Trebbiano o Passerina, che sa di pesca, mela e fiori. Un po' più rotondo per il clima caldo vicino al mare. Buono con pesce, brodetto e primi leggeri.",
+    "parole": "Bianco secco e morbido, spesso da Trebbiano o Passerina, che sa di pesca, mela e fiori. Semplice e fresco. Buono con pesce, brodetto e primi leggeri.",
     "abbinamenti": [
      "pesce",
      "aperitivo",
@@ -5769,12 +5741,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
-     },
-     {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "IGP Del Vastese / Histonium - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-del-vastese-histonium/"
      }
     ]
    },
@@ -5784,14 +5752,14 @@
      "acidita": 3,
      "tannino": null,
      "corpo": 3,
-     "alcol": 4
+     "alcol": 3
     },
     "profumi": [
      "frutta-rossa",
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco, con un po' più di corpo di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
     "abbinamenti": [
      "aperitivo",
      "pizza",
@@ -5816,12 +5784,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
-     },
-     {
-      "titolo": "Colline Teatine IGT - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+      "titolo": "IGP Del Vastese / Histonium - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/igp-del-vastese-histonium/"
      }
     ]
    }
@@ -6198,7 +6162,7 @@
      "frutta-nera",
      "erbe"
     ],
-    "parole": "Rosso semplice da Sangiovese e Montepulciano, di corpo medio. Sa di ciliegia e prugna, con tannini morbidi. Per la tavola di tutti i giorni, con pasta al ragù e carni.",
+    "parole": "Rosso semplice da Sangiovese e Montepulciano, di corpo medio. Sa di ciliegia e prugna e non asciuga troppo la bocca. Per la tavola di tutti i giorni, con pasta al ragù e carni.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -6242,7 +6206,7 @@
      "fiori",
      "minerale"
     ],
-    "parole": "Bianco a base di Verdicchio, fresco e un po' sapido. Profuma di mela, limone e fiori. Ottimo con il pesce e i primi leggeri.",
+    "parole": "Bianco a base di Verdicchio, fresco e con un gusto leggermente salato. Profuma di mela, limone e fiori. Ottimo con il pesce e i primi leggeri.",
     "abbinamenti": [
      "pesce",
      "primi",
@@ -7227,7 +7191,7 @@
     "palato": {
      "dolcezza": 1,
      "acidita": 4,
-     "tannino": 4,
+     "tannino": 3,
      "corpo": 3,
      "alcol": 4
     },
@@ -7424,7 +7388,7 @@
      "frutta-rossa",
      "spezie"
     ],
-    "parole": "Rosso viola e profumatissimo di rosa e frutti di bosco, morbido e leggero in bocca. Ha pochi tannini ed è facile da bere. Perfetto con salumi, pasta al ragù e carni arrosto.",
+    "parole": "Rosso viola e profumatissimo di rosa e frutti di bosco, morbido e leggero in bocca. Quasi non asciuga la bocca ed è facile da bere. Perfetto con salumi, pasta al ragù e carni arrosto.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -8102,7 +8066,7 @@
      "fiori",
      "minerale"
     ],
-    "parole": "Bianco tipico delle Marche, spesso da Verdicchio, Passerina o Pecorino. Fresco e sapido, sa di mela, limone e fiori. Molto versatile: pesce, primi e antipasti.",
+    "parole": "Bianco tipico delle Marche, spesso da Verdicchio, Passerina o Pecorino. Fresco, con un gusto leggermente salato, sa di mela, limone e fiori. Molto versatile: pesce, primi e antipasti.",
     "abbinamenti": [
      "pesce",
      "primi",
@@ -8127,12 +8091,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
-      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
-     },
-     {
-      "titolo": "Wikipedia: Rosso Piceno",
-      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+      "titolo": "IGP Marche - Italian Wine Central",
+      "url": "https://italianwinecentral.com/?p=1505"
      }
     ]
    },
@@ -8142,7 +8102,7 @@
      "acidita": 3,
      "tannino": 3,
      "corpo": 3,
-     "alcol": 4
+     "alcol": 3
     },
     "profumi": [
      "frutta-rossa",
@@ -8174,12 +8134,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
-      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
-     },
-     {
-      "titolo": "Wikipedia: Rosso Piceno",
-      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+      "titolo": "IGP Marche - Italian Wine Central",
+      "url": "https://italianwinecentral.com/?p=1505"
      }
     ]
    },
@@ -8221,12 +8177,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
-      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
-     },
-     {
-      "titolo": "Wikipedia: Rosso Piceno",
-      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+      "titolo": "IGP Marche - Italian Wine Central",
+      "url": "https://italianwinecentral.com/?p=1505"
      }
     ]
    },
@@ -8236,7 +8188,7 @@
      "acidita": 4,
      "tannino": null,
      "corpo": 2,
-     "alcol": 3
+     "alcol": 2
     },
     "profumi": [
      "frutta-bianca",
@@ -8268,12 +8220,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
-      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
-     },
-     {
-      "titolo": "Wikipedia: Rosso Piceno",
-      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+      "titolo": "IGP Marche - Italian Wine Central",
+      "url": "https://italianwinecentral.com/?p=1505"
      }
     ]
    }
@@ -9271,7 +9219,7 @@
      "agrumi",
      "minerale"
     ],
-    "parole": "Bianco brillante e sapido, che ricorda fiori bianchi, ananas e salvia, con una freschezza che resta in bocca a lungo. Il Pecorino è la versione più tipica. Sta bene con pesce, crostacei e carni bianche.",
+    "parole": "Bianco brillante dal gusto leggermente salato, che ricorda fiori bianchi, ananas e salvia, con una freschezza che resta in bocca a lungo. Il Pecorino è la versione più tipica. Sta bene con pesce, crostacei e carni bianche.",
     "abbinamenti": [
      "pesce",
      "carne-bianca",
@@ -9320,7 +9268,7 @@
      "legno-vaniglia",
      "frutta-rossa"
     ],
-    "parole": "Rosso di Montepulciano, scuro, morbido e molto lungo in bocca. Sa di ciliegia matura, liquirizia e cioccolato, con un po' di legno. Perfetto con carni rosse, selvaggina e formaggi stagionati.",
+    "parole": "Rosso di Montepulciano, scuro e rotondo, con un finale che dura a lungo. Sa di ciliegia matura, liquirizia e cioccolato, con un po' di legno. Perfetto con carni rosse, selvaggina e formaggi stagionati.",
     "abbinamenti": [
      "carne-rossa",
      "formaggi",
@@ -9510,7 +9458,7 @@
      "fiori",
      "legno-vaniglia"
     ],
-    "parole": "Rosso da Montepulciano che cresce vicino al mare, intorno a Ortona. Pieno e caldo, con prugna, spezie e un tocco di legno. Un vino per arrosti e sughi, piuttosto raro da trovare.",
+    "parole": "Rosso da Montepulciano che cresce vicino al mare, intorno a Ortona. Pieno e potente, con prugna, spezie e un tocco di legno. Un vino per arrosti e sughi, piuttosto raro da trovare.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -9584,8 +9532,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Federdoc - Abruzzo",
-      "url": "https://www.federdoc.com/new/regioni/en/Abruzzo.pdf"
+      "titolo": "Ortona DOC bianco - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/ortona-doc-bianco/"
+     },
+     {
+      "titolo": "Ortona DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/ortona-doc/"
      }
     ]
    }
@@ -9862,7 +9814,7 @@
      "acidita": 3,
      "tannino": 3,
      "corpo": 3,
-     "alcol": 4
+     "alcol": 3
     },
     "profumi": [
      "frutta-rossa",
@@ -12315,7 +12267,7 @@
      "frutta-tropicale",
      "fiori"
     ],
-    "parole": "Vino dolce da uve fatte appassire, in genere bianche. Dorato, con sapore di miele, albicocca secca e fiori. Da fine pasto in piccole dosi con dolci secchi o formaggi erborinati. Si trova poco.",
+    "parole": "Vino dolce da uve fatte appassire, in genere bianche. Dorato, con sapore di miele, albicocca secca e fiori. Da fine pasto in piccole dosi con dolci secchi o formaggi con la muffa blu. Si trova poco.",
     "abbinamenti": [
      "dolci",
      "formaggi"
@@ -12416,12 +12368,12 @@
     "temperatura": "16–18 °C",
     "prezzo": {
      "supermercato": [
-      5,
-      8
+      4,
+      7
      ],
      "enoteca": [
-      8,
-      14
+      7,
+      13
      ]
     },
     "provaAnche": [
@@ -12465,12 +12417,12 @@
     "temperatura": "8–10 °C",
     "prezzo": {
      "supermercato": [
-      5,
-      7
+      4,
+      6
      ],
      "enoteca": [
-      8,
-      13
+      7,
+      12
      ]
     },
     "provaAnche": [
@@ -12512,12 +12464,12 @@
     "temperatura": "8–10 °C",
     "prezzo": {
      "supermercato": [
-      5,
-      7
+      4,
+      6
      ],
      "enoteca": [
-      7,
-      12
+      6,
+      10
      ]
     },
     "provaAnche": [
@@ -12687,16 +12639,12 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
      },
      {
       "titolo": "Disciplinare Terre di Chieti IGT - Hellotaste",
       "url": "https://www.hellotaste.it/vino/denominazioni/igt/terre-di-chieti"
-     },
-     {
-      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
-      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
      }
     ]
    },
@@ -12760,7 +12708,7 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco, con un po' più di corpo di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
     "abbinamenti": [
      "aperitivo",
      "pizza",
@@ -12785,8 +12733,8 @@
     ],
     "fonti": [
      {
-      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
-      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+      "titolo": "Terre di Chieti IGT Rosato - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosato/"
      },
      {
       "titolo": "Disciplinare Terre di Chieti IGT - Hellotaste",
@@ -13193,11 +13141,11 @@
     "fonti": [
      {
       "titolo": "Trebbiano d'Abruzzo DOC - Quattrocalici",
-      "url": "https://www.quattrocalici.it/denominazioni/trebbiano-d-abruzzo-doc/"
+      "url": "https://www.quattrocalici.it/tipologie-vino/trebbiano-d-abruzzo-doc/"
      },
      {
-      "titolo": "Montepulciano d'Abruzzo - Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Montepulciano_d%27Abruzzo"
+      "titolo": "Trebbiano d'Abruzzo DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/trebbiano-d-abruzzo-doc/"
      }
     ]
    }
@@ -13328,7 +13276,7 @@
      "legno-vaniglia",
      "fiori"
     ],
-    "parole": "Rosso da Montepulciano delle colline vicino a Tollo, vicino al mare. Pieno e profondo, sa di prugna, ciliegia matura e spezie. Per carni arrosto e piatti di forno; meglio dopo un paio d'anni.",
+    "parole": "Rosso di Montepulciano delle colline di Tollo, vicino al mare. Pieno e profondo, sa di prugna, ciliegia matura e spezie. Per carni arrosto e piatti di forno; meglio dopo un paio d'anni.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -14241,7 +14189,7 @@
      "frutta-bianca",
      "crosta-di-pane"
     ],
-    "parole": "Spumante secco e vivace, con una bella freschezza di limone e mela e un finale sapido. Piace da solo come aperitivo e con il fritto misto di mare.",
+    "parole": "Spumante secco e vivace, con una bella freschezza di limone e mela e un finale leggermente salato. Piace da solo come aperitivo e con il fritto misto di mare.",
     "abbinamenti": [
      "aperitivo",
      "pesce"
@@ -14347,7 +14295,7 @@
      "erbe",
      "minerale"
     ],
-    "parole": "Bianco di montagna, più teso e sapido del cugino di Jesi: fresco, con fiori bianchi, cedro ed erbe aromatiche. Dopo qualche anno diventa più profondo. Sta bene con pesce, torte salate e pollame.",
+    "parole": "Bianco di montagna, più teso e fresco del cugino di Jesi, con un gusto leggermente salato. Ricorda fiori bianchi, cedro ed erbe aromatiche. Dopo qualche anno diventa più profondo. Sta bene con pesce, torte salate e pollame.",
     "abbinamenti": [
      "pesce",
      "primi",
@@ -14392,7 +14340,7 @@
      "crosta-di-pane",
      "minerale"
     ],
-    "parole": "Spumante molto secco e vivo, con bollicine fini e un bel sapore sapido. Ricorda limone, fiori bianchi e crosta di pane. Ideale come aperitivo o con crudi e frutti di mare.",
+    "parole": "Spumante molto secco e vivo, con bollicine fini e un gusto leggermente salato. Ricorda limone, fiori bianchi e crosta di pane. Ideale come aperitivo o con crudi e frutti di mare.",
     "abbinamenti": [
      "aperitivo",
      "pesce"
@@ -14439,7 +14387,7 @@
      "fiori",
      "frutta-tropicale"
     ],
-    "parole": "Passito dorato, da amabile a dolce, con miele, frutta candita e un finale leggermente amarognolo che pulisce la bocca. Un vino da dessert o da meditazione, da servire in piccole quantità.",
+    "parole": "Passito dorato, abbastanza dolce, con miele, frutta candita e un finale leggermente amarognolo che pulisce la bocca. Un vino da dessert o da meditazione, da servire in piccole quantità.",
     "abbinamenti": [
      "dolci",
      "formaggi"
@@ -14501,7 +14449,7 @@
      "minerale",
      "fiori"
     ],
-    "parole": "Bianco pieno e profondo, affinato almeno un anno e mezzo: sa di frutta matura, miele, erbe e mandorla. Resta fresco e molto sapido, quindi regge piatti importanti. Da bere con pesce al forno, carni bianche e formaggi.",
+    "parole": "Bianco pieno e profondo, affinato almeno un anno e mezzo: sa di frutta matura, miele, erbe e mandorla. Resta fresco e ha un gusto leggermente salato, quindi regge piatti importanti. Da bere con pesce al forno, carni bianche e formaggi.",
     "abbinamenti": [
      "pesce",
      "carne-bianca",
@@ -14858,7 +14806,7 @@
      "legno-vaniglia",
      "fiori"
     ],
-    "parole": "Rosso pieno e scuro da Montepulciano, di una piccola zona vicino a Chieti. Sa di prugna, mora e spezie, ed è caldo e morbido in bocca. Per carne alla griglia, arrosti e formaggi stagionati.",
+    "parole": "Rosso pieno e scuro da Montepulciano, di una piccola zona vicino a Chieti. Sa di prugna, mora e spezie, ed è morbido e pieno in bocca. Per carne alla griglia, arrosti e formaggi stagionati.",
     "abbinamenti": [
      "carne-rossa",
      "formaggi",
