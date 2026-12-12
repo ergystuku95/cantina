@@ -1,0 +1,16 @@
+# Cantina
+
+App web (PWA) in italiano per scegliere e ricordare i vini: si scansiona l'etichetta o il codice a barre, l'app cerca la bottiglia, dà un parere e tiene traccia di ciò che è piaciuto. Pensata per iPhone, pubblicata con GitHub Pages. È un sito statico: la logica è in moduli ES puri, provati con `node --test`.
+
+## Sviluppo
+
+```
+npm test
+```
+
+## Attribuzioni e licenze
+
+- Dati: [Open Food Facts](https://world.openfoodfacts.org/), licenza ODbL.
+- X-Wines: de Azambuja, R.X.; Morais, A.J.; Filipe, V. X-Wines: A Wine Dataset for Recommender Systems and Machine Learning. Big Data Cogn. Comput. 2023, 7, 20. https://doi.org/10.3390/bdcc7010020
+- L'elenco delle denominazioni proviene dal MASAF (Ministero dell'agricoltura, della sovranità alimentare e delle foreste).
+- Il file `dati/catalogo.json`, derivato da queste fonti, è distribuito con licenza [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f7f1ea"/>
+  <!-- coppa -->
+  <path d="M170 96 H342 C342 200 332 252 256 268 C180 252 170 200 170 96 Z" fill="#6b1d2a"/>
+  <!-- stelo e base -->
+  <rect x="244" y="266" width="24" height="124" fill="#6b1d2a"/>
+  <rect x="190" y="386" width="132" height="22" rx="11" fill="#6b1d2a"/>
+</svg>

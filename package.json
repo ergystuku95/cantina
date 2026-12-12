@@ -1,0 +1,10 @@
+{
+  "name": "cantina",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cantina: app per scegliere e ricordare i vini",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  }
+}
