@@ -9,7 +9,8 @@
    "bianco",
    "rosso",
    "rosato",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "montepulciano",
@@ -20,7 +21,203 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco secco, fresco e facile, con profumi di mela, pesca e fiori bianchi. Spesso è un Trebbiano, un Pecorino o un Passerina, o un mix. Buono da solo e a tavola con il pesce.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-pescaresi",
+     "offida"
+    ],
+    "fonti": [
+     {
+      "titolo": "Abruzzo DOC - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/abruzzo-doc/"
+     },
+     {
+      "titolo": "Abruzzo DOC, disciplinare - Regione Abruzzo",
+      "url": "https://www2.regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/abruzzo_doc_disciplinare.pdf"
+     }
+    ]
+   },
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso morbido e succoso, fatto con il Montepulciano, che sa di prugna, ciliegia e un po' di pepe. È il vino di tutti i giorni in Abruzzo: facile da bere e buono con arrosticini, sughi e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      7
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "rosso-conero",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Abruzzo DOC - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/abruzzo-doc/"
+     },
+     {
+      "titolo": "Abruzzo DOC, disciplinare - Regione Abruzzo",
+      "url": "https://www2.regione.abruzzo.it/system/files/agricoltura/vitivinicolo/albi-disciplinari/abruzzo_doc_disciplinare.pdf"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 1,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosato di colore ciliegia, secco e fresco, che profuma di fragola e ciliegia. Più pieno di un rosato leggero. Ottimo d'estate con antipasti e piatti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi",
+     "pizza"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "castel-del-monte",
+     "salice-salentino",
+     "bardolino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Abruzzo DOC - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/abruzzo-doc/"
+     },
+     {
+      "titolo": "Cerasuolo d'Abruzzo - La degustazione - Quattrocalici",
+      "url": "https://www.quattrocalici.it/schede-degustazione/cerasuolo-d-abruzzo/"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "crosta-di-pane"
+    ],
+    "parole": "Spumante fresco e profumato, di solito da uve bianche locali come Pecorino, Passerina o Cococciola. Bollicine vivaci, sapore di mela e agrumi, leggero da aperitivo.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "prosecco",
+     "conegliano-valdobbiadene-prosecco",
+     "trento",
+     "franciacorta"
+    ],
+    "fonti": [
+     {
+      "titolo": "Abruzzo DOC spumante bianco metodo classico - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/abruzzo-doc-spumante-bianco-metodo-classico/"
+     },
+     {
+      "titolo": "Abruzzo DOC - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/abruzzo-doc/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "aglianico-del-taburno",
@@ -116,7 +313,8 @@
    "bianco",
    "rosso",
    "rosato",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "catarratto",
@@ -191,11 +389,11 @@
   ],
   "vitigni": [
    "vermentino",
+   "torbato",
    "sangiovese",
    "cabernet-sauvignon",
    "merlot",
-   "chardonnay",
-   "sauvignon"
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -223,17 +421,22 @@
  {
   "id": "alpi-retiche",
   "nome": "Alpi Retiche",
-  "varianti": [],
+  "varianti": [
+   "Terrazze Retiche di Sondrio",
+   "Terrazze Retiche"
+  ],
   "tipo": "IGT",
   "regione": "Lombardia",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "rosato"
   ],
   "vitigni": [
    "nebbiolo",
    "chardonnay",
-   "merlot"
+   "merlot",
+   "pinot-nero"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -281,7 +484,21 @@
    "Südtirol",
    "Alto Adige Südtirol",
    "Südtiroler",
-   "Alto Adige/Südtirol"
+   "Alto Adige/Südtirol",
+   "Santa Maddalena",
+   "Sankt Magdalener",
+   "Colli di Bolzano",
+   "Bozner Leiten",
+   "Terlano",
+   "Terlaner",
+   "Valle Isarco",
+   "Eisacktaler",
+   "Valle Venosta",
+   "Vinschgau",
+   "Meranese",
+   "Meranese di Collina",
+   "Meraner",
+   "Meraner Hügel"
   ],
   "tipo": "DOC",
   "regione": "Trentino-Alto Adige",
@@ -335,35 +552,14 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "merlot",
    "chardonnay",
    "pinot-grigio",
    "cabernet-sauvignon"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "alto-tirino",
-  "nome": "Alto Tirino",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Abruzzo",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "montepulciano",
-   "trebbiano",
-   "pecorino",
-   "passerina",
-   "cococciola",
-   "chardonnay"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -388,7 +584,9 @@
  {
   "id": "amelia",
   "nome": "Amelia",
-  "varianti": [],
+  "varianti": [
+   "Colli Amerini"
+  ],
   "tipo": "DOC",
   "regione": "Umbria",
   "tipologie": [
@@ -455,7 +653,8 @@
   "regione": "Lazio",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "rosato"
   ],
   "vitigni": [
    "merlot",
@@ -513,13 +712,11 @@
   "regione": "Calabria",
   "tipologie": [
    "rosso",
-   "bianco",
    "rosato"
   ],
   "vitigni": [
    "gaglioppo",
    "magliocco",
-   "greco",
    "nerello-cappuccio",
    "merlot"
   ],
@@ -596,8 +793,9 @@
   ],
   "vitigni": [
    "cabernet-sauvignon",
+   "cabernet-franc",
    "merlot",
-   "cabernet-franc"
+   "syrah"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -632,12 +830,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "nero-d-avola",
-   "frappato",
-   "inzolia",
-   "grillo"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -695,11 +888,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "cannonau",
-   "vermentino",
-   "monica"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -849,12 +1038,13 @@
   "tipo": "DOC",
   "regione": "Puglia",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "rosato",
+   "bianco"
   ],
   "vitigni": [
    "nero-di-troia",
-   "montepulciano",
-   "sangiovese"
+   "malvasia"
   ],
   "vitignoPrincipale": "nero-di-troia",
   "larga": false
@@ -903,8 +1093,7 @@
   "regione": "Lombardia",
   "tipologie": [
    "rosso",
-   "bianco",
-   "rosato"
+   "bianco"
   ],
   "vitigni": [
    "chardonnay",
@@ -997,7 +1186,138 @@
    "bianchello"
   ],
   "vitignoPrincipale": "bianchello",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "agrumi",
+     "minerale"
+    ],
+    "parole": "Bianco leggero e fresco, di quelli che si bevono senza pensarci. Ricorda i fiori bianchi, la mela e un po' di limone, con un finale sapido e leggermente amarognolo. Va bene giovane, con il pesce e l'aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "falerio",
+     "colli-pesaresi",
+     "esino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Bianchello del Metauro DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/bianchello-del-metauro-doc/"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "agrumi",
+     "fiori",
+     "frutta-bianca",
+     "crosta-di-pane"
+    ],
+    "parole": "Spumante marchigiano fresco e leggero, con bollicine fini. Sa di limone, fiori bianchi e un po' di crosta di pane. Ottimo come aperitivo o con un fritto di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      10,
+      16
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-di-matelica",
+     "prosecco",
+     "trento",
+     "gavi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Bianchello del Metauro DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/bianchello-del-metauro-doc/"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori",
+     "frutta-tropicale"
+    ],
+    "parole": "Passito dorato e dolce, ma non pesante, con ricordi di miele, albicocca e fiori secchi. Si beve in piccoli bicchieri a fine pasto, con dolci secchi o formaggi erborinati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      15
+     ],
+     "enoteca": [
+      16,
+      28
+     ]
+    },
+    "provaAnche": [
+     "vin-santo-di-montepulciano",
+     "recioto-di-soave",
+     "malvasia-delle-lipari"
+    ],
+    "fonti": [
+     {
+      "titolo": "Bianchello del Metauro DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/bianchello-del-metauro-doc/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "bianco-capena",
@@ -1032,23 +1352,6 @@
   "larga": false
  },
  {
-  "id": "bianco-di-castelfranco-emilia",
-  "nome": "Bianco di Castelfranco Emilia",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Emilia-Romagna",
-  "tipologie": [
-   "bianco",
-   "spumante"
-  ],
-  "vitigni": [
-   "trebbiano",
-   "pignoletto"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
   "id": "bianco-di-pitigliano",
   "nome": "Bianco di Pitigliano",
   "varianti": [],
@@ -1056,7 +1359,8 @@
   "regione": "Toscana",
   "tipologie": [
    "bianco",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "trebbiano",
@@ -1083,7 +1387,7 @@
    "aglianico",
    "trebbiano"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "montepulciano",
   "larga": false
  },
  {
@@ -1101,7 +1405,9 @@
    "gaglioppo",
    "greco",
    "montonico",
-   "malvasia"
+   "inzolia",
+   "malvasia",
+   "nero-d-avola"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -1138,7 +1444,8 @@
    "merlot",
    "cabernet-franc",
    "syrah",
-   "sangiovese"
+   "sangiovese",
+   "vermentino"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -1207,6 +1514,7 @@
   ],
   "vitigni": [
    "barbera",
+   "marzemino",
    "schiava",
    "sangiovese"
   ],
@@ -1216,9 +1524,7 @@
  {
   "id": "brachetto-d-acqui",
   "nome": "Brachetto d'Acqui",
-  "varianti": [
-   "Acqui"
-  ],
+  "varianti": [],
   "tipo": "DOCG",
   "regione": "Piemonte",
   "tipologie": [
@@ -1281,10 +1587,17 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
-   "negroamaro"
+   "negroamaro",
+   "susumaniello",
+   "chardonnay",
+   "malvasia",
+   "fiano",
+   "sauvignon"
   ],
   "vitignoPrincipale": "negroamaro",
   "larga": false
@@ -1337,7 +1650,10 @@
   "vitigni": [
    "nero-di-troia",
    "montepulciano",
-   "sangiovese"
+   "sangiovese",
+   "malvasia-nera",
+   "trebbiano",
+   "bombino-bianco"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -1353,9 +1669,10 @@
   "tipo": "DOC",
   "regione": "Sardegna",
   "tipologie": [
-   "dolce",
+   "bianco",
    "rosso",
-   "bianco"
+   "dolce",
+   "spumante"
   ],
   "vitigni": [
    "malvasia",
@@ -1375,7 +1692,9 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "gaglioppo",
@@ -1395,13 +1714,12 @@
   "regione": "Piemonte",
   "tipologie": [
    "rosso",
-   "bianco"
+   "dolce"
   ],
   "vitigni": [
-   "barbera",
-   "cortese"
+   "gamba-rossa"
   ],
-  "vitignoPrincipale": "barbera",
+  "vitignoPrincipale": "gamba-rossa",
   "larga": false
  },
  {
@@ -1416,10 +1734,8 @@
    "rosato"
   ],
   "vitigni": [
-   "nero-d-avola",
-   "nerello-mascalese",
-   "catarratto",
-   "inzolia"
+   "inzolia",
+   "sangiovese"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -1455,13 +1771,13 @@
   "tipologie": [
    "bianco",
    "rosso",
+   "rosato",
    "spumante",
    "dolce"
   ],
   "vitigni": [
    "falanghina",
    "piedirosso",
-   "coda-di-volpe",
    "aglianico"
   ],
   "vitignoPrincipale": null,
@@ -1476,8 +1792,7 @@
   "tipo": "DOC",
   "regione": "Sardegna",
   "tipologie": [
-   "rosso",
-   "rosato"
+   "rosso"
   ],
   "vitigni": [
    "bovale"
@@ -1494,7 +1809,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "nebbiolo",
@@ -1512,14 +1828,14 @@
   "regione": "Toscana",
   "tipologie": [
    "bianco",
-   "dolce",
-   "spumante"
+   "dolce"
   ],
   "vitigni": [
    "vermentino",
-   "trebbiano"
+   "albarola",
+   "malvasia"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "vermentino",
   "larga": false
  },
  {
@@ -1529,7 +1845,6 @@
   "tipo": "DOCG",
   "regione": "Piemonte",
   "tipologie": [
-   "spumante",
    "dolce"
   ],
   "vitigni": [
@@ -1582,7 +1897,8 @@
   "regione": "Sardegna",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "cannonau"
@@ -1641,9 +1957,10 @@
    "bianco"
   ],
   "vitigni": [
+   "marzemino",
+   "merlot",
    "sangiovese",
-   "barbera",
-   "merlot"
+   "trebbiano"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -1671,7 +1988,8 @@
   "regione": "Sardegna",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "carignano"
@@ -1711,12 +2029,80 @@
    "bianco"
   ],
   "vitigni": [
-   "refosco",
    "vitovska",
-   "malvasia"
+   "refosco",
+   "malvasia",
+   "merlot"
   ],
   "vitignoPrincipale": null,
   "larga": true
+ },
+ {
+  "id": "casauria",
+  "nome": "Casauria",
+  "varianti": [
+   "Terre di Casauria"
+  ],
+  "tipo": "DOCG",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "montepulciano"
+  ],
+  "vitignoPrincipale": "montepulciano",
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso del Pescarese fatto di Montepulciano. Morbido, con profumi di prugna e ciliegia e un po' di spezie. Facile e buono con piatti di carne e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      8
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-pescaresi",
+     "terre-di-chieti",
+     "ortona"
+    ],
+    "fonti": [
+     {
+      "titolo": "Montepulciano d'Abruzzo Terre di Casauria - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/montepulciano-d-abruzzo-doc-sottozona-casauria/"
+     },
+     {
+      "titolo": "Viticoltura in Abruzzo - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Viticoltura_in_Abruzzo"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "casavecchia-di-pontelatone",
@@ -1753,21 +2139,25 @@
  {
   "id": "castel-del-monte",
   "nome": "Castel del Monte",
-  "varianti": [],
+  "varianti": [
+   "Rosso Canosa",
+   "Canusium"
+  ],
   "tipo": "DOC",
   "regione": "Puglia",
   "tipologie": [
    "rosso",
    "rosato",
-   "bianco"
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
    "nero-di-troia",
    "aglianico",
+   "montepulciano",
    "bombino-bianco",
    "bombino-nero",
-   "chardonnay",
-   "pinot-nero"
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -1838,14 +2228,32 @@
   ],
   "vitigni": [
    "barbera",
-   "aglianico",
    "sangiovese",
-   "moscato-bianco",
    "trebbiano",
-   "malvasia"
+   "malvasia",
+   "moscato-bianco"
   ],
   "vitignoPrincipale": null,
   "larga": false
+ },
+ {
+  "id": "castelfranco-emilia",
+  "nome": "Castelfranco Emilia",
+  "varianti": [
+   "Bianco di Castelfranco Emilia"
+  ],
+  "tipo": "IGT",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "bianco"
+  ],
+  "vitigni": [
+   "montuni",
+   "moscato-bianco",
+   "trebbiano"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
  },
  {
   "id": "casteller",
@@ -1882,7 +2290,54 @@
    "verdicchio"
   ],
   "vitignoPrincipale": "verdicchio",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "minerale",
+     "miele"
+    ],
+    "parole": "Bianco di grande struttura, fresco ma pieno e lungo in bocca, con note di frutta matura, fiori gialli e mandorla. Più serioso del Verdicchio normale: è un vino da tavola importante. Lo si apprezza con pesce al forno, carni bianche e formaggi.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      15
+     ],
+     "enoteca": [
+      16,
+      40
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-di-matelica-riserva",
+     "verdicchio-di-matelica",
+     "offida",
+     "greco-di-tufo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Castelli di Jesi Verdicchio Classico Riserva DOCG - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/castelli-di-jesi-verdicchio-classico-riserva-docg/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "castelli-romani",
@@ -1930,8 +2385,9 @@
    "rosso"
   ],
   "vitigni": [
-   "schiava",
-   "barbera"
+   "marzemino",
+   "barbera",
+   "schiava"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -1951,7 +2407,57 @@
    "montepulciano"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosato di un bel rosso ciliegia, da uve Montepulciano. Fresco, con un po' di corpo e un pizzico di tannino, sa di ciliegia, fragola e pepe. Sta bene con tutto un pasto, dal brodetto ai salumi.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "aperitivo"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "castel-del-monte",
+     "salice-salentino",
+     "rosso-conero"
+    ],
+    "fonti": [
+     {
+      "titolo": "Cerasuolo d'Abruzzo - La degustazione - Quattrocalici",
+      "url": "https://www.quattrocalici.it/schede-degustazione/cerasuolo-d-abruzzo/"
+     },
+     {
+      "titolo": "Cerasuolo d'Abruzzo DOC - Winedharma",
+      "url": "https://winedharma.com/denominazioni/cerasuolo-dabruzzo-doc-vino-vitigno-caratteristiche-organolettiche-storia/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "cerasuolo-di-vittoria",
@@ -1978,8 +2484,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato",
-   "dolce"
+   "rosato"
   ],
   "vitigni": [
    "sangiovese",
@@ -2058,7 +2563,8 @@
   "tipo": "DOCG",
   "regione": "Toscana",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "rosato"
   ],
   "vitigni": [
    "sangiovese",
@@ -2067,7 +2573,7 @@
    "merlot",
    "cabernet-sauvignon"
   ],
-  "vitignoPrincipale": "sangiovese",
+  "vitignoPrincipale": null,
   "larga": false
  },
  {
@@ -2104,10 +2610,10 @@
   "vitigni": [
    "aglianico",
    "piedirosso",
-   "sangiovese",
+   "primitivo",
    "fiano",
-   "greco",
-   "falanghina"
+   "sangiovese",
+   "trebbiano"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -2142,7 +2648,8 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "trebbiano",
@@ -2165,8 +2672,22 @@
   ],
   "vitigni": [
    "gaglioppo",
-   "greco",
-   "trebbiano"
+   "greco"
+  ],
+  "vitignoPrincipale": "gaglioppo",
+  "larga": false
+ },
+ {
+  "id": "ciro-classico",
+  "nome": "Cirò Classico",
+  "varianti": [],
+  "tipo": "DOCG",
+  "regione": "Calabria",
+  "tipologie": [
+   "rosso"
+  ],
+  "vitigni": [
+   "gaglioppo"
   ],
   "vitignoPrincipale": "gaglioppo",
   "larga": false
@@ -2238,34 +2759,14 @@
    "rosso",
    "bianco",
    "rosato",
-   "dolce"
+   "spumante"
   ],
   "vitigni": [
    "sangiovese",
    "trebbiano",
-   "merlot"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "colli-amerini",
-  "nome": "Colli Amerini",
-  "varianti": [],
-  "tipo": "DOC",
-  "regione": "Umbria",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato",
-   "dolce"
-  ],
-  "vitigni": [
-   "sangiovese",
-   "ciliegiolo",
+   "grechetto",
    "merlot",
-   "trebbiano",
-   "malvasia"
+   "cabernet-sauvignon"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -2290,7 +2791,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di ciliegia, prugna e un po' di spezie. Si beve giovane e senza pensieri. Ottimo con pasta al ragù, arrosticini e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-teramane-montepulciano-d-abruzzo",
+     "terre-di-chieti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e leggero, spesso da Trebbiano, Passerina o Pecorino, con profumi di mela, pesca e fiori. Semplice, fresco e facile da bere. Va bene con pesce, verdure e come aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-pescaresi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "terre-di-chieti",
+     "colline-pescaresi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colli-berici",
@@ -2338,9 +2987,10 @@
   "larga": true
  },
  {
-  "id": "colli-bolognesi-classico-pignoletto",
-  "nome": "Colli Bolognesi Classico Pignoletto",
+  "id": "colli-bolognesi-pignoletto",
+  "nome": "Colli Bolognesi Pignoletto",
   "varianti": [
+   "Colli Bolognesi Classico Pignoletto",
    "Colli Bolognesi Pignoletto Classico",
    "Pignoletto Classico"
   ],
@@ -2394,8 +3044,7 @@
    "sangiovese",
    "cabernet-sauvignon",
    "chardonnay",
-   "trebbiano",
-   "pinot-bianco"
+   "trebbiano"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -2411,10 +3060,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -2438,7 +3084,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di ciliegia, prugna e un po' di spezie. Si beve giovane e senza pensieri. Ottimo con pasta al ragù, arrosticini e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e leggero, spesso da Trebbiano, Passerina o Pecorino, con profumi di mela, pesca e fiori. Semplice, fresco e facile da bere. Va bene con pesce, verdure e come aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colli-del-trasimeno",
@@ -2479,13 +3273,11 @@
   ],
   "vitigni": [
    "sangiovese",
-   "merlot",
-   "cabernet-sauvignon",
-   "chardonnay",
-   "vermentino"
+   "trebbiano",
+   "malvasia"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "colli-della-sabina",
@@ -2495,10 +3287,7 @@
   "regione": "Lazio",
   "tipologie": [
    "rosso",
-   "bianco",
-   "rosato",
-   "spumante",
-   "dolce"
+   "bianco"
   ],
   "vitigni": [
    "sangiovese",
@@ -2507,7 +3296,7 @@
    "malvasia"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "colli-della-toscana-centrale",
@@ -2535,17 +3324,17 @@
   "tipo": "DOCG",
   "regione": "Veneto",
   "tipologie": [
-   "bianco",
    "rosso",
+   "bianco",
    "dolce"
   ],
   "vitigni": [
-   "chardonnay",
-   "sauvignon",
-   "pinot-bianco",
    "merlot",
+   "cabernet-franc",
    "cabernet-sauvignon",
-   "cabernet-franc"
+   "marzemino",
+   "chardonnay",
+   "pinot-bianco"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -2608,25 +3397,6 @@
    "merlot",
    "chardonnay",
    "sauvignon"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "colli-di-rimini",
-  "nome": "Colli di Rimini",
-  "varianti": [],
-  "tipo": "DOC",
-  "regione": "Emilia-Romagna",
-  "tipologie": [
-   "rosso",
-   "bianco"
-  ],
-  "vitigni": [
-   "sangiovese",
-   "cabernet-sauvignon",
-   "trebbiano",
-   "bianchello"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -2748,7 +3518,8 @@
   "tipo": "DOC",
   "regione": "Lazio",
   "tipologie": [
-   "bianco"
+   "bianco",
+   "rosso"
   ],
   "vitigni": [
    "malvasia",
@@ -2773,13 +3544,191 @@
   ],
   "vitigni": [
    "ribona",
-   "passerina",
    "pecorino",
+   "trebbiano",
    "sangiovese",
-   "montepulciano"
+   "montepulciano",
+   "merlot"
   ],
-  "vitignoPrincipale": null,
-  "larga": true
+  "vitignoPrincipale": "ribona",
+  "larga": true,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "erbe"
+    ],
+    "parole": "Bianco semplice, in genere da uve Ribona (Maceratino): fresco, secco e un po' sapido, con mela, fiori e un tocco di mandorla. Da bere giovane con antipasti, pesce e primi leggeri.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "falerio",
+     "verdicchio-dei-castelli-di-jesi",
+     "bianchello-del-metauro",
+     "esino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Colli Maceratesi DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/colli-maceratesi-doc.htm"
+     }
+    ]
+   },
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso di Sangiovese, asciutto e fresco, con ciliegia e un po' di spezie. Leggero e facile, da tutti i giorni. Va con pasta al ragù, salumi e carni alla griglia.",
+    "abbinamenti": [
+     "primi",
+     "carne-rossa",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "rosso-piceno",
+     "rosso-conero",
+     "san-ginesio",
+     "serrapetrona"
+    ],
+    "fonti": [
+     {
+      "titolo": "Colli Maceratesi DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/colli-maceratesi-doc.htm"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "agrumi",
+     "frutta-bianca",
+     "fiori",
+     "crosta-di-pane"
+    ],
+    "parole": "Spumante di uva Ribona, fresco e vivace, con limone, mela e fiori bianchi. Va bene come aperitivo o con fritture e piatti di pesce leggeri.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      15
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "prosecco",
+     "trento",
+     "bianchello-del-metauro"
+    ],
+    "fonti": [
+     {
+      "titolo": "Colli Maceratesi DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/colli-maceratesi-doc.htm"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori",
+     "frutta-tropicale"
+    ],
+    "parole": "Passito di Ribona appassita, dorato e dolce, con miele, albicocca e frutta secca. Poco diffuso, si trova soprattutto dai produttori locali. Da dessert o con formaggi.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      16
+     ],
+     "enoteca": [
+      16,
+      25
+     ]
+    },
+    "provaAnche": [
+     "vin-santo-del-chianti",
+     "recioto-di-soave",
+     "malvasia-delle-lipari"
+    ],
+    "fonti": [
+     {
+      "titolo": "Colli Maceratesi DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/colli-maceratesi-doc.htm"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colli-martani",
@@ -2861,10 +3810,185 @@
   "vitigni": [
    "sangiovese",
    "trebbiano",
+   "bianchello",
    "pinot-nero"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso a base di Sangiovese, di colore rubino, fresco e fruttato. Ricorda ciliegia e viola, ed è facile da bere. Buono con piatti semplici di carne e salumi.",
+    "abbinamenti": [
+     "carne-bianca",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "chianti",
+     "rosso-piceno",
+     "morellino-di-scansano",
+     "romagna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Colli Pesaresi",
+      "url": "https://it.wikipedia.org/wiki/Colli_Pesaresi"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco leggero e fresco, di solito da Trebbiano o Biancame. Sa di mela e fiori bianchi, con un finale pulito. Da bere giovane, con il pesce o all'aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "bianchello-del-metauro",
+     "verdicchio-dei-castelli-di-jesi",
+     "marche",
+     "colli-maceratesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Colli Pesaresi",
+      "url": "https://it.wikipedia.org/wiki/Colli_Pesaresi"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato fresco da Sangiovese, di colore rosa vivo. Profuma di fragola e ciliegia. Ideale d'estate, con antipasti e piatti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      11
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "romagna",
+     "marche",
+     "rimini"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Colli Pesaresi",
+      "url": "https://it.wikipedia.org/wiki/Colli_Pesaresi"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "crosta-di-pane"
+    ],
+    "parole": "Spumante bianco leggero e profumato, con bollicine vivaci. Sa di mela, fiori e un po' di pane. Perfetto come aperitivo o con fritti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "bianchello-del-metauro",
+     "romagna-albana",
+     "marche"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Colli Pesaresi",
+      "url": "https://it.wikipedia.org/wiki/Colli_Pesaresi"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colli-piacentini",
@@ -2921,7 +4045,9 @@
   "regione": "Piemonte",
   "tipologie": [
    "bianco",
-   "rosso"
+   "rosso",
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "timorasso",
@@ -2963,7 +4089,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "croatina",
@@ -2981,12 +4108,13 @@
   "tipo": "DOC",
   "regione": "Piemonte",
   "tipologie": [
-   "rosso",
-   "bianco"
+   "rosso"
   ],
   "vitigni": [
    "barbera",
-   "freisa"
+   "freisa",
+   "pelaverga",
+   "malvasia-nera"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -3048,7 +4176,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di ciliegia, prugna e un po' di spezie. Si beve giovane e senza pensieri. Ottimo con pasta al ragù, arrosticini e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e leggero, spesso da Trebbiano, Passerina o Pecorino, con profumi di mela, pesca e fiori. Semplice, fresco e facile da bere. Va bene con pesce, verdure e come aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colline-joniche-tarantine",
@@ -3057,14 +4333,17 @@
   "tipo": "DOC",
   "regione": "Puglia",
   "tipologie": [
-   "rosso",
    "bianco",
-   "rosato"
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
-   "primitivo",
-   "negroamaro",
-   "chardonnay"
+   "chardonnay",
+   "verdeca",
+   "cabernet-sauvignon",
+   "primitivo"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -3098,8 +4377,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato",
-   "spumante"
+   "rosato"
   ],
   "vitigni": [
    "nebbiolo",
@@ -3131,7 +4409,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di ciliegia, prugna e un po' di spezie. Si beve giovane e senza pensieri. Ottimo con pasta al ragù, arrosticini e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-teatine",
+     "terre-di-chieti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e leggero, spesso da Trebbiano, Passerina o Pecorino, con profumi di mela, pesca e fiori. Semplice, fresco e facile da bere. Va bene con pesce, verdure e come aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "colline-teatine",
+     "terre-di-chieti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "colline-teatine",
+     "terre-di-chieti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colline-saluzzesi",
@@ -3141,14 +4567,13 @@
   "regione": "Piemonte",
   "tipologie": [
    "rosso",
-   "bianco",
+   "rosato",
    "spumante"
   ],
   "vitigni": [
    "pelaverga",
-   "dolcetto",
    "barbera",
-   "chardonnay"
+   "nebbiolo"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -3190,7 +4615,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di ciliegia, prugna e un po' di spezie. Si beve giovane e senza pensieri. Ottimo con pasta al ragù, arrosticini e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "villamagna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e leggero, spesso da Trebbiano, Passerina o Pecorino, con profumi di mela, pesca e fiori. Semplice, fresco e facile da bere. Va bene con pesce, verdure e come aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "tullum"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "terre-di-chieti",
+     "montepulciano-d-abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "colline-teramane-montepulciano-d-abruzzo",
@@ -3209,7 +4782,61 @@
    "montepulciano"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia",
+     "fiori"
+    ],
+    "parole": "Rosso importante e profondo, da Montepulciano delle colline di Teramo. Sa di prugna matura, spezie e un po' di legno, ed è pieno e caldo in bocca. Da bere con carni arrosto e formaggi stagionati, meglio dopo qualche anno.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      9,
+      15
+     ],
+     "enoteca": [
+      14,
+      35
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "villamagna",
+     "rosso-conero",
+     "taurasi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Montepulciano d'Abruzzo Colline Teramane DOCG - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/montepulciano-d-abruzzo-colline-teramane-docg/"
+     },
+     {
+      "titolo": "Colline Teramane Montepulciano d'Abruzzo DOCG - Glossario del vino",
+      "url": "https://glossariodelvino.it/vini-italiani/colline-teramane-montepulciano-d-abruzzo-docg/"
+     },
+     {
+      "titolo": "Colline Teramane DOCG - Assovini Abruzzo",
+      "url": "https://www.assovini.it/italia/abruzzo/item/80-montepulciano-d-abruzzo-colline-teramane-docg"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "collio",
@@ -3235,31 +4862,9 @@
   "larga": true
  },
  {
-  "id": "condoleo",
-  "nome": "Condoleo",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Calabria",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "gaglioppo",
-   "magliocco",
-   "greco",
-   "nerello-cappuccio",
-   "merlot"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
   "id": "conegliano-valdobbiadene-prosecco",
   "nome": "Conegliano Valdobbiadene Prosecco",
   "varianti": [
-   "Prosecco Superiore",
    "Conegliano Valdobbiadene Prosecco Superiore",
    "Valdobbiadene Prosecco Superiore",
    "Conegliano Prosecco Superiore",
@@ -3289,13 +4894,61 @@
   "tipo": "DOCG",
   "regione": "Marche",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "rosato"
   ],
   "vitigni": [
-   "montepulciano"
+   "montepulciano",
+   "sangiovese"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia",
+     "erbe"
+    ],
+    "parole": "Rosso pieno e strutturato da Montepulciano, scuro e intenso. Ricorda mora, pepe, cacao e tabacco, con tannini decisi ma levigati. Da bere con carni rosse, arrosti e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "17–18 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      18,
+      40
+     ]
+    },
+    "provaAnche": [
+     "rosso-conero",
+     "montepulciano-d-abruzzo",
+     "rosso-piceno",
+     "offida"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Conero (vino)",
+      "url": "https://it.wikipedia.org/wiki/Conero_(vino)"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "conselvano",
@@ -3328,18 +4981,15 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "nero-d-avola",
    "perricone",
-   "catarratto",
-   "inzolia",
-   "grillo",
-   "chardonnay"
+   "catarratto"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "contessa-entellina",
@@ -3350,7 +5000,8 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "inzolia",
@@ -3372,6 +5023,7 @@
   "tipologie": [
    "rosso",
    "bianco",
+   "rosato",
    "spumante",
    "dolce"
   ],
@@ -3379,12 +5031,207 @@
    "montepulciano",
    "trebbiano",
    "passerina",
-   "cabernet-sauvignon",
-   "merlot",
-   "chardonnay"
+   "pecorino",
+   "chardonnay",
+   "merlot"
   ],
-  "vitignoPrincipale": null,
-  "larga": false
+  "vitignoPrincipale": "montepulciano",
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso del Teramano, spesso un Montepulciano o un taglio con Merlot e Cabernet. Morbido, profuma di prugna, ciliegia e un po' di erbe. Buono con sughi, carni alla griglia e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-teramane-montepulciano-d-abruzzo",
+     "rosso-conero",
+     "rosso-piceno"
+    ],
+    "fonti": [
+     {
+      "titolo": "Controguerra DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/controguerra-doc/"
+     },
+     {
+      "titolo": "Controguerra DOC - Assovini Abruzzo",
+      "url": "https://www.assovini.it/italia/abruzzo/item/101-controguerra-doc"
+     },
+     {
+      "titolo": "Controguerra DOC - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/controguerra-doc/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Bianco secco e fresco, di solito da Trebbiano con Passerina. Profumi di mela, agrumi e fiori. Facile da bere, buono con pesce e antipasti.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "offida",
+     "terre-di-chieti",
+     "falerio"
+    ],
+    "fonti": [
+     {
+      "titolo": "Controguerra DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/controguerra-doc/"
+     },
+     {
+      "titolo": "Controguerra DOC - Assovini Abruzzo",
+      "url": "https://www.assovini.it/italia/abruzzo/item/101-controguerra-doc"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "crosta-di-pane",
+     "frutta-bianca",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Spumante secco fatto con la rifermentazione in bottiglia, di solito da uve bianche locali. Bollicine fini, profumo di crosta di pane, mela e limone. Da aperitivo o con il pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      14,
+      25
+     ]
+    },
+    "provaAnche": [
+     "trento",
+     "franciacorta",
+     "alta-langa",
+     "prosecco"
+    ],
+    "fonti": [
+     {
+      "titolo": "Controguerra DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/controguerra-doc/"
+     },
+     {
+      "titolo": "Controguerra DOC - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/controguerra-doc/"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 5,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori"
+    ],
+    "parole": "Vino dolce da uve appassite, di solito bianco. Dolce e ricco, con profumo di miele, albicocca secca e fiori. Si beve in piccole dosi con i dolci secchi o i formaggi erborinati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      18,
+      40
+     ]
+    },
+    "provaAnche": [
+     "recioto-della-valpolicella",
+     "vin-santo-di-montepulciano",
+     "moscato-di-trani",
+     "aleatico-di-puglia"
+    ],
+    "fonti": [
+     {
+      "titolo": "Controguerra DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/controguerra-doc/"
+     },
+     {
+      "titolo": "Controguerra DOC - Assovini Abruzzo",
+      "url": "https://www.assovini.it/italia/abruzzo/item/101-controguerra-doc"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "copertino",
@@ -3418,7 +5265,7 @@
    "montepulciano",
    "cesanese",
    "malvasia",
-   "trebbiano"
+   "greco"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -3472,9 +5319,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato",
-   "dolce",
-   "spumante"
+   "dolce"
   ],
   "vitigni": [
    "syrah",
@@ -3500,7 +5345,9 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "falanghina",
@@ -3609,10 +5456,10 @@
   "vitigni": [
    "chardonnay",
    "pinot-bianco",
-   "cabernet-franc",
+   "pinot-nero",
    "merlot",
-   "cabernet-sauvignon",
-   "barbera"
+   "cabernet-franc",
+   "cabernet-sauvignon"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -3684,7 +5531,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso morbido e pieno, di solito da uve Montepulciano, che sa di prugna, ciliegia e un pizzico di pepe. Più caldo e rotondo degli altri della zona. Buono con carne alla griglia e piatti saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e morbido, spesso da Trebbiano o Passerina, che sa di pesca, mela e fiori. Un po' più rotondo per il clima caldo vicino al mare. Buono con pesce, brodetto e primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "terre-di-chieti",
+     "colline-teatine"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Colline Teatine IGT - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/colline-teatine-igt/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "delia-nivolelli",
@@ -3695,7 +5690,6 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato",
    "spumante"
   ],
   "vitigni": [
@@ -3730,7 +5724,8 @@
   "id": "dogliani",
   "nome": "Dogliani",
   "varianti": [
-   "Dolcetto di Dogliani"
+   "Dolcetto di Dogliani",
+   "Dolcetto delle Langhe Monregalesi"
   ],
   "tipo": "DOCG",
   "regione": "Piemonte",
@@ -3789,21 +5784,6 @@
   "larga": false
  },
  {
-  "id": "dolcetto-delle-langhe-monregalesi",
-  "nome": "Dolcetto delle Langhe Monregalesi",
-  "varianti": [],
-  "tipo": "DOC",
-  "regione": "Piemonte",
-  "tipologie": [
-   "rosso"
-  ],
-  "vitigni": [
-   "dolcetto"
-  ],
-  "vitignoPrincipale": "dolcetto",
-  "larga": false
- },
- {
   "id": "dolcetto-di-diano-d-alba",
   "nome": "Dolcetto di Diano d'Alba",
   "varianti": [
@@ -3838,9 +5818,7 @@
  {
   "id": "dolcetto-di-ovada-superiore",
   "nome": "Dolcetto di Ovada Superiore",
-  "varianti": [
-   "Ovada"
-  ],
+  "varianti": [],
   "tipo": "DOCG",
   "regione": "Piemonte",
   "tipologie": [
@@ -3927,7 +5905,8 @@
   ],
   "vitigni": [
    "nero-d-avola",
-   "frappato"
+   "frappato",
+   "perricone"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -4025,7 +6004,8 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "catarratto",
@@ -4034,27 +6014,6 @@
    "inzolia",
    "chardonnay",
    "zibibbo"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "esaro",
-  "nome": "Esaro",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Calabria",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "gaglioppo",
-   "magliocco",
-   "greco",
-   "nerello-cappuccio",
-   "merlot"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -4069,17 +6028,105 @@
   "tipo": "DOC",
   "regione": "Marche",
   "tipologie": [
-   "rosso",
-   "bianco"
+   "bianco",
+   "rosso"
   ],
   "vitigni": [
-   "sangiovese",
-   "montepulciano",
    "verdicchio",
-   "trebbiano"
+   "sangiovese",
+   "montepulciano"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "erbe"
+    ],
+    "parole": "Rosso semplice da Sangiovese e Montepulciano, di corpo medio. Sa di ciliegia e prugna, con tannini morbidi. Per la tavola di tutti i giorni, con pasta al ragù e carni.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "rosso-piceno",
+     "rosso-conero",
+     "colli-maceratesi",
+     "marche"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Esino (vino)",
+      "url": "https://it.wikipedia.org/wiki/Esino_(vino)"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco a base di Verdicchio, fresco e un po' sapido. Profuma di mela, limone e fiori. Ottimo con il pesce e i primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "verdicchio-di-matelica",
+     "falerio",
+     "marche"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Esino (vino)",
+      "url": "https://it.wikipedia.org/wiki/Esino_(vino)"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "est-est-est-di-montefiascone",
@@ -4093,8 +6140,7 @@
   "regione": "Lazio",
   "tipologie": [
    "bianco",
-   "spumante",
-   "dolce"
+   "spumante"
   ],
   "vitigni": [
    "trebbiano",
@@ -4159,7 +6205,53 @@
    "passerina"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "erbe"
+    ],
+    "parole": "Bianco semplice e fresco, morbido e senza spigoli, con sentori di mela, fiori bianchi e un po' di mandorla nel finale. Da bere giovane, a tutti i giorni, con piatti di pesce leggeri o come aperitivo.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      5
+     ],
+     "enoteca": [
+      6,
+      10
+     ]
+    },
+    "provaAnche": [
+     "bianchello-del-metauro",
+     "verdicchio-dei-castelli-di-jesi",
+     "trebbiano-d-abruzzo",
+     "orvieto"
+    ],
+    "fonti": [
+     {
+      "titolo": "Falerio - La Degustazione - Quattrocalici",
+      "url": "https://www.quattrocalici.it/schede-degustazione/falerio/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "falerno-del-massico",
@@ -4222,8 +6314,7 @@
   "tipo": "DOCG",
   "regione": "Campania",
   "tipologie": [
-   "bianco",
-   "spumante"
+   "bianco"
   ],
   "vitigni": [
    "fiano"
@@ -4243,10 +6334,11 @@
    "rosato"
   ],
   "vitigni": [
-   "catarratto",
-   "grillo",
    "inzolia",
-   "nero-d-avola"
+   "catarratto",
+   "nero-d-avola",
+   "nerello-mascalese",
+   "perricone"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -4311,8 +6403,7 @@
   "regione": "Lazio",
   "tipologie": [
    "bianco",
-   "spumante",
-   "dolce"
+   "spumante"
   ],
   "vitigni": [
    "malvasia",
@@ -4405,6 +6496,7 @@
   "tipologie": [
    "rosso",
    "bianco",
+   "rosato",
    "spumante"
   ],
   "vitigni": [
@@ -4523,8 +6615,10 @@
   "tipo": "DOC",
   "regione": "Friuli-Venezia Giulia",
   "tipologie": [
+   "rosso",
    "bianco",
-   "rosso"
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "merlot",
@@ -4585,14 +6679,12 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
-   "bianco",
-   "rosato"
+   "rosato",
+   "bianco"
   ],
   "vitigni": [
    "negroamaro",
-   "chardonnay",
-   "malvasia",
-   "primitivo"
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -4610,9 +6702,7 @@
   ],
   "vitigni": [
    "aglianico",
-   "piedirosso",
-   "falanghina",
-   "trebbiano"
+   "falanghina"
   ],
   "vitignoPrincipale": "aglianico",
   "larga": false
@@ -4646,7 +6736,8 @@
    "bianco",
    "rosso",
    "rosato",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "garganega",
@@ -4669,18 +6760,17 @@
    "bianco",
    "rosso",
    "rosato",
-   "spumante"
+   "dolce"
   ],
   "vitigni": [
+   "garganega",
+   "trebbiano",
    "chardonnay",
    "merlot",
-   "pinot-grigio",
-   "sauvignon",
-   "garganega",
    "cabernet-sauvignon"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "gattinara",
@@ -4730,7 +6820,8 @@
    "malvasia",
    "trebbiano",
    "sangiovese",
-   "cesanese"
+   "cesanese",
+   "ciliegiolo"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -4761,15 +6852,17 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
+   "rosato",
    "bianco",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "primitivo",
    "montepulciano",
    "negroamaro",
+   "sangiovese",
    "trebbiano",
-   "malvasia"
+   "aleatico"
   ],
   "vitignoPrincipale": "primitivo",
   "larga": false
@@ -4802,10 +6895,13 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "spumante"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "vermentino",
+   "bianchetta-genovese",
    "ciliegiolo",
    "dolcetto",
    "moscato-bianco"
@@ -4822,13 +6918,14 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato",
    "dolce"
   ],
   "vitigni": [
    "sangiovese",
+   "cabernet-sauvignon",
+   "merlot",
    "trebbiano",
-   "vermentino"
+   "malvasia"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -4841,12 +6938,18 @@
   "regione": "Puglia",
   "tipologie": [
    "bianco",
+   "rosso",
+   "rosato",
    "spumante",
    "dolce"
   ],
   "vitigni": [
    "greco",
-   "malvasia"
+   "malvasia",
+   "montepulciano",
+   "primitivo",
+   "verdeca",
+   "bianco-d-alessano"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -4904,11 +7007,13 @@
   "tipo": "DOC",
   "regione": "Piemonte",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "spumante"
   ],
   "vitigni": [
    "grignolino",
-   "freisa"
+   "freisa",
+   "barbera"
   ],
   "vitignoPrincipale": "grignolino",
   "larga": false
@@ -4928,7 +7033,8 @@
    "sangiovese",
    "cabernet-sauvignon",
    "montepulciano",
-   "aglianico"
+   "malvasia-nera",
+   "malvasia"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -4962,18 +7068,59 @@
   "regione": "Marche",
   "tipologie": [
    "rosso",
-   "bianco",
-   "rosato",
-   "spumante"
+   "dolce"
   ],
   "vitigni": [
-   "montepulciano",
-   "verdicchio",
-   "sangiovese",
-   "vernaccia-nera"
+   "vernaccia-nera",
+   "montepulciano"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie"
+    ],
+    "parole": "Rosso di Montepulciano, Vernaccia nera e altre uve locali. Sa di frutti rossi e spezie, con corpo medio e finale sapido. Va con sughi ricchi, carni e il salume locale ciauscolo.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "serrapetrona",
+     "rosso-piceno",
+     "rosso-conero",
+     "colli-maceratesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: I Terreni di Sanseverino",
+      "url": "https://it.wikipedia.org/wiki/I_Terreni_di_Sanseverino"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "irpinia",
@@ -5010,12 +7157,14 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "biancolella",
    "forastera",
-   "piedirosso"
+   "piedirosso",
+   "cannonau"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -5029,14 +7178,11 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
-  "vitigni": [
-   "cannonau",
-   "vermentino",
-   "monica",
-   "carignano"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -5056,7 +7202,96 @@
    "lacrima"
   ],
   "vitignoPrincipale": "lacrima",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso viola e profumatissimo di rosa e frutti di bosco, morbido e leggero in bocca. Ha pochi tannini ed è facile da bere. Perfetto con salumi, pasta al ragù e carni arrosto.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "aperitivo"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "rosso-piceno",
+     "rosso-conero",
+     "serrapetrona",
+     "pergola"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "fiori",
+     "frutta-nera",
+     "miele",
+     "spezie"
+    ],
+    "parole": "Passito rosso da uve appassite, velluto e molto profumato di rosa e frutti neri. Dolce ma con un po' di freschezza. Da fine pasto con cioccolato fondente e formaggi erborinati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      15
+     ],
+     "enoteca": [
+      15,
+      30
+     ]
+    },
+    "provaAnche": [
+     "pergola",
+     "aleatico-di-gradoli",
+     "elba-aleatico-passito",
+     "vernaccia-di-serrapetrona"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "lago-di-caldaro",
@@ -5085,13 +7320,17 @@
   "tipo": "DOC",
   "regione": "Umbria",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "bianco",
+   "dolce"
   ],
   "vitigni": [
    "cabernet-sauvignon",
    "merlot",
    "sangiovese",
-   "pinot-nero"
+   "pinot-nero",
+   "grechetto",
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -5110,7 +7349,7 @@
   "vitigni": [
    "lambrusco"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "lambrusco",
   "larga": false
  },
  {
@@ -5123,6 +7362,7 @@
   "regione": "Emilia-Romagna",
   "tipologie": [
    "rosso",
+   "rosato",
    "spumante"
   ],
   "vitigni": [
@@ -5175,14 +7415,14 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "gaglioppo",
-   "nerello-mascalese",
-   "nerello-cappuccio",
    "greco",
-   "trebbiano"
+   "montonico"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -5195,7 +7435,9 @@
   "regione": "Piemonte",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "nebbiolo",
@@ -5235,7 +7477,7 @@
   "id": "lessini-durello",
   "nome": "Lessini Durello",
   "varianti": [
-   "Monti Lessini"
+   "Durello Lessini"
   ],
   "tipo": "DOC",
   "regione": "Veneto",
@@ -5273,13 +7515,16 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
+   "rosato",
    "bianco",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "negroamaro",
    "malvasia",
-   "chardonnay"
+   "chardonnay",
+   "fiano",
+   "vermentino"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -5352,7 +7597,8 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "merlot",
@@ -5379,9 +7625,11 @@
   ],
   "vitigni": [
    "negroamaro",
-   "malvasia",
    "trebbiano",
-   "primitivo"
+   "chardonnay",
+   "malvasia-nera",
+   "pinot-bianco",
+   "pinot-nero"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -5409,11 +7657,13 @@
   "regione": "Puglia",
   "tipologie": [
    "bianco",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "verdeca",
-   "bianco-d-alessano"
+   "bianco-d-alessano",
+   "fiano"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -5427,7 +7677,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "gaglioppo",
@@ -5498,7 +7749,8 @@
   "regione": "Sardegna",
   "tipologie": [
    "dolce",
-   "bianco"
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
    "malvasia"
@@ -5515,8 +7767,10 @@
   "tipo": "DOC",
   "regione": "Piemonte",
   "tipologie": [
-   "dolce",
-   "spumante"
+   "rosso",
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "malvasia-nera"
@@ -5531,7 +7785,8 @@
   "tipo": "DOC",
   "regione": "Piemonte",
   "tipologie": [
-   "dolce",
+   "rosso",
+   "rosato",
    "spumante"
   ],
   "vitigni": [
@@ -5624,7 +7879,198 @@
    "passerina"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco tipico delle Marche, spesso da Verdicchio, Passerina o Pecorino. Fresco e sapido, sa di mela, limone e fiori. Molto versatile: pesce, primi e antipasti.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "falerio",
+     "offida",
+     "verdicchio-di-matelica"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     },
+     {
+      "titolo": "Wikipedia: Rosso Piceno",
+      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+     }
+    ]
+   },
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie"
+    ],
+    "parole": "Rosso tipico delle Marche, soprattutto da Montepulciano o Sangiovese. Morbido e fruttato, sa di ciliegia e prugna. Si beve con pasta al ragù, carni alla griglia e salumi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "rosso-piceno",
+     "rosso-conero",
+     "montepulciano-d-abruzzo",
+     "colli-maceratesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     },
+     {
+      "titolo": "Wikipedia: Rosso Piceno",
+      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato fresco da Montepulciano o Sangiovese, color rosa. Profuma di fragola e ciliegia. Ideale d'estate con aperitivi e pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      6
+     ],
+     "enoteca": [
+      7,
+      11
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "colli-pesaresi",
+     "romagna",
+     "colli-maceratesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     },
+     {
+      "titolo": "Wikipedia: Rosso Piceno",
+      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "crosta-di-pane"
+    ],
+    "parole": "Spumante leggero da Verdicchio o Passerina, con bollicine fini. Sa di mela e fiori bianchi. Da aperitivo e con piatti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "colli-pesaresi",
+     "bianchello-del-metauro",
+     "romagna-albana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Lacrima di Morro d'Alba",
+      "url": "https://it.wikipedia.org/wiki/Lacrima_di_Morro_d'Alba"
+     },
+     {
+      "titolo": "Wikipedia: Rosso Piceno",
+      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "maremma-toscana",
@@ -5679,11 +8125,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "nuragus",
-   "cannonau",
-   "vermentino"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -5737,7 +8179,8 @@
    "rosso",
    "bianco",
    "rosato",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "primitivo",
@@ -5793,7 +8236,9 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "inzolia",
@@ -5805,25 +8250,6 @@
   ],
   "vitignoPrincipale": null,
   "larga": true
- },
- {
-  "id": "meranese",
-  "nome": "Meranese",
-  "varianti": [
-   "Meranese di Collina",
-   "Meraner",
-   "Meraner Hügel"
-  ],
-  "tipo": "DOC",
-  "regione": "Trentino-Alto Adige",
-  "tipologie": [
-   "rosso"
-  ],
-  "vitigni": [
-   "schiava"
-  ],
-  "vitignoPrincipale": "schiava",
-  "larga": false
  },
  {
   "id": "merlara",
@@ -5893,7 +8319,7 @@
    "pignoletto",
    "trebbiano"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "lambrusco",
   "larga": true
  },
  {
@@ -5913,10 +8339,10 @@
   ],
   "vitigni": [
    "montepulciano",
-   "tintilia",
    "aglianico",
    "falanghina",
    "trebbiano",
+   "chardonnay",
    "greco"
   ],
   "vitignoPrincipale": null,
@@ -5971,15 +8397,14 @@
    "rosato"
   ],
   "vitigni": [
-   "nero-d-avola",
    "perricone",
+   "nero-d-avola",
    "catarratto",
    "inzolia",
-   "grillo",
-   "chardonnay"
+   "syrah"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "montecarlo",
@@ -6032,7 +8457,6 @@
   "regione": "Lazio",
   "tipologie": [
    "bianco",
-   "spumante",
    "dolce"
   ],
   "vitigni": [
@@ -6086,14 +8510,13 @@
   "regione": "Umbria",
   "tipologie": [
    "rosso",
-   "bianco",
-   "dolce"
+   "bianco"
   ],
   "vitigni": [
    "sangiovese",
    "sagrantino",
-   "merlot",
-   "grechetto"
+   "grechetto",
+   "trebbiano"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -6117,26 +8540,27 @@
   "larga": false
  },
  {
-  "id": "montello-colli-asolani",
-  "nome": "Montello Colli Asolani",
+  "id": "montello-asolo",
+  "nome": "Montello Asolo",
   "varianti": [
-   "Montello e Colli Asolani"
+   "Asolo Montello",
+   "Montello e Colli Asolani",
+   "Montello - Colli Asolani"
   ],
   "tipo": "DOC",
   "regione": "Veneto",
   "tipologie": [
    "rosso",
    "bianco",
-   "spumante",
-   "dolce"
+   "spumante"
   ],
   "vitigni": [
-   "cabernet-sauvignon",
    "merlot",
+   "cabernet-sauvignon",
    "cabernet-franc",
    "chardonnay",
    "pinot-bianco",
-   "glera"
+   "pinot-grigio"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -6166,8 +8590,7 @@
   "regione": "Lombardia",
   "tipologie": [
    "rosso",
-   "bianco",
-   "rosato"
+   "bianco"
   ],
   "vitigni": [
    "merlot",
@@ -6185,8 +8608,11 @@
    "Montepulciano d'Abruzzo Alto Tirino",
    "Montepulciano d'Abruzzo Terre dei Vestini",
    "Montepulciano d'Abruzzo Teate",
-   "Montepulciano d'Abruzzo Casauria",
-   "Montepulciano d'Abruzzo Terre di Casauria"
+   "Montepulciano d'Abruzzo Terre dei Peligni",
+   "Montepulciano d'Abruzzo Colline Pescaresi",
+   "Montepulciano d'Abruzzo Terre di Chieti",
+   "Montepulciano d'Abruzzo Terre Aquilane",
+   "Montepulciano d'Abruzzo San Martino sulla Marrucina"
   ],
   "tipo": "DOC",
   "regione": "Abruzzo",
@@ -6197,7 +8623,58 @@
    "montepulciano"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso morbido, succoso e scuro, che sa di prugna, ciliegia e pepe. Non è difficile da bere e costa poco. Buono con pasta al ragù, arrosticini, salumi e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      7
+     ],
+     "enoteca": [
+      7,
+      15
+     ]
+    },
+    "provaAnche": [
+     "colline-teramane-montepulciano-d-abruzzo",
+     "rosso-conero",
+     "rosso-piceno",
+     "cannonau-di-sardegna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Montepulciano d'Abruzzo DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/montepulciano-d-abruzzo-doc/"
+     },
+     {
+      "titolo": "Montepulciano d'Abruzzo - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Montepulciano_d%27Abruzzo"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "monteregio-di-massa-marittima",
@@ -6209,15 +8686,14 @@
    "rosso",
    "bianco",
    "rosato",
-   "dolce",
-   "spumante"
+   "dolce"
   ],
   "vitigni": [
    "sangiovese",
    "vermentino",
+   "trebbiano",
    "ciliegiolo",
-   "cabernet-sauvignon",
-   "trebbiano"
+   "syrah"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -6231,7 +8707,6 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato",
    "dolce"
   ],
   "vitigni": [
@@ -6242,6 +8717,28 @@
   ],
   "vitignoPrincipale": null,
   "larga": true
+ },
+ {
+  "id": "monti-lessini",
+  "nome": "Monti Lessini",
+  "varianti": [],
+  "tipo": "DOC",
+  "regione": "Veneto",
+  "tipologie": [
+   "bianco",
+   "spumante",
+   "dolce",
+   "rosso"
+  ],
+  "vitigni": [
+   "chardonnay",
+   "durella",
+   "pinot-bianco",
+   "pinot-nero",
+   "garganega"
+  ],
+  "vitignoPrincipale": null,
+  "larga": false
  },
  {
   "id": "morellino-di-scansano",
@@ -6419,7 +8916,8 @@
   "tipo": "DOC",
   "regione": "Piemonte",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "spumante"
   ],
   "vitigni": [
    "nebbiolo"
@@ -6435,7 +8933,8 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "negroamaro"
@@ -6456,10 +8955,9 @@
   ],
   "vitigni": [
    "bellone",
-   "nero-buono",
    "trebbiano",
-   "sangiovese",
-   "merlot"
+   "merlot",
+   "sangiovese"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -6525,10 +9023,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -6544,9 +9039,7 @@
   "regione": "Marche",
   "tipologie": [
    "bianco",
-   "rosso",
-   "spumante",
-   "dolce"
+   "rosso"
   ],
   "vitigni": [
    "pecorino",
@@ -6554,7 +9047,103 @@
    "montepulciano"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "fiori",
+     "frutta-bianca",
+     "erbe",
+     "agrumi",
+     "minerale"
+    ],
+    "parole": "Bianco brillante e sapido, che ricorda fiori bianchi, ananas e salvia, con una freschezza che resta in bocca a lungo. Il Pecorino è la versione più tipica. Sta bene con pesce, crostacei e carni bianche.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      11
+     ],
+     "enoteca": [
+      11,
+      22
+     ]
+    },
+    "provaAnche": [
+     "falerio",
+     "verdicchio-di-matelica",
+     "terre-di-chieti",
+     "trebbiano-d-abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Offida Pecorino DOCG - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/offida-pecorino-docg/"
+     },
+     {
+      "titolo": "Offida DOCG - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/offida.htm"
+     }
+    ]
+   },
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia",
+     "frutta-rossa"
+    ],
+    "parole": "Rosso di Montepulciano, scuro, morbido e molto lungo in bocca. Sa di ciliegia matura, liquirizia e cioccolato, con un po' di legno. Perfetto con carni rosse, selvaggina e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      11,
+      15
+     ],
+     "enoteca": [
+      15,
+      30
+     ]
+    },
+    "provaAnche": [
+     "rosso-piceno",
+     "rosso-conero",
+     "montepulciano-d-abruzzo",
+     "lacrima-di-morro-d-alba"
+    ],
+    "fonti": [
+     {
+      "titolo": "Offida DOCG - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/offida.htm"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "ogliastra",
@@ -6567,10 +9156,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -6623,8 +9209,7 @@
   "tipo": "DOC",
   "regione": "Lombardia",
   "tipologie": [
-   "bianco",
-   "spumante"
+   "bianco"
   ],
   "vitigni": [
    "pinot-grigio"
@@ -6640,6 +9225,8 @@
   "regione": "Toscana",
   "tipologie": [
    "rosso",
+   "rosato",
+   "bianco",
    "dolce"
   ],
   "vitigni": [
@@ -6658,7 +9245,8 @@
   "regione": "Liguria",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "dolcetto"
@@ -6691,13 +9279,65 @@
   "tipo": "DOC",
   "regione": "Abruzzo",
   "tipologie": [
-   "rosso"
+   "rosso",
+   "bianco"
   ],
   "vitigni": [
-   "montepulciano"
+   "montepulciano",
+   "trebbiano"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "fiori",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso da Montepulciano che cresce vicino al mare, intorno a Ortona. Pieno e caldo, con prugna, spezie e un tocco di legno. Un vino per arrosti e sughi, piuttosto raro da trovare.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "villamagna",
+     "casauria",
+     "rosso-conero"
+    ],
+    "fonti": [
+     {
+      "titolo": "Ortona DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/ortona-doc/"
+     },
+     {
+      "titolo": "Ortona DOC: vini, vitigni e territorio - Vivi il Vino",
+      "url": "https://www.viviilvino.it/denominazioni/ortona-doc/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "ortrugo-dei-colli-piacentini",
@@ -6748,7 +9388,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "montepulciano",
@@ -6809,13 +9450,11 @@
   "regione": "Calabria",
   "tipologie": [
    "rosso",
-   "bianco",
    "rosato"
   ],
   "vitigni": [
    "gaglioppo",
    "magliocco",
-   "greco",
    "nerello-cappuccio",
    "merlot"
   ],
@@ -6851,12 +9490,14 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "trebbiano",
-   "sangiovese",
-   "vermentino"
+   "inzolia",
+   "vermentino",
+   "sangiovese"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -6872,10 +9513,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -6887,13 +9525,11 @@
   "regione": "Calabria",
   "tipologie": [
    "rosso",
-   "bianco",
    "rosato"
   ],
   "vitigni": [
    "gaglioppo",
    "magliocco",
-   "greco",
    "nerello-cappuccio",
    "merlot"
   ],
@@ -6918,7 +9554,8 @@
   "vitigni": [
    "piedirosso",
    "aglianico",
-   "falanghina"
+   "falanghina",
+   "biancolella"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -6927,7 +9564,8 @@
   "id": "pentro-di-isernia",
   "nome": "Pentro di Isernia",
   "varianti": [
-   "Pentro d'Isernia"
+   "Pentro d'Isernia",
+   "Pentro"
   ],
   "tipo": "DOC",
   "regione": "Molise",
@@ -6938,11 +9576,11 @@
   ],
   "vitigni": [
    "montepulciano",
-   "sangiovese",
-   "trebbiano",
-   "bombino-bianco"
+   "tintilia",
+   "falanghina",
+   "trebbiano"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "montepulciano",
   "larga": false
  },
  {
@@ -6956,6 +9594,7 @@
   "regione": "Marche",
   "tipologie": [
    "rosso",
+   "rosato",
    "dolce",
    "spumante"
   ],
@@ -6963,7 +9602,137 @@
    "aleatico"
   ],
   "vitignoPrincipale": "aleatico",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso profumato da Aleatico, che ricorda rosa, lampone e spezie. Corpo medio, morbido, con un finale aromatico. Da provare con salumi, formaggi e arrosti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "14–16 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      22
+     ]
+    },
+    "provaAnche": [
+     "lacrima-di-morro-d-alba",
+     "aleatico-di-gradoli",
+     "rosso-piceno",
+     "serrapetrona"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Pergola (vino)",
+      "url": "https://it.wikipedia.org/wiki/Pergola_(vino)"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 4,
+     "alcol": 5
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "miele",
+     "spezie"
+    ],
+    "parole": "Passito rosso da Aleatico, dolce e molto profumato di rosa e frutta matura. Caldo e vellutato. Da fine pasto con dolci secchi, crostate e cioccolato.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      16,
+      32
+     ]
+    },
+    "provaAnche": [
+     "aleatico-di-gradoli",
+     "elba-aleatico-passito",
+     "lacrima-di-morro-d-alba",
+     "vernaccia-di-serrapetrona"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Pergola (vino)",
+      "url": "https://it.wikipedia.org/wiki/Pergola_(vino)"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 3,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "fiori",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Spumante rosso o rosato da Aleatico, aromatico e leggermente dolce. Profuma di rosa e fragola. Da dessert o frutta, ben freddo.",
+    "abbinamenti": [
+     "dolci",
+     "aperitivo"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      20
+     ]
+    },
+    "provaAnche": [
+     "vernaccia-di-serrapetrona",
+     "san-ginesio",
+     "lambrusco-grasparossa-di-castelvetro",
+     "aleatico-di-gradoli"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Pergola (vino)",
+      "url": "https://it.wikipedia.org/wiki/Pergola_(vino)"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "piave",
@@ -7054,9 +9823,7 @@
   "tipo": "DOC",
   "regione": "Lombardia",
   "tipologie": [
-   "rosso",
-   "spumante",
-   "rosato"
+   "rosso"
   ],
   "vitigni": [
    "pinot-nero"
@@ -7075,11 +9842,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "malvasia",
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -7092,6 +9855,7 @@
   "tipologie": [
    "bianco",
    "rosso",
+   "spumante",
    "dolce"
   ],
   "vitigni": [
@@ -7133,8 +9897,7 @@
   "tipo": "DOC",
   "regione": "Puglia",
   "tipologie": [
-   "rosso",
-   "dolce"
+   "rosso"
   ],
   "vitigni": [
    "primitivo"
@@ -7161,7 +9924,9 @@
   "id": "prosecco",
   "nome": "Prosecco",
   "varianti": [
-   "Prosecco Rosé"
+   "Prosecco Rosé",
+   "Prosecco Treviso",
+   "Prosecco Trieste"
   ],
   "tipo": "DOC",
   "regione": "Veneto",
@@ -7185,7 +9950,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "lambrusco",
@@ -7375,7 +10141,7 @@
   "vitigni": [
    "lambrusco"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "lambrusco",
   "larga": false
  },
  {
@@ -7406,7 +10172,9 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "nero-d-avola",
@@ -7419,6 +10187,29 @@
   "larga": true
  },
  {
+  "id": "rimini",
+  "nome": "Rimini",
+  "varianti": [
+   "Colli di Rimini"
+  ],
+  "tipo": "DOC",
+  "regione": "Emilia-Romagna",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "dolce"
+  ],
+  "vitigni": [
+   "sangiovese",
+   "cabernet-sauvignon",
+   "trebbiano",
+   "bianchello",
+   "pignoletto"
+  ],
+  "vitignoPrincipale": null,
+  "larga": true
+ },
+ {
   "id": "riviera-del-brenta",
   "nome": "Riviera del Brenta",
   "varianti": [],
@@ -7426,7 +10217,9 @@
   "regione": "Veneto",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "rosato",
+   "spumante"
   ],
   "vitigni": [
    "merlot",
@@ -7443,7 +10236,8 @@
   "id": "riviera-del-garda-classico",
   "nome": "Riviera del Garda Classico",
   "varianti": [
-   "Garda Classico"
+   "Garda Classico",
+   "Valtènesi"
   ],
   "tipo": "DOC",
   "regione": "Lombardia",
@@ -7473,12 +10267,12 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "vermentino",
    "rossese",
-   "dolcetto"
+   "moscato-bianco"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -7543,6 +10337,7 @@
    "sangiovese",
    "cesanese",
    "malvasia",
+   "bellone",
    "trebbiano"
   ],
   "vitignoPrincipale": null,
@@ -7557,6 +10352,7 @@
   "tipologie": [
    "rosso",
    "bianco",
+   "rosato",
    "spumante",
    "dolce"
   ],
@@ -7564,8 +10360,7 @@
    "sangiovese",
    "trebbiano",
    "albana",
-   "cabernet-sauvignon",
-   "merlot"
+   "bombino-bianco"
   ],
   "vitignoPrincipale": "sangiovese",
   "larga": true
@@ -7597,12 +10392,10 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -7615,7 +10408,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "merlot",
@@ -7651,16 +10444,14 @@
   "tipo": "DOCG",
   "regione": "Friuli-Venezia Giulia",
   "tipologie": [
-   "bianco",
-   "rosso"
+   "bianco"
   ],
   "vitigni": [
    "friulano",
    "sauvignon",
-   "pinot-bianco",
    "chardonnay",
-   "ribolla-gialla",
-   "refosco"
+   "pinot-bianco",
+   "ribolla-gialla"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -7683,26 +10474,6 @@
   "larga": false
  },
  {
-  "id": "rosso-canosa",
-  "nome": "Rosso Canosa",
-  "varianti": [
-   "Canusium",
-   "Rosso Canosa o Canusium"
-  ],
-  "tipo": "DOC",
-  "regione": "Puglia",
-  "tipologie": [
-   "rosso"
-  ],
-  "vitigni": [
-   "nero-di-troia",
-   "montepulciano",
-   "sangiovese"
-  ],
-  "vitignoPrincipale": null,
-  "larga": false
- },
- {
   "id": "rosso-conero",
   "nome": "Rosso Conero",
   "varianti": [
@@ -7718,7 +10489,53 @@
    "sangiovese"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "fiori",
+     "legno-vaniglia"
+    ],
+    "parole": "Rosso morbido e fruttato da Montepulciano, con un tocco di Sangiovese. Sa di prugna, mora e spezie. Si beve bene con pasta al ragù, arrosti e salumi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "conero",
+     "montepulciano-d-abruzzo",
+     "rosso-piceno",
+     "offida"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Conero (vino)",
+      "url": "https://it.wikipedia.org/wiki/Conero_(vino)"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "rosso-di-cerignola",
@@ -7795,7 +10612,8 @@
   "id": "rosso-piceno",
   "nome": "Rosso Piceno",
   "varianti": [
-   "Rosso Piceno Superiore"
+   "Rosso Piceno Superiore",
+   "Piceno"
   ],
   "tipo": "DOC",
   "regione": "Marche",
@@ -7807,7 +10625,52 @@
    "sangiovese"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie"
+    ],
+    "parole": "Rosso equilibrato e morbido, da Montepulciano e Sangiovese. Ricorda ciliegia e prugna, con un finale amabile di spezie. Un vino di tutti i giorni per carni alla griglia e primi saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "rosso-conero",
+     "montepulciano-d-abruzzo",
+     "offida",
+     "chianti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Rosso Piceno",
+      "url": "https://it.wikipedia.org/wiki/Rosso_Piceno"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "rotae",
@@ -7818,7 +10681,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "montepulciano",
@@ -7923,26 +10787,6 @@
   "larga": true
  },
  {
-  "id": "salemi",
-  "nome": "Salemi",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Sicilia",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "catarratto",
-   "grillo",
-   "inzolia",
-   "nero-d-avola"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
   "id": "salento",
   "nome": "Salento",
   "varianti": [],
@@ -7980,7 +10824,9 @@
    "negroamaro",
    "chardonnay",
    "pinot-bianco",
-   "malvasia"
+   "fiano",
+   "verdeca",
+   "aleatico"
   ],
   "vitignoPrincipale": "negroamaro",
   "larga": false
@@ -7998,9 +10844,11 @@
   ],
   "vitigni": [
    "malvasia",
-   "inzolia",
    "catarratto",
-   "nero-d-avola"
+   "inzolia",
+   "nerello-mascalese",
+   "nero-d-avola",
+   "zibibbo"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -8014,7 +10862,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "nero-d-avola",
@@ -8040,7 +10889,9 @@
   ],
   "vitigni": [
    "croatina",
-   "barbera"
+   "barbera",
+   "chardonnay",
+   "pinot-nero"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -8053,16 +10904,19 @@
   "regione": "Toscana",
   "tipologie": [
    "rosso",
-   "bianco",
+   "rosato",
    "dolce"
   ],
   "vitigni": [
    "sangiovese",
-   "vernaccia",
+   "cabernet-sauvignon",
+   "merlot",
+   "syrah",
+   "pinot-nero",
    "trebbiano"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": true
  },
  {
   "id": "san-ginesio",
@@ -8075,10 +10929,103 @@
    "spumante"
   ],
   "vitigni": [
-   "vernaccia-nera"
+   "sangiovese",
+   "vernaccia-nera",
+   "merlot",
+   "ciliegiolo",
+   "cabernet-sauvignon",
+   "cabernet-franc"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso a base di Sangiovese, fresco e fruttato. Ricorda ciliegia e viola, con un tocco di spezie. Adatto a primi saporiti, pollo alla griglia e salumi.",
+    "abbinamenti": [
+     "carne-bianca",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      15
+     ]
+    },
+    "provaAnche": [
+     "serrapetrona",
+     "rosso-piceno",
+     "colli-maceratesi",
+     "chianti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: San Ginesio (vino)",
+      "url": "https://it.wikipedia.org/wiki/San_Ginesio_(vino)"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 3,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Spumante rosso da Vernaccia nera, di colore violaceo. Fruttato, con bollicine e finale leggermente amaro. Si trova dolce, per i dolci, o secco, per salumi e piatti saporiti.",
+    "abbinamenti": [
+     "dolci",
+     "aperitivo",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      10,
+      18
+     ]
+    },
+    "provaAnche": [
+     "vernaccia-di-serrapetrona",
+     "serrapetrona",
+     "lambrusco-grasparossa-di-castelvetro",
+     "pergola"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: San Ginesio (vino)",
+      "url": "https://it.wikipedia.org/wiki/San_Ginesio_(vino)"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "san-martino-della-battaglia",
@@ -8128,14 +11075,19 @@
   "regione": "Toscana",
   "tipologie": [
    "bianco",
+   "rosato",
    "dolce"
   ],
   "vitigni": [
    "trebbiano",
-   "malvasia"
+   "vermentino",
+   "chardonnay",
+   "sauvignon",
+   "malvasia",
+   "sangiovese"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": true
  },
  {
   "id": "sangue-di-giuda-dell-oltrepo-pavese",
@@ -8199,7 +11151,12 @@
    "rosato"
   ],
   "vitigni": [
-   "gaglioppo"
+   "gaglioppo",
+   "malvasia-nera",
+   "nerello-cappuccio",
+   "nerello-mascalese",
+   "greco",
+   "malvasia"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -8213,8 +11170,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "dolce",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "sangiovese",
@@ -8226,27 +11182,6 @@
   ],
   "vitignoPrincipale": null,
   "larga": true
- },
- {
-  "id": "santa-maddalena",
-  "nome": "Santa Maddalena",
-  "varianti": [
-   "Sankt Magdalener",
-   "Colli di Bolzano",
-   "Santa Maddalena Classico"
-  ],
-  "tipo": "DOC",
-  "regione": "Trentino-Alto Adige",
-  "tipologie": [
-   "rosso"
-  ],
-  "vitigni": [
-   "schiava",
-   "lagrein",
-   "pinot-nero"
-  ],
-  "vitignoPrincipale": "schiava",
-  "larga": false
  },
  {
   "id": "santa-margherita-di-belice",
@@ -8296,13 +11231,15 @@
   "regione": "Calabria",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "bianco"
   ],
   "vitigni": [
    "gaglioppo",
-   "sangiovese",
-   "magliocco",
-   "nerello-cappuccio"
+   "aglianico",
+   "greco",
+   "nerello-cappuccio",
+   "sangiovese"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -8319,10 +11256,11 @@
    "rosato"
   ],
   "vitigni": [
-   "gaglioppo",
-   "nerello-cappuccio",
+   "aglianico",
    "magliocco",
-   "chardonnay"
+   "marsigliana-nera",
+   "chardonnay",
+   "gewurztraminer"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -8357,13 +11295,11 @@
   "regione": "Calabria",
   "tipologie": [
    "rosso",
-   "bianco",
    "rosato"
   ],
   "vitigni": [
    "gaglioppo",
    "magliocco",
-   "greco",
    "nerello-cappuccio",
    "merlot"
   ],
@@ -8379,7 +11315,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "merlot",
@@ -8402,7 +11338,53 @@
    "vernaccia-nera"
   ],
   "vitignoPrincipale": "vernaccia-nera",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso secco da Vernaccia nera, rarissimo e speziato. Sa di ciliegia, more e pepe, con un finale leggermente amarognolo. Va con carni, salumi e formaggi saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      22
+     ]
+    },
+    "provaAnche": [
+     "lacrima-di-morro-d-alba",
+     "rosso-piceno",
+     "san-ginesio",
+     "rosso-conero"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Vernaccia di Serrapetrona",
+      "url": "https://it.wikipedia.org/wiki/Vernaccia_di_Serrapetrona"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "sforzato-di-valtellina",
@@ -8433,17 +11415,16 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
  {
   "id": "sicilia",
   "nome": "Sicilia",
-  "varianti": [],
+  "varianti": [
+   "Salemi"
+  ],
   "tipo": "DOC",
   "regione": "Sicilia",
   "tipologie": [
@@ -8495,13 +11476,14 @@
   "tipologie": [
    "dolce",
    "rosso",
-   "bianco"
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
    "moscato-bianco",
    "nero-d-avola"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "moscato-bianco",
   "larga": false
  },
  {
@@ -8562,14 +11544,15 @@
   "regione": "Toscana",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "sangiovese",
    "ciliegiolo",
+   "aleatico",
    "merlot",
-   "cabernet-sauvignon",
-   "aleatico"
+   "cabernet-sauvignon"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -8602,18 +11585,14 @@
   "regione": "Umbria",
   "tipologie": [
    "bianco",
-   "rosso",
    "spumante",
    "dolce"
   ],
   "vitigni": [
-   "trebbiano-spoletino",
-   "grechetto",
-   "sangiovese",
-   "sagrantino"
+   "trebbiano-spoletino"
   ],
-  "vitignoPrincipale": null,
-  "larga": true
+  "vitignoPrincipale": "trebbiano-spoletino",
+  "larga": false
  },
  {
   "id": "squinzano",
@@ -8623,10 +11602,17 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
-   "rosato"
+   "rosato",
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
-   "negroamaro"
+   "negroamaro",
+   "susumaniello",
+   "chardonnay",
+   "malvasia",
+   "fiano",
+   "sauvignon"
   ],
   "vitignoPrincipale": "negroamaro",
   "larga": false
@@ -8656,9 +11642,11 @@
    "rosso"
   ],
   "vitigni": [
+   "sangiovese",
    "cabernet-sauvignon",
    "merlot",
-   "sangiovese"
+   "cabernet-franc",
+   "syrah"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -8737,30 +11725,6 @@
   "larga": false
  },
  {
-  "id": "terlano",
-  "nome": "Terlano",
-  "varianti": [
-   "Terlaner",
-   "Südtirol Terlaner",
-   "Terlano Classico"
-  ],
-  "tipo": "DOC",
-  "regione": "Trentino-Alto Adige",
-  "tipologie": [
-   "bianco",
-   "spumante"
-  ],
-  "vitigni": [
-   "pinot-bianco",
-   "sauvignon",
-   "chardonnay",
-   "pinot-grigio",
-   "muller-thurgau"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
   "id": "teroldego-rotaliano",
   "nome": "Teroldego Rotaliano",
   "varianti": [],
@@ -8784,15 +11748,18 @@
   "regione": "Puglia",
   "tipologie": [
    "rosso",
+   "rosato",
    "bianco",
-   "rosato"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "negroamaro",
    "primitivo",
    "chardonnay",
-   "malvasia",
-   "susumaniello"
+   "verdeca",
+   "fiano",
+   "aleatico"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -8858,20 +11825,26 @@
   "larga": true
  },
  {
-  "id": "terrazze-retiche-di-sondrio",
-  "nome": "Terrazze Retiche di Sondrio",
-  "varianti": [],
+  "id": "terre-abruzzesi",
+  "nome": "Terre Abruzzesi",
+  "varianti": [
+   "Terre d'Abruzzo"
+  ],
   "tipo": "IGT",
-  "regione": "Lombardia",
+  "regione": "Abruzzo",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
-   "nebbiolo",
-   "pinot-nero",
-   "chardonnay",
-   "merlot"
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -8888,11 +11861,35 @@
   ],
   "vitigni": [
    "arneis",
-   "nebbiolo",
-   "barbera"
+   "nebbiolo"
+  ],
+  "vitignoPrincipale": "arneis",
+  "larga": false
+ },
+ {
+  "id": "terre-aquilane",
+  "nome": "Terre Aquilane",
+  "varianti": [
+   "Terre de L'Aquila",
+   "Terre de l'Aquila"
+  ],
+  "tipo": "IGT",
+  "regione": "Abruzzo",
+  "tipologie": [
+   "rosso",
+   "bianco",
+   "rosato"
+  ],
+  "vitigni": [
+   "montepulciano",
+   "trebbiano",
+   "pecorino",
+   "passerina",
+   "cococciola",
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": true
  },
  {
   "id": "terre-del-colleoni",
@@ -8905,12 +11902,16 @@
   "tipologie": [
    "rosso",
    "bianco",
+   "spumante",
    "dolce"
   ],
   "vitigni": [
    "merlot",
+   "chardonnay",
+   "pinot-bianco",
+   "pinot-grigio",
    "cabernet-sauvignon",
-   "cabernet-franc"
+   "marzemino"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -8950,34 +11951,10 @@
   "vitigni": [
    "merlot",
    "cabernet-sauvignon",
-   "sangiovese"
+   "malvasia-nera"
   ],
   "vitignoPrincipale": null,
   "larga": false
- },
- {
-  "id": "terre-di-casauria",
-  "nome": "Terre di Casauria",
-  "varianti": [
-   "Casauria"
-  ],
-  "tipo": "DOC",
-  "regione": "Abruzzo",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "montepulciano",
-   "trebbiano",
-   "pecorino",
-   "passerina",
-   "cococciola",
-   "montonico"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
  },
  {
   "id": "terre-di-casole",
@@ -8988,16 +11965,18 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato",
    "dolce"
   ],
   "vitigni": [
    "sangiovese",
+   "canaiolo",
    "trebbiano",
-   "vermentino"
+   "malvasia",
+   "merlot",
+   "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "terre-di-chieti",
@@ -9019,7 +11998,155 @@
    "chardonnay"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": true,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso di Montepulciano morbido e fruttato, che sa di ciliegia, prugna e un po' di spezie. Si beve giovane e senza pensieri. Ottimo con pasta al ragù, arrosticini e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi",
+     "pizza"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      14
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-teatine",
+     "villamagna"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Disciplinare Terre di Chieti IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/terre-di-chieti"
+     },
+     {
+      "titolo": "Terre di Chieti IGT Rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/terre-di-chieti-igt-rosso/"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco secco e leggero, spesso da Trebbiano, Passerina o Pecorino, con profumi di mela, pesca e fiori. Semplice, fresco e facile da bere. Va bene con pesce, verdure e come aperitivo.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "primi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      13
+     ]
+    },
+    "provaAnche": [
+     "trebbiano-d-abruzzo",
+     "colline-teatine",
+     "tullum"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Disciplinare Terre di Chieti IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/terre-di-chieti"
+     }
+    ]
+   },
+   "rosato": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Rosato secco e fruttato, da uve Montepulciano, color ciliegia vivo, con profumi di fragola, ciliegia e fiori. Fresco e vinoso, un po' più pieno di un rosato leggero. Buono con salumi, pizza, pesce al sugo e aperitivi estivi.",
+    "abbinamenti": [
+     "aperitivo",
+     "pizza",
+     "pesce",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      6
+     ],
+     "enoteca": [
+      7,
+      12
+     ]
+    },
+    "provaAnche": [
+     "cerasuolo-d-abruzzo",
+     "colline-teatine",
+     "montepulciano-d-abruzzo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Disciplinare Colline Teatine IGT - Disciplinare.it",
+      "url": "https://www.disciplinare.it/colline-teatine-igt.html"
+     },
+     {
+      "titolo": "Disciplinare Terre di Chieti IGT - Hellotaste",
+      "url": "https://www.hellotaste.it/vino/denominazioni/igt/terre-di-chieti"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "terre-di-cosenza",
@@ -9030,20 +12157,25 @@
    "Terre di Cosenza Verbicaro",
    "Terre di Cosenza Esaro",
    "Terre di Cosenza Colline del Crati",
-   "Terre di Cosenza San Vito di Luzzi"
+   "Terre di Cosenza San Vito di Luzzi",
+   "Terre di Cosenza Condoleo"
   ],
   "tipo": "DOC",
   "regione": "Calabria",
   "tipologie": [
    "rosso",
    "rosato",
-   "bianco"
+   "bianco",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "magliocco",
    "gaglioppo",
    "greco",
-   "merlot"
+   "montonico",
+   "aglianico",
+   "nero-d-avola"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -9055,10 +12187,8 @@
   "tipo": "DOC",
   "regione": "Marche",
   "tipologie": [
-   "bianco",
-   "dolce",
    "spumante",
-   "rosso"
+   "dolce"
   ],
   "vitigni": [
    "passerina",
@@ -9066,7 +12196,94 @@
    "montepulciano"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": false,
+  "schede": {
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori",
+     "frutta-tropicale"
+    ],
+    "parole": "Passito o vin santo di Passerina: dolce e dorato, con miele, albicocca secca e mandorla. Un vino da fine pasto, perfetto con biscotti e formaggi.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      16
+     ],
+     "enoteca": [
+      16,
+      32
+     ]
+    },
+    "provaAnche": [
+     "vin-santo-del-chianti",
+     "recioto-di-soave",
+     "malvasia-delle-lipari"
+    ],
+    "fonti": [
+     {
+      "titolo": "Terre di Offida - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Terre_di_Offida"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-bianca",
+     "crosta-di-pane",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Spumante di Passerina, con bollicine fini e un sapore fresco di mela, agrumi e pane. Facile e piacevole, da aperitivo o con antipasti di pesce.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      10
+     ],
+     "enoteca": [
+      10,
+      17
+     ]
+    },
+    "provaAnche": [
+     "offida",
+     "prosecco",
+     "verdicchio-di-matelica",
+     "trento"
+    ],
+    "fonti": [
+     {
+      "titolo": "Terre di Offida - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Terre_di_Offida"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "terre-di-pisa",
@@ -9075,19 +12292,16 @@
   "tipo": "DOC",
   "regione": "Toscana",
   "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato",
-   "dolce"
+   "rosso"
   ],
   "vitigni": [
    "sangiovese",
-   "vermentino",
-   "trebbiano",
+   "syrah",
+   "cabernet-sauvignon",
    "merlot"
   ],
   "vitignoPrincipale": null,
-  "larga": true
+  "larga": false
  },
  {
   "id": "terre-di-veleja",
@@ -9120,7 +12334,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "merlot",
@@ -9140,7 +12355,9 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "nero-d-avola",
@@ -9164,11 +12381,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vernaccia",
-   "vermentino",
-   "cannonau"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -9197,8 +12410,6 @@
   "tipologie": [
    "bianco",
    "rosso",
-   "rosato",
-   "spumante",
    "dolce"
   ],
   "vitigni": [
@@ -9220,7 +12431,8 @@
    "rosso",
    "bianco",
    "rosato",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "sangiovese",
@@ -9248,7 +12460,7 @@
    "sangiovese",
    "canaiolo"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "sangiovese",
   "larga": false
  },
  {
@@ -9263,6 +12475,7 @@
    "rosso",
    "bianco",
    "rosato",
+   "spumante",
    "dolce"
   ],
   "vitigni": [
@@ -9289,7 +12502,58 @@
    "trebbiano"
   ],
   "vitignoPrincipale": "trebbiano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco secco e semplice, con profumi di mela, limone e fiori e un finale leggermente amarognolo. Fresco da giovane. I migliori produttori fanno vini più ricchi che invecchiano bene. Buono con pesce, fritture e antipasti.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure",
+     "formaggi"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      3,
+      7
+     ],
+     "enoteca": [
+      8,
+      20
+     ]
+    },
+    "provaAnche": [
+     "abruzzo",
+     "terre-di-chieti",
+     "falerio",
+     "verdicchio-dei-castelli-di-jesi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Trebbiano d'Abruzzo DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/trebbiano-d-abruzzo-doc/"
+     },
+     {
+      "titolo": "Montepulciano d'Abruzzo - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Montepulciano_d%27Abruzzo"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "trentino",
@@ -9374,11 +12638,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "nuragus",
-   "cannonau",
-   "vermentino"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -9394,16 +12654,116 @@
   "regione": "Abruzzo",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
    "montepulciano",
    "pecorino",
    "passerina",
-   "trebbiano"
+   "chardonnay"
   ],
-  "vitignoPrincipale": null,
-  "larga": false
+  "vitignoPrincipale": "montepulciano",
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia",
+     "fiori"
+    ],
+    "parole": "Rosso da Montepulciano delle colline vicino a Tollo, vicino al mare. Pieno e profondo, sa di prugna, ciliegia matura e spezie. Per carni arrosto e piatti di forno; meglio dopo un paio d'anni.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      25
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-teramane-montepulciano-d-abruzzo",
+     "villamagna",
+     "rosso-conero"
+    ],
+    "fonti": [
+     {
+      "titolo": "Terre Tollesi o Tullum DOCG - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/terre-tollesi-o-tullum-docg/"
+     },
+     {
+      "titolo": "Tullum DOCG: guida alle Terre Tollesi - Evvino",
+      "url": "https://evvino.it/terre-tollesi-tullum.html"
+     }
+    ]
+   },
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "erbe"
+    ],
+    "parole": "Bianco secco da Pecorino o Passerina, fresco e saporito, con profumi di pera, pesca e fiori. Ha un po' più corpo di un bianco normale. Ottimo con il pesce, i formaggi freschi e i primi di mare.",
+    "abbinamenti": [
+     "pesce",
+     "formaggi",
+     "primi",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "offida",
+     "trebbiano-d-abruzzo",
+     "verdicchio-dei-castelli-di-jesi",
+     "terre-di-offida"
+    ],
+    "fonti": [
+     {
+      "titolo": "Terre Tollesi o Tullum DOCG - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/terre-tollesi-o-tullum-docg/"
+     },
+     {
+      "titolo": "Tullum DOCG: guida alle Terre Tollesi - Evvino",
+      "url": "https://evvino.it/terre-tollesi-tullum.html"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "umbria",
@@ -9437,15 +12797,19 @@
   "regione": "Toscana",
   "tipologie": [
    "bianco",
-   "dolce",
-   "spumante"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "trebbiano",
-   "malvasia"
+   "malvasia",
+   "chardonnay",
+   "grechetto",
+   "vermentino",
+   "sauvignon"
   ],
   "vitignoPrincipale": null,
-  "larga": false
+  "larga": true
  },
  {
   "id": "val-d-arno-di-sopra",
@@ -9459,13 +12823,16 @@
    "rosso",
    "bianco",
    "rosato",
+   "spumante",
    "dolce"
   ],
   "vitigni": [
    "sangiovese",
    "cabernet-sauvignon",
    "merlot",
-   "chardonnay"
+   "syrah",
+   "chardonnay",
+   "trebbiano"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -9539,7 +12906,8 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "dolce"
   ],
   "vitigni": [
    "gaglioppo",
@@ -9560,12 +12928,16 @@
   "tipologie": [
    "bianco",
    "rosso",
+   "rosato",
    "spumante"
   ],
   "vitigni": [
    "vermentino",
+   "bianchetta-genovese",
+   "albarola",
    "ciliegiolo",
-   "dolcetto"
+   "dolcetto",
+   "sangiovese"
   ],
   "vitignoPrincipale": null,
   "larga": true
@@ -9607,6 +12979,7 @@
    "merlot",
    "cabernet-sauvignon",
    "chardonnay",
+   "pinot-bianco",
    "pinot-grigio"
   ],
   "vitignoPrincipale": null,
@@ -9621,7 +12994,7 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "dolce"
   ],
   "vitigni": [
    "merlot",
@@ -9686,7 +13059,9 @@
   "tipologie": [
    "rosso",
    "bianco",
-   "rosato"
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "gaglioppo",
@@ -9740,7 +13115,7 @@
    "sangiovese",
    "malvasia"
   ],
-  "vitignoPrincipale": null,
+  "vitignoPrincipale": "trebbiano",
   "larga": false
  },
  {
@@ -9779,12 +13154,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "catarratto",
-   "inzolia",
-   "grillo",
-   "nero-d-avola"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -9843,27 +13213,6 @@
   "larga": true
  },
  {
-  "id": "valle-dei-crati",
-  "nome": "Valle dei Crati",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Calabria",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "gaglioppo",
-   "magliocco",
-   "greco",
-   "nerello-cappuccio",
-   "merlot"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
   "id": "valle-del-tirso",
   "nome": "Valle del Tirso",
   "varianti": [],
@@ -9874,78 +13223,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "vermentino",
-   "cannonau"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "valle-isarco",
-  "nome": "Valle Isarco",
-  "varianti": [
-   "Eisacktaler",
-   "Südtirol Eisacktaler"
-  ],
-  "tipo": "DOC",
-  "regione": "Trentino-Alto Adige",
-  "tipologie": [
-   "bianco",
-   "rosso"
-  ],
-  "vitigni": [
-   "silvaner",
-   "kerner",
-   "muller-thurgau",
-   "gewurztraminer",
-   "pinot-grigio"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "valle-peligna",
-  "nome": "Valle Peligna",
-  "varianti": [],
-  "tipo": "IGT",
-  "regione": "Abruzzo",
-  "tipologie": [
-   "rosso",
-   "bianco",
-   "rosato"
-  ],
-  "vitigni": [
-   "montepulciano",
-   "trebbiano",
-   "pecorino",
-   "passerina",
-   "cococciola",
-   "chardonnay"
-  ],
-  "vitignoPrincipale": null,
-  "larga": true
- },
- {
-  "id": "valle-venosta",
-  "nome": "Valle Venosta",
-  "varianti": [
-   "Vinschgau",
-   "Südtirol Vinschgau"
-  ],
-  "tipo": "DOC",
-  "regione": "Trentino-Alto Adige",
-  "tipologie": [
-   "bianco",
-   "rosso"
-  ],
-  "vitigni": [
-   "riesling",
-   "pinot-bianco",
-   "pinot-nero",
-   "muller-thurgau",
-   "schiava"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -9960,10 +13238,7 @@
    "bianco",
    "rosato"
   ],
-  "vitigni": [
-   "carignano",
-   "vermentino"
-  ],
+  "vitigni": [],
   "vitignoPrincipale": null,
   "larga": true
  },
@@ -9980,6 +13255,7 @@
   "vitigni": [
    "nebbiolo",
    "croatina",
+   "merlot",
    "chardonnay"
   ],
   "vitignoPrincipale": null,
@@ -10032,8 +13308,11 @@
    "bianco"
   ],
   "vitigni": [
+   "avana",
+   "becuet",
    "barbera",
-   "dolcetto"
+   "dolcetto",
+   "baratuciat"
   ],
   "vitignoPrincipale": null,
   "larga": false
@@ -10063,7 +13342,7 @@
    "Grumello",
    "Valgella",
    "Maroggia",
-   "Stagafassli"
+   "Inferno"
   ],
   "tipo": "DOCG",
   "regione": "Lombardia",
@@ -10077,25 +13356,6 @@
   "larga": false
  },
  {
-  "id": "valtenesi",
-  "nome": "Valtenesi",
-  "varianti": [],
-  "tipo": "DOC",
-  "regione": "Lombardia",
-  "tipologie": [
-   "rosato",
-   "rosso"
-  ],
-  "vitigni": [
-   "groppello",
-   "marzemino",
-   "sangiovese",
-   "barbera"
-  ],
-  "vitignoPrincipale": null,
-  "larga": false
- },
- {
   "id": "velletri",
   "nome": "Velletri",
   "varianti": [],
@@ -10103,7 +13363,8 @@
   "regione": "Lazio",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "spumante"
   ],
   "vitigni": [
    "sangiovese",
@@ -10227,7 +13488,139 @@
    "verdicchio"
   ],
   "vitignoPrincipale": "verdicchio",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "agrumi",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Il bianco marchigiano più famoso: fresco, sapido, con sentori di mela, limone e mandorla nel finale. Facile da bere ma con carattere. È perfetto con il pesce, anche il brodetto, e con i primi leggeri.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      4,
+      7
+     ],
+     "enoteca": [
+      8,
+      16
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-di-matelica",
+     "falerio",
+     "soave",
+     "bianchello-del-metauro"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio dei Castelli di Jesi DOC Classico - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/verdicchio-dei-castelli-di-jesi-doc-classico/"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 2,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "agrumi",
+     "fiori",
+     "frutta-bianca",
+     "crosta-di-pane"
+    ],
+    "parole": "Spumante secco e vivace, con una bella freschezza di limone e mela e un finale sapido. Piace da solo come aperitivo e con il fritto misto di mare.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-di-matelica",
+     "prosecco",
+     "trento",
+     "franciacorta"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio dei Castelli di Jesi DOC Classico - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/verdicchio-dei-castelli-di-jesi-doc-classico/"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori",
+     "frutta-tropicale"
+    ],
+    "parole": "Passito dorato e dolce, ma con la freschezza tipica del Verdicchio che evita che stucchi. Sa di miele, albicocca secca e mandorla. Da fine pasto, con pasticceria secca o formaggi stagionati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      18
+     ],
+     "enoteca": [
+      18,
+      35
+     ]
+    },
+    "provaAnche": [
+     "vin-santo-del-chianti",
+     "recioto-di-soave",
+     "malvasia-delle-lipari"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio dei Castelli di Jesi DOC Classico - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/verdicchio-dei-castelli-di-jesi-doc-classico/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "verdicchio-di-matelica",
@@ -10246,7 +13639,143 @@
    "verdicchio"
   ],
   "vitignoPrincipale": "verdicchio",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "erbe",
+     "minerale"
+    ],
+    "parole": "Bianco di montagna, più teso e sapido del cugino di Jesi: fresco, con fiori bianchi, cedro ed erbe aromatiche. Dopo qualche anno diventa più profondo. Sta bene con pesce, torte salate e pollame.",
+    "abbinamenti": [
+     "pesce",
+     "primi",
+     "carne-bianca",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      9
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "verdicchio-di-matelica-riserva",
+     "soave",
+     "gavi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio di Matelica DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/verdicchio-di-matelica-doc.htm"
+     }
+    ]
+   },
+   "spumante": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 5,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "agrumi",
+     "fiori",
+     "crosta-di-pane",
+     "minerale"
+    ],
+    "parole": "Spumante molto secco e vivo, con bollicine fini e un bel sapore sapido. Ricorda limone, fiori bianchi e crosta di pane. Ideale come aperitivo o con crudi e frutti di mare.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      11
+     ],
+     "enoteca": [
+      12,
+      22
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "trento",
+     "franciacorta",
+     "alta-langa"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio di Matelica DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/verdicchio-di-matelica-doc.htm"
+     },
+     {
+      "titolo": "Verdicchio di Matelica DOC spumante - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/verdicchio-di-matelica-doc-spumante/"
+     }
+    ]
+   },
+   "dolce": {
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "fiori",
+     "frutta-tropicale"
+    ],
+    "parole": "Passito dorato, da amabile a dolce, con miele, frutta candita e un finale leggermente amarognolo che pulisce la bocca. Un vino da dessert o da meditazione, da servire in piccole quantità.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      14,
+      20
+     ],
+     "enoteca": [
+      20,
+      35
+     ]
+    },
+    "provaAnche": [
+     "vin-santo-del-chianti",
+     "recioto-di-soave",
+     "malvasia-delle-lipari"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio di Matelica DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/verdicchio-di-matelica-doc.htm"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "verdicchio-di-matelica-riserva",
@@ -10263,7 +13792,59 @@
    "verdicchio"
   ],
   "vitignoPrincipale": "verdicchio",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "bianco": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "miele",
+     "erbe",
+     "minerale",
+     "fiori"
+    ],
+    "parole": "Bianco pieno e profondo, affinato almeno un anno e mezzo: sa di frutta matura, miele, erbe e mandorla. Resta fresco e molto sapido, quindi regge piatti importanti. Da bere con pesce al forno, carni bianche e formaggi.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      12,
+      17
+     ],
+     "enoteca": [
+      18,
+      40
+     ]
+    },
+    "provaAnche": [
+     "castelli-di-jesi-verdicchio-riserva",
+     "verdicchio-di-matelica",
+     "offida",
+     "greco-di-tufo"
+    ],
+    "fonti": [
+     {
+      "titolo": "Verdicchio di Matelica Riserva DOCG - Glossario del vino",
+      "url": "https://glossariodelvino.it/vini-italiani/verdicchio-di-matelica-riserva-docg/"
+     },
+     {
+      "titolo": "Verdicchio di Matelica DOC - Vini Italiani (agraria.org)",
+      "url": "https://www.agraria.org/vini/verdicchio-di-matelica-doc.htm"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "verduno-pelaverga",
@@ -10339,8 +13920,7 @@
   "tipo": "DOCG",
   "regione": "Toscana",
   "tipologie": [
-   "bianco",
-   "spumante"
+   "bianco"
   ],
   "vitigni": [
    "vernaccia"
@@ -10363,7 +13943,52 @@
    "vernaccia-nera"
   ],
   "vitignoPrincipale": "vernaccia-nera",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "spumante": {
+    "palato": {
+     "dolcezza": 3,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 2,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Spumante rosso originale, fatto con uve in parte appassite. Sa di ciliegia, frutti di bosco e un tocco aromatico, con un finale leggermente amaro. Il dolce va con i dessert, il secco con salumi e formaggi.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      14
+     ],
+     "enoteca": [
+      14,
+      24
+     ]
+    },
+    "provaAnche": [
+     "san-ginesio",
+     "lambrusco-grasparossa-di-castelvetro",
+     "pergola",
+     "serrapetrona"
+    ],
+    "fonti": [
+     {
+      "titolo": "Wikipedia: Vernaccia di Serrapetrona",
+      "url": "https://it.wikipedia.org/wiki/Vernaccia_di_Serrapetrona"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "verona",
@@ -10411,6 +14036,7 @@
    "dolce"
   ],
   "vitigni": [
+   "caprettone",
    "coda-di-volpe",
    "piedirosso",
    "aglianico",
@@ -10451,10 +14077,10 @@
   "tipo": "DOC",
   "regione": "Lazio",
   "tipologie": [
-   "rosso",
    "bianco",
-   "rosato",
-   "spumante"
+   "rosso",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "sangiovese",
@@ -10524,7 +14150,57 @@
    "montepulciano"
   ],
   "vitignoPrincipale": "montepulciano",
-  "larga": false
+  "larga": false,
+  "schede": {
+   "rosso": {
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "legno-vaniglia",
+     "fiori"
+    ],
+    "parole": "Rosso pieno e scuro da Montepulciano, di una piccola zona vicino a Chieti. Sa di prugna, mora e spezie, ed è caldo e morbido in bocca. Per carne alla griglia, arrosti e formaggi stagionati.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      8,
+      12
+     ],
+     "enoteca": [
+      12,
+      28
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "colline-teramane-montepulciano-d-abruzzo",
+     "ortona",
+     "rosso-conero"
+    ],
+    "fonti": [
+     {
+      "titolo": "Villamagna DOC - Quattrocalici",
+      "url": "https://www.quattrocalici.it/denominazioni/villamagna-doc/"
+     },
+     {
+      "titolo": "Villamagna DOC rosso - Quattrocalici",
+      "url": "https://www.quattrocalici.it/tipologie-vino/villamagna-doc-rosso/"
+     }
+    ]
+   }
+  }
  },
  {
   "id": "vin-santo-del-chianti",

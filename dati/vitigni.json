@@ -41,9 +41,9 @@
      ]
     },
     "provaAnche": [
-     "taurasi",
-     "aglianico-del-vulture",
-     "aglianico-del-taburno"
+     "montefalco-sagrantino",
+     "barolo",
+     "vino-nobile-di-montepulciano"
     ],
     "fonti": [
      {
@@ -59,7 +59,63 @@
   "nome": "Albana",
   "varianti": [],
   "colore": "bianco",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Albana di Romagna",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "miele"
+    ],
+    "parole": "Bianco romagnolo dorato e pieno, che ricorda pesca, albicocca e fiori di ginestra. Ha un finale un po' amarognolo di mandorla. Buono con pesce, carni bianche e formaggi erborinati.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "lugana",
+     "fiano-di-avellino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Romagna Albana secco - Enoteca Emilia Romagna",
+      "url": "https://enotecaemiliaromagna.it/en/wines-and-wineries/dop-wines/romagna-dop/romagna-dop-albana-tipo-secco"
+     },
+     {
+      "titolo": "Albana di Romagna DOCG - Gazzetta del Gusto",
+      "url": "https://gazzettadelgusto.it/vino/albana-di-romagna-docg/"
+     },
+     {
+      "titolo": "Migliori Albana di Romagna - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/vino/migliori-albana-di-romagna/"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "albarola",
@@ -73,7 +129,61 @@
   "nome": "Aleatico",
   "varianti": [],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Aleatico",
+    "palato": {
+     "dolcezza": 5,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 5,
+     "alcol": 5
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Vino rosso passito molto dolce e profumato, che ricorda viola, amarena e spezie. È denso, caldo e vellutato. Si beve a fine pasto, a piccoli sorsi, con dolci secchi o formaggi stagionati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "12–14 °C",
+    "prezzo": {
+     "supermercato": [
+      10,
+      16
+     ],
+     "enoteca": [
+      18,
+      35
+     ]
+    },
+    "provaAnche": [
+     "recioto-della-valpolicella",
+     "moscato-di-scanzo",
+     "vin-santo-del-chianti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Aleatico - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Aleatico"
+     },
+     {
+      "titolo": "Elba Aleatico Passito DOCG - VisitTuscany",
+      "url": "https://www.visittuscany.com/it/sapori/aleatico-passito-dellelba-docg/"
+     },
+     {
+      "titolo": "Aleatico di Gradoli - disciplinare (AIS)",
+      "url": "https://aisitalia.it/Disciplinari/Lazio/DOC/Aleatico di Gradoli.pdf"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "arneis",
@@ -119,7 +229,7 @@
     },
     "provaAnche": [
      "gavi",
-     "langhe",
+     "lugana",
      "verdicchio-dei-castelli-di-jesi"
     ],
     "fonti": [
@@ -138,6 +248,20 @@
  {
   "id": "asprinio",
   "nome": "Asprinio",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "avana",
+  "nome": "Avanà",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "baratuciat",
+  "nome": "Baratuciat",
   "varianti": [],
   "colore": "bianco",
   "righe": []
@@ -164,7 +288,7 @@
      "frutta-nera",
      "spezie"
     ],
-    "parole": "Rosso di colore scuro, con ciliegia e prugna e una freschezza molto alta. Poco tannico, succoso e facile da bere. Va bene con salumi, pasta e pizza.",
+    "parole": "Rosso di colore scuro, con ciliegia e prugna e una freschezza molto alta. Tannino medio, succoso e facile da bere. Va bene con salumi, pasta e pizza.",
     "abbinamenti": [
      "primi",
      "pizza",
@@ -182,9 +306,9 @@
      ]
     },
     "provaAnche": [
-     "barbera-d-asti",
-     "dolcetto-d-alba",
-     "freisa-d-asti"
+     "freisa-d-asti",
+     "valpolicella",
+     "chianti"
     ],
     "fonti": [
      {
@@ -194,6 +318,13 @@
     ]
    }
   ]
+ },
+ {
+  "id": "becuet",
+  "nome": "Becuet",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
  },
  {
   "id": "bellone",
@@ -241,7 +372,6 @@
     "provaAnche": [
      "frascati",
      "falanghina-del-sannio",
-     "offida",
      "vermentino-di-sardegna"
     ],
     "fonti": [
@@ -267,6 +397,13 @@
   "varianti": [
    "Biancame"
   ],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
+  "id": "bianchetta-genovese",
+  "nome": "Bianchetta Genovese",
+  "varianti": [],
   "colore": "bianco",
   "righe": []
  },
@@ -308,7 +445,7 @@
      "fiori",
      "agrumi"
     ],
-    "parole": "Bianco pugliese fresco e fruttato, con profumo di mela e fiori. In bocca è pieno ma leggero. Va bene con pesce, crudi di mare e formaggi freschi.",
+    "parole": "Bianco pugliese fresco e fruttato, con profumo di mela e fiori. In bocca è morbido e di corpo medio. Va bene con pesce, crudi di mare e formaggi freschi.",
     "abbinamenti": [
      "pesce",
      "formaggi",
@@ -329,8 +466,7 @@
     "provaAnche": [
      "locorotondo",
      "falanghina-del-sannio",
-     "trebbiano-d-abruzzo",
-     "verdicchio-dei-castelli-di-jesi"
+     "trebbiano-d-abruzzo"
     ],
     "fonti": [
      {
@@ -387,9 +523,9 @@
      ]
     },
     "provaAnche": [
-     "castel-del-monte",
+     "cerasuolo-d-abruzzo",
      "salice-salentino",
-     "primitivo-di-manduria"
+     "bardolino"
     ],
     "fonti": [
      {
@@ -419,7 +555,59 @@
   "nome": "Brachetto",
   "varianti": [],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Brachetto d'Acqui",
+    "palato": {
+     "dolcezza": 4,
+     "acidita": 3,
+     "tannino": 1,
+     "corpo": 2,
+     "alcol": 1
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso dolce e leggermente frizzante, con profumo di rosa, fragola e lampone. Ha pochissimo alcol ed è facile da bere. Si serve ben freddo con dolci al cioccolato o frutti di bosco.",
+    "abbinamenti": [
+     "dolci"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      12
+     ],
+     "enoteca": [
+      10,
+      18
+     ]
+    },
+    "provaAnche": [
+     "malvasia-di-casorzo-d-asti",
+     "malvasia-di-castelnuovo-don-bosco",
+     "sangue-di-giuda-dell-oltrepo-pavese"
+    ],
+    "fonti": [
+     {
+      "titolo": "Brachetto d'Acqui - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Brachetto_d%27Acqui"
+     },
+     {
+      "titolo": "Brachetto - Wine Folly",
+      "url": "https://winefolly.com/wine-varietals/brachetto/"
+     },
+     {
+      "titolo": "Brachetto d'Acqui - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/speciali/consorzio-tutela-vini-dacqui/brachetto-dacqui-un-vino-dalla-storia-secolare/"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "cabernet-franc",
@@ -463,9 +651,9 @@
      ]
     },
     "provaAnche": [
-     "friuli-colli-orientali",
-     "bolgheri",
-     "maremma-toscana"
+     "chianti-classico",
+     "carmignano",
+     "rosso-conero"
     ],
     "fonti": [
      {
@@ -518,9 +706,9 @@
      ]
     },
     "provaAnche": [
-     "bolgheri",
-     "friuli-colli-orientali",
-     "maremma-toscana"
+     "chianti-classico",
+     "rosso-conero",
+     "aglianico-del-vulture"
     ],
     "fonti": [
      {
@@ -565,9 +753,9 @@
      ]
     },
     "provaAnche": [
-     "bolgheri",
-     "maremma-toscana",
-     "montecucco"
+     "brunello-di-montalcino",
+     "taurasi",
+     "carmignano"
     ],
     "fonti": [
      {
@@ -632,9 +820,9 @@
      ]
     },
     "provaAnche": [
-     "cannonau-di-sardegna",
      "carignano-del-sulcis",
-     "mandrolisai"
+     "salice-salentino",
+     "montepulciano-d-abruzzo"
     ],
     "fonti": [
      {
@@ -646,13 +834,71 @@
   ]
  },
  {
+  "id": "caprettone",
+  "nome": "Caprettone",
+  "varianti": [],
+  "colore": "bianco",
+  "righe": []
+ },
+ {
   "id": "carignano",
   "nome": "Carignano",
   "varianti": [
    "Carignan"
   ],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Carignano del Sulcis",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 3,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie",
+     "erbe"
+    ],
+    "parole": "Rosso sardo caldo e pieno, con profumo di mora, mirtillo, pepe e mirto. Ha un sapore asciutto e un po' salato. Sta bene con carne arrosto, sughi e formaggi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      12,
+      25
+     ]
+    },
+    "provaAnche": [
+     "cannonau-di-sardegna",
+     "monica-di-sardegna",
+     "mandrolisai"
+    ],
+    "fonti": [
+     {
+      "titolo": "Carignano del Sulcis DOC - Italian Wine Central",
+      "url": "https://italianwinecentral.com/denomination/carignano-del-sulcis-doc/"
+     },
+     {
+      "titolo": "Carignano del Sulcis - disciplinare (AIS)",
+      "url": "https://aisitalia.it/Disciplinari/Sardegna/DOC/Carignano del Sulcis.pdf"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "carricante",
@@ -698,9 +944,9 @@
      ]
     },
     "provaAnche": [
-     "etna",
      "verdicchio-di-matelica",
-     "greco-di-tufo"
+     "greco-di-tufo",
+     "erbaluce-di-caluso"
     ],
     "fonti": [
      {
@@ -773,8 +1019,9 @@
      ]
     },
     "provaAnche": [
-     "sicilia",
-     "vermentino-di-sardegna"
+     "vermentino-di-sardegna",
+     "verdicchio-dei-castelli-di-jesi",
+     "soave"
     ],
     "fonti": [
      {
@@ -792,9 +1039,7 @@
  {
   "id": "cesanese",
   "nome": "Cesanese",
-  "varianti": [
-   "Cesanese comune"
-  ],
+  "varianti": [],
   "colore": "rosso",
   "righe": [
    {
@@ -888,10 +1133,9 @@
      ]
     },
     "provaAnche": [
-     "soave",
-     "friuli-colli-orientali",
-     "alto-adige",
-     "franciacorta"
+     "fiano-di-avellino",
+     "greco-di-tufo",
+     "lugana"
     ],
     "fonti": [
      {
@@ -924,14 +1168,14 @@
      "acidita": 3,
      "tannino": 2,
      "corpo": 3,
-     "alcol": 3
+     "alcol": 4
     },
     "profumi": [
      "frutta-rossa",
      "fiori",
      "spezie"
     ],
-    "parole": "Rosso morbido e leggero, con tanta ciliegia e fiori. Si beve giovane e un po' fresco, buono con salumi e primi toscani.",
+    "parole": "Rosso morbido e profumato, con tanta ciliegia e fiori. Si beve giovane e un po' fresco, buono con salumi e primi toscani.",
     "abbinamenti": [
      "primi",
      "carne-bianca",
@@ -949,9 +1193,9 @@
      ]
     },
     "provaAnche": [
-     "maremma-toscana",
-     "val-di-cornia",
-     "chianti"
+     "morellino-di-scansano",
+     "chianti",
+     "rosso-conero"
     ],
     "fonti": [
      {
@@ -1005,7 +1249,6 @@
     },
     "provaAnche": [
      "trebbiano-d-abruzzo",
-     "offida",
      "falanghina-del-sannio",
      "verdicchio-dei-castelli-di-jesi"
     ],
@@ -1069,8 +1312,7 @@
     "provaAnche": [
      "falanghina-del-sannio",
      "greco-di-tufo",
-     "fiano-di-avellino",
-     "cori"
+     "fiano-di-avellino"
     ],
     "fonti": [
      {
@@ -1131,8 +1373,8 @@
      ]
     },
     "provaAnche": [
-     "roero",
      "soave",
+     "lugana",
      "verdicchio-dei-castelli-di-jesi"
     ],
     "fonti": [
@@ -1186,9 +1428,9 @@
      ]
     },
     "provaAnche": [
-     "valpolicella",
-     "bardolino",
-     "valpolicella-ripasso"
+     "chianti",
+     "freisa-d-asti",
+     "rosso-piceno"
     ],
     "fonti": [
      {
@@ -1242,9 +1484,9 @@
      ]
     },
     "provaAnche": [
-     "bonarda-dell-oltrepo-pavese",
-     "gutturnio",
-     "barbera-d-asti"
+     "freisa-d-asti",
+     "barbera-del-monferrato",
+     "lambrusco-grasparossa-di-castelvetro"
     ],
     "fonti": [
      {
@@ -1301,9 +1543,9 @@
      ]
     },
     "provaAnche": [
-     "dolcetto-d-alba",
-     "dogliani",
-     "barbera-d-asti"
+     "montepulciano-d-abruzzo",
+     "valpolicella",
+     "barbera-del-monferrato"
     ],
     "fonti": [
      {
@@ -1373,7 +1615,6 @@
     },
     "provaAnche": [
      "gavi",
-     "colli-tortonesi",
      "vernaccia-di-san-gimignano",
      "lugana"
     ],
@@ -1440,7 +1681,7 @@
     "provaAnche": [
      "greco-di-tufo",
      "fiano-di-avellino",
-     "abruzzo"
+     "verdicchio-dei-castelli-di-jesi"
     ],
     "fonti": [
      {
@@ -1572,9 +1813,8 @@
      ]
     },
     "provaAnche": [
-     "cerasuolo-di-vittoria",
-     "vittoria",
-     "bardolino"
+     "bardolino",
+     "pinot-nero-dell-oltrepo-pavese"
     ],
     "fonti": [
      {
@@ -1685,10 +1925,9 @@
      ]
     },
     "provaAnche": [
-     "collio",
-     "friuli-colli-orientali",
-     "alto-adige",
-     "soave"
+     "soave",
+     "lugana",
+     "verdicchio-dei-castelli-di-jesi"
     ],
     "fonti": [
      {
@@ -1711,7 +1950,6 @@
   "id": "gaglioppo",
   "nome": "Gaglioppo",
   "varianti": [
-   "Magliocco",
    "Arvino"
   ],
   "colore": "rosso",
@@ -1724,7 +1962,7 @@
      "dolcezza": 1,
      "acidita": 4,
      "tannino": 4,
-     "corpo": 4,
+     "corpo": 3,
      "alcol": 4
     },
     "profumi": [
@@ -1750,8 +1988,8 @@
      ]
     },
     "provaAnche": [
-     "ciro",
-     "romagna",
+     "savuto",
+     "etna",
      "aglianico-del-vulture"
     ],
     "fonti": [
@@ -1766,6 +2004,13 @@
     ]
    }
   ]
+ },
+ {
+  "id": "gamba-rossa",
+  "nome": "Gamba Rossa",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
  },
  {
   "id": "garganega",
@@ -1813,9 +2058,9 @@
      ]
     },
     "provaAnche": [
-     "soave",
-     "gambellara",
-     "verdicchio-dei-castelli-di-jesi"
+     "lugana",
+     "verdicchio-dei-castelli-di-jesi",
+     "vernaccia-di-san-gimignano"
     ],
     "fonti": [
      {
@@ -1875,8 +2120,9 @@
      ]
     },
     "provaAnche": [
-     "alto-adige",
-     "valle-isarco"
+     "fiano-di-avellino",
+     "romagna-albana",
+     "lugana"
     ],
     "fonti": [
      {
@@ -1940,9 +2186,9 @@
      ]
     },
     "provaAnche": [
-     "conegliano-valdobbiadene-prosecco",
      "trento",
-     "franciacorta"
+     "franciacorta",
+     "pignoletto"
     ],
     "fonti": [
      {
@@ -2127,8 +2373,7 @@
     },
     "provaAnche": [
      "freisa-d-asti",
-     "barbera-d-asti",
-     "dolcetto-d-alba"
+     "bardolino"
     ],
     "fonti": [
      {
@@ -2183,8 +2428,8 @@
     },
     "provaAnche": [
      "vermentino-di-gallura",
-     "sicilia",
-     "etna"
+     "falanghina-del-sannio",
+     "fiano-di-avellino"
     ],
     "fonti": [
      {
@@ -2258,8 +2503,9 @@
      ]
     },
     "provaAnche": [
-     "sicilia",
-     "vermentino-di-sardegna"
+     "vermentino-di-sardegna",
+     "soave",
+     "falanghina-del-sannio"
     ],
     "fonti": [
      {
@@ -2316,9 +2562,9 @@
      ]
     },
     "provaAnche": [
-     "valle-isarco",
-     "alto-adige",
-     "valle-venosta"
+     "fiano-di-avellino",
+     "lugana",
+     "erbaluce-di-caluso"
     ],
     "fonti": [
      {
@@ -2359,7 +2605,7 @@
      "frutta-rossa",
      "spezie"
     ],
-    "parole": "Rosso morbido e facile, famoso per il profumo intenso di rosa e viola. Ricorda anche i frutti rossi e si beve giovane, senza fretta.",
+    "parole": "Rosso morbido e facile, famoso per il profumo intenso di rosa e viola. Ricorda anche i frutti rossi: si beve giovane, appena fresco.",
     "abbinamenti": [
      "primi",
      "formaggi",
@@ -2377,9 +2623,9 @@
      ]
     },
     "provaAnche": [
-     "rosso-piceno",
+     "ruche-di-castagnole-monferrato",
      "bardolino",
-     "rosso-conero"
+     "rosso-piceno"
     ],
     "fonti": [
      {
@@ -2433,9 +2679,9 @@
      ]
     },
     "provaAnche": [
-     "alto-adige",
      "teroldego-rotaliano",
-     "santa-maddalena"
+     "rosso-conero",
+     "carignano-del-sulcis"
     ],
     "fonti": [
      {
@@ -2486,9 +2732,9 @@
      ]
     },
     "provaAnche": [
-     "lambrusco-di-sorbara",
-     "lambrusco-grasparossa-di-castelvetro",
-     "lambrusco-salamino-di-santa-croce"
+     "bonarda-dell-oltrepo-pavese",
+     "gutturnio",
+     "freisa-d-asti"
     ],
     "fonti": [
      {
@@ -2506,7 +2752,61 @@
    "Magliocco canino"
   ],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Magliocco",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 4,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "frutta-rossa",
+     "spezie"
+    ],
+    "parole": "Rosso calabrese vivace e un po' ruvido, che ricorda more, ciliegia e pepe. Ha una buona freschezza e asciuga la bocca. È un vino di carattere, adatto a piatti saporiti.",
+    "abbinamenti": [
+     "carne-rossa",
+     "primi",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      11,
+      22
+     ]
+    },
+    "provaAnche": [
+     "ciro",
+     "savuto",
+     "aglianico-del-vulture"
+    ],
+    "fonti": [
+     {
+      "titolo": "Magliocco Canino - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Magliocco_Canino"
+     },
+     {
+      "titolo": "Magliocco (vitigno) - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Magliocco_(vitigno)"
+     },
+     {
+      "titolo": "Terre di Cosenza - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/vino/degustazioni/terre-di-cosenza-colline-del-crati-terraccia-serracavallo/"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "malvasia",
@@ -2552,9 +2852,9 @@
      ]
     },
     "provaAnche": [
-     "frascati",
-     "collio",
-     "friuli-isonzo"
+     "orvieto",
+     "gavi",
+     "vernaccia-di-san-gimignano"
     ],
     "fonti": [
      {
@@ -2577,11 +2877,73 @@
   "righe": []
  },
  {
+  "id": "marsigliana-nera",
+  "nome": "Marsigliana nera",
+  "varianti": [],
+  "colore": "rosso",
+  "righe": []
+ },
+ {
   "id": "marzemino",
   "nome": "Marzemino",
   "varianti": [],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Marzemino",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": 3,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-rossa",
+     "fiori",
+     "spezie"
+    ],
+    "parole": "Rosso trentino fresco e morbido, con profumo di ciliegia, viola e un tocco di liquirizia. Finisce con un leggero retrogusto amarognolo. Si abbina bene a salumi, funghi e arrosti di carne bianca.",
+    "abbinamenti": [
+     "primi",
+     "carne-bianca",
+     "carne-rossa",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      18
+     ]
+    },
+    "provaAnche": [
+     "teroldego-rotaliano",
+     "valpolicella",
+     "casteller"
+    ],
+    "fonti": [
+     {
+      "titolo": "Marzemino - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Marzemino"
+     },
+     {
+      "titolo": "Marzemino - Bottega dei Vinai (Cavit)",
+      "url": "https://www.cavit.it/wp-content/uploads/2022/11/bottega-vinai-marzemino.pdf"
+     },
+     {
+      "titolo": "On the trail of Marzemino - Visit Trentino",
+      "url": "https://www.visittrentino.info/en/articles/food-and-wine/wine-tourism-marzemino-vallagarina"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "merlot",
@@ -2623,8 +2985,9 @@
      ]
     },
     "provaAnche": [
-     "friuli-colli-orientali",
-     "bolgheri"
+     "montepulciano-d-abruzzo",
+     "bolgheri",
+     "valpolicella-ripasso"
     ],
     "fonti": [
      {
@@ -2669,9 +3032,9 @@
      ]
     },
     "provaAnche": [
-     "bolgheri",
-     "maremma-toscana",
-     "montecucco"
+     "carmignano",
+     "brunello-di-montalcino",
+     "primitivo-di-manduria"
     ],
     "fonti": [
      {
@@ -2687,7 +3050,57 @@
   "nome": "Monica",
   "varianti": [],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Monica",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 2,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-rossa",
+     "frutta-nera",
+     "spezie"
+    ],
+    "parole": "Rosso sardo morbido e di facile bevuta, con profumo di marasca, prugna e un po' di pepe. Tannino leggero e corpo medio. Buono con i primi saporiti e con il pecorino.",
+    "abbinamenti": [
+     "primi",
+     "carne-rossa",
+     "formaggi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      9
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "cannonau-di-sardegna",
+     "carignano-del-sulcis",
+     "mandrolisai"
+    ],
+    "fonti": [
+     {
+      "titolo": "Monica (grape) - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Monica_(grape)"
+     },
+     {
+      "titolo": "Monica di Sardegna Iselis - Argiolas (vino.com)",
+      "url": "https://www.vino.com/en/dettaglio/monica-di-sardegna-doc-superiore-iselis-rosso-argiolas-2022.html"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "montepulciano",
@@ -2731,9 +3144,9 @@
      ]
     },
     "provaAnche": [
-     "montepulciano-d-abruzzo",
-     "rosso-conero",
-     "rosso-piceno"
+     "salice-salentino",
+     "cannonau-di-sardegna",
+     "carignano-del-sulcis"
     ],
     "fonti": [
      {
@@ -2780,7 +3193,7 @@
     "provaAnche": [
      "rosso-conero",
      "rosso-piceno",
-     "cerasuolo-d-abruzzo"
+     "salice-salentino"
     ],
     "fonti": [
      {
@@ -2832,7 +3245,7 @@
     "provaAnche": [
      "montepulciano-d-abruzzo",
      "rosso-piceno",
-     "romagna"
+     "vino-nobile-di-montepulciano"
     ],
     "fonti": [
      {
@@ -2891,9 +3304,8 @@
     },
     "provaAnche": [
      "trebbiano-d-abruzzo",
-     "offida",
-     "abruzzo",
-     "verdicchio-dei-castelli-di-jesi"
+     "verdicchio-dei-castelli-di-jesi",
+     "falanghina-del-sannio"
     ],
     "fonti": [
      {
@@ -2965,9 +3377,9 @@
      ]
     },
     "provaAnche": [
-     "asti",
      "brachetto-d-acqui",
-     "loazzolo"
+     "malvasia-di-casorzo-d-asti",
+     "colli-euganei-fior-d-arancio"
     ],
     "fonti": [
      {
@@ -3016,9 +3428,9 @@
      ]
     },
     "provaAnche": [
-     "noto",
      "pantelleria",
-     "malvasia-delle-lipari"
+     "malvasia-delle-lipari",
+     "recioto-di-soave"
     ],
     "fonti": [
      {
@@ -3053,8 +3465,7 @@
   "id": "muller-thurgau",
   "nome": "Müller-Thurgau",
   "varianti": [
-   "Rivaner",
-   "Riesling x Sylvaner"
+   "Rivaner"
   ],
   "colore": "bianco",
   "righe": [
@@ -3094,8 +3505,9 @@
      ]
     },
     "provaAnche": [
-     "valle-isarco",
-     "alto-adige"
+     "erbaluce-di-caluso",
+     "soave",
+     "lugana"
     ],
     "fonti": [
      {
@@ -3163,9 +3575,9 @@
      ]
     },
     "provaAnche": [
-     "barolo",
-     "barbaresco",
-     "gattinara"
+     "brunello-di-montalcino",
+     "taurasi",
+     "vino-nobile-di-montepulciano"
     ],
     "fonti": [
      {
@@ -3218,9 +3630,9 @@
      ]
     },
     "provaAnche": [
-     "salice-salentino",
-     "primitivo-di-manduria",
-     "copertino"
+     "gioia-del-colle",
+     "cannonau-di-sardegna",
+     "carignano-del-sulcis"
     ],
     "fonti": [
      {
@@ -3243,9 +3655,7 @@
  {
   "id": "nerello-mascalese",
   "nome": "Nerello Mascalese",
-  "varianti": [
-   "Nerello"
-  ],
+  "varianti": [],
   "colore": "rosso",
   "righe": [
    {
@@ -3283,9 +3693,9 @@
      ]
     },
     "provaAnche": [
-     "etna",
+     "nebbiolo-d-alba",
      "cerasuolo-di-vittoria",
-     "langhe"
+     "valtellina-rosso"
     ],
     "fonti": [
      {
@@ -3307,8 +3717,7 @@
   "id": "nero-d-avola",
   "nome": "Nero d'Avola",
   "varianti": [
-   "Calabrese",
-   "Nero Pachino"
+   "Calabrese"
   ],
   "colore": "rosso",
   "righe": [
@@ -3347,8 +3756,8 @@
     },
     "provaAnche": [
      "cerasuolo-di-vittoria",
-     "sicilia",
-     "primitivo-di-manduria"
+     "salice-salentino",
+     "cannonau-di-sardegna"
     ],
     "fonti": [
      {
@@ -3366,14 +3775,62 @@
    "Uva di Troia"
   ],
   "colore": "rosso",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Nero di Troia",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": 4,
+     "corpo": 4,
+     "alcol": 4
+    },
+    "profumi": [
+     "frutta-nera",
+     "spezie",
+     "fiori"
+    ],
+    "parole": "Rosso pugliese scuro e deciso, con profumo di mora, violetta e liquirizia. Ha un tannino che asciuga la bocca e un sapore speziato. Va bene con carne alla griglia e salumi.",
+    "abbinamenti": [
+     "carne-rossa",
+     "formaggi",
+     "primi"
+    ],
+    "temperatura": "16–18 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "montepulciano-d-abruzzo",
+     "rosso-conero",
+     "salice-salentino"
+    ],
+    "fonti": [
+     {
+      "titolo": "Nero di Troia - Wikipedia",
+      "url": "https://it.wikipedia.org/wiki/Nero_di_Troia"
+     },
+     {
+      "titolo": "Castel del Monte Nero di Troia Violante - Rivera (vino.com)",
+      "url": "https://www.vino.com/dettaglio/castel-del-monte-nero-di-troia-doc-violante-rivera-2022.html"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "nosiola",
   "nome": "Nosiola",
-  "varianti": [
-   "Groppello bianco"
-  ],
+  "varianti": [],
   "colore": "bianco",
   "righe": [
    {
@@ -3411,10 +3868,9 @@
      ]
     },
     "provaAnche": [
-     "trentino",
-     "alto-adige",
      "lugana",
-     "valle-isarco"
+     "soave",
+     "erbaluce-di-caluso"
     ],
     "fonti": [
      {
@@ -3462,9 +3918,9 @@
      ]
     },
     "provaAnche": [
-     "trentino",
+     "recioto-di-soave",
      "pantelleria",
-     "recioto-di-soave"
+     "vin-santo-del-chianti"
     ],
     "fonti": [
      {
@@ -3603,9 +4059,9 @@
      ]
     },
     "provaAnche": [
-     "abruzzo",
      "falerio",
-     "trebbiano-d-abruzzo"
+     "trebbiano-d-abruzzo",
+     "soave"
     ],
     "fonti": [
      {
@@ -3666,9 +4122,9 @@
      ]
     },
     "provaAnche": [
-     "abruzzo",
-     "offida",
-     "verdicchio-dei-castelli-di-jesi"
+     "verdicchio-dei-castelli-di-jesi",
+     "fiano-di-avellino",
+     "vermentino-di-gallura"
     ],
     "fonti": [
      {
@@ -3772,9 +4228,9 @@
      ]
     },
     "provaAnche": [
-     "abruzzo",
      "verdicchio-di-matelica",
-     "falerio"
+     "fiano-di-avellino",
+     "greco-di-tufo"
     ],
     "fonti": [
      {
@@ -3845,7 +4301,7 @@
      "spezie",
      "erbe"
     ],
-    "parole": "Rosso campano leggero e fresco, con frutti rossi e un tocco speziato. Si beve giovane e anche un po' fresco, ottimo con la pizza.",
+    "parole": "Rosso campano fresco e di corpo medio, con frutti rossi e un tocco speziato. Si beve giovane e un po' fresco, ottimo con la pizza.",
     "abbinamenti": [
      "pizza",
      "primi",
@@ -3863,9 +4319,9 @@
      ]
     },
     "provaAnche": [
-     "campi-flegrei",
-     "vesuvio",
-     "aglianico-del-taburno"
+     "bardolino",
+     "lacrima-di-morro-d-alba",
+     "cerasuolo-di-vittoria"
     ],
     "fonti": [
      {
@@ -3883,7 +4339,57 @@
    "Grechetto gentile"
   ],
   "colore": "bianco",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Pignoletto",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 2,
+     "alcol": 2
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi"
+    ],
+    "parole": "Bianco emiliano leggero e frizzante, con profumo di mela verde, pesca e gelsomino. È fresco e finisce con un leggero amarognolo. Ottimo come aperitivo o con piatti di pesce fritto.",
+    "abbinamenti": [
+     "aperitivo",
+     "pesce",
+     "primi"
+    ],
+    "temperatura": "6–8 °C",
+    "prezzo": {
+     "supermercato": [
+      5,
+      8
+     ],
+     "enoteca": [
+      8,
+      14
+     ]
+    },
+    "provaAnche": [
+     "prosecco",
+     "soave",
+     "lugana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Pignoletto tipo Frizzante - Enoteca Emilia Romagna",
+      "url": "https://enotecaemiliaromagna.it/en/wines-and-wineries/dop-wines/colli-bolognesi-dop/colli-bolognesi-dop-pignoletto-tipo-frizzante/"
+     },
+     {
+      "titolo": "Pignoletto vitigno - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/vino/pignoletto-vitigno-storia-e-origini/"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "pinot-bianco",
@@ -3930,10 +4436,9 @@
      ]
     },
     "provaAnche": [
-     "alto-adige",
-     "collio",
-     "friuli-colli-orientali",
-     "trentino"
+     "lugana",
+     "soave",
+     "erbaluce-di-caluso"
     ],
     "fonti": [
      {
@@ -3998,8 +4503,7 @@
     "provaAnche": [
      "soave",
      "lugana",
-     "friuli-colli-orientali",
-     "alto-adige"
+     "vernaccia-di-san-gimignano"
     ],
     "fonti": [
      {
@@ -4059,9 +4563,8 @@
      ]
     },
     "provaAnche": [
-     "alto-adige",
-     "pinot-nero-dell-oltrepo-pavese",
-     "trentino"
+     "etna",
+     "grignolino-d-asti"
     ],
     "fonti": [
      {
@@ -4106,9 +4609,8 @@
      ]
     },
     "provaAnche": [
-     "trentino",
      "pinot-nero-dell-oltrepo-pavese",
-     "alto-adige"
+     "etna"
     ],
     "fonti": [
      {
@@ -4168,9 +4670,9 @@
      ]
     },
     "provaAnche": [
-     "primitivo-di-manduria",
-     "gioia-del-colle",
-     "salice-salentino"
+     "cannonau-di-sardegna",
+     "salice-salentino",
+     "amarone-della-valpolicella"
     ],
     "fonti": [
      {
@@ -4223,9 +4725,9 @@
      ]
     },
     "provaAnche": [
-     "malanotte-del-piave",
-     "bagnoli-friularo",
-     "friuli-colli-orientali"
+     "barbera-d-asti",
+     "teroldego-rotaliano",
+     "freisa-d-asti"
     ],
     "fonti": [
      {
@@ -4279,9 +4781,9 @@
      ]
     },
     "provaAnche": [
-     "friuli-colli-orientali",
      "teroldego-rotaliano",
-     "valpolicella"
+     "bagnoli-friularo",
+     "barbera-d-alba"
     ],
     "fonti": [
      {
@@ -4336,9 +4838,9 @@
      ]
     },
     "provaAnche": [
-     "collio",
-     "friuli-colli-orientali",
-     "verdicchio-dei-castelli-di-jesi"
+     "verdicchio-dei-castelli-di-jesi",
+     "erbaluce-di-caluso",
+     "vernaccia-di-san-gimignano"
     ],
     "fonti": [
      {
@@ -4373,7 +4875,116 @@
    "Riesling renano"
   ],
   "colore": "bianco",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Riesling",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 4,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "agrumi",
+     "frutta-bianca",
+     "fiori",
+     "minerale"
+    ],
+    "parole": "Bianco secco molto fresco, che ricorda limone, mela e fiori di campo. Con gli anni prende un profumo di pietra e un po' di idrocarburo. Sta bene con pesce, verdure e carni bianche.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "verdure",
+     "aperitivo"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      7,
+      12
+     ],
+     "enoteca": [
+      12,
+      25
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "erbaluce-di-caluso",
+     "gavi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Riesling - Italy's Finest Wines",
+      "url": "https://www.italysfinestwines.it/riesling/"
+     },
+     {
+      "titolo": "Riesling - money.it",
+      "url": "https://www.money.it/riesling-ovvero-il-vitigno-piu-incompreso-del-mondo"
+     },
+     {
+      "titolo": "Migliori Riesling sotto 20 euro - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/vino/migliori-riesling-meno-di-20-euro-gambero-rosso"
+     }
+    ]
+   },
+   {
+    "zona": "Oltrepò Pavese",
+    "regioni": [
+     "Lombardia"
+    ],
+    "etichetta": "Riesling dell'Oltrepò Pavese",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 3
+    },
+    "profumi": [
+     "frutta-bianca",
+     "fiori",
+     "agrumi",
+     "erbe"
+    ],
+    "parole": "Bianco lombardo leggero e floreale, con profumo di frutta gialla, fieno e fiori di campo. È più morbido del Riesling altoatesino. Facile da bere con antipasti, pesce e carni bianche.",
+    "abbinamenti": [
+     "pesce",
+     "carne-bianca",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      9,
+      16
+     ]
+    },
+    "provaAnche": [
+     "verdicchio-dei-castelli-di-jesi",
+     "lugana",
+     "gavi"
+    ],
+    "fonti": [
+     {
+      "titolo": "Migliori Riesling Oltrepò Pavese - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/vino/migliori-riesling-oltrepo-pavese-sotto-20-euro/"
+     },
+     {
+      "titolo": "Oltrepò Pavese Riesling - vino.com",
+      "url": "https://www.vino.com/dettaglio/oltrepo-pavese-riesling-doc-sabaudo-2019.html"
+     }
+    ]
+   }
+  ]
  },
  {
   "id": "rossese",
@@ -4406,7 +5017,7 @@
      "frutta-rossa",
      "spezie"
     ],
-    "parole": "Rosso piemontese molto profumato, con rosa, viola e spezie. Morbido, tannino leggero e un finale che ricorda il pepe: ottimo con formaggi e carni.",
+    "parole": "Rosso piemontese molto profumato, con rosa, viola e spezie. Morbido, con tannino medio e un finale che ricorda il pepe: ottimo con formaggi e carni.",
     "abbinamenti": [
      "formaggi",
      "carne-rossa",
@@ -4424,9 +5035,9 @@
      ]
     },
     "provaAnche": [
-     "barbera-d-asti",
-     "grignolino-d-asti",
-     "dolcetto-d-alba"
+     "lacrima-di-morro-d-alba",
+     "cesanese-del-piglio",
+     "verduno-pelaverga"
     ],
     "fonti": [
      {
@@ -4476,9 +5087,9 @@
      ]
     },
     "provaAnche": [
-     "montefalco-sagrantino",
-     "montefalco",
-     "taurasi"
+     "taurasi",
+     "barolo",
+     "brunello-di-montalcino"
     ],
     "fonti": [
      {
@@ -4494,7 +5105,6 @@
   "nome": "Sangiovese",
   "varianti": [
    "Sangioveto",
-   "Brunello",
    "Prugnolo gentile"
   ],
   "colore": "rosso",
@@ -4533,9 +5143,9 @@
      ]
     },
     "provaAnche": [
-     "chianti-classico",
-     "romagna",
-     "rosso-di-montalcino"
+     "rosso-conero",
+     "etna",
+     "barbera-d-asti"
     ],
     "fonti": [
      {
@@ -4563,7 +5173,7 @@
      "spezie",
      "legno-vaniglia"
     ],
-    "parole": "Rosso elegante di ciliegia, viola e spezie, con tanta freschezza e tannino ben presente. Più corposo e strutturato di quello di Romagna. Ottimo con bistecca, arrosti e pasta al ragù.",
+    "parole": "Rosso elegante di ciliegia, viola e spezie, con tanta freschezza e tannino ben presente. Più strutturato e tannico di quello di Romagna. Ottimo con bistecca, arrosti e pasta al ragù.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -4634,7 +5244,7 @@
     "provaAnche": [
      "chianti",
      "rosso-conero",
-     "lambrusco-grasparossa-di-castelvetro"
+     "morellino-di-scansano"
     ],
     "fonti": [
      {
@@ -4693,10 +5303,9 @@
      ]
     },
     "provaAnche": [
-     "collio",
-     "alto-adige",
-     "friuli-colli-orientali",
-     "verdicchio-dei-castelli-di-jesi"
+     "verdicchio-dei-castelli-di-jesi",
+     "gavi",
+     "erbaluce-di-caluso"
     ],
     "fonti": [
      {
@@ -4758,9 +5367,9 @@
      ]
     },
     "provaAnche": [
-     "santa-maddalena",
-     "lago-di-caldaro",
-     "bardolino"
+     "bardolino",
+     "grignolino-d-asti",
+     "pinot-nero-dell-oltrepo-pavese"
     ],
     "fonti": [
      {
@@ -4837,8 +5446,9 @@
      ]
     },
     "provaAnche": [
-     "primitivo-di-manduria",
-     "salice-salentino"
+     "salice-salentino",
+     "gioia-del-colle",
+     "montepulciano-d-abruzzo"
     ],
     "fonti": [
      {
@@ -4891,9 +5501,9 @@
      ]
     },
     "provaAnche": [
-     "cortona",
-     "sicilia",
-     "maremma-toscana"
+     "carignano-del-sulcis",
+     "cannonau-di-sardegna",
+     "rosso-conero"
     ],
     "fonti": [
      {
@@ -4907,9 +5517,7 @@
  {
   "id": "teroldego",
   "nome": "Teroldego",
-  "varianti": [
-   "Teroldego Rotaliano"
-  ],
+  "varianti": [],
   "colore": "rosso",
   "righe": [
    {
@@ -4919,8 +5527,8 @@
     "palato": {
      "dolcezza": 1,
      "acidita": 4,
-     "tannino": 2,
-     "corpo": 3,
+     "tannino": 3,
+     "corpo": 4,
      "alcol": 3
     },
     "profumi": [
@@ -4928,7 +5536,7 @@
      "fiori",
      "frutta-nera"
     ],
-    "parole": "Rosso trentino viola scuro, con lampone, ciliegia e viola. Fresco, di corpo medio e poco tannico. Sta bene con salumi, polenta e carni.",
+    "parole": "Rosso trentino viola scuro, con lampone, ciliegia e viola. Fresco, pieno e con un po' di tannino. Sta bene con salumi, polenta e carni.",
     "abbinamenti": [
      "carne-rossa",
      "primi",
@@ -4946,9 +5554,9 @@
      ]
     },
     "provaAnche": [
-     "teroldego-rotaliano",
-     "alto-adige",
-     "trentino"
+     "valpolicella",
+     "barbera-d-asti",
+     "casteller"
     ],
     "fonti": [
      {
@@ -5030,6 +5638,13 @@
   "nome": "Tintilia",
   "varianti": [],
   "colore": "rosso",
+  "righe": []
+ },
+ {
+  "id": "torbato",
+  "nome": "Torbato",
+  "varianti": [],
+  "colore": "bianco",
   "righe": []
  },
  {
@@ -5128,9 +5743,9 @@
      ]
     },
     "provaAnche": [
-     "abruzzo",
      "verdicchio-dei-castelli-di-jesi",
-     "soave"
+     "soave",
+     "lugana"
     ],
     "fonti": [
      {
@@ -5249,7 +5864,6 @@
     "provaAnche": [
      "soave",
      "gavi",
-     "delle-venezie",
      "verdicchio-dei-castelli-di-jesi"
     ],
     "fonti": [
@@ -5320,9 +5934,9 @@
      ]
     },
     "provaAnche": [
-     "verdicchio-di-matelica",
      "soave",
-     "fiano-di-avellino"
+     "fiano-di-avellino",
+     "vernaccia-di-san-gimignano"
     ],
     "fonti": [
      {
@@ -5390,9 +6004,9 @@
      ]
     },
     "provaAnche": [
-     "vermentino-di-gallura",
-     "colli-di-luni",
-     "vermentino-di-sardegna"
+     "verdicchio-dei-castelli-di-jesi",
+     "vernaccia-di-san-gimignano",
+     "falanghina-del-sannio"
     ],
     "fonti": [
      {
@@ -5444,9 +6058,9 @@
      ]
     },
     "provaAnche": [
-     "vermentino-di-gallura",
-     "colli-di-luni",
-     "abruzzo"
+     "vernaccia-di-san-gimignano",
+     "verdicchio-dei-castelli-di-jesi",
+     "falanghina-del-sannio"
     ],
     "fonti": [
      {
@@ -5479,7 +6093,7 @@
      "minerale",
      "fiori"
     ],
-    "parole": "Bianco teso e salino, che ricorda limone, erbe aromatiche e brezza di mare. Più leggero e vivace di quello sardo, ottimo con pesce e pesto.",
+    "parole": "Bianco teso e salino, che ricorda limone, erbe aromatiche e brezza di mare. Meno alcolico e più vivace di quello sardo, ottimo con pesce e pesto.",
     "abbinamenti": [
      "pesce",
      "primi",
@@ -5498,9 +6112,9 @@
      ]
     },
     "provaAnche": [
-     "colli-di-luni",
-     "riviera-ligure-di-ponente",
-     "vermentino-di-gallura"
+     "vermentino-di-gallura",
+     "vernaccia-di-san-gimignano",
+     "verdicchio-dei-castelli-di-jesi"
     ],
     "fonti": [
      {
@@ -5614,8 +6228,9 @@
      ]
     },
     "provaAnche": [
-     "vernaccia-di-san-gimignano",
-     "vermentino-di-sardegna"
+     "marsala",
+     "malvasia-di-bosa",
+     "nasco-di-cagliari"
     ],
     "fonti": [
      {
@@ -5671,6 +6286,112 @@
    "Moscato d'Alessandria"
   ],
   "colore": "bianco",
-  "righe": []
+  "righe": [
+   {
+    "zona": null,
+    "regioni": [],
+    "etichetta": "Zibibbo",
+    "palato": {
+     "dolcezza": 1,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 3,
+     "alcol": 4
+    },
+    "profumi": [
+     "fiori",
+     "agrumi",
+     "frutta-bianca",
+     "erbe"
+    ],
+    "parole": "Bianco siciliano secco e profumato, con fiori d'arancio, agrumi e pesca bianca. Al sorso è fresco e leggermente salino. Va bene con antipasti di mare e crostacei.",
+    "abbinamenti": [
+     "pesce",
+     "aperitivo",
+     "verdure"
+    ],
+    "temperatura": "8–10 °C",
+    "prezzo": {
+     "supermercato": [
+      6,
+      10
+     ],
+     "enoteca": [
+      10,
+      20
+     ]
+    },
+    "provaAnche": [
+     "vermentino-di-gallura",
+     "falanghina-del-sannio",
+     "lugana"
+    ],
+    "fonti": [
+     {
+      "titolo": "Zibibbo - vino.com",
+      "url": "https://www.vino.com/vitigno/zibibbo"
+     },
+     {
+      "titolo": "Il tempo dello Zibibbo secco - Linkiesta",
+      "url": "https://www.linkiesta.it/2024/09/tempo-zibibbo-secco/"
+     },
+     {
+      "titolo": "Storia dello Zibibbo - Gambero Rosso",
+      "url": "https://www.gamberorosso.it/notizie/rubriche/storie/storia-dello-zibibbo-vitigno-sicilia-pantelleria/"
+     }
+    ]
+   },
+   {
+    "zona": "Pantelleria",
+    "regioni": [
+     "Sicilia"
+    ],
+    "etichetta": "Passito di Pantelleria",
+    "palato": {
+     "dolcezza": 5,
+     "acidita": 3,
+     "tannino": null,
+     "corpo": 5,
+     "alcol": 5
+    },
+    "profumi": [
+     "miele",
+     "frutta-bianca",
+     "agrumi",
+     "fiori"
+    ],
+    "parole": "Vino dolce e dorato da uve appassite al sole, con profumo di miele, albicocca secca e fiori d'arancio. È denso e caldo, ma con un po' di freschezza. Si beve a fine pasto con pasticceria secca o formaggi stagionati.",
+    "abbinamenti": [
+     "dolci",
+     "formaggi"
+    ],
+    "temperatura": "10–12 °C",
+    "prezzo": {
+     "supermercato": [
+      15,
+      25
+     ],
+     "enoteca": [
+      25,
+      60
+     ]
+    },
+    "provaAnche": [
+     "malvasia-delle-lipari",
+     "recioto-di-soave",
+     "vin-santo-del-chianti"
+    ],
+    "fonti": [
+     {
+      "titolo": "Zibibbo - vino.com",
+      "url": "https://www.vino.com/vitigno/zibibbo"
+     },
+     {
+      "titolo": "Il tempo dello Zibibbo secco - Linkiesta",
+      "url": "https://www.linkiesta.it/2024/09/tempo-zibibbo-secco/"
+     }
+    ]
+   }
+  ]
  }
 ]
