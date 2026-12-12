@@ -3,3 +3,6 @@ _sito/
 *.local.*
 scratch/
 .superpowers/
+.firebase/
+firebase-debug.log
+firestore-debug.log
