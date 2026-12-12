@@ -1,0 +1,6 @@
+[
+  { "id": "sangiovese", "nome": "Sangiovese", "varianti": ["Sangiovese Grosso"], "colore": "rosso", "righe": [] },
+  { "id": "montepulciano", "nome": "Montepulciano", "varianti": [], "colore": "rosso", "righe": [] },
+  { "id": "pecorino", "nome": "Pecorino", "varianti": [], "colore": "bianco", "righe": [] },
+  { "id": "trebbiano", "nome": "Trebbiano", "varianti": ["Trebbiano d'Abruzzo"], "colore": "bianco", "righe": [] }
+]

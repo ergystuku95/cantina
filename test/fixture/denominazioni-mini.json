@@ -1,0 +1,20 @@
+[
+  { "id": "chianti", "nome": "Chianti", "varianti": [], "tipo": "DOCG", "regione": "Toscana",
+    "tipologie": ["rosso"], "vitigni": ["sangiovese"], "vitignoPrincipale": "sangiovese", "larga": true },
+  { "id": "chianti-classico", "nome": "Chianti Classico", "varianti": [], "tipo": "DOCG", "regione": "Toscana",
+    "tipologie": ["rosso"], "vitigni": ["sangiovese"], "vitignoPrincipale": "sangiovese", "larga": false },
+  { "id": "vino-nobile-di-montepulciano", "nome": "Vino Nobile di Montepulciano", "varianti": [], "tipo": "DOCG", "regione": "Toscana",
+    "tipologie": ["rosso"], "vitigni": ["sangiovese"], "vitignoPrincipale": "sangiovese", "larga": false },
+  { "id": "montepulciano-d-abruzzo", "nome": "Montepulciano d'Abruzzo", "varianti": ["Montepulciano d'Abr.", "MDA"], "tipo": "DOC", "regione": "Abruzzo",
+    "tipologie": ["rosso", "rosato"], "vitigni": ["montepulciano"], "vitignoPrincipale": "montepulciano", "larga": true },
+  { "id": "terre-di-chieti", "nome": "Terre di Chieti", "varianti": [], "tipo": "IGT", "regione": "Abruzzo",
+    "tipologie": ["rosso", "bianco"], "vitigni": ["montepulciano", "pecorino", "trebbiano"], "vitignoPrincipale": null, "larga": true },
+  { "id": "verdicchio-dei-castelli-di-jesi", "nome": "Verdicchio dei Castelli di Jesi", "varianti": [], "tipo": "DOC", "regione": "Marche",
+    "tipologie": ["bianco"], "vitigni": ["verdicchio"], "vitignoPrincipale": null, "larga": false },
+  { "id": "romagna", "nome": "Romagna", "varianti": [], "tipo": "DOC", "regione": "Emilia-Romagna",
+    "tipologie": ["rosso", "bianco"], "vitigni": ["sangiovese"], "vitignoPrincipale": null, "larga": true },
+  { "id": "roma", "nome": "Roma", "varianti": [], "tipo": "DOC", "regione": "Lazio",
+    "tipologie": ["rosso", "bianco"], "vitigni": ["montepulciano"], "vitignoPrincipale": null, "larga": true },
+  { "id": "cori", "nome": "Cori", "varianti": [], "tipo": "DOC", "regione": "Lazio",
+    "tipologie": ["rosso", "bianco"], "vitigni": ["montepulciano"], "vitignoPrincipale": null, "larga": true }
+]

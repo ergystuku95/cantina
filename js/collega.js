@@ -1,0 +1,91 @@
+// Collega un nome di prodotto a denominazione, vitigno e tipologia. Pura: browser e Node.
+import { normalizza } from './testo.js';
+
+/**
+ * Indice di frasi normalizzate: nome (esatta) e varianti, dalla più lunga;
+ * a parità di lunghezza prima le esatte.
+ */
+export function creaIndice(voci) {
+  const out = [];
+  for (const v of voci) {
+    const nome = normalizza(v.nome);
+    if (nome) out.push({ id: v.id, frase: nome, esatta: true });
+    for (const x of v.varianti ?? []) {
+      const f = normalizza(x);
+      if (f) out.push({ id: v.id, frase: f, esatta: false });
+    }
+  }
+  return out.sort((a, b) => b.frase.length - a.frase.length || (b.esatta - a.esatta));
+}
+
+// Prima occorrenza della frase come parole intere; `escludi` = [da, a) da ignorare.
+function trovaFrase(testo, frase, escludi) {
+  let da = testo.indexOf(frase);
+  while (da !== -1) {
+    const a = da + frase.length;
+    const bordoSx = da === 0 || testo[da - 1] === ' ';
+    const bordoDx = a === testo.length || testo[a] === ' ';
+    const dentro = escludi && da < escludi[1] && a > escludi[0];
+    if (bordoSx && bordoDx && !dentro) return { da, a };
+    da = testo.indexOf(frase, da + 1);
+  }
+  return null;
+}
+
+function cercaNelTesto(testo, indice, escludi) {
+  for (const e of indice) {
+    const p = trovaFrase(testo, e.frase, escludi);
+    if (p) return { id: e.id, sicurezza: e.esatta ? 'certo' : 'probabile', ...p };
+  }
+  return null;
+}
+
+export function collegaDenominazione(testo, categorie, indice) {
+  const t = normalizza(testo);
+  const r = cercaNelTesto(t, indice, null);
+  if (r) return r;
+  for (const tag of categorie ?? []) {
+    const i = String(tag).indexOf(':');
+    if (i < 0) continue;
+    const parte = normalizza(tag.slice(i + 1)).replace(/ /g, '-');
+    if (!parte) continue;
+    const e = indice.find((x) => x.esatta && (x.id === parte || x.frase.replace(/ /g, '-') === parte));
+    if (e) return { id: e.id, sicurezza: 'probabile', da: null, a: null };
+  }
+  return null;
+}
+
+export function collegaVitigno(testo, den, trovataDen, indiceVit) {
+  const t = normalizza(testo);
+  const escludi = trovataDen && trovataDen.da != null ? [trovataDen.da, trovataDen.a] : null;
+  const r = cercaNelTesto(t, indiceVit, escludi);
+  if (r) return { id: r.id, sicurezza: r.sicurezza };
+  if (den?.vitignoPrincipale && trovataDen) {
+    return { id: den.vitignoPrincipale, sicurezza: trovataDen.sicurezza };
+  }
+  return null;
+}
+
+// Dal più specifico al più generico.
+const CATEGORIE = [
+  ['dolce', ['en:sweet-wines', 'en:dessert-wines']],
+  ['spumante', ['en:sparkling-wines']],
+  ['rosato', ['en:rose-wines']],
+  ['bianco', ['en:white-wines']],
+  ['rosso', ['en:red-wines']],
+];
+const PAROLE = [
+  ['dolce', ['passito', 'dolce', 'vendemmia tardiva', 'vin santo']],
+  ['spumante', ['spumante', 'brut', 'frizzante', 'prosecco', 'metodo classico', 'extra dry']],
+  ['rosato', ['rosato', 'rose', 'cerasuolo']],
+  ['bianco', ['bianco', 'bianca']],
+  ['rosso', ['rosso', 'rossa']],
+];
+
+export function tipologiaDa(categorie, testo) {
+  const tag = (categorie ?? []).map((c) => String(c).toLowerCase());
+  for (const [tip, lista] of CATEGORIE) if (lista.some((c) => tag.includes(c))) return tip;
+  const t = normalizza(testo);
+  for (const [tip, lista] of PAROLE) if (lista.some((p) => trovaFrase(t, p, null))) return tip;
+  return null;
+}
