@@ -1,10 +1,100 @@
+// Service worker: l'app funziona anche senza rete.
 // La versione viene sostituita con lo SHA del commit durante la pubblicazione.
 const VERSIONE = 'sviluppo';
+const CACHE = `cantina-${VERSIONE}`;
+// La lettura dell'etichetta pesa diversi MB e cambia solo con la libreria: cache a parte, col numero di tesseract.js,
+// così non si riscarica a ogni aggiornamento mensile dei dati.
+const CACHE_OCR = 'cantina-ocr-7.0.0';
+const CARTELLA_OCR = 'vendor/tesseract/';
 
-self.addEventListener('install', () => {
-  self.skipWaiting();
+// Percorsi relativi: il sito sta in una sottocartella. test/sw.test.mjs controlla che non manchi nessun file.
+const ELENCO = [
+  './',
+  'manifest.webmanifest',
+  'css/stile.css',
+  'js/app.js',
+  'js/catalogo.js',
+  'js/collega.js',
+  'js/dati-vini.js',
+  'js/dom.js',
+  'js/glossario.js',
+  'js/guscio.js',
+  'js/icone.js',
+  'js/italiano.js',
+  'js/modello-scheda.js',
+  'js/profilo.js',
+  'js/rotte.js',
+  'js/testo.js',
+  'js/trova.js',
+  'js/viste/cerca.js',
+  'js/viste/home.js',
+  'js/viste/in-arrivo.js',
+  'js/viste/parti.js',
+  'js/viste/profilo-vino.js',
+  'js/viste/scheda.js',
+  'js/vocabolario.js',
+  'dati/catalogo.json',
+  'dati/denominazioni.json',
+  'dati/meta.json',
+  'dati/vitigni.json',
+  'icone/apple-touch-icon.png',
+  'icone/icona-192.png',
+  'icone/icona-512.png',
+  'icone/icona.svg',
+  'vendor/firebase.js',
+  'vendor/zxing.js',
+];
+
+self.addEventListener('install', (evento) => {
+  evento.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(ELENCO.map((f) => new Request(f, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (evento) => {
-  evento.waitUntil(self.clients.claim());
+  evento.waitUntil((async () => {
+    // Solo le cache di questa app: sullo stesso indirizzo possono esserci altri siti.
+    const vecchie = (await caches.keys()).filter((n) => n.startsWith('cantina-') && n !== CACHE && n !== CACHE_OCR);
+    await Promise.all(vecchie.map((n) => caches.delete(n)));
+    await self.clients.claim();
+  })());
+});
+
+async function primaLaCache(richiesta) {
+  return (await (await caches.open(CACHE)).match(richiesta)) ?? fetch(richiesta);
+}
+
+// In cache al primo uso.
+async function ocr(richiesta) {
+  const cache = await caches.open(CACHE_OCR);
+  const copia = await cache.match(richiesta);
+  if (copia) return copia;
+  const risposta = await fetch(richiesta);
+  if (risposta.ok) await cache.put(richiesta, risposta.clone());
+  return risposta;
+}
+
+// Subito la copia, e intanto si scarica quella nuova per la prossima volta.
+function dati(evento) {
+  const nuova = (async () => {
+    const risposta = await fetch(evento.request, { cache: 'no-cache' });
+    if (risposta.ok) await (await caches.open(CACHE)).put(evento.request, risposta.clone());
+    return risposta;
+  })();
+  evento.waitUntil(nuova.catch(() => {}));
+  evento.respondWith((async () => (await (await caches.open(CACHE)).match(evento.request)) ?? nuova)());
+}
+
+self.addEventListener('fetch', (evento) => {
+  const { request } = evento;
+  const { scope } = self.registration;
+  // Open Food Facts, Firebase e tutto ciò che non è dell'app passano senza toccarli.
+  if (request.method !== 'GET' || !request.url.startsWith(scope)) return;
+  const percorso = request.url.slice(scope.length).replace(/[?#].*$/, '');
+  if (percorso === '' || percorso === 'index.html') evento.respondWith(primaLaCache(scope));
+  else if (percorso.startsWith('dati/')) dati(evento);
+  else if (percorso.startsWith(CARTELLA_OCR)) evento.respondWith(ocr(request));
+  else evento.respondWith(primaLaCache(request));
 });

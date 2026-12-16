@@ -1,0 +1,75 @@
+// Tutto quello che la scheda mostra di un vino, di una denominazione o di un vitigno, senza DOM.
+// Qui si decide cosa è certo e cosa è dedotto: la vista non deve mai confonderli.
+import { profiloBottiglia } from './profilo.js';
+import { soloHttps } from './dom.js';
+
+const certo = (x) => x.sicurezza === 'certo' || x.manuale === true;
+
+function collegamento(x, mappa) {
+  const voce = x ? mappa.get(x.id) : null;
+  return voce ? { voce, sicura: certo(x) } : null;
+}
+
+/**
+ * La tipologia del vino, la stessa che sceglie il profilo: { id, sicura, indovinata } o null.
+ * `sicura`: scritta, unica della denominazione, oppure di un'uva bianca. `indovinata`: nessun indizio, è la prima possibile.
+ */
+export function tipologiaDi(v, dati) {
+  const den = collegamento(v.den, dati.mappaDen);
+  const vit = collegamento(v.vit, dati.mappaVit);
+  const esito = (id, sicura, indovinata = false) => ({ id, sicura, indovinata });
+  if (v.tipologia) return esito(v.tipologia, true);
+  if (den) {
+    const { tipologie } = den.voce;
+    if (tipologie.length === 1) return esito(tipologie[0], den.sicura);
+    if (!vit || !tipologie.includes(vit.voce.colore)) return esito(tipologie[0], false, true);
+  }
+  // Da un'uva rossa si fanno anche rosati; da una bianca, se non c'è scritto altro, un bianco.
+  return vit ? esito(vit.voce.colore, vit.voce.colore === 'bianco' && vit.sicura) : null;
+}
+
+// Le uve della denominazione, solo quelle del colore giusto: in un Offida bianco non c'è il Montepulciano.
+function uveDi(den, tipologia, dati) {
+  const tutte = (den?.voce.vitigni ?? []).map((id) => dati.mappaVit.get(id)).filter(Boolean);
+  const colore = tipologia?.indovinata ? null : { bianco: 'bianco', rosso: 'rosso', rosato: 'rosso' }[tipologia?.id];
+  const giuste = tutte.filter((v) => v.colore === colore);
+  return giuste.length ? giuste : tutte;
+}
+
+const numero = (n) => n.toLocaleString('it-IT');
+
+function daVino(v, fonte, dati) {
+  const den = collegamento(v.den, dati.mappaDen);
+  const vit = collegamento(v.vit, dati.mappaVit);
+  const tipologia = tipologiaDi(v, dati);
+  const profilo = profiloBottiglia(v, dati.mappaDen, dati.mappaVit);
+  // Il collegamento probabile su cui poggia il profilo: se è sbagliato, è sbagliato anche il profilo.
+  const appoggi = profilo.origine?.tipo === 'vitigno' ? [vit, den] : [den];
+  return {
+    fonte, nome: v.nome, produttore: v.marca ?? v.produttore ?? null,
+    misura: [v.formato, v.gradi ? `${numero(v.gradi)} % vol` : null].filter(Boolean).join(' · ') || null,
+    foto: soloHttps(v.foto), den, vit, tipologia, uve: uveDi(den, tipologia, dati), scelte: [], profilo,
+    dipendeDa: appoggi.find((x) => x && !x.sicura)?.voce.nome ?? null,
+    altreTipologie: tipologia?.indovinata ? den.voce.tipologie.filter((t) => t !== tipologia.id) : [],
+  };
+}
+
+function daDenominazione(d, scelta, dati) {
+  const tipologia = d.tipologie.includes(scelta) ? scelta : d.tipologie[0];
+  const v = { nome: d.nome, den: { id: d.id, sicurezza: 'certo' }, vit: null, tipologia };
+  return { ...daVino(v, 'den', dati), scelte: d.tipologie.length > 1 ? d.tipologie : [] };
+}
+
+function daVitigno(x, dati) {
+  const m = daVino({ nome: x.nome, den: null, vit: { id: x.id, sicurezza: 'certo' }, tipologia: x.colore }, 'vit', dati);
+  if (m.profilo.stato !== 'completo') m.profilo = { stato: 'in-arrivo', base: { nome: x.nome, vitigni: [] } };
+  return m;
+}
+
+/** parametri: [fonte, id, tipologia?] della rotta #scheda. null se la voce non esiste. */
+export function modelloScheda([fonte, id, tipologia], { dati, vini }) {
+  if (fonte === 'den') return dati.mappaDen.has(id) ? daDenominazione(dati.mappaDen.get(id), tipologia, dati) : null;
+  if (fonte === 'vit') return dati.mappaVit.has(id) ? daVitigno(dati.mappaVit.get(id), dati) : null;
+  const v = fonte === 'casa' ? vini.find((x) => x.id === id) : dati.perCodice.get(id);
+  return v ? daVino(v, fonte, dati) : null;
+}

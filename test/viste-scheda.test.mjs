@@ -1,0 +1,194 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { disegnaVista, datiProva, testoDi, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { DOMANDE } from '../js/vocabolario.js';
+
+const avvisi = (doc) => [...doc.querySelectorAll('.avviso')].map(testoDi);
+const livelli = (doc) => [...doc.querySelectorAll('.barra .livello')].map(testoDi);
+const conParole = (parole) => datiProva((g) => { for (const r of g.vitigni[0].righe) r.parole = parole; });
+
+test('vino del catalogo: scheda completa nell’ordine delle bozze', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO]);
+  assert.equal(doc.querySelectorAll('.barra').length, 4);
+  assert.match(doc.body.textContent, /tipico del Pecorino d'Abruzzo/);
+  const t = testoDi(doc.body);
+  const ordine = ['Indietro', 'Pecorino Terre di Chieti', 'Cantina Prova', '0,75 l · 13,5 % vol', 'IGT', 'Com’è al palato', 'Di solito è così',
+    'Dolcezza', 'Acidità', 'Corpo', 'Alcol', 'Niente tannino', 'Profumi tipici', 'Frutta nera', 'Abbinamenti', 'Carne rossa',
+    'Temperatura', '10–12 °C', 'Supermercato', '4–8 €', 'Enoteca', '8–20 €', 'Prezzi indicativi, 2026', 'Se ti piace, prova anche',
+    'Verdicchio dei Castelli di Jesi', 'Fonti', 'Esempio', 'Open Food Facts'];
+  let da = 0;
+  for (const parola of ordine) {
+    const i = t.indexOf(parola, da);
+    assert.ok(i >= 0, `manca o è fuori posto: ${parola}`);
+    da = i;
+  }
+  assert.deepEqual(avvisi(doc), []);
+  assert.equal(doc.querySelectorAll('h1').length, 1);
+});
+
+test('senza accesso niente giudizi, voti e tasti d’azione', async () => {
+  const t = testoDi((await disegnaVista('scheda', ['catalogo', CODICE_PECORINO])).body);
+  assert.doesNotMatch(t, /Per te|Per voi|voti|Aggiungi alla lista|comprato|In casa/);
+});
+
+test('barre: 5 per un rosso, e le tre etichette dai valori 1–5', async () => {
+  const dati = datiProva((g) => {
+    g.denominazioni[1].schede.rosso.palato = { dolcezza: 1, acidita: 2, tannino: 3, corpo: 4, alcol: 5 };
+  });
+  const doc = await disegnaVista('scheda', ['den', 'terre-di-chieti', 'rosso'], { dati });
+  assert.deepEqual(livelli(doc), ['Secco', 'Poco fresco', 'Un po’ asciutto', 'Pieno', 'Molto caldo']);
+  assert.deepEqual([...doc.querySelectorAll('.segmenti')].map((s) => s.querySelectorAll('.pieno').length), [1, 2, 3, 4, 5]);
+  assert.equal(doc.querySelector('.segmenti').getAttribute('aria-label'), '1 su 5');
+  assert.doesNotMatch(testoDi(doc.body), /Niente tannino/);
+});
+
+test('una barra toccata apre la spiegazione di DOMANDE', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO]);
+  const barra = doc.querySelectorAll('.barra')[1];
+  assert.equal(barra.tagName, 'DETAILS');
+  assert.equal(barra.open, false);
+  assert.ok(barra.querySelector('summary'));
+  assert.equal(testoDi(barra.querySelector('.spiega')), DOMANDE[1].spiegazione);
+});
+
+test('denominazione senza scheda: in arrivo, coi dati di base', async () => {
+  const doc = await disegnaVista('scheda', ['den', 'chianti']);
+  const t = testoDi(doc.body);
+  assert.match(t, /Scheda in arrivo/);
+  for (const x of ['Chianti', 'DOCG', 'Toscana', 'Rosso']) assert.ok(t.includes(x), x);
+  assert.equal(doc.querySelector('a[href="#scheda/vit/sangiovese"]').textContent.includes('Sangiovese'), true);
+  assert.equal(doc.querySelector('.barra'), null);
+  assert.equal(t.split('Sangiovese').length, 2, 'le uve una volta sola');
+});
+
+test('denominazione con la scheda: le uve del colore scelto', async () => {
+  const doc = await disegnaVista('scheda', ['den', 'terre-di-chieti', 'bianco']);
+  assert.match(testoDi(doc.querySelector('.dati-vino')), /Vitigni: Pecorino$/);
+});
+
+test('i dati di Open Food Facts restano testo', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', '8000000000103']);
+  assert.equal(testoDi(doc.querySelector('h1')), '<img src=x onerror="globalThis.colpito=1">');
+  assert.match(testoDi(doc.body), /<b>Marca<\/b>/);
+  assert.equal(doc.querySelector('main img, main b b'), null);
+  assert.equal(globalThis.colpito, undefined);
+});
+
+test('foto: solo https, senza dire da dove si arriva, e bottiglia disegnata se non si carica', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO]);
+  const img = doc.querySelector('.foto img');
+  assert.equal(img.getAttribute('src'), 'https://example.org/pecorino.jpg');
+  assert.equal(img.getAttribute('referrerpolicy'), 'no-referrer');
+  img.dispatchEvent(new window.Event('error'));
+  assert.equal(doc.querySelector('.foto img'), null);
+  assert.ok(doc.querySelector('.foto svg'));
+  const senza = await disegnaVista('scheda', ['catalogo', '8000000000104']);
+  assert.equal(senza.querySelector('.foto img'), null);
+  assert.ok(senza.querySelector('.foto svg'));
+});
+
+test('collegamento probabile: "Probabilmente", mai tra i dati certi', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', '8000000000102']);
+  const a = avvisi(doc);
+  assert.ok(a.some((x) => x.startsWith('Probabilmente: Verdicchio dei Castelli di Jesi')), a.join(' | '));
+  assert.ok(a.some((x) => x === 'Probabilmente: Verdicchio'), a.join(' | '));
+  assert.ok(a.some((x) => /davvero Verdicchio dei Castelli di Jesi/.test(x)), a.join(' | '));
+  const certi = testoDi(doc.querySelector('.dati-vino'));
+  assert.doesNotMatch(certi, /Verdicchio|DOC|Marche/);
+  assert.equal(testoDi(doc.querySelector('.dati-vino .dedotto')), 'Probabilmente bianco');
+  assert.match(testoDi(doc.body), /non è sicuro/);
+});
+
+test('tipologia tirata a indovinare: lo dice e porta alle altre', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', '8000000000106']);
+  // nessun indizio: "Probabilmente rosso" sarebbe già dire troppo
+  assert.equal(testoDi(doc.querySelector('.dati-vino .dedotto')), 'Rosso o bianco?');
+  assert.doesNotMatch(testoDi(doc.querySelector('.etichetta')), /Probabilmente/);
+  assert.ok(avvisi(doc).some((x) => /Non so se è rosso o bianco/.test(x)));
+  const palato = testoDi(doc.querySelector('[aria-labelledby="t-palato"]'));
+  assert.match(palato, /^Com’è al palato\s*Non so se/, 'il dubbio si legge prima della descrizione');
+  assert.ok(doc.querySelector('a[href="#scheda/den/terre-di-chieti/bianco"]'));
+  assert.ok(avvisi(doc).some((x) => /Profilo generico: dipende dal vitigno/.test(x) && /tipo d’uva/.test(x)));
+});
+
+test('vino sconosciuto: lo dice e offre la ricerca', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', '8000000000105']);
+  assert.match(testoDi(doc.body), /Non so ancora com’è questo vino\./);
+  assert.ok(doc.querySelector('a.tasto[href="#cerca"]'));
+});
+
+test('quello che non esiste: messaggio e tasto Home, mai una pagina vuota', async () => {
+  for (const p of [['catalogo', '1'], ['den', 'boh'], ['vit', 'boh'], ['casa', 'boh']]) {
+    const doc = await disegnaVista('scheda', p);
+    assert.match(testoDi(doc.body), /Non trovo/);
+    assert.ok(doc.querySelector('a.tasto[href="#home"]'), p.join('/'));
+  }
+});
+
+test('denominazione con più tipologie: la scelta', async () => {
+  const andati = [];
+  const doc = await disegnaVista('scheda', ['den', 'terre-di-chieti', 'bianco'], { vai: (...a) => andati.push(a) });
+  const chip = [...doc.querySelectorAll('button.chip')];
+  assert.deepEqual(chip.map(testoDi), ['Rosso', 'Bianco']);
+  assert.deepEqual(chip.map((c) => c.getAttribute('aria-pressed')), ['false', 'true']);
+  chip[0].click();
+  assert.deepEqual(andati, [['#scheda/den/terre-di-chieti/rosso', { sostituisci: true }]]);
+  assert.equal((await disegnaVista('scheda', ['den', 'chianti'])).querySelector('.chip'), null);
+});
+
+test('vitigno: profilo generico; senza righe nome, colore e "Scheda in arrivo"', async () => {
+  const pieno = await disegnaVista('scheda', ['vit', 'pecorino']);
+  assert.equal(pieno.querySelectorAll('.barra').length, 4);
+  const doc = await disegnaVista('scheda', ['vit', 'minore']);
+  const t = testoDi(doc.body);
+  assert.match(t, /Uva bianca/);
+  assert.match(t, /Scheda in arrivo/);
+  assert.equal(testoDi(doc.querySelector('h1')), datiProva().mappaVit.get('minore').nome);
+});
+
+test('parole difficili: tasto vero che apre e chiude la spiegazione', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO], { dati: conParole('Fresco e sapido, poi morbido.') });
+  const [sapido, morbido] = doc.querySelectorAll('button.termine');
+  assert.equal(testoDi(doc.querySelector('.parole')), 'Fresco e sapido, poi morbido.');
+  const spiega = doc.getElementById(sapido.getAttribute('aria-controls'));
+  assert.equal(sapido.getAttribute('aria-expanded'), 'false');
+  assert.equal(spiega.hidden, true);
+  sapido.click();
+  assert.equal(sapido.getAttribute('aria-expanded'), 'true');
+  assert.equal(spiega.hidden, false);
+  assert.match(testoDi(spiega), /^Sapido:/);
+  morbido.click();
+  assert.equal(sapido.getAttribute('aria-expanded'), 'false');
+  assert.match(testoDi(spiega), /^Morbido:/);
+  morbido.click();
+  assert.equal(spiega.hidden, true);
+});
+
+test('prova anche: link con la tipologia giusta, ids sconosciuti saltati', async () => {
+  const dati = datiProva((g) => { g.vitigni[0].righe[1].provaAnche = ['terre-di-chieti', 'prosecco', 'sparita']; });
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO], { dati });
+  assert.deepEqual([...doc.querySelectorAll('a.vino')].map((a) => a.getAttribute('href')),
+    ['#scheda/den/terre-di-chieti/bianco', '#scheda/den/prosecco']);
+});
+
+test('fonti: link esterni https in una scheda nuova', async () => {
+  const dati = datiProva((g) => { g.vitigni[0].righe[1].fonti.push({ titolo: 'Brutta', url: 'javascript:alert(1)' }); });
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO], { dati });
+  const link = [...doc.querySelectorAll('.fonti a')];
+  assert.deepEqual(link.map((a) => [a.href, a.target, a.rel]), [['https://example.org/a', '_blank', 'noopener noreferrer']]);
+  assert.doesNotMatch(testoDi((await disegnaVista('scheda', ['den', 'terre-di-chieti'])).querySelector('.fonti')), /Open Food Facts/);
+});
+
+test('un profumo che questa versione non conosce si salta', async () => {
+  const dati = datiProva((g) => { g.vitigni[0].righe[1].profumi.push('profumo-nuovo'); });
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO], { dati });
+  assert.equal(doc.querySelectorAll('.con-icone')[0].children.length, 3);
+});
+
+test('vino della casa', async () => {
+  const vini = [{ id: 'mio', codice: null, nome: 'Rosso di zio', produttore: 'Zio', den: null, vit: { id: 'sangiovese', sicurezza: 'certo' }, tipologia: 'rosso' }];
+  const doc = await disegnaVista('scheda', ['casa', 'mio'], { vini });
+  assert.equal(testoDi(doc.querySelector('h1')), 'Rosso di zio');
+  assert.equal(doc.querySelectorAll('.barra').length, 5);
+  assert.doesNotMatch(testoDi(doc.body), /Open Food Facts/);
+});

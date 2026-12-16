@@ -110,6 +110,12 @@ h2 {
 h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1px; }
 .nota { color: var(--inchiostro-tenue); font-size: var(--t-piccolo); line-height: 1.4; }
 .sezione { margin: 0 0 var(--s6); }
+.attesa { color: var(--inchiostro-tenue); margin: var(--s7) 0; text-align: center; }
+.tasti { display: grid; gap: var(--s2); margin-top: var(--s5); }
+/* solo per chi usa la lettura dello schermo */
+.nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--accento-testo); outline-offset: 2px; }
+.pagina:focus { outline: none; }
 
 /* ───────────── Barra in alto ───────────── */
 .su { display: flex; align-items: center; min-height: var(--tocco); margin: 0 calc(-1 * var(--s2)); }
@@ -181,6 +187,16 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
   color: var(--inchiostro-tenue); text-decoration: none; font-weight: 600;
   margin: 0 0 var(--s6);
 }
+label.cerca { margin: 0 0 var(--s4); }
+.cerca input {
+  flex: 1; min-width: 0; min-height: 56px; padding: 0; border: 0; outline: none; background: none;
+  font: 500 var(--t-base)/1.2 var(--sans); color: var(--inchiostro); -webkit-appearance: none; appearance: none;
+}
+.nota[role="status"] { margin-bottom: var(--s5); }
+.cerca input::placeholder { color: var(--inchiostro-tenue); opacity: 1; }
+.cerca:focus-within { box-shadow: inset 0 0 0 2px var(--accento-testo); }
+h2 + .nota { margin-top: calc(-1 * var(--s2)); }
+.elenco + .nota { margin-top: var(--s2); }
 .conteggio {
   display: inline-grid; place-items: center;
   min-width: 26px; height: 26px; padding: 0 var(--s2);
@@ -230,6 +246,10 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
 .testata-vino { display: flex; gap: var(--s4); align-items: center; }
 .foto { width: 76px; height: 112px; flex: none; border-radius: var(--r-tasto); background: var(--carta-bassa); display: grid; place-items: center; }
 .foto svg { width: 40px; height: 102px; }
+.foto.vera { background: #fff; overflow: hidden; }
+.foto.vera img { width: 100%; height: 100%; object-fit: contain; }
+.titoli { min-width: 0; }
+.titoli, .vino .testo { overflow-wrap: anywhere; }
 .bottiglia-vetro { fill: var(--carta-alta); stroke: var(--inchiostro-tenue); stroke-width: 1.75; }
 .bottiglia-vino { fill: var(--tinta, var(--carta-bassa)); }
 .bottiglia-carta { fill: var(--carta-alta); stroke: var(--bordo-forte); stroke-width: 1; }
@@ -237,10 +257,14 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
 .nome-vino { font-family: var(--serif); font-size: var(--t-grande); line-height: 1.15; font-weight: 700; margin: 0 0 var(--s1); }
 .produttore { font-weight: 600; margin: 0; }
 .formato { font-size: var(--t-piccolo); color: var(--inchiostro-tenue); margin: 0; }
+.scelta-tipologia { margin: 0 0 var(--s4); }
+.scelta-tipologia .chip { min-height: var(--tocco); background: var(--carta-alta); }
+.scelta-tipologia .chip[aria-pressed="true"] { background: var(--accento-velo); }
 
 .dati-vino { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) 20px; }
 .dati-vino li { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; }
-.dati-vino li.intera { flex-basis: 100%; }
+.dati-vino li.intera { flex-basis: 100%; align-items: flex-start; }
+.dedotto { font-weight: 400; border-bottom: 1.5px dashed var(--avviso-bordo); }
 .sigla { font-size: var(--t-piccolo); font-weight: 700; letter-spacing: .04em; padding: 0 6px; border: 1.5px solid currentColor; border-radius: 6px; }
 .spiega-breve { margin: var(--s3) 0 0; font-size: var(--t-piccolo); color: var(--inchiostro-tenue); line-height: 1.4; }
 
@@ -295,8 +319,15 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
 .contatore output { min-width: 28px; text-align: center; font: 700 var(--t-medio)/1 var(--sans); }
 
 /* Com'è al palato */
+.avviso + .parole { margin-top: var(--s4); }
 .parole { font-family: var(--serif); font-size: 18px; line-height: 1.5; margin: 0 0 var(--s3); }
-.termine { text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accento-testo); }
+/* Parola con la spiegazione: un tasto nel testo, alto 45 px senza allargare le righe */
+.termine {
+  padding: 9px 3px; margin: -9px -3px; border: 0; border-radius: var(--r-piccolo); background: none; cursor: pointer;
+  text-decoration: underline dotted; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accento-testo);
+}
+.termine[aria-expanded="true"] { color: var(--accento-testo); text-decoration-style: solid; }
+.unito { white-space: nowrap; }
 .origine { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--t-piccolo); color: var(--inchiostro-tenue); line-height: 1.4; margin: 0 0 var(--s2); }
 .origine .i { width: 18px; height: 18px; margin-top: 1px; }
 .origine b { color: var(--inchiostro); font-weight: 700; }
@@ -323,6 +354,8 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
   font-size: var(--t-piccolo); line-height: 1.4;
 }
 .palato + .nota { margin: var(--s2) 0 0; }
+.spiega.sotto-testo { margin: 0 0 var(--s4); }
+.avviso + .palato { margin-top: var(--s2); }
 
 /* Avviso: dato dedotto o generico, mai come certo */
 .avviso {
@@ -333,6 +366,9 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
   font-size: var(--t-piccolo); line-height: 1.4; color: var(--inchiostro);
 }
 .avviso .i { width: 20px; height: 20px; }
+.avviso > div { min-width: 0; }
+.avviso .sigla { display: inline-block; line-height: 1.3; }
+.strade { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
 
 /* Icone con la loro parola (profumi, abbinamenti): griglia, niente pillole */
 .con-icone { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px var(--s4); }

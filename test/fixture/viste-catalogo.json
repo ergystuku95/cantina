@@ -1,0 +1,14 @@
+[
+  { "codice": "8000000000101", "nome": "Pecorino Terre di Chieti", "marca": "Cantina Prova", "formato": "0,75 l", "gradi": 13.5, "tipologia": null,
+    "den": { "id": "terre-di-chieti", "sicurezza": "certo" }, "vit": { "id": "pecorino", "sicurezza": "certo" }, "foto": "https://example.org/pecorino.jpg" },
+  { "codice": "8000000000102", "nome": "Verd. Castelli Jesi", "marca": null, "formato": null, "gradi": null, "tipologia": null,
+    "den": { "id": "verdicchio-dei-castelli-di-jesi", "sicurezza": "probabile" }, "vit": { "id": "verdicchio", "sicurezza": "probabile" }, "foto": null },
+  { "codice": "8000000000103", "nome": "<img src=x onerror=\"globalThis.colpito=1\">", "marca": "<b>Marca</b>", "formato": null, "gradi": null, "tipologia": "rosso",
+    "den": null, "vit": null, "foto": "javascript:alert(1)" },
+  { "codice": "8000000000104", "nome": "Chianti", "marca": "Cantina Prova", "formato": null, "gradi": null, "tipologia": "rosso",
+    "den": { "id": "chianti", "sicurezza": "certo" }, "vit": null, "foto": "http://example.org/chianti.jpg" },
+  { "codice": "8000000000105", "nome": "Vino della casa", "marca": null, "formato": null, "gradi": null, "tipologia": null,
+    "den": null, "vit": null, "foto": null },
+  { "codice": "8000000000106", "nome": "Terre di Chieti", "marca": "Altra Cantina", "formato": null, "gradi": null, "tipologia": null,
+    "den": { "id": "terre-di-chieti", "sicurezza": "certo" }, "vit": null, "foto": null }
+]

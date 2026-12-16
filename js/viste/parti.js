@@ -1,0 +1,71 @@
+// Pezzi comuni a più viste.
+import { el } from '../dom.js';
+import { icona } from '../icone.js';
+import { spezza } from '../glossario.js';
+
+export const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
+
+/** 'rosso, bianco o dolce' */
+export const elencoO = (voci) => voci.join(', ').replace(/, ([^,]*)$/, ' o $1');
+
+export function indietro(ctx) {
+  const torna = (e) => { e.preventDefault(); ctx.indietro(); };
+  return el('div', { class: 'su' }, el('a', { class: 'indietro', href: '#home', onclick: torna }, icona('indietro'), 'Indietro'));
+}
+
+export const tastoHome = () => el('a', { class: 'tasto primario', href: '#home' }, 'Torna alla home');
+export const tastoCerca = () => el('a', { class: 'tasto tonale', href: '#cerca' }, icona('cerca'), 'Cerca');
+
+/** Una pagina con solo un titolo, una frase e qualche tasto. */
+export const pagina = (ctx, titolo, testo, ...tasti) => [
+  indietro(ctx), el('h1', {}, titolo), el('p', {}, testo), el('div', { class: 'tasti' }, tasti),
+];
+
+/** Goccia col colore della tipologia; vuota quando non è sicura. */
+export const goccia = (tipologia = null) => el('span', {
+  class: `goccia ${tipologia ? `t-${tipologia}` : ''}`.trim(),
+  role: tipologia && 'img', 'aria-label': tipologia && maiuscola(tipologia), 'aria-hidden': tipologia ? null : 'true',
+});
+
+/** Riga di un elenco di vini: segno (goccia o icona), nome, dettagli e freccia. */
+export const rigaVino = ({ href, segno, nome, meta, azione }) => el('li', {}, el('a', { class: 'vino', href },
+  segno,
+  el('span', { class: 'testo' }, el('span', { class: 'nome' }, nome), ' ', meta && el('span', { class: 'meta' }, meta)),
+  azione ? el('span', { class: 'azione' }, azione, icona('avanti', 'm')) : icona('avanti', 'm')));
+
+/** Riga di un vitigno, verso la sua scheda. */
+export const rigaVitigno = (v, href) => rigaVino({
+  href, segno: goccia(v.colore), nome: v.nome, meta: v.colore === 'bianco' ? 'Uva bianca' : 'Uva rossa',
+});
+
+/** Dato dedotto o generico: riquadro tratteggiato, per non sembrare mai certo. */
+export const avviso = (nomeIcona, ...figli) => el('div', { class: 'avviso' }, icona(nomeIcona), el('div', {}, figli));
+
+let contatore = 0;
+
+/** Il testo di una scheda: ogni parola del glossario è un tasto che apre la sua spiegazione qui sotto. */
+export function testoSpiegato(testo, classe) {
+  const spiega = el('p', { class: 'spiega sotto-testo', id: `spiega-${++contatore}`, hidden: true });
+  const tasti = [];
+  const tocca = (tasto, voce) => {
+    const apri = tasto.getAttribute('aria-expanded') !== 'true';
+    for (const t of tasti) t.setAttribute('aria-expanded', String(apri && t === tasto));
+    spiega.replaceChildren(el('b', {}, `${voce.nome}: `), voce.spiegazione);
+    spiega.hidden = !apri;
+  };
+  const pezzi = spezza(testo);
+  const nodi = [];
+  for (let i = 0; i < pezzi.length; i++) {
+    if (typeof pezzi[i] === 'string') { nodi.push(pezzi[i]); continue; }
+    const { testo: parola, voce } = pezzi[i];
+    const tasto = el('button', {
+      type: 'button', class: 'termine', 'aria-expanded': 'false', 'aria-controls': spiega.id, onclick: () => tocca(tasto, voce),
+    }, parola);
+    tasti.push(tasto);
+    // La punteggiatura che segue resta attaccata al tasto anche a fine riga.
+    const segni = typeof pezzi[i + 1] === 'string' ? pezzi[i + 1].match(/^[^\s\p{L}\p{N}]*/u)[0] : '';
+    if (segni) pezzi[i + 1] = pezzi[i + 1].slice(segni.length);
+    nodi.push(el('span', { class: 'unito' }, tasto, segni));
+  }
+  return [el('p', { class: classe }, nodi), spiega];
+}
