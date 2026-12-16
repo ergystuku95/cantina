@@ -33,7 +33,7 @@ test('anche per variante del nome', () => {
 
 test('servono almeno 2 lettere', () => {
   for (const t of ['', ' ', 'p', "'", undefined]) {
-    assert.deepEqual(trova(datiProva(), t), { denominazioni: [], vitigni: [], vini: [], altri: { denominazioni: 0, vitigni: 0, vini: 0 } });
+    assert.deepEqual(trova(datiProva(), t), { nostri: [], denominazioni: [], vitigni: [], vini: [], altri: { nostri: 0, denominazioni: 0, vitigni: 0, vini: 0 } });
   }
 });
 
@@ -63,4 +63,13 @@ test('l’indice si calcola una volta sola', () => {
   trova(d, 'vino 3');
   trova(d, 'cantina');
   assert.equal(letture, prima);
+});
+
+test('i vini della casa: per nome corretto e produttore, e la stessa bottiglia una volta sola', () => {
+  const casa = [{ id: '8000000000101', codice: '8000000000101', nome: 'Il nostro bianco', produttore: 'Zio Corretto' }, { id: 'b', codice: null, nome: 'Rosso di zio', produttore: null }];
+  const r = trova(datiProva(), 'zio', casa);
+  assert.deepEqual(nomi(r.nostri), ['Rosso di zio', 'Il nostro bianco']);
+  assert.deepEqual(trova(datiProva(), 'pecorino', casa).vini, [], 'nel catalogo ha un altro nome, ma è già tra i nostri');
+  assert.deepEqual(nomi(trova(datiProva(), 'pecorino', casa).nostri), ['Il nostro bianco'], 'si trova anche col nome del catalogo');
+  assert.deepEqual(trova(datiProva(), 'pecorino').nostri, []);
 });

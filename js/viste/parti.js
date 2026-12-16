@@ -3,6 +3,10 @@ import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { spezza } from '../glossario.js';
 
+/** 8,50 € · 8 € */
+export const euro = (n) => `${n.toLocaleString('it-IT', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+export const iconaVoto = (voto) => icona(voto === 'no' ? 'non-mi-piace' : voto);
+
 export const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
 
 /** 'rosso, bianco o dolce' */
@@ -27,15 +31,18 @@ export const goccia = (tipologia = null) => el('span', {
   role: tipologia && 'img', 'aria-label': tipologia && maiuscola(tipologia), 'aria-hidden': tipologia ? null : 'true',
 });
 
-/** Riga di un elenco di vini: segno (goccia o icona), nome, dettagli e freccia. */
-export const rigaVino = ({ href, segno, nome, meta, azione }) => el('li', {}, el('a', { class: 'vino', href },
+/** Riga di un elenco di vini: segno (goccia o icona), nome, dettagli e freccia. Con `fai` è un bottone invece di un link. */
+export const rigaVino = ({ href, fai, segno, nome, meta, sotto, azione }) => el('li', {}, el(fai ? 'button' : 'a', { class: 'vino', href, type: fai && 'button', onclick: fai },
   segno,
-  el('span', { class: 'testo' }, el('span', { class: 'nome' }, nome), ' ', meta && el('span', { class: 'meta' }, meta)),
+  el('span', { class: 'testo' }, el('span', { class: 'nome' }, nome), ' ', meta && el('span', { class: 'meta' }, meta), sotto),
   azione ? el('span', { class: 'azione' }, azione, icona('avanti', 'm')) : icona('avanti', 'm')));
 
-/** Riga di un vitigno, verso la sua scheda. */
-export const rigaVitigno = (v, href) => rigaVino({
-  href, segno: goccia(v.colore), nome: v.nome, meta: v.colore === 'bianco' ? 'Uva bianca' : 'Uva rossa',
+/** Riga di una denominazione. */
+export const rigaDenominazione = (d, verso) => rigaVino({ ...verso, segno: icona('denominazione', 'm'), nome: d.nome, meta: `${d.tipo} · ${d.regione}` });
+
+/** Riga di un vitigno. `verso`: { href } o { fai }. */
+export const rigaVitigno = (v, verso) => rigaVino({
+  ...verso, segno: goccia(v.colore), nome: v.nome, meta: v.colore === 'bianco' ? 'Uva bianca' : 'Uva rossa',
 });
 
 /** Dato dedotto o generico: riquadro tratteggiato, per non sembrare mai certo. */

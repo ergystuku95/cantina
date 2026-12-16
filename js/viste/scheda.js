@@ -7,8 +7,13 @@ import { cifraGiusta } from '../codici.js';
 import { cercaCodice } from '../off.js';
 import { ricorda, trovato } from '../trovati.js';
 import { spiegaCodice } from '../esiti-codice.js';
+import { daSalvare } from '../vini-casa.js';
+import { azioni } from './azioni.js';
+import { invito, primaLaCasa, segnaGuasto } from './casa-parti.js';
 import { avviso, daOpenFoodFacts, elencoO, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
+
+export const personali = ['utente', 'casa', 'vini', 'assaggi', 'accesso', 'caricati'];
 
 const SPIEGA_TIPO = {
   IGT: 'IGT: vino di una zona ampia, con regole più libere di DOC e DOCG.',
@@ -31,13 +36,18 @@ const bottiglia = (tinta) => elSvg('svg', { viewBox: '0 0 48 124', 'aria-hidden'
   elSvg('rect', { class: 'bottiglia-carta', x: 11, y: 76, width: 26, height: 30, rx: 2 }),
   elSvg('path', { class: 'bottiglia-segno', d: 'M15 85h18M17 91h14M19 97h10' }));
 
-function foto({ foto: indirizzo, tipologia }) {
-  const disegno = bottiglia(tipologia?.sicura ? `t-${tipologia.id}` : null);
-  if (!indirizzo) return el('div', { class: 'foto' }, disegno);
-  // Il disegno c'è da subito: la foto prende il suo posto solo quando è arrivata, e può anche non arrivare mai.
+// L'ultima foto arrivata: se la pagina si ridisegna si rimette quella, senza far lampeggiare il disegno.
+let arrivata = null;
+
+function foto({ foto: indirizzo, miniatura, tipologia }) {
+  if (indirizzo && arrivata?.indirizzo === indirizzo && arrivata.cornice.ownerDocument === document) return arrivata.cornice;
+  // Al suo posto c'è da subito la foto dell'etichetta, o il disegno: quella vera può anche non arrivare mai.
+  const intanto = miniatura ? el('img', { alt: 'La foto dell’etichetta', src: miniatura }) : bottiglia(tipologia?.sicura ? `t-${tipologia.id}` : null);
+  const cornice = el('div', { class: miniatura ? 'foto vera ritaglio' : 'foto' }, intanto);
+  if (!indirizzo) return cornice;
   const img = el('img', { alt: 'Foto della bottiglia', hidden: true, src: indirizzo, referrerpolicy: 'no-referrer', decoding: 'async' });
-  const cornice = el('div', { class: 'foto' }, disegno, img);
-  img.addEventListener('load', () => { img.hidden = false; cornice.className = 'foto vera'; cornice.replaceChildren(img); });
+  cornice.append(img);
+  img.addEventListener('load', () => { img.hidden = false; cornice.className = 'foto vera'; cornice.replaceChildren(img); arrivata = { indirizzo, cornice }; });
   img.addEventListener('error', () => img.remove());
   return cornice;
 }
@@ -67,11 +77,16 @@ function datiVino(m) {
   return voci.length > 0 && el('ul', { class: 'dati-vino' }, voci);
 }
 
-function testata(m) {
+// Il link per dire la denominazione o il vitigno giusti; solo per una bottiglia, e solo se c'è la casa in cui salvarlo.
+const correggi = (m, ctx, campo, testo) => m.bottiglia && ctx.casa?.id && ctx.caricati
+  && el('a', { class: 'collegamento', href: rotta('correggi', ctx.parametri[0], ctx.parametri[1], campo) }, testo, icona('avanti', 'm'));
+
+function testata(m, ctx) {
   const { den, vit } = m;
+  const nonEQuesto = (campo) => { const l = correggi(m, ctx, campo, 'Non è questo'); return l && el('span', { class: 'strade' }, l); };
   const incerti = [
-    den && !den.sicura && avviso('denominazione', 'Probabilmente: ', el('b', {}, den.voce.nome), ' ', el('span', { class: 'sigla' }, den.voce.tipo), ` · ${den.voce.regione}`),
-    vit && !vit.sicura && avviso('vitigno', 'Probabilmente: ', el('b', {}, vit.voce.nome)),
+    den && !den.sicura && avviso('denominazione', 'Probabilmente: ', el('b', {}, den.voce.nome), ' ', el('span', { class: 'sigla' }, den.voce.tipo), ` · ${den.voce.regione}`, nonEQuesto('den')),
+    vit && !vit.sicura && avviso('vitigno', 'Probabilmente: ', el('b', {}, vit.voce.nome), nonEQuesto('vit')),
   ].filter(Boolean);
   return el('section', { class: 'riquadro etichetta', 'aria-label': 'Il vino' },
     el('div', { class: 'testata-vino' }, foto(m), el('div', { class: 'titoli' },
@@ -97,30 +112,63 @@ function inArrivo({ uve, dipendeDa }) {
     el('p', {}, 'Com’è al palato, i profumi e i prezzi non ci sono ancora.'),
     uve.length > 0 && [
       el('p', { class: 'nota' }, dipendeDa ? `Se è davvero ${dipendeDa}, si fa di solito con queste uve:` : 'Intanto guarda le uve con cui si fa di solito:'),
-      el('ul', { class: 'elenco' }, uve.map((v) => rigaVitigno(v, rotta('scheda', 'vit', v.id)))),
+      el('ul', { class: 'elenco' }, uve.map((v) => rigaVitigno(v, { href: rotta('scheda', 'vit', v.id) }))),
     ]);
 }
 
-const sconosciuto = () => el('section', { class: 'riquadro' },
-  el('p', {}, 'Non so ancora com’è questo vino.'),
-  el('p', { class: 'nota' }, 'Cerca la zona o l’uva che leggi sull’etichetta: ti dico com’è di solito.'),
-  tastoCerca());
+function sconosciuto(m, ctx) {
+  const scegli = m.bottiglia && ctx.casa?.id && ctx.caricati
+    && el('a', { class: 'tasto tonale', href: rotta('correggi', ctx.parametri[0], ctx.parametri[1]) }, icona('cerca'), 'Scegli la zona o l’uva');
+  return el('section', { class: 'riquadro' },
+    el('p', {}, 'Non so ancora com’è questo vino.'),
+    el('p', { class: 'nota' }, `${scegli ? 'Scegli' : 'Cerca'} la zona o l’uva che leggi sull’etichetta: ti dico com’è di solito.`),
+    scegli || tastoCerca());
+}
 
-function fonti({ profilo, fonte }) {
+// Da dove vengono denominazione e vitigno. Anche quelli certi possono essere sbagliati: il nome può ingannare.
+function origini(m, ctx) {
+  return [['den', 'Denominazione', 'scelta', 'tolta'], ['vit', 'Vitigno', 'scelto', 'tolto']].map(([campo, nome, scelto, tolto]) => {
+    const tolta = m.tolti?.includes(campo);
+    const manuale = tolta || m[campo]?.manuale;
+    const link = (tolta || m[campo]?.sicura) && correggi(m, ctx, campo, manuale ? 'Cambia' : 'Non è questo');
+    return link && el('p', { class: 'da-dove' }, `${nome}: ${manuale ? `${tolta ? tolto : scelto} da voi` : 'dal nome del vino'}. `, link);
+  }).filter(Boolean);
+}
+
+function fonti(m, ctx) {
+  const { profilo, daOff } = m;
   const link = (profilo.fonti ?? []).filter((f) => soloHttps(f.url));
-  if (!link.length && fonte !== 'catalogo') return null;
+  const daDove = origini(m, ctx);
+  if (!link.length && !daOff && !daDove.length) return null;
   return el('section', { class: 'fonti', 'aria-labelledby': 't-fonti' },
     el('h2', { id: 't-fonti' }, icona('fonti'), 'Fonti'),
     link.length > 0 && el('ul', {}, link.map((f) => el('li', {}, el('a', { href: f.url, target: '_blank', rel: 'noopener noreferrer' }, f.titolo)))),
-    fonte === 'catalogo' && el('p', {}, 'Bottiglia: Open Food Facts (ODbL).'));
+    daOff && el('p', {}, 'Bottiglia: Open Food Facts (ODbL).'), daDove);
+}
+
+// Una bottiglia trovata in diretta nel catalogo non c'è: nella casa si salva da sola, per ritrovarla anche senza rete.
+const salvate = new Set();
+function salvaDaSola({ bottiglia: b }, { casa, caricati, archivio, utente }) {
+  if (!b?.inDiretta || b.casa || !casa?.id || !caricati || salvate.has(`${casa.id}/${b.voce.codice}`)) return;
+  salvate.add(`${casa.id}/${b.voce.codice}`);
+  archivio.salvaVino(casa.id, daSalvare(b.vino, utente.uid)).catch(segnaGuasto);
+}
+
+// Se la pagina si ridisegna mentre si aspetta, la domanda resta quella di prima.
+const domande = new Map();
+function chiedi(codice, ctx) {
+  if (!domande.has(codice)) {
+    const cerca = ctx.strumenti?.cercaCodice ?? cercaCodice;
+    domande.set(codice, cerca(codice, { ctx: ctx.dati }).catch((errore) => ({ errore })).finally(() => domande.delete(codice)));
+  }
+  return domande.get(codice);
 }
 
 // Un codice che non è nel catalogo né tra quelli già trovati (un link, o la pagina ricaricata): si chiede in diretta.
 async function inDiretta(contenitore, ctx) {
   const [, codice] = ctx.parametri;
   contenitore.replaceChildren(indietro(ctx), el('h1', { role: 'status' }, 'Cerco questa bottiglia…'));
-  const cerca = ctx.strumenti?.cercaCodice ?? cercaCodice;
-  const esito = await cerca(codice, { ctx: ctx.dati, segnale: ctx.segnale }).catch((errore) => ({ errore }));
+  const esito = await chiedi(codice, ctx);
   if (ctx.segnale.aborted) return;
   if (esito.esito === 'vino') {
     ricorda(esito.voce);
@@ -137,6 +185,8 @@ export function disegna(contenitore, ctx) {
   const m = modelloScheda(ctx.parametri, { ...ctx, trovato });
   if (m) return mostra(contenitore, ctx, m);
   const [fonte, id] = ctx.parametri;
+  const prima = fonte === 'casa' && ctx.accesso && primaLaCasa(ctx, 'Il vino');
+  if (prima) { contenitore.replaceChildren(...prima); return; }
   if (fonte === 'catalogo' && cifraGiusta(id)) return inDiretta(contenitore, ctx);
   contenitore.replaceChildren(...pagina(ctx, ...NON_TROVO[fonte], tastoHome(), tastoCerca()));
 }
@@ -146,11 +196,13 @@ function mostra(contenitore, ctx, m) {
   const { stato } = m.profilo;
   contenitore.replaceChildren(...[
     indietro(ctx),
-    testata(m),
+    testata(m, ctx),
     m.scelte.length > 0 && scelta(m, ctx),
+    azioni(ctx) ?? invito(ctx),
     ...(stato === 'completo' ? [palato(m), profumiEAbbinamenti(m), temperaturaEPrezzi(m), provaAnche(m, dati)] : []),
     stato === 'in-arrivo' && inArrivo(m),
-    stato === 'sconosciuto' && sconosciuto(),
-    fonti(m),
+    stato === 'sconosciuto' && sconosciuto(m, ctx),
+    fonti(m, ctx),
   ].filter(Boolean));
+  salvaDaSola(m, ctx);
 }

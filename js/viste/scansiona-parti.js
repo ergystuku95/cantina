@@ -4,7 +4,7 @@ import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
 import { trova } from '../trova.js';
 import { paroleDaCercare } from '../candidati.js';
-import { avviso, daOpenFoodFacts, rigaVino, rigaVitigno } from './parti.js';
+import { avviso, daOpenFoodFacts, rigaDenominazione, rigaVitigno } from './parti.js';
 
 export const bottone = (testo, segno, classe, fai) => el('button', { type: 'button', class: `tasto ${classe}`.trim(), onclick: fai }, segno && icona(segno), testo);
 export const cercaAMano = (classe, parole = '') => el('a', { class: `tasto ${classe}`, href: parole ? rotta('cerca', parole) : rotta('cerca') }, icona('cerca'), 'Cerca a mano');
@@ -51,9 +51,8 @@ const quanti = (dati) => (t) => { const e = trova(dati, t); return e.denominazio
 export const daCercare = (testo, dati) => paroleDaCercare(testo, quanti(dati));
 
 function rigaCandidato({ tipo, id }, { mappaDen, mappaVit }) {
-  if (tipo === 'vitigno') return rigaVitigno(mappaVit.get(id), rotta('scheda', 'vit', id));
-  const d = mappaDen.get(id);
-  return rigaVino({ href: rotta('scheda', 'den', id), segno: icona('denominazione', 'm'), nome: d.nome, meta: `${d.tipo} · ${d.regione}` });
+  if (tipo === 'vitigno') return rigaVitigno(mappaVit.get(id), { href: rotta('scheda', 'vit', id) });
+  return rigaDenominazione(mappaDen.get(id), { href: rotta('scheda', 'den', id) });
 }
 
 /** Le ipotesi lette sull'etichetta: si sceglie con un tocco. */

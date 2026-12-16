@@ -4,6 +4,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+[hidden] { display: none !important; }
 
 /* ───────────── Variabili: tema chiaro ───────────── */
 :root {
@@ -147,6 +148,9 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
 .tasto.primario { background: var(--accento); color: var(--su-accento); }
 .tasto.tonale { background: var(--accento-velo); color: var(--accento-testo); }
 .tasto.verticale { flex-direction: column; gap: 6px; min-height: 84px; padding: var(--s3) var(--s2); }
+.tasto.piccolo { width: auto; min-height: 44px; padding: var(--s2) var(--s3); gap: 6px; font-size: var(--t-piccolo); }
+.tasto.piccolo .i { width: 20px; height: 20px; color: var(--accento-testo); }
+.tasto[aria-disabled="true"] { opacity: .65; cursor: default; }
 .collegamento {
   display: inline-flex; align-items: center; gap: 2px;
   min-height: 44px; color: var(--accento-testo); font-weight: 600; text-decoration: none;
@@ -217,6 +221,7 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
   min-height: 64px; padding: var(--s2) 0;
   color: inherit; text-decoration: none;
 }
+button.vino { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
 .vino .testo { flex: 1; min-width: 0; }
 .vino .nome { display: block; font-weight: 700; line-height: 1.3; }
 .vino .meta { display: block; color: var(--inchiostro-tenue); font-size: var(--t-piccolo); line-height: 1.35; }
@@ -227,6 +232,7 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
 .sotto > span { display: inline-flex; align-items: center; gap: 6px; }
 .sotto .i { width: 18px; height: 18px; }
 .sotto .chi { color: var(--inchiostro-tenue); }
+.sotto b { font-weight: 600; color: var(--inchiostro-tenue); }
 
 /* Goccia della tipologia: colore da t-rosso, t-bianco…; vuota se non si sa */
 .goccia {
@@ -248,6 +254,7 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
 .foto svg { width: 40px; height: 102px; }
 .foto.vera { background: #fff; overflow: hidden; }
 .foto.vera img { width: 100%; height: 100%; object-fit: contain; }
+.foto.ritaglio img { object-fit: cover; }
 .titoli { min-width: 0; }
 .titoli, .vino .testo { overflow-wrap: anywhere; }
 .bottiglia-vetro { fill: var(--carta-alta); stroke: var(--inchiostro-tenue); stroke-width: 1.75; }
@@ -301,7 +308,9 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
 
 /* Azioni (subito dopo i giudizi: R21) */
 .azioni { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin: 0 0 var(--s4); }
-.azioni .primario { grid-column: 1 / -1; }
+.azioni .primario, .azioni .intero, .azioni .errore { grid-column: 1 / -1; }
+.azioni .errore { margin: 0; }
+.invito { margin: 0 0 var(--s4); }
 .contatore {
   grid-column: 1 / -1;
   display: flex; align-items: center; justify-content: space-between;
@@ -316,7 +325,9 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
   background: var(--carta-bassa); color: var(--accento-testo);
   display: grid; place-items: center; cursor: pointer;
 }
+.contatore button:disabled { opacity: .45; cursor: default; }
 .contatore output { min-width: 28px; text-align: center; font: 700 var(--t-medio)/1 var(--sans); }
+.contatore .tasto { width: auto; height: auto; display: flex; padding: var(--s2) var(--s3); border-radius: var(--r-tasto); color: var(--inchiostro); }
 
 /* Com'è al palato */
 .avviso + .parole { margin-top: var(--s4); }
@@ -387,6 +398,8 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
 .fonti h2 { font-family: var(--sans); font-size: var(--t-piccolo); color: var(--inchiostro-tenue); margin: 0; }
 .fonti h2 .i { color: var(--inchiostro-tenue); width: 18px; height: 18px; }
 .fonti p { margin: 0; }
+.fonti .da-dove { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s2); }
+.fonti .da-dove .collegamento { color: var(--accento-testo); text-decoration: none; }
 .fonti ul { list-style: none; margin: 0 0 var(--s1); padding: 0 0 0 28px; }
 .fonti a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 3px; }
 
@@ -595,6 +608,45 @@ progress::-moz-progress-bar { background: var(--accento-testo); }
 .striscia:empty { display: none; }
 .striscia p { margin: 0; }
 .striscia .tasto { width: auto; min-height: 44px; }
+
+/* Cosa si è appena tolto, con "Annulla": stesso posto, ma non è un guasto */
+.striscia.annulla { background: var(--inchiostro); color: var(--carta); border-color: transparent; font-weight: 600; }
+.striscia.annulla .tasto { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.mio-nome { margin-top: var(--s5); }
+.mio-nome .nota { margin: var(--s2) 0 var(--s3); }
+.risposta .campo { margin-bottom: var(--s3); text-align: left; }
+
+/* ───────────── La lista ───────────── */
+.schede { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin: 0 0 var(--s4); }
+.schede button {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s2);
+  min-height: 56px; padding: var(--s2) var(--s3); border: 0; border-radius: var(--r-tasto);
+  background: var(--carta-alta); color: var(--inchiostro); font: 600 var(--t-piccolo)/1.2 var(--sans); text-align: left; cursor: pointer;
+}
+.schede .i { color: var(--accento-testo); }
+.schede .quanti { font-weight: 700; color: var(--inchiostro-tenue); font-variant-numeric: tabular-nums; }
+.schede button[aria-pressed="true"] { background: var(--accento-velo); color: var(--accento-testo); box-shadow: inset 0 0 0 2px var(--accento-testo); }
+.schede button[aria-pressed="true"] .quanti { color: inherit; }
+.elenco.vini { gap: var(--s3); }
+.riga-lista { padding: var(--s1) var(--s4) var(--s3); border-radius: var(--r-card); background: var(--carta-alta); }
+.riga-lista.assaggiati { padding-bottom: var(--s1); }
+.riga-lista .errore { margin: var(--s2) 0 0; }
+.riga-lista .contatore { min-height: 0; padding: 0; background: none; }
+.in-fila { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.in-fila .tasto:first-child { flex: 1 1 auto; }
+.vuota { padding: var(--s5) var(--s2); text-align: center; }
+.vuota > .i { display: block; width: 56px; height: 56px; margin: 0 auto var(--s4); stroke-width: 1.5; color: var(--accento-testo); }
+.vuota p { margin: 0; }
+.filtri { padding-block: var(--s2); }
+.filtri .cosa { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-width: 0; }
+.filtri .accesi { color: var(--accento-testo); }
+.filtri .gruppo:last-child { margin-bottom: var(--s2); }
+
+/* ───────────── Un vino nuovo, o da correggere ───────────── */
+.nuovo-vino { display: flex; align-items: center; gap: var(--s4); margin: 0 0 var(--s5); }
+.nuovo-vino .foto { width: 64px; height: 84px; }
+.su-cosa { margin: calc(-1 * var(--s3)) 0 var(--s4); }
+.su-cosa .nota { display: block; }
 
 /* ───────────── Insieme ───────────── */
 .somiglianze { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s3); }

@@ -47,7 +47,7 @@ test('la casa: la copia vuota aspetta il server; chi risponde, si guasta o smett
   const casi = [
     [() => {}, [{ senzaRete: true }]],
     [(f) => f.dato([], false), [null]],
-    [(f) => f.dato([casa], true), [{ id: 'c1', membri: ['x'] }]],
+    [(f) => f.dato([casa], true), [{ id: 'c1', membri: ['x'], nomi: {} }]],
     [(f) => f.guasto('unavailable'), [{ errore: true }]],
     [(f, ferma) => ferma(), []],
   ];
@@ -171,7 +171,7 @@ describe('archivio', { skip }, () => {
     const anna = telefono('UID_ANNA');
     assert.equal(await anna.trovaCasa('UID_ANNA'), null);
     const id = await anna.creaCasa('UID_ANNA');
-    assert.deepEqual(await anna.trovaCasa('UID_ANNA'), { id, membri: ['UID_ANNA'] });
+    assert.deepEqual(await anna.trovaCasa('UID_ANNA'), { id, membri: ['UID_ANNA'], nomi: {} });
   });
 
   test('crearla due volte non ne fa due; chi non è il primo dell’elenco non può, e non gliene resta traccia', async () => {
@@ -197,6 +197,45 @@ describe('archivio', { skip }, () => {
     await assert.rejects(anna.creaCasa('UID_ANNA'), { code: 'permission-denied' });
     assert.equal((await sulServer('case'))[0].membri.length, 2);
     await assert.rejects(anna.aggiungiMembro(id, 'estraneo'), { code: 'permission-denied' });
+  });
+
+  test('i nomi: ognuno scrive il suo, si vedono a tutti e due, e le regole di adesso lo permettono', async () => {
+    const anna = telefono('UID_ANNA');
+    const dora = telefono('UID_DORA');
+    const id = await anna.creaCasa('UID_ANNA', '  Anna ');
+    await anna.aggiungiMembro(id, 'UID_DORA');
+    const vista = guarda((cb) => dora.osservaCasa('UID_DORA', cb));
+    await finche(() => vista.adesso()?.nomi?.UID_ANNA === 'Anna');
+    await dora.salvaNome(id, 'UID_DORA', 'D'.repeat(30));
+    const sua = guarda((cb) => anna.osservaCasa('UID_ANNA', cb));
+    await finche(() => sua.adesso()?.nomi?.UID_DORA);
+    assert.deepEqual(sua.adesso(), { id, membri: ['UID_ANNA', 'UID_DORA'], nomi: { UID_ANNA: 'Anna', UID_DORA: 'D'.repeat(20) } });
+    await anna.salvaNome(id, 'UID_ANNA', ' ');
+    await finche(() => vista.adesso().nomi.UID_ANNA === null);
+    assert.deepEqual((await sulServer('case'))[0].membri, ['UID_ANNA', 'UID_DORA']);
+  });
+
+  test('un nome si scrive anche senza rete, e ricreare la casa non cancella i nomi', async () => {
+    const anna = telefono('UID_ANNA');
+    const id = await anna.creaCasa('UID_ANNA', 'Anna');
+    await anna.creaCasa('UID_ANNA');
+    assert.deepEqual((await sulServer('case'))[0].nomi, { UID_ANNA: 'Anna' });
+    await anna.trovaCasa('UID_ANNA');
+    await F.disableNetwork(anna.db);
+    await anna.salvaNome(id, 'UID_ANNA', 'Dora');
+    assert.equal((await anna.trovaCasa('UID_ANNA')).nomi.UID_ANNA, 'Dora');
+    await F.enableNetwork(anna.db);
+    await finche(async () => (await sulServer('case'))[0].nomi.UID_ANNA === 'Dora');
+  });
+
+  test('"non lo so" detto a mano si salva e resta, anche se il vino si aggiunge di nuovo', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaVino, aggiornaVino } = telefono('UID_ANNA');
+    await salvaVino('c1', { ...VINO, codice: CODICE, den: { id: 'conero', sicurezza: 'probabile' } });
+    await aggiornaVino('c1', CODICE, { den: { id: null, manuale: true } });
+    await salvaVino('c1', { ...VINO, codice: CODICE, den: { id: 'conero', sicurezza: 'certo' }, stato: 'in-lista' });
+    await finche(async () => (await sulServer('case/c1/vini'))[0]?.stato === 'in-lista');
+    assert.deepEqual((await sulServer('case/c1/vini'))[0].den, { id: null, manuale: true });
   });
 
   test('senza rete, e senza averla mai letta: non si sa, e non è "negata"', async () => {
@@ -377,7 +416,7 @@ describe('archivio', { skip }, () => {
     await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: CODICE });
     await finche(async () => (await sulServer('case/c1/assaggi')).length === 2);
     const e = JSON.parse(JSON.stringify(await esporta('c1', 'UID_ANNA')));
-    assert.deepEqual(e.casa, { id: 'c1', membri: ['UID_ANNA', 'UID_DORA'] });
+    assert.deepEqual(e.casa, { id: 'c1', membri: ['UID_ANNA', 'UID_DORA'], nomi: {} });
     assert.deepEqual(e.vini.map((v) => v.id), [CODICE]);
     assert.match(e.vini[0].aggiunto, /^\d{4}-\d{2}-\d{2}T/);
     assert.deepEqual(e.assaggi.map((a) => a.autore), ['UID_ANNA']);

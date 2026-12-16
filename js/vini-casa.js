@@ -1,0 +1,73 @@
+// Un vino solo, una scheda sola: quello della casa unito a quello del catalogo, e le correzioni fatte a mano. Pura.
+import { forme, trovaPerCodice } from './codici.js';
+import { collegaVitigno } from './collega.js';
+import { peggiora } from './dati-casa.js';
+
+/** "Non lo so", detto a mano: il collegamento è tolto, e nessun automatismo lo rimette. */
+const NESSUNA = { id: null, manuale: true };
+const amano = (id) => ({ id, sicurezza: 'certo', manuale: true });
+const migliore = (casa, voce) => (voce && !peggiora(casa, voce) ? voce : casa);
+
+/**
+ * Il vino da mostrare. Nome, produttore, stato e bottiglie sono quelli della casa; misura, gradi e foto quelli di Open Food Facts.
+ * Denominazione e vitigno: se uno dei due è stato scelto a mano vale la casa, se no il collegamento più sicuro.
+ * `casa` o `voce` può mancare.
+ */
+export function unione(casa, voce) {
+  if (!casa) return { ...voce, produttore: voce.marca };
+  if (!voce) return casa;
+  const scelto = casa.den?.manuale || casa.vit?.manuale;
+  return {
+    ...voce, ...casa, produttore: casa.produttore ?? voce.marca, marca: null,
+    ...(!scelto && { den: migliore(casa.den, voce.den), vit: migliore(casa.vit, voce.vit), tipologia: casa.tipologia ?? voce.tipologia }),
+  };
+}
+
+const nelCatalogo = (codice, dati) => (codice && trovaPerCodice(codice, dati.perCodice)) || null;
+/** Un vino della casa con quello che ne sa il catalogo. */
+export const intero = (casa, { dati, trovato = () => undefined }) => unione(casa, nelCatalogo(casa.codice, dati) ?? (casa.codice && trovato(casa.codice)) ?? null);
+
+/**
+ * La bottiglia con quell'id o codice a barre: { vino, casa, voce, inDiretta }, o null. `trovato(codice)`: i vini trovati in diretta;
+ * `inDiretta`: la voce viene da lì, il catalogo non ce l'ha ancora.
+ */
+export function cercaBottiglia(id, { dati, vini, trovato = () => undefined }) {
+  const stessi = forme(id);
+  const casa = vini.find((v) => v.id === id || stessi.includes(v.codice)) ?? null;
+  const codice = casa ? casa.codice : id;
+  const delCatalogo = nelCatalogo(codice, dati);
+  const voce = delCatalogo ?? ((codice && trovato(codice)) || null);
+  return casa || voce ? { vino: unione(casa, voce), casa, voce, inDiretta: !delCatalogo && !!voce } : null;
+}
+
+/** Il vino da dare a salvaVino, da una voce del catalogo o da un vino già unito. `campi`: quello che si sa in più. */
+export const daSalvare = ({ codice, nome, produttore, marca, den, vit, tipologia }, uid, campi = {}) => ({
+  codice, nome, produttore: produttore ?? marca, den, vit, tipologia, stato: 'visto', aggiuntoDa: uid, ...campi,
+});
+
+const vitignoDaNome = (nome, den, dati) => collegaVitigno(nome, den, den && { id: den.id, sicurezza: 'certo', da: null, a: null }, dati.indiceVit);
+
+/** den, vit e tipologia di un vino nuovo di cui si è scelta la denominazione o il vitigno. */
+export function scelta(nome, { den = null, vit = null, tipologia = null }, dati) {
+  if (vit) return { den: null, vit: amano(vit), tipologia };
+  const d = dati.mappaDen.get(den);
+  return { den: amano(den), vit: vitignoDaNome(nome, d, dati), tipologia: tipologia ?? (d.tipologie.length === 1 ? d.tipologie[0] : null) };
+}
+
+/**
+ * I campi da cambiare dopo "Non è questo". `rifiutato`: 'den', 'vit' o null se non c'era niente; `nuova`: { den } o { vit }, null per
+ * "Non lo so". Quello che si è rifiutato non torna mai; l'altro, se non è stato scelto a mano, si ricalcola.
+ */
+export function correzione(vino, rifiutato, nuova, dati) {
+  const d = nuova?.den ? dati.mappaDen.get(nuova.den) : null;
+  if (nuova?.vit) {
+    // Da un'uva bianca non si fa un rosso: lì era sbagliata anche la tipologia.
+    const impossibile = dati.mappaVit.get(nuova.vit).colore === 'bianco' && ['rosso', 'rosato'].includes(vino.tipologia);
+    return { ...(rifiutato === 'den' && { den: NESSUNA }), vit: amano(nuova.vit), ...(impossibile && { tipologia: null }) };
+  }
+  if (!d && rifiutato === 'vit') return { vit: NESSUNA };
+  let vit = vino.vit?.manuale ? vino.vit : vitignoDaNome(vino.nome, d, dati);
+  if (rifiutato === 'vit' && vit && !vit.manuale && vit.id === vino.vit?.id) vit = NESSUNA;
+  if (!d) return { den: NESSUNA, vit };
+  return { den: amano(d.id), vit, tipologia: d.tipologie.includes(vino.tipologia) ? vino.tipologia : null };
+}

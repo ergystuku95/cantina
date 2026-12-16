@@ -9,10 +9,14 @@ test('rottaDa: vista e parametri', () => {
   assert.deepEqual(rottaDa('#scheda/den/offida/rosso'), { vista: 'scheda', parametri: ['den', 'offida', 'rosso'] });
   assert.deepEqual(rottaDa('#cerca'), { vista: 'cerca', parametri: [] });
   assert.deepEqual(rottaDa('#assaggio/abc'), { vista: 'assaggio', parametri: ['abc'] });
+  assert.deepEqual(rottaDa('#lista/in-casa'), { vista: 'lista', parametri: ['in-casa'] });
+  assert.deepEqual(rottaDa('#correggi/catalogo/8001234567890/den'), { vista: 'correggi', parametri: ['catalogo', '8001234567890', 'den'] });
+  assert.deepEqual(rottaDa('#nuovo/etichetta/den/offida'), { vista: 'nuovo', parametri: ['etichetta', 'den', 'offida'] });
 });
 
 test('rottaDa: vuota, sconosciuta o rotta → home', () => {
-  for (const h of ['', '#', undefined, '#boh', '#toString', '#scheda', '#scheda/den', '#scheda/den/', '#scheda/boh/x', '#cerca/%E0%A4%A']) {
+  for (const h of ['', '#', undefined, '#boh', '#toString', '#scheda', '#scheda/den', '#scheda/den/', '#scheda/boh/x', '#cerca/%E0%A4%A',
+    '#assaggio', '#correggi/den/x', '#correggi/casa', '#nuovo/etichetta/den', '#nuovo/boh/den/offida', '#nuovo/scheda/casa/x']) {
     assert.deepEqual(rottaDa(h), HOME, String(h));
   }
 });
@@ -24,6 +28,6 @@ test('rotta e rottaDa sono una l’inverso dell’altra', () => {
 });
 
 test('tutte le rotte del progetto', () => {
-  assert.deepEqual([...NOMI_VISTE].sort(), ['accesso', 'assaggio', 'cerca', 'gusto', 'home', 'impara', 'info', 'insieme',
-    'lista', 'scansiona', 'scheda', 'stasera']);
+  assert.deepEqual([...NOMI_VISTE].sort(), ['accesso', 'assaggio', 'cerca', 'correggi', 'gusto', 'home', 'impara', 'info', 'insieme',
+    'lista', 'nuovo', 'scansiona', 'scheda', 'stasera']);
 });

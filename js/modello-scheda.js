@@ -2,13 +2,15 @@
 // Qui si decide cosa è certo e cosa è dedotto: la vista non deve mai confonderli.
 import { profiloBottiglia } from './profilo.js';
 import { soloHttps } from './dom.js';
-import { trovaPerCodice } from './codici.js';
+import { cercaBottiglia } from './vini-casa.js';
 
 const certo = (x) => x.sicurezza === 'certo' || x.manuale === true;
+// La miniatura è scritta nella casa: solo un'immagine, mai un altro indirizzo.
+const soloImmagine = (u) => (typeof u === 'string' && u.startsWith('data:image/') ? u : null);
 
 function collegamento(x, mappa) {
   const voce = x ? mappa.get(x.id) : null;
-  return voce ? { voce, sicura: certo(x) } : null;
+  return voce ? { voce, sicura: certo(x), manuale: x.manuale === true } : null;
 }
 
 /**
@@ -49,10 +51,18 @@ function daVino(v, fonte, dati) {
   return {
     fonte, nome: v.nome, produttore: v.marca ?? v.produttore ?? null,
     misura: [v.formato, v.gradi ? `${numero(v.gradi)} % vol` : null].filter(Boolean).join(' · ') || null,
-    foto: soloHttps(v.foto), den, vit, tipologia, uve: uveDi(den, tipologia, dati), scelte: [], profilo,
+    foto: soloHttps(v.foto), miniatura: soloImmagine(v.miniatura), den, vit, tipologia, uve: uveDi(den, tipologia, dati), scelte: [], profilo,
     dipendeDa: appoggi.find((x) => x && !x.sicura)?.voce.nome ?? null,
     altreTipologie: tipologia?.indovinata ? den.voce.tipologie.filter((t) => t !== tipologia.id) : [],
   };
+}
+
+/** Una bottiglia, della casa o del catalogo: in più ha `bottiglia` (cercaBottiglia), e `tolti` ('den', 'vit') se si è detto "non lo so". */
+function daBottiglia(b, fonte, dati) {
+  const tolti = ['den', 'vit'].filter((c) => b.vino[c]?.manuale && b.vino[c].id === null);
+  // Se l'ha letta chi scrive, il nome non viene da Open Food Facts.
+  const daOff = !!b.voce || !!(b.casa.codice && !b.casa.miniatura);
+  return { ...daVino(b.vino, fonte, dati), bottiglia: b, tolti, daOff };
 }
 
 function daDenominazione(d, scelta, dati) {
@@ -68,12 +78,13 @@ function daVitigno(x, dati) {
 }
 
 /**
- * parametri: [fonte, id, tipologia?] della rotta #scheda. null se la voce non esiste.
+ * parametri: [fonte, id, tipologia?] della rotta #scheda. null se la voce non esiste. La stessa bottiglia è un vino solo: quello
+ * della casa, se c'è, anche quando si arriva dal codice del catalogo.
  * `trovato(codice)`: i vini trovati in diretta (trovati.js), che il catalogo non ha ancora.
  */
 export function modelloScheda([fonte, id, tipologia], { dati, vini, trovato = () => undefined }) {
   if (fonte === 'den') return dati.mappaDen.has(id) ? daDenominazione(dati.mappaDen.get(id), tipologia, dati) : null;
   if (fonte === 'vit') return dati.mappaVit.has(id) ? daVitigno(dati.mappaVit.get(id), dati) : null;
-  const v = fonte === 'casa' ? vini.find((x) => x.id === id) : trovaPerCodice(id, dati.perCodice) ?? trovato(id);
-  return v ? daVino(v, fonte, dati) : null;
+  const b = cercaBottiglia(id, { dati, vini, trovato });
+  return b ? daBottiglia(b, fonte, dati) : null;
 }

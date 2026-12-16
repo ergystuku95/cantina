@@ -21,6 +21,7 @@ export function ricorda(nodo) {
       const c = campi.get(s);
       if (c?.type === 'checkbox' || c?.type === 'radio') c.checked = scelto;
       else if (c) c.value = valore;
+      c?.dispatchEvent(new window.Event('input', { bubbles: true })); // chi guarda il campo deve accorgersene
     }
     const titoli = perSegno(nodo, 'summary');
     for (const s of aperti) if (titoli.has(s)) titoli.get(s).parentElement.open = true;

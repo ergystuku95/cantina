@@ -2,13 +2,16 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
+import { iniziale, nomeDi } from '../persone.js';
 import { goccia, rigaVino } from './parti.js';
 
 const piastrella = (vista, testo) => el('a', { class: 'piastrella', href: rotta(vista) }, icona(vista, 'g'), testo);
 const nelPiede = (vista, testo) => el('a', { href: rotta(vista) }, icona(vista, 'm'), testo);
 
-const persona = ({ email }) => el('a', { class: 'persona', href: rotta('accesso'), 'aria-label': 'Il tuo account' },
-  email ? email[0].toUpperCase() : icona('da-solo'));
+function persona({ utente, casa }) {
+  const nome = nomeDi(casa, utente.uid) ?? utente.email;
+  return el('a', { class: 'persona', href: rotta('accesso'), 'aria-label': 'Il tuo account' }, nome ? iniziale(nome) : icona('da-solo'));
+}
 
 const accedi = () => el('ul', { class: 'elenco' }, rigaVino({
   href: rotta('accesso'), segno: icona('da-solo', 'm'), nome: 'Accedi', meta: 'Per la lista e i vostri voti',
@@ -20,12 +23,12 @@ const daVotare = (vini) => el('section', { 'aria-labelledby': 't-da-votare' },
     href: rotta('assaggio', v.id), segno: goccia(v.tipologia), nome: v.nome, meta: v.produttore, azione: 'Vota',
   }))));
 
-export const personali = ['utente', 'accesso'];
+export const personali = ['utente', 'casa', 'accesso'];
 
 /** `ctx.daVotare`: i vini assaggiati dall'altro "con te" che non hai ancora votato; senza, la sezione non c'è. */
 export function disegna(contenitore, ctx) {
   contenitore.replaceChildren(...[
-    el('header', { class: 'testata-home' }, el('h1', {}, icona('assaggiato', 'g'), 'Cantina'), ctx.utente && persona(ctx.utente)),
+    el('header', { class: 'testata-home' }, el('h1', {}, icona('assaggiato', 'g'), 'Cantina'), ctx.utente && persona(ctx)),
     el('a', { class: 'scansiona', href: rotta('scansiona') }, icona('scansiona', 'xg'), 'Scansiona'),
     el('nav', { class: 'piastrelle', 'aria-label': 'Sezioni' },
       piastrella('stasera', 'Stasera'), piastrella('insieme', 'Insieme'),

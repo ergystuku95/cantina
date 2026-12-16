@@ -4,13 +4,14 @@ import { creaArchivio } from './archivio.js';
 
 const SILENZIO_MS = 15_000;
 const BLOCCATO_MS = 60_000; // su una rete che non risponde Firebase Auth si arrende da solo dopo 30 s
-const NESSUNO = { utente: null, casa: null, vini: [], assaggi: [], archivio: null };
+const NESSUNO = { utente: null, casa: null, vini: [], assaggi: [], caricati: false, archivio: null };
 const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 /**
- * `alCambio(campi)`: i campi dello stato che cambiano, tra utente, casa, vini, assaggi, archivio e accesso.
+ * `alCambio(campi)`: i campi dello stato che cambiano, tra utente, casa, vini, assaggi, caricati, archivio e accesso.
+ * caricati: vini e assaggi sono arrivati almeno una volta; prima, un elenco vuoto non vuol dire che non c'è niente.
  * `alGuasto(errore)`: una scrittura rifiutata o una lettura interrotta (vedi archivio.js).
- * accesso: { stato: 'in-arrivo' | 'pronto' | 'guasto', entra, registra, recupera, inSospeso, esci, creaCasa, riprova }.
+ * accesso: { stato: 'in-arrivo' | 'pronto' | 'guasto', entra, registra, recupera, inSospeso, esci, creaCasa(nome), riprova }.
  */
 export function apriSessione(scelta, { alCambio, alGuasto }, {
   fb = firebase, crea = creaArchivio, silenzioMs = SILENZIO_MS, bloccatoMs = BLOCCATO_MS, ricarica = () => location.reload(),
@@ -32,7 +33,7 @@ export function apriSessione(scelta, { alCambio, alGuasto }, {
   const accesso = (stato, riprova = stato === 'guasto' ? ricarica : () => inFila(guardaCasa)) => ({
     stato, riprova, entra: fb.accedi, registra: fb.registrati, recupera: fb.recuperaPassword,
     inSospeso: async () => { await archivio?.scritte(); return fb.inSospeso(); },
-    esci, creaCasa: () => archivio.creaCasa(utente.uid),
+    esci, creaCasa: (nome) => archivio.creaCasa(utente.uid, nome),
   });
 
   function spegni() {
@@ -48,8 +49,10 @@ export function apriSessione(scelta, { alCambio, alGuasto }, {
     casa = nuova;
     if (stessa) { alCambio({ casa }); return; }
     for (const f of ferma) f();
-    alCambio({ casa, vini: [], assaggi: [] });
-    ferma = casa?.id ? [archivio.osservaVini(casa.id, (vini) => alCambio({ vini })), archivio.osservaAssaggi(casa.id, (assaggi) => alCambio({ assaggi }))] : [];
+    alCambio({ casa, vini: [], assaggi: [], caricati: false });
+    const mancano = new Set(['vini', 'assaggi']);
+    const arriva = (nome) => (elenco) => alCambio({ [nome]: elenco, ...(mancano.delete(nome) && !mancano.size && { caricati: true }) });
+    ferma = casa?.id ? [archivio.osservaVini(casa.id, arriva('vini')), archivio.osservaAssaggi(casa.id, arriva('assaggi'))] : [];
   }
   function guardaCasa() {
     if (!archivio) return; // nessuno è ancora entrato

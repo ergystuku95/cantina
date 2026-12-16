@@ -4,6 +4,7 @@ import { JSDOM } from 'jsdom';
 import { componiDati } from '../js/dati-vini.js';
 import { montaIcone } from '../js/icone.js';
 import { VISTE } from '../js/guscio.js';
+import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`./fixture/${f}`, import.meta.url), 'utf8'));
 
@@ -31,7 +32,7 @@ export function apriPagina(hash = '') {
   finestra.scrollTo = (x, y) => { altezza = y; };
   Object.assign(globalThis, {
     window: finestra, document: finestra.document, location: finestra.location, history: finestra.history,
-    localStorage: finestra.localStorage,
+    localStorage: finestra.localStorage, sessionStorage: finestra.sessionStorage,
   });
   return finestra;
 }
@@ -46,11 +47,51 @@ export async function disegnaVista(nome, parametri = [], { senzaMediaDevices = f
   montaIcone(doc);
   const ctx = {
     dati: opzioni.dati ?? datiProva(), vai() {}, indietro() {},
-    utente: null, casa: null, vini: [], assaggi: [], archivio: null, accesso: null, segnale: new AbortController().signal,
+    utente: null, casa: null, vini: [], assaggi: [], archivio: null, accesso: null, caricati: false, segnale: new AbortController().signal,
     ...opzioni, vista: nome, parametri,
   };
-  await VISTE[nome].disegna(doc.getElementById('vista'), ctx);
+  const contenitore = doc.getElementById('vista');
+  doc.ridisegna = () => VISTE[nome].disegna(contenitore, ctx); // come fa il guscio quando cambiano i dati
+  await doc.ridisegna();
   return doc;
 }
+
+const quando = (ms) => ({ toMillis: () => ms });
+/** Un vino e un assaggio come li dà l'archivio. */
+export const vinoProva = (id, altro = {}) => ({ ...vinoDaSalvare({ nome: id, stato: 'visto', aggiuntoDa: 'io', ...altro }), id, aggiunto: quando(1), ...altro });
+export const assaggioProva = (vinoId, altro = {}) => ({
+  ...assaggioDaSalvare({ autore: 'io', vinoId, data: '2026-11-14', voto: 'mi-piace', ...altro }), id: `${vinoId}-${altro.autore ?? 'io'}`, creato: quando(1),
+});
+
+/**
+ * Le opzioni di disegnaVista per chi è nella casa: `io`, con `lei`. L'archivio è finto ma scrive in `vini` e `assaggi` con le regole
+ * vere; `scritto` raccoglie le chiamate, `cambia` sostituisce qualche funzione.
+ */
+export function casaFinta({ vini = [], assaggi = [], nomi = { io: 'Anna', lei: 'Dora' }, membri = ['io', 'lei'], cambia = {}, ...altro } = {}) {
+  const scritto = [];
+  let numero = 0;
+  const trova = (elenco, id) => elenco.find((x) => x.id === id);
+  const funzioni = {
+    salvaVino: async (casaId, v) => {
+      const dati = vinoDaSalvare(v);
+      const id = dati.codice ?? v.id ?? `nuovo-${++numero}`;
+      const vecchio = trova(vini, id);
+      if (vecchio) Object.assign(vecchio, unisciVino(vecchio, dati)); else vini.push({ ...dati, id, aggiunto: quando(1000 + numero) });
+      return id;
+    },
+    aggiornaVino: async (casaId, id, campi) => { Object.assign(trova(vini, id), campiVino(campi)); return id; },
+    salvaAssaggio: async (casaId, a) => { const id = `assaggio-${++numero}`; assaggi.push({ ...assaggioDaSalvare(a), id, creato: quando(1000 + numero) }); return id; },
+    aggiornaAssaggio: async (casaId, id, campi) => { Object.assign(trova(assaggi, id), campiAssaggio(campi)); return id; },
+    eliminaAssaggio: async (casaId, id) => { assaggi.splice(assaggi.indexOf(trova(assaggi, id)), 1); },
+    salvaNome: async () => {},
+    ...cambia,
+  };
+  const archivio = Object.fromEntries(Object.entries(funzioni).map(([nome, f]) => [nome, (...a) => { scritto.push([nome, ...a]); return f(...a); }]));
+  return { utente: { uid: 'io', email: 'anna@example.com' }, casa: { id: 'c', membri, nomi }, vini, assaggi, caricati: true, accesso: { stato: 'pronto' }, archivio, scritto, ...altro };
+}
+
+export const passa = (ms = 5) => new Promise((r) => setTimeout(r, ms));
+/** Il tasto, bottone o link, con quel testo o quell'etichetta. */
+export const tasto = (nodo, re) => [...nodo.querySelectorAll('button, a')].find((b) => re.test(b.getAttribute('aria-label') ?? testoDi(b)));
 
 export const testoDi = (nodo) => nodo.textContent.replace(/\s+/g, ' ').trim();

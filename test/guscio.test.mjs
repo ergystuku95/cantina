@@ -2,6 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { avvia, VISTE, offline } from '../js/guscio.js';
 import { NOMI_VISTE } from '../js/rotte.js';
+import { leggiBozza, tieniBozza } from '../js/bozze.js';
+import { etichettaTenuta, tieniEtichetta } from '../js/etichetta-letta.js';
+import { proponiAnnulla } from '../js/viste/casa-parti.js';
 import { apriPagina, datiProva, testoDi, CODICE_PECORINO } from './aiuti-dom.mjs';
 
 const finche = async (condizione) => {
@@ -35,7 +38,7 @@ test('avvio, navigazione, titolo e Indietro', async () => {
 });
 
 test('Indietro senza cronologia porta alla home', async () => {
-  apriPagina('#lista');
+  apriPagina('#info');
   await avvia({ carica: async () => datiProva() });
   document.querySelector('a.indietro').click();
   await finche(() => titolo() === 'Cantina');
@@ -50,6 +53,39 @@ test('scegliere la tipologia non allunga la cronologia', async () => {
   assert.equal(document.querySelectorAll('.barra').length, 4);
   assert.equal(history.length, prima);
 });
+
+test('sostituire la pagina con un’altra vista: si parte dall’alto, e Indietro torna a quella prima', async () => {
+  let ctx;
+  await conVistaLenta(async (lenta) => {
+    apriPagina();
+    await avvia({ carica: async () => datiProva() });
+    location.hash = '#impara';
+    await finche(() => lenta.finisci);
+    lenta.finisci();
+    ({ ctx } = lenta);
+    await finche(() => titolo() === 'In ritardo');
+    window.scrollTo(0, 500);
+    ctx.vai('#info', { sostituisci: true });
+    await finche(() => titolo() === 'Info');
+    assert.equal(window.scrollY, 0);
+    document.querySelector('a.indietro').click();
+    await finche(() => titolo() === 'Cantina');
+  });
+});
+
+test('chi esce non lascia niente: né bozze, né la foto dell’etichetta, né "Annulla"', () => conVistaPersonale(async (s) => {
+  tieniBozza('uno/v1', { note: 'segreta' });
+  sessionStorage.setItem('cantina-trovati', '[]');
+  tieniEtichetta({ file: 'foto', codice: null });
+  proponiAnnulla('Tolto dalla lista.', async () => {});
+  s.alCambio({ vini: [] });
+  assert.equal(leggiBozza('uno/v1').note, 'segreta');
+  s.alCambio({ utente: null, vini: [] });
+  assert.equal(leggiBozza('uno/v1'), null);
+  assert.equal(etichettaTenuta(), null);
+  assert.equal(sessionStorage.getItem('cantina-trovati'), '[]', 'è del catalogo, non di chi esce');
+  assert.doesNotMatch(testoDi(document.body), /Annulla/);
+}));
 
 test('dati non caricati: lo dice, e Riprova funziona', async () => {
   apriPagina('#cerca');
@@ -81,11 +117,11 @@ test('se intanto si cambia pagina, quella vecchia non torna', async () => {
   let arrivano;
   avvia({ carica: () => new Promise((r) => { arrivano = r; }) });
   await finche(() => /Un attimo/.test(document.body.textContent));
-  location.hash = '#lista';
-  await finche(() => titolo() === 'La nostra lista');
+  location.hash = '#info';
+  await finche(() => titolo() === 'Info');
   arrivano(datiProva());
   await new Promise((r) => setTimeout(r, 20));
-  assert.equal(titolo(), 'La nostra lista');
+  assert.equal(titolo(), 'Info');
 });
 
 // Una vista che finisce quando lo dice il test, al posto di #impara.
@@ -109,14 +145,14 @@ for (const [come, fine] of [['finisce', (l) => l.finisci()], ['si rompe', (l) =>
     await avvia({ carica: async () => datiProva() });
     location.hash = '#impara';
     await finche(() => lenta.finisci);
-    location.hash = '#lista';
-    await finche(() => titolo() === 'La nostra lista');
+    location.hash = '#info';
+    await finche(() => titolo() === 'Info');
     window.scrollTo(0, 300);
     fine(lenta);
     await attimo();
-    assert.equal(titolo(), 'La nostra lista');
+    assert.equal(titolo(), 'Info');
     assert.equal(document.querySelectorAll('h1').length, 1);
-    assert.equal(document.title, 'La nostra lista · Cantina');
+    assert.equal(document.title, 'Info · Cantina');
     assert.equal(window.scrollY, 300);
     assert.deepEqual(lenta.errori, []);
   }));
@@ -130,8 +166,8 @@ test('segnale: si interrompe quando si cambia pagina, non prima', () => conVista
   lenta.finisci();
   await finche(() => titolo() === 'In ritardo');
   assert.equal(lenta.ctx.segnale.aborted, false, 'la vista è ancora aperta');
-  location.hash = '#lista';
-  await finche(() => titolo() === 'La nostra lista');
+  location.hash = '#info';
+  await finche(() => titolo() === 'Info');
   assert.equal(lenta.ctx.segnale.aborted, true);
 }));
 
@@ -148,8 +184,8 @@ test('Indietro ritrova il punto della pagina; una pagina nuova parte dall’alto
   document.querySelector('a.indietro').click();
   await finche(() => document.querySelector('input'));
   assert.equal(window.scrollY, 1500);
-  location.hash = '#lista'; // stesso numero della scheda di prima, ma è un'altra pagina
-  await finche(() => titolo() === 'La nostra lista');
+  location.hash = '#info'; // stesso numero della scheda di prima, ma è un'altra pagina
+  await finche(() => titolo() === 'Info');
   assert.equal(window.scrollY, 0);
   assert.equal(history.scrollRestoration, 'manual', 'se no il browser sposta la pagina prima di noi');
 });
@@ -162,14 +198,14 @@ test('lasciare una pagina ancora vuota non fa perdere il punto di prima', () => 
   lenta.finisci();
   await finche(() => titolo() === 'In ritardo');
   window.scrollTo(0, 900);
-  location.hash = '#lista';
-  await finche(() => titolo() === 'La nostra lista');
+  location.hash = '#info';
+  await finche(() => titolo() === 'Info');
   delete lenta.finisci;
   history.back();
   await finche(() => lenta.finisci); // ancora da disegnare
   window.scrollTo(0, 0);
   history.forward();
-  await finche(() => titolo() === 'La nostra lista');
+  await finche(() => titolo() === 'Info');
   delete lenta.finisci;
   history.back();
   await finche(() => lenta.finisci);
@@ -218,8 +254,8 @@ test('i dati della casa cambiano: si ridisegna solo chi li usa, e solo per i suo
   assert.equal(document.title, 'Vini: 1 · Cantina');
   s.alCambio({ assaggi: [{ id: 'x' }] });
   assert.equal(s.disegni, 2);
-  location.hash = '#lista';
-  await finche(() => titolo() === 'La nostra lista');
+  location.hash = '#info';
+  await finche(() => titolo() === 'Info');
   const prima = document.querySelector('h1');
   s.alCambio({ vini: [] });
   assert.equal(document.querySelector('h1'), prima, 'chi non li usa resta com’è');

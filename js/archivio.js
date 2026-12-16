@@ -2,6 +2,7 @@
 import * as SDK from '../vendor/firebase.js';
 import { entro } from './firebase.js';
 import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from './dati-casa.js';
+import { pulisciNome } from './persone.js';
 
 // Quello che vale quando nel documento manca: chi legge passa sempre da leggiVino.
 const VINO_VUOTO = {
@@ -24,7 +25,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   const raccolta = (casaId, nome) => F.collection(db, 'case', casaId, nome);
   const nellaCopia = (rif) => F.getDocFromCache(rif).catch(() => null);
 
-  // ── Errori: { azione: 'salvare' | 'leggere', cosa: 'vino' | 'assaggio', id?, codice } ──
+  // ── Errori: { azione: 'salvare' | 'leggere', cosa: 'vino' | 'assaggio' | 'casa', id?, codice } ──
   const ascoltatori = new Set();
   function osservaErrori(cb) {
     ascoltatori.add(cb);
@@ -51,7 +52,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
 
   // ── La casa ──
   /**
-   * cb(casa): { id, membri }; null se non c'è; { negato: true } solo se il server dice che questa persona non può entrare;
+   * cb(casa): { id, membri, nomi: { uid: nome } }; null se non c'è; { negato: true } solo se il server dice che questa persona non può entrare;
    * { senzaRete: true } se non è mai stata letta e il server non risponde; { errore: true } per ogni altro guasto.
    */
   function osservaCasa(uid, cb) {
@@ -61,7 +62,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     return ascolta(
       F.query(F.collection(db, 'case'), F.where('membri', 'array-contains', uid)), { includeMetadataChanges: true },
       ({ docs: [casa], metadata }) => {
-        if (casa) di({ id: casa.id, membri: casa.data().membri });
+        if (casa) di({ id: casa.id, membri: casa.data().membri, nomi: { ...casa.data().nomi } });
         else if (!metadata.fromCache) di(null);
         else if (globalThis.navigator?.onLine === false) di({ senzaRete: true });
         else { clearTimeout(orologio); orologio = setTimeout(() => cb({ senzaRete: true }), silenzioMs); }
@@ -73,8 +74,9 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   });
   // Queste due passano dal server e senza rete falliscono: una casa a metà confonderebbe. L'id è l'uid di chi la crea: non se ne fanno due.
   const sulServer = (fai) => F.runTransaction(db, async (t) => { fai(t); }, { maxAttempts: 1 });
-  async function creaCasa(uid) {
-    await sulServer((t) => t.set(F.doc(db, 'case', uid), { membri: [uid] }));
+  const conNome = (uid, nome) => ({ nomi: { [uid]: pulisciNome(nome) } });
+  async function creaCasa(uid, nome) {
+    await sulServer((t) => t.set(F.doc(db, 'case', uid), { membri: [uid], ...(pulisciNome(nome) && conNome(uid, nome)) }, { merge: true }));
     return uid;
   }
   const aggiungiMembro = (casaId, uid) => sulServer((t) => t.update(F.doc(db, 'case', casaId), { membri: F.arrayUnion(uid) }));
@@ -86,6 +88,11 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     scrittura.catch((e) => segnala({ azione: 'salvare', cosa, id: rif.id, codice: e.code }));
     await nellaCopia(rif);
     return rif.id;
+  }
+  /** Come si chiama `uid`, per tutti e due; vuoto toglie il nome. */
+  async function salvaNome(casaId, uid, nome) {
+    const rif = F.doc(db, 'case', casaId);
+    await scrivi(rif, 'casa', F.setDoc(rif, conNome(uid, nome), { merge: true }));
   }
   const aggiorna = (nome, cosa, controlla) => async (casaId, id, campi) => {
     const puliti = controlla(campi);
@@ -159,7 +166,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   }
 
   return {
-    osservaCasa, trovaCasa, creaCasa, aggiungiMembro, osservaVini, salvaVino, aggiornaVino, scritte,
+    osservaCasa, trovaCasa, creaCasa, aggiungiMembro, salvaNome, osservaVini, salvaVino, aggiornaVino, scritte,
     osservaAssaggi, salvaAssaggio, aggiornaAssaggio, eliminaAssaggio, osservaErrori, esporta, chiudi,
   };
 }

@@ -4,7 +4,8 @@ import { VISTE } from '../js/guscio.js';
 import { ErroreFotocamera } from '../js/scanner.js';
 import { ErroreRete } from '../js/off.js';
 import { trovato } from '../js/trovati.js';
-import { datiProva, disegnaVista, testoDi, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { casaFinta, datiProva, disegnaVista, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { etichettaTenuta } from '../js/etichetta-letta.js';
 
 const NUOVO = '8000128042847';
 const finche = async (condizione) => {
@@ -360,4 +361,52 @@ test('etichetta: niente di leggibile, nessun candidato, guasto', async () => {
   scatta(a.doc, /Leggi l’etichetta/);
   await attimo();
   assert.equal(tasto(a.doc, /Cerca a mano/).getAttribute('href'), '#cerca/Zzyx%20Qwerty');
+});
+
+// ── Nella casa ──
+const IGNOTO = '4012345678901';
+
+test('un codice che è già nella casa apre la sua scheda, anche se il catalogo non lo conosce', async () => {
+  const a = await apri({}, casaFinta({ vini: [vinoProva(NUOVO, { codice: NUOVO })] }));
+  a.leggi(NUOVO);
+  await attimo();
+  assert.deepEqual(a.andati, [[`#scheda/catalogo/${NUOVO}`]]);
+  assert.deepEqual(a.ricerche, []);
+});
+
+test('nella casa, il nome scelto sull’etichetta porta al modulo; la foto e il codice sconosciuto lo seguono', async () => {
+  const a = await apri({ leggiTesto: async () => 'CHIANTI' }, { ...casaFinta(), segnale: new AbortController().signal });
+  a.leggi(IGNOTO);
+  await finche(() => ha(a.doc, /Non conosco questa bottiglia/));
+  const foto = { name: 'etichetta.jpg' };
+  scatta(a.doc, /Leggi l’etichetta/, foto);
+  await finche(() => a.doc.querySelector('a.vino'));
+  a.doc.querySelector('a.vino .nome').click();
+  await finche(() => window.location.hash);
+  assert.equal(window.location.hash, '#nuovo/etichetta/den/chianti');
+  assert.deepEqual(etichettaTenuta(), { file: foto, codice: IGNOTO });
+});
+
+test('fuori dalla casa il modulo non c’è: si apre la scheda, come prima', async () => {
+  const a = await apri({ leggiTesto: async () => 'CHIANTI' }, { accesso: { stato: 'pronto' } });
+  scatta(a.doc, /Leggi l’etichetta/);
+  await finche(() => a.doc.querySelector('a.vino'));
+  a.doc.querySelector('a.vino').click();
+  await finche(() => window.location.hash);
+  assert.equal(window.location.hash, '#scheda/den/chianti');
+});
+
+test('cominciando un’altra bottiglia il codice di prima non resta attaccato', async () => {
+  const a = await apri({ leggiTesto: async () => 'CHIANTI' }, casaFinta());
+  a.leggi(IGNOTO);
+  await finche(() => ha(a.doc, /Non conosco questa bottiglia/));
+  tasto(a.doc, /un’altra bottiglia/).click();
+  await attimo();
+  scatta(a.doc, /Leggi l’etichetta/);
+  await finche(() => a.doc.querySelector('a.vino'));
+  assert.equal(etichettaTenuta().codice, null);
+});
+
+test('Scansiona non si ridisegna da sola: la fotocamera si spegnerebbe', () => {
+  assert.equal(VISTE.scansiona.personali, undefined);
 });

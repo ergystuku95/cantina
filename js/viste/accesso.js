@@ -1,9 +1,11 @@
 // Entrare, il codice personale, la casa, uscire.
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
+import { iniziale, nomeDi, NOME_MAX, pulisciNome } from '../persone.js';
 import { indietro, pagina } from './parti.js';
 import { bottone, risposta } from './scansiona-parti.js';
 import { modulo, spiegaErrore } from './accesso-modulo.js';
+import { NON_SALVATO, segnaGuasto } from './casa-parti.js';
 
 export const personali = ['utente', 'casa', 'accesso'];
 
@@ -32,14 +34,51 @@ function conCodice(segno, titolo, spiega, uid, ...altri) {
     testo, el('p', {}, spiega), detto, el('div', { class: 'tasti' }, copia, altri));
 }
 
+const campoNome = (valore) => el('div', { class: 'campo' },
+  el('label', { class: 'etichetta-campo', for: 'nome' }, icona('da-solo'), 'Come ti chiami?'),
+  el('input', { id: 'nome', name: 'nome', type: 'text', value: valore, maxlength: NOME_MAX, autocomplete: 'given-name', autocapitalize: 'words', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done' }));
+
+/** Il proprio nome, da scrivere o cambiare. Il tasto dice se quello che si legge è già salvato. */
+function ilMioNome(ctx) {
+  let salvato = nomeDi(ctx.casa, ctx.utente.uid);
+  const gruppo = campoNome(salvato ?? '');
+  const input = gruppo.querySelector('input');
+  const guasto = el('p', { class: 'errore', role: 'alert' });
+  const tasto = el('button', { type: 'submit', class: 'tasto tonale' });
+  const aggiorna = () => {
+    const uguale = pulisciNome(input.value) === salvato;
+    tasto.disabled = uguale;
+    tasto.replaceChildren(...(uguale && salvato ? [icona('spunta'), 'Salvato'] : ['Salva']));
+  };
+  async function salva(e) {
+    e.preventDefault();
+    if (tasto.disabled) return;
+    guasto.replaceChildren();
+    tasto.disabled = true;
+    try {
+      const nome = pulisciNome(input.value);
+      await ctx.archivio.salvaNome(ctx.casa.id, ctx.utente.uid, nome);
+      salvato = nome;
+    } catch (errore) {
+      segnaGuasto(errore);
+      guasto.replaceChildren(icona('attenzione'), NON_SALVATO);
+    }
+    aggiorna();
+  }
+  input.addEventListener('input', aggiorna);
+  aggiorna();
+  return el('form', { class: 'mio-nome', onsubmit: salva }, gruppo, el('p', { class: 'nota' }, 'Lo legge solo chi è nella casa, accanto ai tuoi voti.'), guasto, tasto);
+}
+
 function senzaCasa(ctx) {
+  const nome = campoNome('');
   const guasto = el('p', { class: 'errore', role: 'alert' });
   const crea = bottone('Crea la casa', 'in-casa', 'primario', async () => {
     guasto.replaceChildren();
     crea.disabled = true;
     crea.replaceChildren('Creo la casa…');
     try {
-      await ctx.accesso.creaCasa(); // la casa arriva da sola, e la pagina si ridisegna
+      await ctx.accesso.creaCasa(nome.querySelector('input').value); // la casa arriva da sola, e la pagina si ridisegna
     } catch (e) {
       if (e?.code === 'permission-denied') {
         const chiedi = conCodice('con-amici', 'Chiedi di essere aggiunto alla casa', 'Mandalo a chi l’ha creata: poi questa pagina si aggiorna da sola.', ctx.utente.uid);
@@ -52,7 +91,7 @@ function senzaCasa(ctx) {
       crea.replaceChildren(icona('in-casa'), 'Crea la casa');
     }
   });
-  const sezione = risposta({ segno: 'in-casa', titolo: 'Non hai ancora una casa', testo: 'La casa tiene insieme la lista, i vini e i voti di tutti e due.' }, guasto, crea);
+  const sezione = risposta({ segno: 'in-casa', titolo: 'Non hai ancora una casa', testo: 'La casa tiene insieme la lista, i vini e i voti di tutti e due.' }, nome, guasto, crea);
   return sezione;
 }
 
@@ -71,8 +110,8 @@ function laCasa(ctx) {
   }
   if (casa.errore) return risposta({ segno: 'non-risponde', titolo: 'Non riesco a leggere la casa', testo: 'Riprova tra poco.' }, riprova());
   if (!casa.id) return unAttimo();
-  return el('section', { class: 'riquadro casa' }, icona('in-casa', 'g'),
-    el('p', {}, el('b', {}, 'La casa è pronta'), casa.membri.length > 1 ? 'Siete in due.' : 'Per ora ci sei solo tu.'));
+  return el('section', { class: 'riquadro' }, el('div', { class: 'casa' }, icona('in-casa', 'g'),
+    el('p', {}, el('b', {}, 'La casa è pronta'), casa.membri.length > 1 ? 'Siete in due.' : 'Per ora ci sei solo tu.')), ilMioNome(ctx));
 }
 
 /** "Esci", con una domanda se ci sono modifiche che il server non ha ancora: uscendo si perderebbero. */
@@ -96,7 +135,7 @@ export function disegna(contenitore, ctx) {
   if (utente) {
     contenitore.replaceChildren(
       indietro(ctx), el('h1', {}, 'Il tuo account'),
-      utente.email ? el('p', { class: 'account' }, el('span', { class: 'persona', 'aria-hidden': 'true' }, utente.email[0].toUpperCase()), utente.email) : '',
+      utente.email ? el('p', { class: 'account' }, el('span', { class: 'persona', 'aria-hidden': 'true' }, iniziale(nomeDi(ctx.casa, utente.uid) ?? utente.email)), utente.email) : '',
       laCasa(ctx), uscita(ctx));
   } else if (!accesso) contenitore.replaceChildren(indietro(ctx), el('h1', {}, 'Accesso'), el('p', {}, 'L’accesso arriva presto.'));
   else if (accesso.stato === 'in-arrivo') contenitore.replaceChildren(indietro(ctx), el('h1', {}, 'Accesso'), unAttimo());

@@ -20,6 +20,8 @@ test('home: con un utente il cerchio, con vini da votare la sezione', async () =
   assert.equal(testoDi(doc.querySelector('.conteggio')), '2');
   assert.deepEqual(hrefs(doc, 'a.vino'), ['#assaggio/a%20b', '#assaggio/c']);
   assert.match(testoDi(doc.querySelector('a.vino')), /<i>Rosso<\/i>/);
+  const conNome = await disegnaVista('home', [], { utente: { uid: 'x', email: 'anna@example.com' }, casa: { id: 'c', membri: ['x'], nomi: { x: 'élia' } } });
+  assert.equal(testoDi(conNome.querySelector('a.persona')), 'É');
   const senzaNome = await disegnaVista('home', [], { utente: { uid: 'x' } });
   assert.ok(senzaNome.querySelector('a.persona svg'));
 });
@@ -33,7 +35,7 @@ test('home: "Accedi" solo quando si sa che non c’è nessuno', async () => {
 });
 
 test('viste non ancora fatte: lo dicono e si torna indietro', async () => {
-  for (const v of ['assaggio', 'lista', 'gusto', 'insieme', 'stasera', 'impara', 'info']) {
+  for (const v of ['assaggio', 'gusto', 'insieme', 'stasera', 'impara', 'info']) {
     const doc = await disegnaVista(v, [], { dati: null });
     assert.match(testoDi(doc.body), /Questa parte arriva presto\./, v);
     assert.ok(doc.querySelector('h1'), v);
@@ -43,7 +45,7 @@ test('viste non ancora fatte: lo dicono e si torna indietro', async () => {
 
 test('Indietro usa la cronologia dell’app', async () => {
   let tornato = 0;
-  const doc = await disegnaVista('lista', [], { indietro: () => { tornato++; } });
+  const doc = await disegnaVista('info', [], { indietro: () => { tornato++; } });
   const e = new window.MouseEvent('click', { bubbles: true, cancelable: true });
   doc.querySelector('a.indietro').dispatchEvent(e);
   assert.equal(tornato, 1);

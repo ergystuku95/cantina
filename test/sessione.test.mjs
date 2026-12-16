@@ -21,7 +21,7 @@ function apri(opzioni = {}) {
     const osserva = (nome) => (chi, cb) => { a.ascolti.add(nome); a[nome] = async (x) => { if (a.ascolti.has(nome)) cb(x); await giro(); }; a[`${nome}Di`] = chi; return () => a.ascolti.delete(nome); };
     Object.assign(a, {
       osservaCasa: (...a) => { opzioni.osservaCasa?.(); return osserva('casa')(...a); }, osservaVini: osserva('vini'), osservaAssaggi: osserva('assaggi'),
-      osservaErrori: (cb) => { a.errore = cb; }, creaCasa: async (uid) => { s.diario.push(`casa di ${uid}`); }, scritte: async () => {},
+      osservaErrori: (cb) => { a.errore = cb; }, creaCasa: async (uid, nome) => { s.diario.push(`casa di ${uid}${nome ? `, ${nome}` : ''}`); }, scritte: async () => {},
       chiudi: () => { a.chiuso = true; a.ascolti.clear(); },
     });
     s.archivi.push(a);
@@ -103,6 +103,30 @@ test('riprova chiede di nuovo la casa; creaCasa la crea per chi è entrato', asy
   await a.casa(null);
   await s.stato.accesso.creaCasa();
   assert.equal(s.diario.at(-1), 'casa di uno');
+});
+
+test('creare la casa porta con sé il nome', async () => {
+  const s = apri();
+  await s.utente(UNO);
+  await s.archivi[0].casa(null);
+  await s.stato.accesso.creaCasa('Anna');
+  assert.equal(s.diario.at(-1), 'casa di uno, Anna');
+});
+
+test('caricati: vero solo quando vini e assaggi sono arrivati tutti e due', async () => {
+  const s = apri();
+  await s.utente(UNO);
+  const [a] = s.archivi;
+  assert.equal(s.stato.caricati, false);
+  await a.casa(CASA);
+  await a.vini([]);
+  assert.equal(s.stato.caricati, false, 'una lista vuota adesso potrebbe non essere vera');
+  await a.assaggi([]);
+  assert.equal(s.stato.caricati, true);
+  await a.vini([{ id: 'v' }]);
+  assert.equal(s.stato.caricati, true);
+  await a.casa(null);
+  assert.equal(s.stato.caricati, false);
 });
 
 test('esci: si spegne tutto, in memoria non resta niente, e il prossimo parte da zero', async () => {

@@ -22,6 +22,7 @@ function data(v) {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(v) ? v : undefined; // il 30 febbraio no
 }
 function collegamento(v) {
+  if (v?.id === null && v.manuale === true) return { id: null, manuale: true }; // "Non lo so", detto a mano
   if (!id(v?.id)) return undefined;
   const manuale = v.manuale === true;
   const sicurezza = unoDi(['certo', 'probabile'])(v.sicurezza) ?? (manuale ? 'certo' : undefined);
@@ -71,23 +72,25 @@ export const campiAssaggio = (campi) => parte(ASSAGGIO, campi, ['autore', 'vinoI
 const chiave = (v) => JSON.stringify(v && typeof v === 'object' ? Object.entries(v).sort() : v);
 const uguali = (a, b) => chiave(a) === chiave(b);
 // La scelta fatta a mano vince sempre su quella automatica, e il certo sul probabile.
-const peggiora = (vecchio, nuovo) => !!vecchio && !nuovo.manuale
+export const peggiora = (vecchio, nuovo) => !!vecchio && !nuovo.manuale
   && (vecchio.manuale === true || (vecchio.sicurezza === 'certo' && nuovo.sicurezza === 'probabile'));
 
 /**
- * Lo stesso vino aggiunto di nuovo: i campi da cambiare in quello che c'è già, senza peggiorarlo. Quante bottiglie ci sono, chi
- * l'ha aggiunto, nome e produttore restano (li cambia solo aggiornaVino), lo stato non torna indietro, un valore che manca non
- * cancella quello che c'era.
+ * Lo stesso vino aggiunto di nuovo: i campi da cambiare in quello che c'è già, senza peggiorarlo. Chi l'ha aggiunto, nome e
+ * produttore restano (li cambia solo aggiornaVino), le bottiglie nuove si sommano, lo stato non torna indietro, un valore che manca
+ * non cancella quello che c'era.
  */
 export function unisciVino(vecchio, nuovo) {
-  const amano = vecchio.den?.manuale || vecchio.vit?.manuale;
+  // Denominazione, vitigno e tipologia vanno insieme: se uno è scelto a mano, quelli automatici non cambiano più.
+  const fermi = (vecchio.den?.manuale || vecchio.vit?.manuale) && !nuovo.den?.manuale && !nuovo.vit?.manuale;
   const cambia = {
     nome: !vecchio.nome, produttore: !vecchio.produttore, annata: true, prezzo: true, negozio: true, miniatura: true,
-    den: nuovo.den && !peggiora(vecchio.den, nuovo.den),
-    vit: nuovo.vit && !peggiora(vecchio.vit, nuovo.vit),
-    tipologia: !(amano && vecchio.tipologia && !nuovo.den?.manuale && !nuovo.vit?.manuale), // va insieme a den e vit
+    den: !fermi && nuovo.den && !peggiora(vecchio.den, nuovo.den),
+    vit: !fermi && nuovo.vit && !peggiora(vecchio.vit, nuovo.vit),
+    tipologia: !fermi,
     stato: STATI.indexOf(nuovo.stato) > STATI.indexOf(vecchio.stato),
   };
-  return Object.fromEntries(Object.keys(cambia)
+  const campi = Object.fromEntries(Object.keys(cambia)
     .filter((c) => cambia[c] && nuovo[c] !== null && !uguali(nuovo[c], vecchio[c])).map((c) => [c, nuovo[c]]));
+  return nuovo.inCasa > 0 ? { ...campi, inCasa: Math.min(999, vecchio.inCasa + nuovo.inCasa) } : campi;
 }

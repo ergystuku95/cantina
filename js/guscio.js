@@ -5,17 +5,23 @@ import { rottaDa } from './rotte.js';
 import { caricaDati } from './dati-vini.js';
 import { sulPc } from './config.js';
 import { quandoLibero, ricorda } from './ridisegna.js';
+import { togliBozze } from './bozze.js';
+import { tieniEtichetta } from './etichetta-letta.js';
 import { pagina, tastoHome } from './viste/parti.js';
+import { togliAnnulla } from './viste/casa-parti.js';
 import * as home from './viste/home.js';
 import * as scheda from './viste/scheda.js';
 import * as cerca from './viste/cerca.js';
 import * as scansiona from './viste/scansiona.js';
 import * as accesso from './viste/accesso.js';
+import * as lista from './viste/lista.js';
+import * as correggi from './viste/correggi.js';
+import * as nuovo from './viste/nuovo.js';
 import * as inArrivo from './viste/in-arrivo.js';
 
 /**
- * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, archivio, accesso },
- * la rotta { vista, parametri }, le funzioni vai(rotta, { sostituisci }) e indietro(), e `segnale`, un AbortSignal che
+ * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, caricati,
+ * archivio, accesso }, la rotta { vista, parametri }, le funzioni vai(rotta, { sostituisci }) e indietro(), e `segnale`, un AbortSignal che
  * scatta quando si lascia la pagina: lì una vista spegne la fotocamera o ferma quello che ha in corso.
  *
  * I dati sono quelli del momento in cui si leggono: `ctx.vini` è sempre l'elenco di adesso. Si è nella casa se c'è `ctx.casa?.id`.
@@ -23,17 +29,17 @@ import * as inArrivo from './viste/in-arrivo.js';
  * uno si ridisegna da sola, con un `segnale` nuovo. Chi non lo fa (Scansiona, Cerca) resta com'è.
  */
 export const VISTE = {
-  home, scheda, cerca, scansiona, accesso,
-  assaggio: inArrivo, lista: inArrivo, gusto: inArrivo, insieme: inArrivo,
+  home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo,
+  assaggio: inArrivo, gusto: inArrivo, insieme: inArrivo,
   stasera: inArrivo, impara: inArrivo, info: inArrivo,
 };
-const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona']);
+const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo']);
 
 /** `apriSessione({ alCambio, alGuasto })`: accesso e archivio, da caricare dopo il primo disegno; senza, l'app funziona lo stesso. */
 export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
   const contenitore = document.getElementById('vista');
   const stato = {
-    dati: null, utente: null, casa: null, vini: [], assaggi: [], archivio: null,
+    dati: null, utente: null, casa: null, vini: [], assaggi: [], caricati: false, archivio: null,
     accesso: apriSessione && { stato: 'in-arrivo' }, // null: l'accesso non c'è
   };
 
@@ -47,8 +53,10 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
   const indietro = () => (passo > 0 ? history.back() : vai('#home'));
   function vai(rotta, { sostituisci = false } = {}) {
     if (!sostituisci) { location.hash = rotta; return; }
+    const prima = rottaDa(location.hash).vista;
     history.replaceState(history.state, '', rotta);
-    disegna({ resta: true });
+    altezze.delete(passo);
+    disegna({ resta: rottaDa(rotta).vista === prima });
   }
 
   const altezze = new Map(); // passo → dove si era nella pagina
@@ -107,7 +115,12 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
   const rinfresca = quandoLibero(contenitore, () => { if (invecchiata && pronta) disegna({ rimetti: ricorda(contenitore) }); });
   function alCambio(campi) {
     Object.assign(stato, campi);
-    if (campi.utente === null) striscia.replaceChildren(); // l'avviso era per chi è uscito
+    if (campi.utente === null) { // di chi esce non resta niente
+      striscia.replaceChildren();
+      togliAnnulla();
+      togliBozze();
+      tieniEtichetta(null);
+    }
     if (!VISTE[rottaDa(location.hash).vista].personali?.some((c) => c in campi)) return;
     invecchiata = true;
     rinfresca();

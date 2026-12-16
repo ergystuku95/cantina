@@ -55,6 +55,7 @@ test('lo stesso vino di nuovo: si aggiunge, non si peggiora', () => {
   assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, aggiuntoDa: 'dora', stato: 'in-lista', inCasa: 0 })), {});
   assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, prezzo: 9.5, negozio: 'Enoteca' })), { prezzo: 9.5, negozio: 'Enoteca' });
   assert.deepEqual(unisciVino({ ...vecchio, stato: 'visto' }, vinoDaSalvare({ ...VINO, stato: 'in-lista' })), { stato: 'in-lista' });
+  assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, stato: 'comprato', inCasa: 1 })), { inCasa: 3 }, 'una bottiglia in più, anche se qui non si sapeva che il vino c’era');
 });
 
 test('lo stesso vino di nuovo: nome e produttore che ci sono già non cambiano, quelli che mancano si aggiungono', () => {

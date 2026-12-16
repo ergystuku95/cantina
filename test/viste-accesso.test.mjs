@@ -215,10 +215,11 @@ test('senza casa: si crea; se non si può, "Chiedi di essere aggiunto alla casa"
   const a = accesso({ creaCasa: async () => { throw errore('permission-denied'); } });
   const doc = await apri({ ...a, utente: UTENTE, casa: null });
   assert.doesNotMatch(testoDi(doc.body), /codice personale/);
+  campo(doc, 'nome').value = 'Anna';
   tasto(doc, /Crea la casa/).click();
   assert.equal(tasto(doc, /Creo la casa/).disabled, true);
   await passa();
-  assert.deepEqual(a.detto, [['creaCasa']]);
+  assert.deepEqual(a.detto, [['creaCasa', 'Anna']]);
   assert.match(testoDi(doc.body), /Chiedi di essere aggiunto alla casa/);
   assert.match(testoDi(doc.body), /Il tuo codice personale: abc/, 'serve a chi lo aggiunge');
   const giu = await apri({ ...accesso({ creaCasa: async () => { throw errore('unavailable'); } }), utente: UTENTE, casa: null });
@@ -253,6 +254,32 @@ test('nella casa: quanti si è, e chi è entrato', async () => {
   assert.match(testoDi(sola.body), /anna@example\.com/);
   const due = await apri({ ...accesso(), utente: UTENTE, casa: { id: 'c', membri: ['abc', 'def'] } });
   assert.match(testoDi(due.body), /siete in due/i);
+});
+
+test('il proprio nome: si scrive, si salva, e il tasto dice se è salvato', async () => {
+  const salvati = [];
+  const archivio = { salvaNome: async (...x) => { salvati.push(x); } };
+  const doc = await apri({ ...accesso(), archivio, utente: UTENTE, casa: { id: 'c', membri: ['abc', 'def'], nomi: { def: 'Dora' } } });
+  assert.equal(campo(doc, 'nome').maxLength, 20);
+  assert.equal(tasto(doc, /^Salva$/).disabled, true, 'niente da salvare');
+  const scrivi = (t) => { campo(doc, 'nome').value = t; campo(doc, 'nome').dispatchEvent(new window.Event('input')); };
+  scrivi('  Anna ');
+  assert.equal(tasto(doc, /^Salva$/).disabled, false);
+  await invia(doc);
+  assert.deepEqual(salvati, [['c', 'abc', 'Anna']]);
+  assert.ok(tasto(doc, /^Salvato$/));
+  scrivi('Anna M');
+  assert.ok(tasto(doc, /^Salva$/));
+  const rotto = await apri({ ...accesso(), archivio: { salvaNome: async () => { throw errore('x'); } }, utente: UTENTE, casa: { id: 'c', membri: ['abc'], nomi: { abc: 'Anna' } } });
+  assert.equal(campo(rotto, 'nome').value, 'Anna');
+  assert.ok(tasto(rotto, /^Salvato$/));
+  campo(rotto, 'nome').value = 'Altro';
+  campo(rotto, 'nome').dispatchEvent(new window.Event('input'));
+  const vera = console.error;
+  console.error = (...x) => assert.doesNotMatch(x.join(' '), /example/);
+  try { await invia(rotto); } finally { console.error = vera; }
+  assert.match(avvisi(rotto), /Non sono riuscito a salvare/);
+  assert.ok(tasto(rotto, /^Salva$/));
 });
 
 test('esci: subito se è tutto salvato, se no chiede', async () => {

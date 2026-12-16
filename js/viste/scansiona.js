@@ -1,10 +1,11 @@
 // Riconoscere la bottiglia: codice a barre dal vivo o da una foto, testo dell'etichetta, ricerca a mano.
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
-import { rotta } from '../rotte.js';
-import { trovaPerCodice } from '../codici.js';
+import { rotta, rottaDa } from '../rotte.js';
+import { cercaBottiglia } from '../vini-casa.js';
 import { cercaCodice, ErroreRete } from '../off.js';
 import { ricorda, trovato } from '../trovati.js';
+import { etichettaTenuta, tieniEtichetta } from '../etichetta-letta.js';
 import { estraiCandidati } from '../candidati.js';
 import { leggiTesto } from '../ocr.js';
 import { spiegaCodice } from '../esiti-codice.js';
@@ -30,7 +31,7 @@ const segnaUsata = (si) => { try { if (si) localStorage.setItem(CHIAVE, 'si'); e
 
 // Il testo letto sta nella cronologia: tornando indietro da una scheda si ritrova l'elenco delle ipotesi.
 const etichettaLetta = () => history.state?.etichetta ?? null;
-const segnaEtichetta = (testo) => history.replaceState({ ...history.state, etichetta: testo?.slice(0, 4000) ?? null }, '');
+const segnaEtichetta = (testo, codice = null) => history.replaceState({ ...history.state, etichetta: testo?.slice(0, 4000) ?? null, codice }, '');
 
 export function disegna(contenitore, ctx) {
   const s = { ...STRUMENTI, ...ctx.strumenti };
@@ -40,6 +41,7 @@ export function disegna(contenitore, ctx) {
   let attivita = new AbortController();
   let modo = 'fermo'; // 'scanner' acceso, 'sospeso' in secondo piano, 'foto' mentre si sceglie una foto
   let cercato = null; // il codice che si sta cercando
+  let ignoto = null; // un codice che nessuno conosce: se poi si legge l'etichetta, è di quella bottiglia
   let inizio = true; // prima schermata: Indietro esce; dalle altre ci riporta qui
   function comincia(nuovoModo = 'fermo') {
     attivita.abort();
@@ -124,6 +126,7 @@ export function disegna(contenitore, ctx) {
   async function ricomincia() {
     const segnale = comincia();
     segnaEtichetta(null);
+    ignoto = null;
     if (!s.puoDalVivo()) { guasto({ motivo: 'non-dal-vivo' }); return; }
     if (giaUsata()) { accendi(); return; }
     quadroSpento();
@@ -139,8 +142,8 @@ export function disegna(contenitore, ctx) {
     if (codice === cercato) return;
     const segnale = comincia();
     const apri = (voce) => ctx.vai(rotta('scheda', 'catalogo', voce.codice));
-    const nota = trovaPerCodice(codice, dati.perCodice) ?? trovato(codice);
-    if (nota) { apri(nota); return; }
+    const nota = cercaBottiglia(codice, { dati, vini: ctx.vini, trovato });
+    if (nota) { apri(nota.vino); return; }
     cercato = codice;
     mostra('Scansiona', attesa({ segno: 'cerca', testo: 'Cerco questa bottiglia…' }, ricomincia).nodo);
     const esito = await s.cercaCodice(codice, { ctx: dati, segnale }).catch((errore) => ({ errore }));
@@ -153,6 +156,7 @@ export function disegna(contenitore, ctx) {
     }
     if (esito.errore && !(esito.errore instanceof ErroreRete)) console.error(esito.errore);
     const m = spiegaCodice(esito);
+    if (!m.riprova) ignoto = codice;
     if (m.riprova) mostra('Scansiona', risposta(m, bottone('Riprova', 'ricomprerei', 'primario', () => cerca(codice)), cercaAMano('tonale')));
     else if (esito.esito === 'non-vino') mostra('Scansiona', risposta(m, altraBottiglia('primario'), scattaEtichetta('tonale'), cercaAMano('tonale')));
     else mostra('Scansiona', risposta(m, scattaEtichetta('primario'), cercaAMano('tonale'), altraBottiglia('')));
@@ -179,6 +183,7 @@ export function disegna(contenitore, ctx) {
   async function daEtichetta(file) {
     const segnale = comincia();
     segnaEtichetta(null); // se no, tornando qui, ricompaiono i nomi della bottiglia di prima
+    tieniEtichetta({ file, codice: ignoto });
     const { nodo, aggiorna } = attesa({ segno: 'etichetta', testo: 'Sto leggendo l’etichetta…', conBarra: true }, ricomincia);
     mostra('Scansiona', nodo);
     const avanza = ({ fase, quanto }) => aggiorna(quanto, fase === 'scarico' ? 'Scarico il lettore, circa 6,5 MB' : '');
@@ -186,7 +191,7 @@ export function disegna(contenitore, ctx) {
     if (segnale.aborted) return;
     if (errore instanceof ErroreRete) { lettoreNonScaricato(errore, file); return; }
     if (errore) console.error(errore);
-    if (candidati(testo)) { segnaEtichetta(testo); return; }
+    if (candidati(testo)) { segnaEtichetta(testo, ignoto); return; }
     const m = testo.trim()
       ? { segno: 'non-so', titolo: 'Non riconosco nessun vino', testo: 'Ho letto la foto, ma non trovo zone o uve che conosco. Prova con la parte dove c’è il nome del vino.' }
       : { segno: 'etichetta', titolo: 'Non riesco a leggere l’etichetta', testo: 'Scattala dritta, da vicino, con tanta luce e senza riflessi.' };
@@ -206,6 +211,11 @@ export function disegna(contenitore, ctx) {
     const trovati = estraiCandidati(testo, dati.indiceDen, dati.indiceVit, dati.mappaDen);
     if (!trovati.length) return false;
     mostra('È uno di questi?', ...elencoCandidati(trovati, testo, dati, scattaEtichetta('', 'Scatta un’altra foto')));
+    // Nella casa, prima della scheda si può salvare la bottiglia. Si guarda al tocco: la casa può arrivare dopo l'elenco.
+    contenitore.querySelector('.candidati').addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (a && ctx.casa?.id) a.setAttribute('href', rotta('nuovo', 'etichetta', ...rottaDa(a.getAttribute('href')).parametri));
+    });
     return true;
   }
 
@@ -219,5 +229,10 @@ export function disegna(contenitore, ctx) {
     attivita.abort();
   }, { once: true });
 
-  if (!(etichettaLetta() && candidati(etichettaLetta()))) return ricomincia();
+  if (etichettaLetta()) {
+    ignoto = history.state.codice ?? null;
+    if (!etichettaTenuta() && ignoto) tieniEtichetta({ file: null, codice: ignoto }); // la pagina è stata ricaricata: la foto non c'è più
+    if (candidati(etichettaLetta())) return undefined;
+  }
+  return ricomincia();
 }

@@ -1,8 +1,14 @@
 // Le rotte dell'app stanno nell'hash: #vista/parametro/parametro. Pura.
 
 export const NOMI_VISTE = new Set(['home', 'scansiona', 'scheda', 'assaggio', 'lista', 'gusto', 'insieme', 'stasera',
-  'cerca', 'impara', 'info', 'accesso']);
-const FONTI = new Set(['catalogo', 'casa', 'den', 'vit']);
+  'cerca', 'impara', 'info', 'accesso', 'correggi', 'nuovo']);
+// I parametri obbligatori di ogni vista: quelli con un elenco accettano solo quei valori, gli altri (null) vanno bene tutti.
+const OBBLIGATORI = {
+  scheda: [['catalogo', 'casa', 'den', 'vit'], null],
+  assaggio: [null],
+  correggi: [['catalogo', 'casa'], null],
+  nuovo: [['etichetta', 'scheda'], ['den', 'vit'], null],
+};
 
 const HOME = () => ({ vista: 'home', parametri: [] });
 
@@ -16,7 +22,7 @@ export function rottaDa(hash) {
   }
   const [vista, ...parametri] = parti;
   if (!NOMI_VISTE.has(vista)) return HOME();
-  if (vista === 'scheda' && (!FONTI.has(parametri[0]) || parametri.length < 2)) return HOME();
+  if (OBBLIGATORI[vista]?.some((valori, i) => parametri[i] === undefined || (valori && !valori.includes(parametri[i])))) return HOME();
   return { vista, parametri };
 }
 
