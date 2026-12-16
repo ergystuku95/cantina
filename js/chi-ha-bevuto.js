@@ -84,16 +84,23 @@ const detta = (nome, den) => [den.nome, ...den.varianti].filter((f) => ` ${norma
 
 const numero = (n, decimali = 0) => n.toLocaleString('it-IT', { minimumFractionDigits: decimali, useGrouping: 'always' });
 
-/** "Chianti Riserva di Melini"; se sono tanti, "Media dei Chianti Riserva di Melini". In una zona larga il nome viene prima: "Primitivo Salento". */
-function quali({ nome, den: { voce: den }, vit }, { parole, tipi, tanti, cantina }, dati) {
+/** "Chianti Riserva di Melini"; se sono tanti, "Media dei Chianti Riserva di Melini". In una zona larga il nome viene prima: "Primitivo Salento"; se non c'è,
+ * da sola sarebbe un posto: "Toscana rosso", o "Vino Toscana" se il vino trovato è di un altro tipo. */
+function quali({ nome, den: { voce: den }, vit, tipologia }, { parole, tipi, vini, cantina }, dati) {
+  const tanti = vini.length > 1;
   const zona = detta(nome, den) ?? den.nome;
   const uva = uvaNelNome(nome, vit?.voce, dati);
-  const davanti = uva && (den.larga || uva.id !== den.vitignoPrincipale) && !pezzi(zona).includes(pezzi(uva.nome)[0]) ? uva.nome : den.larga && comeScritte(nome, parole);
-  const base = davanti ? `${davanti} ${zona.replace(/^De(l|lle) /, 'de$1 ')}` : `${tanti && den.larga ? 'vini ' : ''}${zona}`;
+  const davanti = uva && (den.larga || uva.id !== den.vitignoPrincipale) && !pezzi(zona).includes(pezzi(uva.nome)[0]) ? uva.nome
+    : den.larga && comeScritte(nome, parole.filter((p) => !pezzi(zona).includes(p)));
+  const sola = den.larga && !davanti && !tanti && !tipi.length;
+  const stesso = vini[0].tipologia === tipologia.id;
+  const prima = davanti || (den.larga && tanti && 'vini') || (sola && !stesso && 'vino');
+  const base = prima ? `${prima} ${zona.replace(/^De(l|lle) /, 'de$1 ')}` : zona;
   const dei = deiVini(base);
   const nuove = (p) => !pezzi(base).includes(p);
   const forma = Number(dei.startsWith('delle ')) + (tanti ? 2 : 0);
-  return [tanti ? `Media ${dei}` : maiuscola(base), comeScritte(nome, parole.filter(nuove)), ...tipi.filter(nuove).map((t) => TIPI[t][forma]), `di ${cantina}`].filter(Boolean).join(' ');
+  return [tanti ? `Media ${dei}` : maiuscola(base), comeScritte(nome, parole.filter(nuove)), ...(sola && stesso ? [tipologia.id] : tipi).filter(nuove).map((t) => TIPI[t][forma]),
+    /^il /i.test(cantina) ? 'de' : 'di', cantina].filter(Boolean).join(' ');
 }
 
 /** La denominazione è sicura, o la dice il nome; e la cantina si sa. */
@@ -104,11 +111,13 @@ const ROSSO_O_SPUMANTE = ['rosso', 'spumante'];
 const diTipo = (x, tipo, lambrusco) => x.tipologia === tipo || x.parole.includes(tipo)
   || (lambrusco && ROSSO_O_SPUMANTE.includes(tipo) && ROSSO_O_SPUMANTE.includes(x.tipologia) && !x.parole.some((p) => p === 'bianco' || p === 'rosato'));
 
+const possibile = ({ somma, voti }) => Number.isInteger(voti) && voti > 0 && Number.isFinite(somma) && somma >= voti && somma <= voti * 5;
+
 /**
  * La riga per una bottiglia, { cosa, voto, sotto }, o null. `m`: da modelloScheda.
  * "Chi l'ha bevuto" solo se il nome dice quale vino è, e in X-Wines ce n'è uno solo con le stesse parole. Se no "Voto degli altri": la
  * media di tutti i vini di quella cantina con quella denominazione e quelle parole, dicendo quali. Se ce n'è uno solo, e il suo nome dice
- * di più (un'etichetta, un'uva, "Riserva"), può essere un altro vino: niente.
+ * di più (un'etichetta, un'uva, "Riserva", "Brut"), può essere un altro vino: niente.
  */
 export function chiHaBevuto(m, xwines, dati) {
   if (!puoAverlo(m)) return null;
@@ -124,7 +133,7 @@ export function chiHaBevuto(m, xwines, dati) {
   const vini = cantine.flatMap((c) => xwines[den.id][c]).map(([p, tipologia, somma, voti]) => ({ parole: p.split(' ').filter(Boolean), tipologia, somma, voti }))
     .filter((x) => parole.every((p) => x.parole.includes(p)) && tipi.every((t) => diTipo(x, t, lambrusco)) && !x.parole.some(altraUva)
       && (den.id !== 'asti' || x.parole.includes('moscato') === parole.includes('moscato')));
-  if (!vini.length) return null;
+  if (!vini.length || !vini.every(possibile)) return null;
   const riga = (cosa, quelli, sotto) => {
     const voti = quelli.reduce((s, x) => s + x.voti, 0);
     const voto = Math.round((quelli.reduce((s, x) => s + x.somma, 0) * 10) / voti) / 10;
@@ -135,9 +144,7 @@ export function chiHaBevuto(m, xwines, dati) {
   if (parole.some((p) => !comuni.has(p)) && uguali.length === 1 && (m.tipologia.indovinata || diTipo(uguali[0], m.tipologia.id, lambrusco))) {
     return riga('Chi l’ha bevuto', uguali, '');
   }
-  // Un Prosecco spumante è sempre Brut, Extra Dry o simile, e il catalogo spesso non lo riporta: lì non vuol dire un altro vino.
-  const diPiu = (p) => !dette.includes(p) && !(/Prosecco$/.test(den.nome) && ['brut', 'extradry'].includes(p));
-  if (vini.length === 1 && vini[0].parole.some(diPiu)) return null;
+  if (vini.length === 1 && !uguali.length) return null;
   const cantina = scritta(m.produttore) ? m.produttore : cantine[0];
-  return riga('Voto degli altri', vini, `${quali(m, { parole, tipi, tanti: vini.length > 1, cantina }, dati)}, `);
+  return riga('Voto degli altri', vini, `${quali(m, { parole, tipi, vini, cantina }, dati)}, `);
 }

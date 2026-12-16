@@ -112,9 +112,20 @@ test('un vino solo, ma il suo nome dice di più: niente', () => {
   for (const nome of ['Soave Classico', 'Merlot Veneto', 'Prosecco Treviso', 'Prosecco Frizzante', 'Prosecco Rosé']) {
     assert.equal(riga(nome.split(' ').find((p) => ['Soave', 'Veneto', 'Prosecco'].includes(p)), CP, file([CP, nome, 4, 99, nome.startsWith('Prosecco') ? BOLLE : {}])), null, nome);
   }
-  // Brut ed Extra Dry no: un Prosecco spumante lo è sempre, e il nome spesso non lo riporta.
-  for (const nome of ['Prosecco Brut', 'Prosecco Extra Dry']) assert.equal(riga('Prosecco', CP, file([CP, nome, 4, 99, BOLLE])), 'Voto degli altri | 4,0 su 5 | Prosecco di Cantina Prova, 99 voti');
   assert.match(riga('Chianti', CP, file([CP, 'Granaio Chianti'], [CP, 'Chianti Riserva'])), /Media dei Chianti/, 'se sono di più la frase dice che è una media');
+});
+
+test('Brut ed Extra Dry sono vini diversi, anche nel Prosecco', () => {
+  // 8002335117066 è un Extra Dry e il voto era del Brut; 27082485 è un Brut e il voto era dell’Extra Dry; 8006233010108 è un Valdobbiadene.
+  assert.deepEqual([['Marca Oro Prosecco', 'Valdo'], ['Prosecco', 'Bollicina'], ['Prosecco', 'Canella']].map(([nome, marca]) => riga(nome, marca, xVeri)), [null, null, null]);
+});
+
+test('numeri impossibili nel file: niente riga', () => {
+  const con = (...vini) => riga('Bardolino', 'Cantine Pirovano', { bardolino: { Pirovano: vini.map(([somma, voti]) => ['', 'rosso', somma, voti]) } }); // 8000013003359
+  assert.match(con([179, 56]), /3,2 su 5/);
+  const rotti = [[19, 20], [101, 20], [null, 20], ['60', 20], [60, '20'], [60, 20.5], [0, 0], [-60, -20], [60, null]];
+  assert.deepEqual(rotti.filter((v) => con(v) !== null), []);
+  assert.equal(con([179, 56], [900, 20]), null, 'anche se la media insieme agli altri sembra giusta');
 });
 
 test('se il nome dice l’uva, niente vini con altre uve', () => {
@@ -162,6 +173,22 @@ test('la frase: uva e zona, e la cantina scritta bene', () => {
   assert.match(riga('Le poiane Chianti', CP, file([CP, 'Le Poiane Chianti Superiore'], [CP, 'Le Poiane Chianti Riserva'])), /Media dei Chianti le Poiane di Cantina Prova,/);
 });
 
+/** La frase per bottiglie vere, coi voti veri: senza il voto e senza quanti sono. */
+const frasi = (...bottiglie) => bottiglie.map(([nome, marca, altro]) => riga(nome, marca, xVeri, altro).split(' | ')[2].split(', ')[0]);
+
+test('la frase: la zona larga non si ripete', () => {
+  assert.deepEqual(frasi(['Rosso Toscano', 'Montecchio'], ['Rosso Veronese', 'Il Passo di Sabina']), ['Toscano rosso di Montecchio', 'Veronese rosso de Il Passo di Sabina']);
+});
+
+test('la frase: “de Il Gaggio”', () => { // 8000128165096, 8000128003886, 8000128003749
+  assert.deepEqual(frasi(["Montepulciano d'abruzzo", 'Il Gaggio'], ["Montepulciano d'Abruzzo", 'Il Poggio Dei Vigneti'], ['Rubicone Sangiovese', 'Il poggio dei vigneti'], ["Montepulciano d'abruzzo", 'Illuminati']),
+    ["Montepulciano d'Abruzzo de Il Gaggio", "Montepulciano d'Abruzzo de Il Poggio Dei Vigneti", 'Sangiovese Rubicone de Il poggio dei vigneti', "Media dei Montepulciano d'Abruzzo di Illuminati"]);
+});
+
+test('la frase: una zona larga da sola dice che vino è', () => { // 4099200032764
+  assert.deepEqual(frasi(['San Zenone - Toscana', 'San Zenone'], ['San Zenone - Toscana', 'San Zenone', { categorie: ['en:white-wines'] }]), ['Toscana rosso di San Zenone', 'Vino Toscana di San Zenone']);
+});
+
 test('deiVini: l’articolo giusto', () => {
   const casi = { Barolo: 'dei Barolo', Asti: 'degli Asti', "Barbera d'Asti": "delle Barbera d'Asti", 'Sforzato di Valtellina': 'degli Sforzato di Valtellina', Soave: 'dei Soave',
     'Colli di Luni': 'dei vini Colli di Luni', 'Terre Siciliane': 'dei vini Terre Siciliane', 'Delle Venezie': 'dei vini delle Venezie', 'Vino Nobile di Montepulciano': 'dei vini Nobile di Montepulciano', 'vini Toscana': 'dei vini Toscana' };
@@ -203,7 +230,7 @@ test('sull’etichetta c’è un altro vino: mai “Chi l’ha bevuto”', () =>
 
 test('la media si arrotonda una volta sola', () => {
   const casi = [['brunello di montalcino 2018', 'Carpineto', '4,2'], ['Prosecco Brut Millesimato', 'Tenimenti Civa', '3,5'], ['Valpolicella', 'Cadis 1898', '3,0'],
-    ['Prosecco', 'Canella', '3,6'], ["Dolcetto d'alba", 'Fontanafredda', '3,5']];
+    ["Dolcetto d'alba", 'Fontanafredda', '3,5']];
   for (const [nome, marca, voto] of casi) assert.equal(String(riga(nome, marca, xVeri)).split(' | ')[1], `${voto} su 5`, `${marca}: ${nome}`);
 });
 
