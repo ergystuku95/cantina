@@ -4,6 +4,7 @@ import { JSDOM } from 'jsdom';
 import { componiDati } from '../js/dati-vini.js';
 import { montaIcone } from '../js/icone.js';
 import { avvia, VISTE } from '../js/guscio.js';
+import { ricorda } from '../js/ridisegna.js';
 import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`./fixture/${f}`, import.meta.url), 'utf8'));
@@ -48,7 +49,7 @@ export async function disegnaVista(nome, parametri = [], { senzaMediaDevices = f
   const ctx = {
     dati: opzioni.dati ?? datiProva(), vai() {}, indietro() {},
     utente: null, casa: null, vini: [], assaggi: [], archivio: null, accesso: null, caricati: false, segnale: new AbortController().signal,
-    ...opzioni, vista: nome, parametri,
+    rinfresca() { const rimetti = ricorda(contenitore); VISTE[nome].disegna(contenitore, ctx); rimetti(); }, ...opzioni, vista: nome, parametri,
   };
   const contenitore = doc.getElementById('vista');
   doc.ridisegna = () => VISTE[nome].disegna(contenitore, ctx); // come fa il guscio quando cambiano i dati
@@ -106,10 +107,11 @@ export async function finche(condizione) {
 
 /**
  * L'app intera con la casa finta. Come con l'archivio vero, gli elenchi nuovi arrivano un attimo dopo la scrittura, con oggetti nuovi, e
- * la pagina si ridisegna. `prima` e `dopo`: quanti ms ci mette ogni funzione a scrivere nella copia, e poi a rispondere.
+ * la pagina si ridisegna. `prima` e `dopo`: quanti ms ci mette ogni funzione a scrivere nella copia, e poi a rispondere; `elenco`: quanti
+ * ne passano prima che arrivi l'elenco nuovo.
  * `doc.altra(id, cambia)`: l'altra persona cambia quel vino, e qui arriva.
  */
-export async function appFinta(hash, casa, { prima = {}, dopo = {} } = {}) {
+export async function appFinta(hash, casa, { prima = {}, dopo = {}, elenco = 0 } = {}) {
   apriPagina(hash);
   const { archivio: finto, scritto, vini, assaggi, ...resto } = casa;
   const elenchi = () => ({ vini: vini.map((v) => ({ ...v })), assaggi: assaggi.map((a) => ({ ...a })) });
@@ -117,13 +119,23 @@ export async function appFinta(hash, casa, { prima = {}, dopo = {} } = {}) {
   const archivio = Object.fromEntries(Object.entries(finto).map(([nome, f]) => [nome, async (...a) => {
     if (prima[nome]) await passa(prima[nome]);
     const id = await f(...a);
-    setTimeout(() => manda(elenchi()));
+    setTimeout(() => manda(elenchi()), elenco);
     await passa(dopo[nome] ?? 0);
     return id;
   }]));
   await avvia({ carica: async () => datiProva(), apriSessione: async ({ alCambio }) => { manda = alCambio; alCambio({ ...resto, archivio, ...elenchi() }); } });
   document.altra = (id, cambia) => { cambia(vini.find((v) => v.id === id)); manda(elenchi()); };
   return document;
+}
+/** Un tocco col dito: giù, `ms`, su. Restituisce false se intanto il tasto è stato cambiato: su un telefono quel tocco va perso. */
+export async function dito(nodo, ms = 40) {
+  const evento = (tipo, dove) => dove.dispatchEvent(new window.Event(tipo, { bubbles: true }));
+  evento('pointerdown', nodo);
+  await passa(ms);
+  const ancoraLi = nodo.isConnected;
+  evento('pointerup', ancoraLi ? nodo : document.body);
+  if (ancoraLi) nodo.click();
+  return ancoraLi;
 }
 /** Il tasto, bottone o link, con quel testo o quell'etichetta. */
 export const tasto = (nodo, re) => [...nodo.querySelectorAll('button, a')].find((b) => re.test(b.getAttribute('aria-label') ?? testoDi(b)));

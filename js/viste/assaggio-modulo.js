@@ -36,7 +36,11 @@ const iniziale = (nostro, a) => ({
 export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoEliminato }) {
   const { dati, casa, utente } = ctx;
   const { vino, voce, casa: nostro } = cerca();
-  const k = [casa.id, utente.uid, vino.codice ? forme(vino.codice)[0] : nostro.id, a?.id ?? 'nuovo'].join('/');
+  // Mentre lo si assaggia un vino può prendere un codice a barre, o entrare nella casa con un altro id: la bozza, e il "Salvo…", si cercano
+  // sotto tutti i suoi nomi e restano dove sono. Prima il nome che ha in questa pagina: è quella che si sta guardando.
+  const nomi = [...forme(ctx.parametri[0]), nostro?.id, ...forme(vino.codice)].filter(Boolean);
+  const chiavi = nomi.map((nome) => [casa.id, utente.uid, nome, a?.id ?? 'nuovo'].join('/'));
+  const k = chiavi.find((c) => lavori.has(c) || leggiBozza(c)) ?? chiavi[0];
   // Nella bozza solo quello che si è toccato: il resto segue i dati della casa.
   const bozza = leggiBozza(k) ?? {};
   const partenza = iniziale(nostro, a);

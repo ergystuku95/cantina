@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { appFinta, assaggioProva, casaFinta, disegnaVista, finche, passa, quando, tasto, testoDi, vinoProva } from './aiuti-dom.mjs';
+import { appFinta, assaggioProva, casaFinta, disegnaVista, dito, finche, passa, quando, tasto, testoDi, vinoProva } from './aiuti-dom.mjs';
 
 const lista = (opzioni, ...parametri) => disegnaVista('lista', parametri, opzioni);
 const righe = (doc) => [...doc.querySelectorAll('.riga-lista')].map(testoDi);
@@ -183,4 +183,37 @@ test('in lista un tocco si vede subito: il vino cambia scheda, e il contatore ti
   assert.equal(testoDi(riga(doc, 'Bianco bevuto').querySelector('output')), '2');
   assert.equal(document.activeElement, piu());
   await passa(50);
+});
+
+// ── Sotto il dito ── Se la lista si ridisegna tra "giù" e "su", quel tocco va perso.
+const piuDi = (doc, nome) => tasto(riga(doc, nome), /Una in più/);
+async function inCasa(tempi) {
+  const c = piena();
+  const doc = await appFinta('#lista/in-casa', c, tempi);
+  await finche(() => riga(doc, 'Bianco bevuto'));
+  return { c, doc, v: c.vini[3], quante: () => testoDi(riga(doc, 'Bianco bevuto').querySelector('output')) };
+}
+
+test('la lista non si ridisegna sotto il dito quando finisce l’attesa dell’elenco nuovo, arrivato o no', async () => {
+  for (const elenco of [20, 600]) {
+    const { doc, v, quante } = await inCasa({ elenco });
+    assert.ok(await dito(piuDi(doc, 'Bianco bevuto'), 5));
+    await passa(240);
+    assert.ok(await dito(piuDi(doc, 'Bianco bevuto'), 120), `il tasto è ancora quello, elenco dopo ${elenco} ms`);
+    await finche(() => v.inCasa === 3);
+    await finche(() => quante() === '3');
+  }
+});
+
+test('sei tocchi veloci col dito nella lista fanno sei, anche se intanto l’altra persona ne toglie una', async () => {
+  for (const tempi of [{ prima: { aggiornaVino: 30 } }, { elenco: 15 }, { prima: { aggiornaVino: 10 }, dopo: { aggiornaVino: 25 } }]) {
+    const { doc, v, quante } = await inCasa(tempi);
+    for (let i = 0; i < 6; i++) {
+      assert.ok(await dito(piuDi(doc, 'Bianco bevuto'), 40), `tocco ${i + 1}, ${JSON.stringify(tempi)}`);
+      if (i === 2) doc.altra('d', (x) => { x.inCasa--; });
+      await passa(20);
+    }
+    await finche(() => v.inCasa === 6);
+    await finche(() => quante() === '6');
+  }
 });

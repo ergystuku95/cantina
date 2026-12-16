@@ -50,7 +50,11 @@ export const fuoriLista = (v) => ({ stato: v.inCasa > 0 ? 'comprato' : 'visto' }
 
 /** Stato e bottiglie di un vino dopo una mossa. */
 export const conMossa = (v, { stato = v.stato, bottiglie = 0 }) => ({ ...v, stato, inCasa: Math.max(0, v.inCasa + bottiglie) });
-/** La mossa che la disfa. Lo stato torna quello di `prima` solo se `ora` è ancora quello messo da lei: se no intanto l'ha cambiato qualcun altro. */
-export const rovescio = (mossa, prima, ora) => ({
-  ...(mossa.stato && ora.stato === mossa.stato && { stato: prima.stato }), ...(mossa.bottiglie && { bottiglie: -mossa.bottiglie }),
-});
+/**
+ * La mossa che la disfa. Lo stato torna quello di `prima` solo se `ora` è ancora quello messo da lei: se no intanto l'ha cambiato qualcun
+ * altro. E resta comprato se in casa ne rimane più di prima: l'ha comprato anche l'altra persona.
+ */
+export function rovescio({ stato, bottiglie = 0 }, prima, ora) {
+  const ancheSuo = stato === 'comprato' && ora.inCasa - bottiglie > prima.inCasa;
+  return { ...(stato && ora.stato === stato && !ancheSuo && { stato: prima.stato }), ...(bottiglie && { bottiglie: -bottiglie }) };
+}

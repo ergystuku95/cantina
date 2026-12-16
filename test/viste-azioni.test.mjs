@@ -299,14 +299,22 @@ test('"Annulla": lo stato torna solo se è ancora quello messo da me; le bottigl
   b.annullo();
   await passa(20);
   assert.deepEqual(b.ora(), ['in-lista', 0]);
-  // Lo compro, lei ne aggiunge due: tolgo solo la mia.
+  // Lo compriamo tutti e due: annullo il mio, il suo resta.
+  const e = await inDue({ stato: 'in-lista' });
+  e.tocca(/abbiamo comprato/);
+  await passa(20);
+  e.lei((v) => Object.assign(v, { stato: 'comprato', inCasa: 2 }));
+  e.annullo();
+  await passa(20);
+  assert.deepEqual(e.ora(), ['comprato', 1]);
+  // Lo compro, lei ne aggiunge due: tolgo solo la mia, e le sue sono comprate davvero.
   const d = await inDue({ stato: 'in-lista' });
   d.tocca(/abbiamo comprato/);
   await passa(20);
   d.lei((v) => { v.inCasa += 2; });
   d.annullo();
   await passa(20);
-  assert.deepEqual(d.ora(), ['in-lista', 2]);
+  assert.deepEqual(d.ora(), ['comprato', 2]);
 });
 
 test('"Togli dalla lista" con una bottiglia in casa, anche se l’ha appena messa l’altra persona: resta tra i comprati', async () => {

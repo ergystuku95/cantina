@@ -22,8 +22,9 @@ import * as inArrivo from './viste/in-arrivo.js';
 
 /**
  * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, caricati,
- * archivio, accesso }, la rotta { vista, parametri }, le funzioni vai(rotta, { sostituisci }) e indietro(), e `segnale`, un AbortSignal che
- * scatta quando si lascia la pagina: lì una vista spegne la fotocamera o ferma quello che ha in corso.
+ * archivio, accesso }, la rotta { vista, parametri }, le funzioni vai(rotta, { sostituisci }), indietro() e rinfresca(), che ridisegna
+ * la pagina appena nessuno tocca o scrive, e `segnale`, un AbortSignal che scatta quando si lascia la pagina: lì una vista spegne la fotocamera o
+ * ferma quello che ha in corso.
  *
  * I dati sono quelli del momento in cui si leggono: `ctx.vini` è sempre l'elenco di adesso. Si è nella casa se c'è `ctx.casa?.id`.
  * Una vista che li mostra esporta anche `personali`, i nomi di quelli che usa (per esempio ['casa', 'vini']): quando ne cambia
@@ -76,7 +77,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
     const { signal: segnale } = interruttore;
     const rotta = rottaDa(location.hash);
     const ctx = () => {
-      const c = { ...rotta, vai, indietro, segnale };
+      const c = { ...rotta, vai, indietro, rinfresca: invecchia, segnale };
       for (const campo of Object.keys(stato)) Object.defineProperty(c, campo, { enumerable: true, get: () => stato[campo] });
       return c;
     };
@@ -115,6 +116,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
 
   // ── I dati personali ──
   const rinfresca = quandoLibero(contenitore, () => { if (invecchiata && pronta) disegna({ rimetti: ricorda(contenitore) }); });
+  const invecchia = () => { invecchiata = true; rinfresca(); };
   function alCambio(campi) {
     Object.assign(stato, campi);
     if (campi.utente === null) { // di chi esce non resta niente
@@ -124,8 +126,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
       tieniEtichetta(null);
     }
     if (!VISTE[rottaDa(location.hash).vista].personali?.some((c) => c in campi)) return;
-    invecchiata = true;
-    rinfresca();
+    invecchia();
   }
   const striscia = el('div', { class: 'striscia', role: 'alert' });
   function alGuasto({ azione }) {

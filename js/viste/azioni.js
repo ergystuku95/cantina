@@ -23,18 +23,25 @@ const ELENCO_MS = 300; // quanto può tardare l'elenco nuovo dopo che una mossa 
 // nuovo; prima e id: il salvataggio, e poi l'id, di un vino che nella casa non c'era.
 const inCorso = new Map();
 const guasti = new Set(); // quelli il cui ultimo salvataggio è fallito
-let ridisegna = () => {}; // la parte della pagina da rifare quando una mossa comincia o non riesce
+let ridisegna = () => {}; // rifà subito la parte che cambia: solo mentre si tocca
+let appenaLibero = () => {}; // ridisegna la pagina quando nessuno ha il dito sopra: per tutto quello che arriva dopo
 
 const chiave = (ctx, id) => `${ctx.casa.id}/${nellaCasa(id, ctx.vini)?.id ?? id}`;
 const bottiglia = (ctx, id) => cercaBottiglia(id, { dati: ctx.dati, vini: ctx.vini, trovato });
 const conLeMosse = ({ base, mosse }) => mosse.reduce(conMossa, base);
+function togliMosse(k, c) {
+  clearTimeout(c.orologio);
+  if (inCorso.get(k) === c) inCorso.delete(k);
+}
 
 /** Chi mostra i vini dice come rifarsi: vale finché la pagina è questa. */
 export function quandoSiMuove(ctx, rifai) {
-  ridisegna = () => { if (!ctx.segnale.aborted) rifai(); };
+  const sePresente = (fai) => () => { if (!ctx.segnale.aborted) fai(); };
+  ridisegna = sePresente(rifai);
+  appenaLibero = sePresente(ctx.rinfresca);
 }
 /** Rifà la pagina di adesso: se intanto i dati sono cambiati non è più quella in cui si è toccato. */
-export const rifaiPagina = () => ridisegna();
+export const rifaiPagina = () => appenaLibero();
 export const guasto = (ctx, id) => guasti.has(chiave(ctx, id)) && el('p', { class: 'errore', role: 'alert' }, icona('attenzione'), NON_SALVATO);
 
 /** { stato, inCasa, statoDal }: il vino com'è adesso, con le mosse che si stanno ancora salvando. */
@@ -42,7 +49,7 @@ export function adesso(ctx, id) {
   const nostro = nellaCasa(id, ctx.vini);
   const k = chiave(ctx, id);
   const c = inCorso.get(k);
-  if (c && !c.mancano && nostro !== c.visto) inCorso.delete(k); // è arrivato l'elenco nuovo: vale quello
+  if (c && !c.mancano && nostro !== c.visto) togliMosse(k, c); // è arrivato l'elenco nuovo: vale quello
   else if (c) return { ...conLeMosse(c), statoDal: c.mosse.some((m) => m.stato) ? null : nostro?.statoDal };
   const { stato, inCasa, statoDal } = nostro ?? MAI_SALVATO;
   return { stato, inCasa, statoDal };
@@ -68,11 +75,11 @@ async function scrivi(ctx, id, c, mossa) {
 /** Finite le scritture vale di nuovo l'elenco della casa, appena è arrivato quello che le contiene. */
 function finite(ctx, id, k, c) {
   const nostro = nellaCasa(id, ctx.vini);
-  const basta = () => { if (inCorso.get(k) === c) inCorso.delete(k); };
+  const basta = () => togliMosse(k, c);
   const [scritto, mostrato] = [nostro ?? MAI_SALVATO, conLeMosse(c)];
   if (scritto.stato === mostrato.stato && scritto.inCasa === mostrato.inCasa) basta();
-  else if (nostro !== c.visto) { basta(); ridisegna(); } // c'è anche quello che ha fatto l'altra persona
-  else { c.orologio = setTimeout(() => { basta(); ridisegna(); }, ELENCO_MS); c.orologio.unref?.(); }
+  else if (nostro !== c.visto) { basta(); appenaLibero(); } // c'è anche quello che ha fatto l'altra persona
+  else { c.orologio = setTimeout(() => { basta(); appenaLibero(); }, ELENCO_MS); c.orologio.unref?.(); }
 }
 
 /** Mostra una mossa e la salva. Restituisce l'id del vino; se non riesce lancia, e il vino torna com'era. */
@@ -94,13 +101,13 @@ async function sposta(ctx, id, mossa, nome) {
     const salvato = await scrivi(ctx, id, c, mossa);
     finita();
     // La pagina mostra già la mossa: si rifà solo se il vino prima non c'era. Se no si cambierebbe sotto il dito di chi tocca veloce.
-    if (c.prima) ridisegna();
+    if (c.prima) appenaLibero();
     return salvato;
   } catch (e) {
     c.mosse.splice(c.mosse.indexOf(mia), 1);
     guasti.add(k);
     finita();
-    ridisegna();
+    appenaLibero();
     throw e;
   }
 }

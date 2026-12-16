@@ -72,7 +72,11 @@ test('le mosse: comprare aggiunge una bottiglia; togliere dalla lista lascia tra
 
 test('annullare: lo stato torna solo se è ancora quello della mossa, le bottiglie sempre', () => {
   const prima = { stato: 'in-lista', inCasa: 0 };
-  assert.deepEqual(rovescio(COMPRA, prima, { stato: 'comprato', inCasa: 3 }), { stato: 'in-lista', bottiglie: -1 });
+  assert.deepEqual(rovescio(COMPRA, prima, { stato: 'comprato', inCasa: 1 }), { stato: 'in-lista', bottiglie: -1 });
+  assert.deepEqual(rovescio(COMPRA, prima, { stato: 'comprato', inCasa: 2 }), { bottiglie: -1 }, 'ne resta una in più di prima: l’ha comprato anche l’altra persona');
+  assert.deepEqual(rovescio(COMPRA, { stato: 'in-lista', inCasa: 2 }, { stato: 'comprato', inCasa: 3 }), { stato: 'in-lista', bottiglie: -1 }, 'quelle che c’erano già non contano');
+  assert.deepEqual(rovescio({ stato: 'comprato' }, { stato: 'in-lista', inCasa: 1 }, { stato: 'comprato', inCasa: 1 }), { stato: 'in-lista' }, 'tolto dalla lista');
+  assert.deepEqual(rovescio({ stato: 'in-lista' }, { stato: 'comprato', inCasa: 0 }, { stato: 'in-lista', inCasa: 1 }), { stato: 'comprato' });
   assert.deepEqual(rovescio(COMPRA, prima, { stato: 'in-lista', inCasa: 1 }), { bottiglie: -1 });
   assert.deepEqual(rovescio({ stato: 'visto' }, prima, { stato: 'comprato', inCasa: 1 }), {});
   assert.deepEqual(rovescio({ bottiglie: -1 }, prima, { stato: 'visto', inCasa: 0 }), { bottiglie: 1 });

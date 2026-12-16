@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { appFinta, assaggioProva, casaFinta, disegnaVista, finche, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
 import { oggi } from '../js/assaggio.js';
 import { salvaAssaggio } from '../js/viste/assaggio-salva.js';
-import { togliBozze } from '../js/bozze.js';
+import { tieniBozza, togliBozze } from '../js/bozze.js';
 
 const SANGIOVESE = { id: 'sangiovese', sicurezza: 'certo' };
 const rosso = (altro = {}) => vinoProva('rosso', { nome: 'Rosso di zio', produttore: 'Zio', vit: SANGIOVESE, tipologia: 'rosso', ...altro });
@@ -426,6 +426,89 @@ test('app: un prezzo che c’era, tolto apposta, si toglie', async () => {
   await salva(doc);
   await finche(() => titolo() === 'Salvato');
   assert.deepEqual([c.vini[0].prezzo, c.vini[0].negozio], [null, 'Bottega']);
+});
+
+// ── La bozza segue il vino ── A metà assaggio un vino può prendere un codice a barre, o entrare nella casa con un altro id.
+
+const CODICE = '4006381333931';
+/** Riempie un po' di modulo; `scritto(doc)` dice cosa si vede. */
+function comincia(doc) {
+  scegli(doc, 'voto', 'adoro');
+  scegli(doc, 'corpo', 5);
+  scegli(doc, 'cibo', 'pizza');
+  scrivi(doc, 'note', 'buono');
+}
+const scritto = (doc) => [...['voto', 'corpo', 'cibo'].flatMap((d) => scelto(doc, d)), doc.querySelector('[name="note"]').value, doc.querySelector('[data-salva]').disabled];
+const TUTTO = ['adoro', '5', 'pizza', 'buono', false];
+const bozze = () => Object.keys(sessionStorage).filter((k) => k.startsWith('cantina-bozza/'));
+async function vaiA(doc, hash) {
+  location.hash = hash;
+  await passa();
+  await finche(() => doc.querySelector('[data-salva]'));
+}
+
+test('app: un codice che arriva a metà bozza non butta via niente, e la bozza finisce quando si salva', async () => {
+  const c = casaFinta({ vini: [rosso()] });
+  const doc = await app('#assaggio/rosso', c);
+  await finche(() => doc.querySelector('[data-salva]'));
+  comincia(doc);
+  doc.altra('rosso', (v) => { v.codice = CODICE; });
+  await passa();
+  assert.deepEqual(scritto(doc), TUTTO);
+  await vaiA(doc, `#assaggio/${CODICE}`);
+  assert.deepEqual(scritto(doc), TUTTO, 'anche arrivandoci dal codice');
+  await salva(doc);
+  await finche(() => titolo() === 'Salvato');
+  assert.deepEqual(c.assaggi.map((a) => [a.vinoId, a.voto, a.risposte.corpo, a.cibo, a.note]), [['rosso', 'adoro', 5, 'pizza', 'buono']]);
+  assert.deepEqual(bozze(), []);
+});
+
+test('app: un codice che arriva a metà salvataggio non riaccende "Salva"', async () => {
+  const c = casaFinta({ vini: [rosso()] });
+  const doc = await app('#assaggio/rosso', c, { salvaAssaggio: 40 });
+  await finche(() => doc.querySelector('[data-salva]'));
+  comincia(doc);
+  doc.querySelector('[data-salva]').click();
+  doc.altra('rosso', (v) => { v.codice = CODICE; });
+  await passa();
+  assert.match(testoDi(doc.querySelector('[data-salva]')), /Salvo…/);
+  assert.equal(doc.querySelector('[data-salva]').disabled, true);
+  doc.querySelector('[data-salva]').click();
+  await finche(() => titolo() === 'Salvato');
+  await passa(60);
+  assert.equal(c.assaggi.length, 1);
+  assert.deepEqual(bozze(), []);
+});
+
+test('app: un vino del catalogo che entra nella casa con un altro id, mentre si scrive o mentre si salva', async () => {
+  for (const salvando of [false, true]) {
+    const c = casaFinta({ vini: [vinoProva('a-mano', { nome: 'Pecorino di zio' })] });
+    togliBozze();
+    const doc = await appFinta(`#assaggio/${CODICE_PECORINO}`, c, { prima: { salvaVino: 30 }, dopo: { salvaVino: 20, salvaAssaggio: 20 } });
+    await finche(() => doc.querySelector('[data-salva]'));
+    comincia(doc);
+    if (salvando) doc.querySelector('[data-salva]').click();
+    doc.altra('a-mano', (v) => { v.codice = CODICE_PECORINO; });
+    await passa();
+    assert.deepEqual(scritto(doc), salvando ? [...TUTTO.slice(0, 4), true] : TUTTO);
+    if (!salvando) {
+      await vaiA(doc, '#assaggio/a-mano');
+      assert.deepEqual(scritto(doc), TUTTO, 'anche arrivandoci dalla lista');
+    }
+    doc.querySelector('[data-salva]').click();
+    await finche(() => titolo() === 'Salvato');
+    await passa(60);
+    assert.deepEqual(c.assaggi.map((a) => [a.vinoId, a.voto, a.note]), [['a-mano', 'adoro', 'buono']]);
+    assert.deepEqual([c.vini.length, bozze()], [1, []]);
+  }
+});
+
+test('una bozza scritta con la chiave di prima (il codice, non l’id della casa) si ritrova', async () => {
+  const c = casaFinta({ vini: [rosso({ codice: '036000291452' })] });
+  await apri(c, 'rosso');
+  tieniBozza('c/io/0036000291452/nuovo', { voto: 'adoro' });
+  assert.deepEqual(scelto(await riapri(c, 'rosso'), 'voto'), ['adoro']);
+  togliBozze();
 });
 
 test('app: "Rimetti in lista" e subito "Togline una": contano tutti e due, anche se l’altra persona ne aggiunge una', async () => {
