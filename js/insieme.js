@@ -1,7 +1,7 @@
 // Il gusto di due persone: cosa piace a tutte e due, cosa far provare all'altra, dove si somigliano. Pura.
 // Ovunque `vociIo` e `vociAltro` sono le voci di gusto.js; se nella casa c'è una persona sola, quelle dell'altra sono un elenco vuoto.
 import { confronto, dilloDi, ovvia, perImportanza, VINO } from './gusto-parole.js';
-import { fascia, piaciuta, vale } from './gusto-voci.js';
+import { distacco, fascia, piaciuta, vale } from './gusto-voci.js';
 import { maiAssaggiati, perGusto, perTe, perTeNovita, profiloPreferito, quantiMancano, senzaDoppioni, SOGLIE } from './gusto.js';
 import { assaggiDi, schede, ultimoAssaggio } from './lista.js';
 import { CARATTERISTICHE, TIPOLOGIE, VOTI } from './vocabolario.js';
@@ -21,10 +21,11 @@ const coppie = (vociIo, vociAltro) => vociIo.map((io) => ({ io, altro: suaVoce(v
 /** I vini con un voto di tutti e due, dal mio assaggio più recente. */
 export const assaggiatiInsieme = (vociIo, vociAltro) => coppie(vociIo, vociAltro).map((x) => x.io.vino);
 
-/** I nostri sicuri: i vini piaciuti a tutti e due, prima quelli coi voti più alti. */
+/** I nostri sicuri: i vini piaciuti a tutti e due, prima quelli coi voti più alti, poi per nome: lo stesso ordine sui due telefoni. */
 export function sicuriComuni(vociIo, vociAltro) {
   const voti = (x) => VOTI[x.io.assaggio.voto] + VOTI[x.altro.assaggio.voto];
-  return coppie(vociIo, vociAltro).filter((x) => piaciuta(x.io) && piaciuta(x.altro)).sort((a, b) => voti(b) - voti(a)).map((x) => x.io.vino);
+  return coppie(vociIo, vociAltro).filter((x) => piaciuta(x.io) && piaciuta(x.altro)).map((x) => ({ vino: x.io.vino, voti: voti(x) }))
+    .sort((a, b) => b.voti - a.voti || a.vino.nome.localeCompare(b.vino.nome, 'it') || (a.vino.id < b.vino.id ? -1 : 1)).map((x) => x.vino);
 }
 
 /**
@@ -86,12 +87,14 @@ const DIVERSI = 1.5;
 function paragone(c, { tipologia, io, altro, gusti: [mio, suo] }, chi) {
   if (mio[c] === null || suo[c] === null) return null;
   const differenza = suo[c] - mio[c];
-  if (Math.abs(differenza) >= DIVERSI) {
+  const [mie, sue] = [io, altro].map((voci) => voci.filter(piaciuta));
+  // La media non basta: un vino dolce adorato non vuol dire preferirli più dolci.
+  if (Math.abs(differenza) >= DIVERSI && distacco(c, sue, mie) * differenza > 0) {
     return { tipo: 'diverso', forza: Math.abs(differenza), testo: `${chi} preferisce ${VINO[tipologia].tanti} ${confronto(c, differenza)} di te.` };
   }
-  const valori = (voci) => voci.filter((v) => piaciuta(v) && v.valori[c] !== null).map((v) => v.valori[c]);
-  const stessaParola = fascia(mio[c]) === fascia(suo[c]) && vale(valori(io)) && vale(valori(altro));
-  if (Math.abs(differenza) > UGUALI || !stessaParola || ovvia(tipologia, c, mio[c])) return null;
+  const parola = fascia(mio[c]);
+  const stessa = fascia(suo[c]) === parola && vale(mie, c, parola) && vale(sue, c, parola);
+  if (Math.abs(differenza) > UGUALI || !stessa || ovvia(tipologia, c, mio[c])) return null;
   return { tipo: 'uguale', forza: Math.abs((mio[c] + suo[c]) / 2 - 3), testo: `A tutti e due piacciono ${VINO[tipologia].i} ${dilloDi({ [c]: mio[c] })}.` };
 }
 

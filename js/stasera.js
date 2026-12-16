@@ -31,10 +31,11 @@ const perNovita = (a, b) => gruppo(a) - gruppo(b) || perGusto(comeNovita(a), com
  * Le proposte per stasera: { inCasa, sicuro, esplora }, sempre tre vini diversi. Ognuna è null o { voce, perche, prezzo, dove, giudizi }:
  * `voce` è il vino, o il candidato per `esplora`; `prezzo` quello pagato o la fascia [da, a], null se non si sa; `dove` 'supermercato' o
  * 'enoteca' per una fascia; `giudizi` { io, altro } come li dà `perTe`, `altro` null se `perChi` è 'io'.
- * scelte: { perChi: 'io' | 'insieme', tipologia (null: tutte), cibo, spesa }. ctx: { vini, vociIo, vociAltro, candidati, profiloDi(vino) } e,
- * se servono, `tipologiaDi(vino)` per i vini senza scheda e `nomeAltro`.
+ * scelte: { perChi: 'io' | 'insieme', tipologia (null: tutte), cibo, spesa }. ctx: { vini, vociIo, vociAltro, candidati, profiloDi(vino),
+ * nomeAltro }. `vini` va passato già unito al catalogo (`intero` di vini-casa.js), e `profiloDi` deve dare `profiloCerto(modelloVino(v, dati))`:
+ * se no una tipologia indovinata passerebbe per vera.
  */
-export function proposteStasera({ perChi, tipologia, cibo, spesa }, { vini, vociIo, vociAltro, candidati, profiloDi, tipologiaDi = null, nomeAltro = null }) {
+export function proposteStasera({ perChi, tipologia, cibo, spesa }, { vini, vociIo, vociAltro, candidati, profiloDi, nomeAltro = null }) {
   const insieme = perChi === 'insieme';
   const chi = insieme ? [vociIo, vociAltro] : [vociIo];
   const limiti = SPESE[spesa];
@@ -46,8 +47,7 @@ export function proposteStasera({ perChi, tipologia, cibo, spesa }, { vini, voci
   };
   const novita = (c) => ({ voce: c, profilo: c.profilo, persone: chi.map((voci) => ({ voci, giudizio: perTeNovita(c, voci), voce: null })) });
 
-  const tipologiaVino = (v, profilo) => profilo.tipologia ?? tipologiaDi?.(v) ?? v.tipologia ?? null;
-  const adatto = ({ voce, profilo, persone }) => (!tipologia || tipologiaVino(voce, profilo) === tipologia)
+  const adatto = ({ voce, profilo, persone }) => (!tipologia || (profilo.tipologia ?? voce.tipologia) === tipologia)
     && (cibo === 'niente' || !!profilo.abbinamenti?.includes(cibo)) && persone.every((p) => p.giudizio.livello !== 'lontano');
   const nelPrezzo = ({ voce, profilo }) => costo(voce, profilo, limiti) !== null;
 
@@ -63,11 +63,13 @@ export function proposteStasera({ perChi, tipologia, cibo, spesa }, { vini, voci
   const inCasa = vini.filter((v) => v.inCasa > 0).map(vino).filter(adatto).sort(perGiudizio)[0];
   const piaciuti = insieme ? sicuriComuni(vociIo, vociAltro) : vociIo.filter(piaciuta).map((v) => v.vino);
   const sicuro = piaciuti.filter((v) => v.id !== inCasa?.voce.id).map(vino).filter((x) => adatto(x) && nelPrezzo(x)).sort(perGiudizio)[0];
-  // Né i vini già proposti né l'uva di cui sono fatti: sarebbe due volte la stessa cosa.
-  const proposti = [inCasa, sicuro].filter(Boolean).map(({ voce }) => {
-    const zona = candidati.find((c) => c.tipo === 'den' && c.id === voce.den?.id);
-    return { vino: voce, den: zona?.vit ? { vitignoPrincipale: zona.vit.id } : null };
+  // Né i vini già proposti né la loro uva, da sola o in un'altra denominazione: sarebbe due volte quasi la stessa cosa.
+  const uve = [inCasa, sicuro].filter(Boolean).flatMap(({ voce, profilo }) => {
+    const id = voce.vit?.id ?? candidati.find((c) => c.tipo === 'den' && c.id === voce.den?.id && c.vit)?.vit.id;
+    return id ? [{ id, tipologia: profilo.tipologia }] : [];
   });
-  const esplora = maiAssaggiati(candidati, [...chi.flat(), ...proposti]).map(novita).filter((x) => adatto(x) && nelPrezzo(x)).sort(perNovita)[0];
+  const ripete = (c) => [inCasa, sicuro].some((x) => x && c.tipo === 'den' && x.voce.den?.id === c.id)
+    || uve.some((u) => u.id === c.vit?.id && (u.tipologia ?? c.tipologia) === c.tipologia);
+  const esplora = maiAssaggiati(candidati, chi.flat()).filter((c) => !ripete(c)).map(novita).filter((x) => adatto(x) && nelPrezzo(x)).sort(perNovita)[0];
   return { inCasa: proposta(inCasa, false), sicuro: proposta(sicuro, true), esplora: proposta(esplora, true) };
 }

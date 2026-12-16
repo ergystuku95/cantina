@@ -1,5 +1,7 @@
 // Piccole regole di italiano per comporre le frasi. Pura.
 
+export const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
+
 const FEMMINILI = new Set(['barbera', 'bonarda', 'catalanesca', 'cococciola', 'corvina', 'falanghina', 'fortana', 'freisa',
   'garganega', 'glera', 'lacrima', 'malvasia', 'monica', 'nosiola', 'passerina', 'ribolla', 'schiava', 'tintilia', 'vernaccia']);
 const PLURALI = { i: ['campi', 'castelli', 'colli', 'monti', 'ronchi', 'vigneti'],

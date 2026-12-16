@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { frasiGusto } from '../js/gusto.js';
-import { palato, voce } from './aiuti-gusto.mjs';
+import { palato, persona, voce } from './aiuti-gusto.mjs';
 
 const nomi = (vini) => vini.map((v) => v.nome);
 const frasi = (...voci) => frasiGusto(voci.map(([voto, cifre, tipologia = 'rosso'], i) => voce(`${voto} ${i}`, voto, cifre, { tipologia })));
@@ -34,10 +34,20 @@ test('«secchi» si dice quando la differenza sta proprio lì', () => {
 
 test('se la parola è la stessa per i piaciuti e per gli altri, si confrontano', () => {
   assert.deepEqual(testi(['adoro', '13433'], ['mi-piace', '13433'], ['no', '13533'], ['no', '13533']), ['Tra i rossi preferisci quelli meno tannici.']);
-  // Piacciono un vino leggero e uno pieno: «di corpo medio» sarebbe falso.
-  assert.deepEqual(testi(['adoro', '13313'], ['mi-piace', '13353'], ['no', '13353'], ['no', '13353']), ['Tra i rossi preferisci quelli più leggeri.']);
+  // Piacciono un vino leggero e uno medio: «leggeri» sarebbe falso, «più leggeri» no.
+  assert.deepEqual(testi(['adoro', '13313'], ['mi-piace', '13333'], ['no', '13353'], ['no', '13353']), ['Tra i rossi preferisci quelli più leggeri.']);
   // Se uno dei due tratti si può dire solo così, si confrontano tutti e due: nessuno si perde.
   assert.deepEqual(testi(['adoro', '13223'], ['mi-piace', '13233'], ['no', '13543'], ['no', '13443']), ['Tra i rossi preferisci quelli meno tannici e più leggeri.']);
+});
+
+// Un vino solo non fa un gusto: la media si sposta, ma la frase sarebbe falsa per quasi tutti gli altri.
+test('un confronto si dice solo se vale per due terzi dei vini piaciuti, e degli altri', () => {
+  const veri = (vini) => frasiGusto(persona(vini)).map((f) => f.testo);
+  assert.deepEqual(veri({ 'vit:merlot': 'adoro', 'vit:montepulciano': 'adoro', 'vit:aleatico': 'mi-piace', 'vit:negroamaro': 'no', 'vit:nero-d-avola': 'cosi-cosi' }), []);
+  assert.deepEqual(veri({ 'vit:pinot-nero': 'adoro', 'vit:nebbiolo': 'adoro', 'vit:primitivo': 'mi-piace', 'vit:schiava': 'mi-piace', 'vit:merlot': 'cosi-cosi', 'vit:lambrusco': 'no' }), []);
+  assert.deepEqual(testi(['adoro', '13313'], ['mi-piace', '13353'], ['no', '13353'], ['no', '13353']), [], 'uno leggero e uno pieno');
+  assert.deepEqual(testi(['adoro', '23333'], ['mi-piace', '23333'], ['no', '13333'], ['no', '13333']), [], 'tra dolcezza 1 e 2 non si sente niente');
+  assert.deepEqual(testi(['adoro', '13-33'], ['mi-piace', '13-33'], ['mi-piace', '13233'], ['no', '13533'], ['no', '13533']), [], 'di due su tre il tannino non si sa');
 });
 
 test('con pochi dati, o senza differenze, nessuna frase', () => {

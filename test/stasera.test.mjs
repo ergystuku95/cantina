@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { candidati, vociDi } from '../js/gusto.js';
+import { candidati, profiloCerto, vociDi } from '../js/gusto.js';
 import { modelloVino } from '../js/modello-scheda.js';
 import { proposteStasera } from '../js/stasera.js';
 import { CIBI, SPESE, TIPOLOGIE } from '../js/vocabolario.js';
@@ -46,11 +46,18 @@ test('in casa: senza abbinamenti conosciuti solo se non si mangia niente', () =>
   const ctx = contesto({ inCasa: { Mistero: [{ stato: 'in-arrivo' }, { tipologia: 'rosso' }] } });
   assert.equal(proposteStasera(IO, ctx).inCasa, null);
   const { inCasa } = proposteStasera({ ...IO, cibo: 'niente' }, ctx);
-  assert.deepEqual([nome(inCasa), inCasa.perche, inCasa.giudizi.io.livello], ['Mistero', 'La sua scheda non c’è ancora: non so dire se ti piacerà.', 'sconosciuto']);
-  // La tipologia che il profilo non dice può darla la vista.
-  const senza = contesto({ inCasa: { Mistero: [{ stato: 'in-arrivo' }] }, tipologiaDi: () => 'rosso' });
-  assert.equal(nome(proposteStasera({ ...IO, cibo: 'niente' }, senza).inCasa), 'Mistero');
-  assert.equal(proposteStasera({ ...IO, cibo: 'niente', tipologia: 'bianco' }, senza).inCasa, null);
+  assert.deepEqual([nome(inCasa), inCasa.perche, inCasa.giudizi.io.livello], ['Mistero', 'La scheda di questo vino non c’è ancora: non so dire se ti piacerà.', 'sconosciuto']);
+  assert.equal(proposteStasera({ ...IO, cibo: 'niente', tipologia: 'bianco' }, ctx).inCasa, null);
+});
+
+test('in casa: una tipologia indovinata non passa nessun filtro', () => {
+  const dati = datiVeri();
+  const monte = { ...dati.perCodice.get('8021230038016'), id: 'v1', inCasa: 1, prezzo: null };
+  const con = (scelte, vociIo = []) => proposteStasera({ ...IO, ...scelte }, { vini: [monte], vociIo, vociAltro: [], candidati: [], profiloDi: (v) => profiloCerto(modelloVino(v, dati)) }).inCasa;
+  for (const tipologia of TIPOLOGIE) for (const { id: cibo } of CIBI) assert.equal(con({ tipologia, cibo }), null, `${tipologia} ${cibo}`);
+  for (const { id: cibo } of CIBI.filter((c) => c.id !== 'niente')) assert.equal(con({ tipologia: null, cibo }), null, cibo);
+  const libera = con({ tipologia: null, cibo: 'niente' }, persona(PERSONE.freschi));
+  assert.deepEqual([nome(libera), libera.perche, libera.prezzo], ["Monte pulciano d'Abruzzo", 'Non so se è un rosso, un bianco o altro, quindi non so dire se ti piacerà.', null]);
 });
 
 test('mai un vino lontano o bocciato; un "così così" solo se non c’è altro', () => {
@@ -139,6 +146,15 @@ test('dal primo giorno: senza voti risponde per cibo e spesa, e lo dice; il sicu
   assert.deepEqual(proposteStasera(IO, { vini: [], vociIo: [], vociAltro: [], candidati: [], profiloDi: () => ({ stato: 'sconosciuto' }) }), VUOTO);
 });
 
+test('esplora: nemmeno una denominazione fatta con l’uva della bottiglia già proposta', () => {
+  const c = [{ ...candidato('abruzzo', '13233', { quanti: 80 }), vit: { id: 'montepulciano' } }, { ...candidato('cerasuolo', '14233', { tipologia: 'rosato', quanti: 50 }), vit: { id: 'montepulciano' } }, candidato('altra', '13233')];
+  const con = (altro, scelte = IO) => nome(proposteStasera(scelte, contesto({ candidati: c, inCasa: { Bottiglia: ['13233', altro] } })).esplora);
+  assert.equal(con({ vit: 'montepulciano' }), 'altra');
+  assert.equal(con({ den: 'abruzzo' }), 'altra');
+  assert.equal(con({}), 'abruzzo');
+  assert.equal(con({ vit: 'montepulciano' }, { ...IO, tipologia: 'rosato' }), 'cerasuolo', 'di quell’uva, ma un altro vino: in casa non c’è niente di rosato');
+});
+
 test('insieme, se di uno solo si sa il gusto, si sceglie col suo', () => {
   const c = [candidato('Comune', '13344', { quanti: 50 }), candidato('Vicino', '13233', { quanti: 1 })];
   const inCasa = { 'A da provare': ['13344'], 'B vicino': ['13233'] };
@@ -201,7 +217,7 @@ test('con i vini veri: tre proposte diverse, sempre le stesse, mai una lontana, 
   const vini = [['Pecorino', 'offida', 'pecorino', 'bianco'], ['Rosso Piceno Superiore', 'rosso-piceno', 'montepulciano', 'rosso'], ['Barolo', 'barolo', 'nebbiolo', 'rosso']]
     .map(([n, den, vit, tipologia]) => vino(n, { den, vit, tipologia, inCasa: 1 }));
   const [vociIo, vociAltro] = [persona({ ...PERSONE.leggeri, ...PERSONE.freschi }), persona({ ...PERSONE.potenti, ...PERSONE.morbidi, 'vit:barbera': 'mi-piace' }, { uid: 'b' })];
-  const ctx = { vini, vociIo, vociAltro, candidati: candidati(dati), profiloDi: (v) => modelloVino(v, dati).profilo, nomeAltro: 'Dora' };
+  const ctx = { vini, vociIo, vociAltro, candidati: candidati(dati), profiloDi: (v) => profiloCerto(modelloVino(v, dati)), nomeAltro: 'Dora' };
   let quante = 0;
   for (const perChi of ['io', 'insieme']) for (const tipologia of [null, ...TIPOLOGIE]) for (const { id: cibo } of CIBI) for (const spesa of Object.keys(SPESE)) {
     const p = proposteStasera({ perChi, tipologia, cibo, spesa }, ctx);
@@ -220,7 +236,7 @@ test('con i vini veri: tre proposte diverse, sempre le stesse, mai una lontana, 
 test('le voci di una casa vera bastano: un assaggio appena fatto cambia la risposta', () => {
   const dati = datiVeri();
   const vini = [vino('Bottiglia', { vit: 'sangiovese', tipologia: 'rosso', inCasa: 2, id: 'v1' })];
-  const con = (assaggi) => proposteStasera({ ...IO, cibo: 'niente' }, { vini, vociIo: vociDi('a', assaggi, vini, dati), vociAltro: [], candidati: [], profiloDi: (v) => modelloVino(v, dati).profilo });
+  const con = (assaggi) => proposteStasera({ ...IO, cibo: 'niente' }, { vini, vociIo: vociDi('a', assaggi, vini, dati), vociAltro: [], candidati: [], profiloDi: (v) => profiloCerto(modelloVino(v, dati)) });
   assert.equal(con([]).inCasa.giudizi.io.livello, 'pochi');
   assert.equal(con([assaggio('v1', 'a', 'adoro')]).inCasa.perche, 'L’hai già assaggiato e lo hai adorato.');
   assert.deepEqual(con([assaggio('v1', 'a', 'adoro'), assaggio('v1', 'a', 'no', { data: '2026-12-10' })]), VUOTO);

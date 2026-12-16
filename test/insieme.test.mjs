@@ -34,6 +34,11 @@ test('i nostri sicuri: piaciuti a tutti e due, prima i voti più alti', () => {
   assert.deepEqual(assaggiatiInsieme([], DORA), []);
 });
 
+test('i nostri sicuri: a pari voto lo stesso ordine sui due telefoni', () => {
+  const [a, b] = [['uno', 'due'], ['due', 'uno']].map((n) => n.map((x) => voce(x, 'adoro', '13233')));
+  assert.deepEqual([nomi(sicuriComuni(a, b)), nomi(sicuriComuni(b, a))], [['due', 'uno'], ['due', 'uno']]);
+});
+
 test('da far provare: piaciuti a uno e mai assaggiati dall’altro, col voto e il giudizio', () => {
   assert.deepEqual(daFarProvare(ANNA, DORA, () => LONTANO), []);
   assert.deepEqual(daFarProvare(ANNA, DORA, () => POCHI), []);
@@ -98,6 +103,16 @@ test('somiglianze: non si dicono le ovvietà, né quello che è vero solo in med
   const misti = [voce('p', 'mi-piace', '13313'), voce('q', 'mi-piace', '13353'), voce('r', 'mi-piace', '13333')];
   assert.ok(testi(misti, misti, 'Dora').every((t) => !/corpo/.test(t)));
   assert.ok(somiglianze(persona(PERSONE.leggeri), persona(PERSONE.potenti), 'Dora').length <= 3);
+});
+
+test('differenze: un vino dolce adorato non fa un gusto per il dolce', () => {
+  const io = persona({ 'vit:merlot': 'adoro', 'vit:montepulciano': 'mi-piace', 'vit:negroamaro': 'mi-piace' });
+  const dora = persona({ 'vit:merlot': 'mi-piace', 'vit:montepulciano': 'mi-piace', 'vit:aleatico': 'adoro', 'vit:nebbiolo': 'no', 'vit:aglianico': 'no' }, { uid: 'b' });
+  assert.deepEqual(somiglianze(io, dora, 'Dora').filter((x) => x.tipo === 'diverso'), []);
+  // Due terzi dei suoi contro la mia media, e due terzi dei miei contro la sua.
+  const [a, b] = [['13311', '13315', '13355'], ['13355', '13355', '13355']].map((x) => x.map((p, i) => voce(`v${i}`, 'adoro', p)));
+  assert.deepEqual(testi(a, b, 'Dora').filter((t) => /alcol/.test(t)), []);
+  assert.ok(testi(a, b, 'Dora').includes('diverso: Dora preferisce rossi più corposi di te.'));
 });
 
 test('somiglianze e confronto: solo dove tutti e due hanno almeno tre vini e uno piaciuto', () => {

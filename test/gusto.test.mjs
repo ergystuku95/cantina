@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  candidati, perTe, perTeNovita, preferiti, profiloPreferito, punteggio, scoperte, SOGLIE, ultimiAssaggi, valoriAssaggio, vociDi,
+  candidati, maiAssaggiati, perTe, perTeNovita, preferiti, profiloCerto, profiloPreferito, punteggio, scoperte, SOGLIE, ultimiAssaggi, valoriAssaggio, vociDi,
 } from '../js/gusto.js';
+import { modelloVino } from '../js/modello-scheda.js';
 import { VOTI } from '../js/vocabolario.js';
 import { datiProva } from './aiuti-dom.mjs';
 import { assaggio, datiVeri, palato, persona, PERSONE, profilo, vino, voce } from './aiuti-gusto.mjs';
@@ -55,7 +56,7 @@ test('valori: la risposta, o la scheda se è "non so"; se dicono la stessa cosa 
   assert.deepEqual(valoriAssaggio({ risposte: palato('-1-5-') }, bianco), palato('11-54'));
   assert.deepEqual(valoriAssaggio({ risposte: palato('15535') }, bianco), palato('14-34'), 'tannino solo per i rossi; 5 e 4 sono tutti e due "Molto fresco"');
   assert.deepEqual(valoriAssaggio({ risposte: palato('15111') }, profilo('14233')), palato('14211'));
-  assert.deepEqual(valoriAssaggio({ risposte: palato('1-5--') }, { stato: 'in-arrivo' }, 'rosso'), palato('1-5--'));
+  assert.deepEqual(valoriAssaggio({ risposte: palato('1-5--') }, { stato: 'in-arrivo', tipologia: 'rosso' }), palato('1-5--'));
   assert.deepEqual(valoriAssaggio({ risposte: palato('1-5--') }, { stato: 'sconosciuto' }), palato('1----'));
 });
 
@@ -71,12 +72,35 @@ test('profilo preferito: la media dei vini piaciuti, quelli adorati contano il d
 
 test('punteggio: 1 meno un quarto della distanza media, sulle caratteristiche che si conoscono', () => {
   assert.equal(punteggio(palato('53333'), palato('53333')), 1);
-  assert.equal(punteggio(palato('55555'), palato('11111')), 0);
+  assert.equal(punteggio(palato('-5555'), palato('-1111')), 0);
   assert.equal(punteggio(palato('-4-35'), palato('33333')), 0.75);
-  assert.equal(punteggio(palato('14333'), palato('13333')), 0.9375, 'tutti e due secchi: la dolcezza non fa numero');
-  assert.equal(punteggio(palato('53333'), palato('13333')), 1 - 8 / 6 / 4, 'un secco e un dolce: vale doppio');
+  assert.equal(punteggio(palato('23333'), palato('13333')), 1, 'tra secchi la dolcezza non si sente');
+  assert.equal(punteggio(palato('53333'), palato('13333')), punteggio(palato('53333'), palato('23333')), 'un dolce è lontano uguale da tutti i secchi');
   assert.equal(punteggio(palato('1----'), palato('2----')), null, 'sapere solo che sono secchi non dice niente');
   assert.equal(punteggio(palato('1-3--'), palato('-3---')), null);
+});
+
+test('punteggio: la dolcezza non fa salti', () => {
+  const con = (dolcezza, cifre) => punteggio(palato(cifre), { ...palato('13333'), dolcezza });
+  for (const cifre of ['14244', '24244', '34244', '54244']) {
+    for (let d = 1; d < 5; d += 0.01) assert.ok(Math.abs(con(d, cifre) - con(d + 0.01, cifre)) < 0.001, `${cifre} ${d}`);
+  }
+});
+
+// ── Una tipologia indovinata ──
+const MONTE_PULCIANO = '8021230038016'; // «Monte pulciano d'Abruzzo»: si sa solo "Abruzzo", e la prima tipologia è il bianco
+test('una tipologia indovinata non è una tipologia: né quella né la sua scheda', () => {
+  const dati = datiVeri();
+  const v = { ...dati.perCodice.get(MONTE_PULCIANO), id: 'v1', inCasa: 1 };
+  assert.equal(modelloVino(v, dati).tipologia.indovinata, true);
+  const certo = profiloCerto(modelloVino(v, dati));
+  assert.deepEqual([certo.palato, certo.tipologia, certo.abbinamenti, certo.prezzo], [undefined, null, undefined, undefined]);
+  const [sua] = vociDi('a', [assaggio('v1', 'a', 'adoro', { risposte: '13555' })], [v], dati);
+  assert.deepEqual([sua.tipologia, sua.valori, sua.profilo], [null, palato('13-55'), certo]);
+  assert.deepEqual(perTe(certo, { ...v, id: 'altra' }, persona(PERSONE.freschi)), { livello: 'sconosciuto' });
+  // Se la tipologia è scritta, la scheda vale.
+  assert.equal(profiloCerto(modelloVino({ ...v, tipologia: 'rosso' }, dati)).tipologia, 'rosso');
+  assert.equal(profiloCerto(modelloVino(vino('X', { den: 'barbaresco', tipologia: 'rosso' }), dati)).tipologia, 'rosso', 'si sa anche senza la scheda');
 });
 
 // ── Per te ──
@@ -130,8 +154,10 @@ test('per te: la stessa uva o la stessa zona spostano un caso di confine, non un
   assert.ok(di('13233', { den: 'barolo' }).punteggio < di('13233').punteggio);
   assert.ok(di('13334', { vit: 'lacrima' }).punteggio > di('13334').punteggio);
   assert.equal(di('13233', { vit: 'lacrima' }).punteggio, 1, 'mai sopra 1');
-  assert.deepEqual([di('13344').livello, di('13344', { vit: 'lacrima' }).livello], ['da-provare', 'vicino'], 'sul confine, in su');
-  assert.deepEqual([di('12345').livello, di('12345', { vit: 'nebbiolo' }).livello], ['da-provare', 'lontano'], 'sul confine, in giù');
+  assert.deepEqual([di('13345').livello, di('13345', { vit: 'nebbiolo' }).livello], ['da-provare', 'lontano'], 'sul confine, in giù');
+  const piena = VOCI.map((v) => (v.vino.nome === 'Lacrima' ? { ...v, valori: palato('13344') } : v));
+  const su = (altro) => perTe(profilo('13444'), vino('Vino nuovo', altro), piena).livello;
+  assert.deepEqual([su(), su({ vit: 'lacrima' })], ['da-provare', 'vicino'], 'sul confine, in su');
   assert.equal(di('13233', { vit: 'nebbiolo' }).livello, 'vicino');
   assert.equal(di('14544', { den: 'rosso-conero' }).livello, 'lontano');
   assert.equal(di('13233', { den: 'barolo', vit: 'lacrima' }).punteggio, 1, 'basta che una delle due sia piaciuta');
@@ -141,6 +167,48 @@ test('per te: un rosso bocciato non dice niente dei bianchi della stessa zona', 
   const voci = [...VOCI, voce('Terzo', 'adoro', '13-23', { tipologia: 'bianco' })];
   const di = (altro) => perTe(profilo('13-23', 'bianco'), vino('Nuovo', altro), voci).punteggio;
   assert.equal(di({ den: 'barolo' }), di());
+});
+
+test('per te: la stessa denominazione non conta se è larga: ci sta dentro di tutto', () => {
+  const larga = { id: 'toscana', nome: 'Toscana', larga: true };
+  const voci = [...VOCI, { ...voce('Bolgheri', 'no', '13544', { den: 'toscana' }), den: larga }];
+  const di = (altro) => perTe(profilo('13333'), vino('Nuovo', altro), voci);
+  assert.deepEqual(di({ den: 'toscana' }), di());
+});
+
+// ── Vicino a cosa? ──
+const MISTI = { 'vit:pinot-nero': 'adoro', 'vit:schiava': 'mi-piace', 'vit:nebbiolo': 'adoro', 'vit:sagrantino': 'mi-piace', 'vit:merlot': 'no', 'den:rosso-piceno:rosso': 'no', 'vit:cesanese': 'no' };
+const trova = (id, tipologia = 'rosso') => candidati(datiVeri()).find((c) => c.id === id && c.tipologia === tipologia);
+test('per te: il gemello di un vino bocciato non è mai vicino, e la frase lo nomina', () => {
+  const g = perTeNovita(trova('susumaniello'), persona(MISTI));
+  assert.deepEqual([g.livello, g.perche], ['da-provare', 'Somiglia a «Merlot», che non ti è piaciuto, più che ai rossi che ti piacciono.']);
+  assert.ok(g.punteggio < SOGLIE.vicino && g.punteggio >= SOGLIE.daProvare);
+});
+
+test('per te: vicino vuole un vino piaciuto che gli somiglia davvero, non solo la media', () => {
+  const voci = [voce('Leggero', 'adoro', '14211'), voce('Pieno', 'adoro', '14455'), voce('Altro', 'cosi-cosi', '11155'), ...BIANCHI];
+  const g = perTe(profilo('14333'), NUOVO, voci);
+  assert.deepEqual([g.livello, g.perche], ['da-provare', 'Tra i rossi che ti piacciono il più simile è «Leggero»: questo è molto più corposo e più alcolico.']);
+  for (const assaggi of [MISTI, ...Object.values(PERSONE)]) {
+    const sue = persona(assaggi);
+    for (const c of candidati(datiVeri()).filter((x) => x.tipologia === sue[0].tipologia)) {
+      const x = perTeNovita(c, sue);
+      if (x.livello !== 'vicino') continue;
+      const simili = sue.filter((v) => VOTI[v.assaggio.voto] > 0 && punteggio(c.profilo.palato, v.valori) >= SOGLIE.simile);
+      assert.ok(simili.some((v) => x.perche.includes(`«${v.vino.nome}»`)), `${c.nome}: ${x.perche}`);
+    }
+  }
+});
+
+// Chi comincia risponde «appena dolce» ai rossi fruttati, che sono secchi.
+const APPENA_DOLCE = { 'vit:lacrima': ['adoro', { dolcezza: 3 }], 'vit:primitivo': ['mi-piace', { dolcezza: 3 }], 'vit:montepulciano': ['mi-piace', { dolcezza: 3 }],
+  'vit:merlot': 'mi-piace', 'vit:nebbiolo': 'no', 'vit:sangiovese': 'cosi-cosi' };
+test('per te: tre «appena dolce» non cambiano il gusto, e un vino dolce davvero resta lontano', () => {
+  const voci = persona(APPENA_DOLCE);
+  const g = candidati(datiVeri()).filter((c) => c.tipologia === 'rosso').map((c) => perTeNovita(c, voci));
+  assert.ok(g.filter((x) => x.livello === 'vicino').length >= g.length / 5);
+  assert.ok(g.filter((x) => /dolce/i.test(x.perche)).length < g.length / 3);
+  for (const secchi of [PERSONE.leggeri, PERSONE.potenti]) assert.equal(perTeNovita(trova('aleatico'), persona(secchi)).livello, 'lontano');
 });
 
 test('per te: se di quella tipologia non è piaciuto niente, conta quanto somiglia a quelli bocciati', () => {
@@ -171,17 +239,35 @@ test('il perché di un vino diverso: cosa cambia, e quanto', () => {
   assert.equal(di('13344'), 'Più tannico e più corposo dei rossi che ti piacciono.');
   assert.equal(di('13511'), 'Molto più tannico e più leggero dei rossi che ti piacciono.');
   assert.equal(di('51233'), 'Molto più dolce e meno fresco dei rossi che ti piacciono.');
-  assert.equal(di('33511'), 'Molto più dolce e più tannico dei rossi che ti piacciono.', 'il dolce si sente per primo');
+  assert.equal(di('53511'), 'Molto più dolce e più tannico dei rossi che ti piacciono.', 'il dolce si sente per primo');
   // Un Barolo le piace: «più tannico dei rossi che ti piacciono» sarebbe falso.
   const misti = [voce('Barolo', 'mi-piace', '14544'), voce('Schiava', 'adoro', '14112'), voce('Pinot', 'adoro', '14223'), ...BIANCHI];
   assert.equal(perTe(profilo('14454'), NUOVO, misti).perche, 'Molto più corposo e più tannico dei rossi che ti piacciono di solito.');
+});
+
+test('il perché di un vino diverso: solo quello che vale per due terzi dei vini piaciuti', () => {
+  const dora = persona({ 'vit:merlot': 'mi-piace', 'vit:montepulciano': 'mi-piace', 'vit:aleatico': 'adoro', 'vit:nebbiolo': 'no', 'vit:aglianico': 'no' });
+  for (const id of ['merlot', 'cesanese', 'susumaniello', 'nero-d-avola']) assert.doesNotMatch(perTeNovita(trova(id), dora).perche, /dolce/, id);
+  assert.equal(perTeNovita(trova('merlot'), dora).perche, 'Rosso fresco e un po’ tannico, come «Merlot», che ti è piaciuto.');
+  const di = (cifre, ...piaciuti) => perTe(profilo(cifre), NUOVO, [...piaciuti.map((p, i) => voce(`v${i}`, 'mi-piace', p)), ...BIANCHI]).perche;
+  assert.equal(di('13355', '13311', '13311', '13355'), 'Molto più corposo e più alcolico dei rossi che ti piacciono di solito.', 'due su tre');
+  assert.equal(di('13355', '13311', '13311', '13311'), 'Molto più corposo e più alcolico dei rossi che ti piacciono.', 'tutti');
+  assert.equal(di('15344', '11333', '14333', '14333'), 'Più corposo e più fresco dei rossi che ti piacciono.', '«molto» solo se sono due punti per due su tre');
+  // Ognuno è diverso in una cosa sola: nessun confronto è vero per due su tre.
+  assert.equal(di('13555', '15155', '13515', '11551'), 'Non somiglia molto ai rossi che ti piacciono.');
+  assert.equal(di('13555', '13555', '15155', '13515', '11551'), 'Somiglia a «v0», che ti è piaciuto, ma non a tutti i rossi che ti piacciono.');
 });
 
 test('il perché: se una bottiglia della stessa uva non è piaciuta, si dice', () => {
   const di = (cifre, altro) => perTe(profilo(cifre), vino('Vino nuovo', altro), VOCI).perche;
   assert.match(di('13233', { vit: 'nebbiolo' }), /, che hai adorato\. Ma «Barolo», della stessa uva, non ti è piaciuto\.$/);
   assert.match(di('13233', { den: 'barolo' }), / Ma «Barolo», della stessa denominazione, non ti è piaciuto\.$/);
-  assert.match(di('14544', { vit: 'nebbiolo' }), /^Molto più tannico .* dei rossi che ti piacciono\. E «Barolo», della stessa uva, non ti è piaciuto\.$/);
+  assert.match(di('13444', { vit: 'nebbiolo' }), /^Molto più tannico .* dei rossi che ti piacciono\. E «Barolo», della stessa uva, non ti è piaciuto\.$/);
+  assert.equal(di('14544', { vit: 'nebbiolo' }), 'Somiglia a «Barolo», che non ti è piaciuto, più che ai rossi che ti piacciono.', 'una volta sola');
+  // Somiglia a tutti quelli piaciuti, ma l'uva lo porta sotto la soglia: «ma non a tutti» sarebbe falso.
+  const voci = [...['13313', '13331', '13133'].map((p, i) => voce(`v${i}`, 'mi-piace', p)), voce('Barolo', 'no', '15555', { vit: 'nebbiolo' }), ...BIANCHI];
+  const g = perTe(profilo('13333'), vino('Nuovo', { vit: 'nebbiolo' }), voci);
+  assert.deepEqual([g.livello, g.perche], ['da-provare', 'Rosso fresco e un po’ tannico, come «v0», che ti è piaciuto. Ma «Barolo», della stessa uva, non ti è piaciuto.']);
 });
 
 // ── Il mio gusto ──
@@ -224,6 +310,12 @@ test('candidati veri: tutti diversi, e mai una zona larga', () => {
   assert.ok(c.every((x) => x.tipo === 'vit' || !datiVeri().mappaDen.get(x.id).larga));
 });
 
+test('mai assaggiati: l’uva principale conta solo se è del colore della bottiglia', () => {
+  const nerello = { tipo: 'vit', id: 'nerello-mascalese', tipologia: 'rosso' };
+  const etna = (tipologia) => ({ ...voce('Etna', 'adoro', '14333', { tipologia, den: 'etna' }), den: { id: 'etna', vitignoPrincipale: 'nerello-mascalese' } });
+  assert.deepEqual(['bianco', 'rosso', 'rosato'].map((t) => maiAssaggiati([nerello], [etna(t)]).length), [1, 0, 0]);
+});
+
 // ── I casi ovvi, sui dati veri ──
 const bottiglia = (nome, den, vit, tipologia) => vino(nome, { den, vit, tipologia });
 function livello(voci, v) {
@@ -258,14 +350,19 @@ test('per chi ha un gusto netto «vicino» non è quasi tutto né quasi niente, 
     const voci = persona(assaggi);
     const livelli = candidati(datiVeri()).filter((c) => c.tipologia === voci[0].tipologia).map((c) => perTeNovita(c, voci).livello);
     const parte = (l) => livelli.filter((x) => x === l).length / livelli.length;
-    assert.ok(parte('vicino') > 0.15 && parte('vicino') < 0.6, `${chi}: vicino ${parte('vicino')}`);
+    assert.ok(parte('vicino') >= 0.25 && parte('vicino') <= 0.5, `${chi}: vicino ${parte('vicino')}`);
     assert.ok(parte('lontano') > 0.05 && parte('da-provare') > 0.05, chi);
   }
 });
 
+const ALTRI = {
+  spumanti: { 'den:verdicchio-dei-castelli-di-jesi:spumante': 'adoro', 'den:tullum:spumante': 'mi-piace', 'den:vernaccia-di-serrapetrona:spumante': 'no', 'den:controguerra:spumante': 'mi-piace', 'vit:glera': 'mi-piace' },
+  rosati: { 'den:cerasuolo-d-abruzzo:rosato': 'adoro', 'den:conero:rosato': 'mi-piace', 'den:pergola:rosato': 'no', 'den:controguerra:rosato': 'mi-piace', 'vit:nebbiolo': 'no' },
+  dolci: { 'den:verdicchio-di-matelica:dolce': 'adoro', 'den:lacrima-di-morro-d-alba:dolce': 'mi-piace', 'den:controguerra:dolce': 'cosi-cosi', 'den:terre-di-offida:dolce': 'mi-piace', 'vit:lambrusco': 'adoro' },
+};
 test('ogni perché, su tutti i vini veri, è una frase intera', () => {
   const tutti = candidati(datiVeri());
-  for (const assaggi of Object.values(PERSONE)) {
+  for (const assaggi of [...Object.values(PERSONE), ALTRI.spumanti, ALTRI.rosati, ALTRI.dolci, MISTI, APPENA_DOLCE]) {
     for (const nonSo of [false, true]) {
       const voci = persona(assaggi, { nonSo });
       for (const c of tutti.filter((x) => x.tipologia === voci[0].tipologia)) {

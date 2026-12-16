@@ -1,6 +1,7 @@
 // Il gusto detto a parole: i tratti di un vino, le differenze, il perché di un giudizio. Pura.
-import { confrontabili, fascia, punteggio } from './gusto-voci.js';
-import { VOTI } from './vocabolario.js';
+import { confrontabili, fascia, punteggio, scarto } from './gusto-voci.js';
+import { maiuscola } from './italiano.js';
+import { CARATTERISTICHE, VOTI } from './vocabolario.js';
 
 // Per ogni caratteristica: i tre livelli, al singolare e al plurale, e come si confrontano due vini. L'ordine è quello in cui si dicono.
 const PAROLE = {
@@ -29,12 +30,12 @@ const PAROLE = {
 const IMPORTANZA = ['tannino', 'corpo', 'acidita', 'dolcezza', 'alcol'];
 export const perImportanza = (caratteristiche) => IMPORTANZA.filter((c) => caratteristiche.includes(c));
 
-const nomi = (uno, tanti, nessun = 'nessun', i = 'i', dei = 'dei') => (
-  { uno, nessuno: `${nessun} ${uno.toLowerCase()}`, tanti, i: `${i} ${tanti}`, dei: `${dei} ${tanti}` });
-/** Come si chiamano i vini di una tipologia: { uno: 'Rosso', nessuno: 'nessun rosso', tanti: 'rossi', i: 'i rossi', dei: 'dei rossi' }. */
+const nomi = (uno, tanti, nessun = 'nessun', i = 'i', dei = 'dei', ai = 'ai') => (
+  { uno, nessuno: `${nessun} ${uno.toLowerCase()}`, tanti, i: `${i} ${tanti}`, dei: `${dei} ${tanti}`, ai: `${ai} ${tanti}` });
+/** Come si chiamano i vini di una tipologia: { uno: 'Rosso', nessuno: 'nessun rosso', tanti: 'rossi', i: 'i rossi', dei: 'dei rossi', ai: 'ai rossi' }. */
 export const VINO = {
   rosso: nomi('Rosso', 'rossi'), bianco: nomi('Bianco', 'bianchi'), rosato: nomi('Rosato', 'rosati'),
-  spumante: nomi('Spumante', 'spumanti', 'nessuno', 'gli', 'degli'), dolce: nomi('Vino dolce', 'vini dolci'),
+  spumante: nomi('Spumante', 'spumanti', 'nessuno', 'gli', 'degli', 'agli'), dolce: nomi('Vino dolce', 'vini dolci'),
 };
 
 /** Quello che vale per quasi tutti i vini di una tipologia: dirlo non insegna niente. */
@@ -88,42 +89,60 @@ export function percheSomiglia(profilo, voce, { preferito = null, chi = 'ti' } =
   return tratti ? `${VINO[profilo.tipologia].uno} ${tratti}, come ${citato(voce, chi)}.` : null;
 }
 
-export function percheVicino(profilo, piaciute, preferito) {
-  const simile = piuSimile(piaciute, profilo.palato)?.voce;
-  const { uno } = VINO[profilo.tipologia];
-  if (!simile) return `${uno} vicino ai tuoi gusti.`;
-  return percheSomiglia(profilo, simile, { preferito }) ?? `${uno} vicino ai tuoi gusti: quello che gli somiglia di più è ${citato(simile)}.`;
+/** `simile`: il vino piaciuto che giustifica il giudizio. */
+export function percheVicino(profilo, simile, preferito) {
+  return percheSomiglia(profilo, simile, { preferito }) ?? `${VINO[profilo.tipologia].uno} vicino ai tuoi gusti: quello che gli somiglia di più è ${citato(simile)}.`;
 }
 
-// Le differenze più grandi, una o due: 'molto più dolce e meno fresco'. La seconda solo se è di almeno un punto. Un vino dolce tra
-// quelli secchi si riconosce da lì: si dice per primo.
+// Le differenze più grandi, una o due: 'molto più dolce e meno fresco'. Solo quelle di almeno un punto. Un vino dolce tra quelli secchi si
+// riconosce da lì: si dice per primo.
 function differenze(scarti) {
-  const peso = ({ c, scarto }) => (c === 'dolcezza' && Math.abs(scarto) >= 1.5 ? 5 : Math.abs(scarto));
-  const [prima, seconda] = [...scarti].sort((a, b) => peso(b) - peso(a));
-  const quanto = Math.abs(prima.scarto);
-  const scelte = [prima, seconda].filter((x) => x && (x === prima || Math.abs(x.scarto) >= 1));
-  return { testo: (quanto >= 2 ? 'molto ' : quanto < 1 ? 'un po’ ' : '') + e(scelte.map((x) => confronto(x.c, x.scarto, 0))), scelte: scelte.map((x) => x.c) };
+  const peso = ({ c, scarto: s }) => (c === 'dolcezza' && Math.abs(s) >= 2 ? 5 : Math.abs(s));
+  const scelte = scarti.filter((x) => Math.abs(x.scarto) >= 1).sort((a, b) => peso(b) - peso(a)).slice(0, 2);
+  return { testo: (Math.abs(scelte[0]?.scarto) >= 2 ? 'molto ' : '') + e(scelte.map((x) => confronto(x.c, x.scarto, 0))), scelte };
 }
-const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
-const estremi = (voci, c) => { const v = voci.map((x) => x.valori[c]).filter((x) => x !== null); return [Math.min(...v), Math.max(...v)]; };
 
-/** 'Più tannico dei rossi che ti piacciono.': 'di solito' se almeno uno di quelli piaciuti lo era altrettanto. */
-export function percheDiverso({ palato, tipologia }, piaciute, preferito) {
-  const scarti = perImportanza(confrontabili(palato, preferito)).map((c) => ({ c, scarto: palato[c] - preferito[c] }));
-  const { testo, scelte } = differenze(scarti);
-  const fuori = scelte.every((c) => { const [da, a] = estremi(piaciute, c); return palato[c] < da || palato[c] > a; });
-  return `${maiuscola(testo)} ${VINO[tipologia].dei} che ti piacciono${fuori ? '' : ' di solito'}.`;
+/**
+ * In cosa un vino è diverso dagli altri, senza farsi ingannare dalla media: per ogni caratteristica lo scarto che c'è con almeno due su tre
+ * (o con la `parte` chiesta), o niente. `tutti`: se c'è con ognuno.
+ */
+function scartiVeri({ palato }, altri, parte = 2 / 3) {
+  const bastano = Math.ceil(altri.length * parte);
+  return perImportanza(CARATTERISTICHE).filter((c) => palato[c] != null).flatMap((c) => {
+    const tutti = altri.filter((v) => v.valori[c] !== null).map((v) => scarto(c, palato[c], v.valori[c]));
+    return [1, -1].flatMap((verso) => {
+      const suoi = tutti.map((s) => s * verso).filter((s) => s >= 1).sort((a, b) => b - a);
+      return suoi.length >= bastano ? [{ c, scarto: verso * suoi[bastano - 1], tutti: suoi.length === altri.length }] : [];
+    });
+  });
 }
+
+/** Somiglia davvero a un vino piaciuto, ma non al gusto in generale. */
+const percheMeta = (voce, tipologia) => `Somiglia a ${citato(voce)}, ma non a tutti ${VINO[tipologia].i} che ti piacciono.`;
+
+/** 'Più tannico dei rossi che ti piacciono.': 'di solito' se vale per i più ma non per tutti. `simile`: quello piaciuto che gli somiglia, o null. */
+export function percheDiverso(profilo, piaciute, simile) {
+  const { testo, scelte } = differenze(scartiVeri(profilo, piaciute));
+  const { dei, ai } = VINO[profilo.tipologia];
+  if (scelte.length) return `${maiuscola(testo)} ${dei} che ti piacciono${scelte.every((x) => x.tutti) ? '' : ' di solito'}.`;
+  return simile ? percheMeta(simile, profilo.tipologia) : `Non somiglia molto ${ai} che ti piacciono.`;
+}
+
+/** La media dice vicino, ma nessuno dei vini piaciuti gli somiglia davvero: cosa cambia dal più simile. */
+export function percheSoloInMedia({ palato, tipologia }, simile) {
+  const { testo } = differenze(perImportanza(confrontabili(palato, simile.valori)).map((c) => ({ c, scarto: scarto(c, palato[c], simile.valori[c]) })));
+  return `Tra ${VINO[tipologia].i} che ti piacciono il più simile è «${simile.vino.nome}»: questo è ${testo || 'un po’ diverso'}.`;
+}
+
+/** Quasi identico a un vino che non è piaciuto, e più che a tutti quelli piaciuti. */
+export const percheGemello = (voce, tipologia) => `Somiglia a ${citato(voce)}, più che ${VINO[tipologia].ai} che ti piacciono.`;
 
 /** Quando di quella tipologia non è piaciuto niente. `simile`: il vino bocciato a cui somiglia, o null. */
 export function percheBocciati(profilo, bocciate, simile) {
-  const { palato, tipologia } = profilo;
+  const { tipologia } = profilo;
   if (simile) return percheSomiglia(profilo, simile) ?? `Somiglia a ${citato(simile)}.`;
-  const scarti = IMPORTANZA.filter((c) => palato[c] != null && bocciate.some((v) => v.valori[c] !== null)).map((c) => {
-    const [da, a] = estremi(bocciate, c);
-    return { c, scarto: palato[c] < da ? palato[c] - da : Math.max(0, palato[c] - a) };
-  }).filter((x) => Math.abs(x.scarto) >= 1);
-  return `Finora ${VINO[tipologia].nessuno} ti è piaciuto: questo è ${scarti.length ? `diverso, ${differenze(scarti).testo}` : 'un po’ diverso'}.`;
+  const { testo } = differenze(scartiVeri(profilo, bocciate, 1));
+  return `Finora ${VINO[tipologia].nessuno} ti è piaciuto: questo è ${testo ? `diverso, ${testo}` : 'un po’ diverso'}.`;
 }
 
 /** ' Ma «Barolo», della stessa uva, non ti è piaciuto.': un vino vicino ai gusti, ma di un'uva o di una zona già bocciata. */

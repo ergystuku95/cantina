@@ -8,8 +8,29 @@ import { CARATTERISTICHE, VOTI } from './vocabolario.js';
 export const fascia = (n) => (n < 2.5 ? 0 : n <= 3.5 ? 1 : 2);
 export const piaciuta = (voce) => VOTI[voce.assaggio.voto] > 0;
 export const media = (numeri) => numeri.reduce((a, b) => a + b, 0) / numeri.length;
-/** Se la media si può dire a parole: quella di un vino leggero e uno pieno è "medio", ma nessuno dei due lo è. */
-export const vale = (numeri) => numeri.filter((n) => fascia(n) === fascia(media(numeri))).length / numeri.length >= 2 / 3;
+// Almeno due su tre: sotto, una frase sui "vini che ti piacciono" è falsa per troppi di loro.
+const iPiu = (voci, vero) => 3 * voci.filter(vero).length >= 2 * voci.length;
+/** Se una parola (una fascia) è vera per quei vini: la media di uno leggero e uno pieno è "medio", ma nessuno dei due lo è. */
+export const vale = (voci, c, parola) => iPiu(voci, (v) => v.valori[c] !== null && fascia(v.valori[c]) === parola);
+
+// Tra dolcezza 1 e 2 in bocca non cambia niente: sono tutti e due secchi. Si comincia a contare da 2.
+const sentita = (c, x) => (c === 'dolcezza' ? Math.max(2, x) : x);
+/** Quanto `a` ha più di `b`, in quello che si sente. */
+export const scarto = (c, a, b) => sentita(c, a) - sentita(c, b);
+
+/**
+ * Quanto `questi` vini hanno più degli `altri`, in media; 0 se la differenza è meno di un punto o viene da un vino solo. Deve valere per
+ * due su tre: di questi, contro la media degli altri, e degli altri contro la media di questi.
+ */
+export function distacco(c, questi, altri) {
+  const [a, b] = [questi, altri].map((voci) => voci.map((v) => v.valori[c]).filter((x) => x !== null).map((x) => sentita(c, x)));
+  if (!a.length || !b.length) return 0;
+  const differenza = media(a) - media(b);
+  const oltre = (voci, centro, verso) => iPiu(voci, (v) => v.valori[c] !== null && verso * scarto(c, v.valori[c], centro) >= 0.5);
+  const verso = Math.sign(differenza);
+  return Math.abs(differenza) >= 1 && oltre(questi, media(b), verso) && oltre(altri, media(a), -verso) ? differenza : 0;
+}
+
 const palatoDa = (valore) => Object.fromEntries(CARATTERISTICHE.map((c) => [c, valore(c)]));
 
 /** Map<vinoId, Assaggio>: l'ultimo di ogni vino, che è il voto di adesso. */
@@ -23,7 +44,7 @@ export function ultimiAssaggi(assaggi, uid) {
  * cinque: se dicono la stessa parola ("Pieno" è 4 e anche 5) vale il numero della scheda, se no chi risponde sempre giusto sembrerebbe
  * avere un gusto più estremo dei vini che beve. Il tannino conta solo nei rossi.
  */
-export function valoriAssaggio({ risposte }, { palato, tipologia: dellaScheda }, tipologia = dellaScheda) {
+export function valoriAssaggio({ risposte }, { palato, tipologia }) {
   return palatoDa((c) => {
     if (c === 'tannino' && tipologia !== 'rosso') return null;
     const sentito = risposte?.[c] ?? null;
@@ -34,7 +55,7 @@ export function valoriAssaggio({ risposte }, { palato, tipologia: dellaScheda },
 
 /**
  * Le voci di una persona, dall'assaggio più recente: { vino, assaggio, profilo, valori, tipologia, den, vit }. `vino`: quello della casa
- * unito al catalogo; `tipologia`: il suo id o null; `den` e `vit`: le voci dei dati, o null.
+ * unito al catalogo; `tipologia`: il suo id, null se non si sa o se è indovinata; `den` e `vit`: le voci dei dati, o null.
  */
 export function vociDi(uid, assaggi, vini, dati) {
   const suoi = assaggi.filter((a) => a.autore === uid);
@@ -43,10 +64,17 @@ export function vociDi(uid, assaggi, vini, dati) {
     const vino = intero(v, { dati });
     const assaggio = ultimi.get(v.id);
     const m = modelloVino(vino, dati);
-    const tipologia = m.tipologia?.id ?? null;
-    return { vino, assaggio, profilo: m.profilo, valori: valoriAssaggio(assaggio, m.profilo, tipologia), tipologia, den: m.den?.voce ?? null, vit: m.vit?.voce ?? null };
+    const profilo = profiloCerto(m);
+    return { vino, assaggio, profilo, valori: valoriAssaggio(assaggio, profilo), tipologia: profilo.tipologia, den: m.den?.voce ?? null, vit: m.vit?.voce ?? null };
   });
 }
+
+/**
+ * Il profilo da usare nei conti, da un modello di modelloVino: con `tipologia` anche se manca la scheda. Una tipologia indovinata non è
+ * una tipologia: niente scheda, che sarebbe quella di un altro vino, e `tipologia` null.
+ */
+export const profiloCerto = ({ profilo, tipologia }) => (
+  tipologia?.indovinata ? { stato: 'tipologia-incerta', tipologia: null } : { ...profilo, tipologia: tipologia?.id ?? null });
 
 /** La media dei vini piaciuti di una tipologia, pesata col voto; null se non ne è piaciuto nessuno. */
 export function profiloPreferito(voci, tipologia) {
@@ -59,13 +87,12 @@ export function profiloPreferito(voci, tipologia) {
   });
 }
 
-/** Le caratteristiche da confrontare. La dolcezza di due vini secchi no: quasi tutti lo sono, e li farebbe sembrare più vicini. */
-export const confrontabili = (a, b) => CARATTERISTICHE.filter((c) => a[c] != null && b[c] != null && !(c === 'dolcezza' && a[c] <= 2 && b[c] <= 2));
+/** Le caratteristiche che si conoscono di tutti e due i profili. */
+export const confrontabili = (a, b) => CARATTERISTICHE.filter((c) => a[c] != null && b[c] != null);
 
-/** Quanto si somigliano due profili, da 0 a 1: 1 − distanza media / 4. null se non c'è niente da confrontare. */
+/** Quanto si somigliano due profili, da 0 a 1: 1 − distanza media / 4. null se non c'è niente da confrontare, oltre alla dolcezza. */
 export function punteggio(palato, preferito) {
   const comuni = confrontabili(palato, preferito);
-  // Tra un secco e un dolce è la prima cosa che si sente: lì la dolcezza vale doppio.
-  const distanze = comuni.flatMap((c) => Array(c === 'dolcezza' ? 2 : 1).fill(Math.abs(palato[c] - preferito[c])));
-  return comuni.length ? 1 - media(distanze) / 4 : null;
+  if (!comuni.some((c) => c !== 'dolcezza')) return null;
+  return 1 - media(comuni.map((c) => Math.abs(scarto(c, palato[c], preferito[c])))) / 4;
 }
