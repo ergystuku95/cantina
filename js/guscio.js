@@ -17,6 +17,7 @@ import * as accesso from './viste/accesso.js';
 import * as lista from './viste/lista.js';
 import * as correggi from './viste/correggi.js';
 import * as nuovo from './viste/nuovo.js';
+import * as assaggio from './viste/assaggio.js';
 import * as inArrivo from './viste/in-arrivo.js';
 
 /**
@@ -29,11 +30,11 @@ import * as inArrivo from './viste/in-arrivo.js';
  * uno si ridisegna da sola, con un `segnale` nuovo. Chi non lo fa (Scansiona, Cerca) resta com'è.
  */
 export const VISTE = {
-  home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo,
-  assaggio: inArrivo, gusto: inArrivo, insieme: inArrivo,
+  home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo, assaggio,
+  gusto: inArrivo, insieme: inArrivo,
   stasera: inArrivo, impara: inArrivo, info: inArrivo,
 };
-const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo']);
+const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo', 'assaggio']);
 
 /** `apriSessione({ alCambio, alGuasto })`: accesso e archivio, da caricare dopo il primo disegno; senza, l'app funziona lo stesso. */
 export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
@@ -49,7 +50,8 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
 
   // Ogni pagina della cronologia ha il suo numero. La 0 è quella da cui si è entrati: lì Indietro porta alla home.
   let passo = history.state?.passo ?? 0;
-  const numera = () => history.replaceState({ passo }, '');
+  // `da`: l'indirizzo della pagina prima, per chi deve sapere se tornare indietro o andare avanti.
+  const numera = (altro) => history.replaceState({ passo, ...altro }, '');
   const indietro = () => (passo > 0 ? history.back() : vai('#home'));
   function vai(rotta, { sostituisci = false } = {}) {
     if (!sostituisci) { location.hash = rotta; return; }
@@ -137,9 +139,9 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
   contenitore.tabIndex = -1;
   numera();
   history.scrollRestoration = 'manual'; // al punto giusto ci riporta disegna(), quando la pagina c'è
-  window.addEventListener('hashchange', () => {
+  window.addEventListener('hashchange', (e) => {
     if (pronta) altezze.set(passo, window.scrollY);
-    if (history.state?.passo === undefined) { passo++; numera(); altezze.delete(passo); } else passo = history.state.passo;
+    if (history.state?.passo === undefined) { passo++; numera({ da: new URL(e.oldURL).hash }); altezze.delete(passo); } else passo = history.state.passo;
     disegna();
   });
   dati().catch(() => {}); // si porta avanti mentre si guarda la home; l'errore lo mostra la vista che ne ha bisogno

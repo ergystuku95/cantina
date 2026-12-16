@@ -9,6 +9,7 @@ import { ricorda, trovato } from '../trovati.js';
 import { spiegaCodice } from '../esiti-codice.js';
 import { daSalvare } from '../vini-casa.js';
 import { azioni } from './azioni.js';
+import { voti } from './voti.js';
 import { invito, primaLaCasa, segnaGuasto } from './casa-parti.js';
 import { avviso, daOpenFoodFacts, elencoO, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
@@ -198,6 +199,7 @@ function mostra(contenitore, ctx, m) {
     indietro(ctx),
     testata(m, ctx),
     m.scelte.length > 0 && scelta(m, ctx),
+    ctx.casa?.id && voti(ctx, m.bottiglia?.casa),
     azioni(ctx) ?? invito(ctx),
     ...(stato === 'completo' ? [palato(m), profumiEAbbinamenti(m), temperaturaEPrezzi(m), provaAnche(m, dati)] : []),
     stato === 'in-arrivo' && inArrivo(m),

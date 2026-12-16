@@ -3,7 +3,7 @@ import { el } from '../dom.js';
 import { indietro } from './parti.js';
 
 const TITOLI = {
-  assaggio: 'Il tuo assaggio', gusto: 'Il mio gusto', insieme: 'Insieme',
+  gusto: 'Il mio gusto', insieme: 'Insieme',
   stasera: 'Stasera', impara: 'Impara', info: 'Info',
 };
 

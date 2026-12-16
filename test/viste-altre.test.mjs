@@ -35,7 +35,7 @@ test('home: "Accedi" solo quando si sa che non c’è nessuno', async () => {
 });
 
 test('viste non ancora fatte: lo dicono e si torna indietro', async () => {
-  for (const v of ['assaggio', 'gusto', 'insieme', 'stasera', 'impara', 'info']) {
+  for (const v of ['gusto', 'insieme', 'stasera', 'impara', 'info']) {
     const doc = await disegnaVista(v, [], { dati: null });
     assert.match(testoDi(doc.body), /Questa parte arriva presto\./, v);
     assert.ok(doc.querySelector('h1'), v);

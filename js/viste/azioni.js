@@ -31,6 +31,8 @@ const bottiglia = (ctx, id) => cercaBottiglia(id, { dati: ctx.dati, vini: ctx.vi
 export function quandoSiMuove(ctx, rifai) {
   ridisegna = () => { if (!ctx.segnale.aborted) rifai(); };
 }
+/** Rifà la pagina di adesso: se intanto i dati sono cambiati non è più quella in cui si è toccato. */
+export const rifaiPagina = () => ridisegna();
 export const guasto = (ctx, id) => guasti.has(chiave(ctx, id)) && el('p', { class: 'errore', role: 'alert' }, icona('attenzione'), NON_SALVATO);
 
 /** Fa una mossa su un vino, della casa o del catalogo. Un tocco mentre si salva non conta. */

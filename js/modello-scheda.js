@@ -57,6 +57,9 @@ function daVino(v, fonte, dati) {
   };
 }
 
+/** Quello che serve all'assaggio di un vino, della casa o del catalogo. */
+export const modelloVino = (v, dati) => daVino(v, 'casa', dati);
+
 /** Una bottiglia, della casa o del catalogo: in più ha `bottiglia` (cercaBottiglia), e `tolti` ('den', 'vit') se si è detto "non lo so". */
 function daBottiglia(b, fonte, dati) {
   const tolti = ['den', 'vit'].filter((c) => b.vino[c]?.manuale && b.vino[c].id === null);
