@@ -41,13 +41,38 @@ function cercaNelTesto(testo, indice, escludi, dentro = null) {
   return null;
 }
 
-export function collegaDenominazione(testo, categorie, indice) {
+// Tutte le occorrenze della frase come parole intere.
+function occorrenze(testo, frase) {
+  const out = [];
+  let da = testo.indexOf(frase);
+  while (da !== -1) {
+    const a = da + frase.length;
+    if ((da === 0 || testo[da - 1] === ' ') && (a === testo.length || testo[a] === ' ')) out.push({ da, a });
+    da = testo.indexOf(frase, da + 1);
+  }
+  return out;
+}
+
+/**
+ * Una denominazione dentro il nome di un'uva più lunga non conta ("Nero d'Avola" non è Avola),
+ * a meno che quell'uva sia tra i vitigni della denominazione ("Prosecco bianco" resta Prosecco).
+ * `indiceVit` e `mappaDen` sono facoltativi: senza, vale la regola semplice.
+ */
+export function collegaDenominazione(testo, categorie, indice, indiceVit = null, mappaDen = null) {
   const t = normalizza(testo);
-  const r = cercaNelTesto(t, indice, null);
-  if (r) {
+  const uve = [];
+  if (indiceVit) for (const e of indiceVit) for (const o of occorrenze(t, e.frase)) uve.push({ id: e.id, ...o });
+  const valida = (id, o) => {
+    const propri = mappaDen?.get(id)?.vitigni ?? [];
+    return !uve.some((u) => u.da <= o.da && u.a >= o.a && u.a - u.da > o.a - o.da && !propri.includes(u.id));
+  };
+  const occValide = (e) => occorrenze(t, e.frase).filter((o) => valida(e.id, o));
+  for (const e of indice) {
+    const [o] = occValide(e);
+    if (!o) continue;
     // certo se il nome esatto della stessa denominazione compare nel testo
-    const esatto = indice.some((e) => e.esatta && e.id === r.id && trovaFrase(t, e.frase, null));
-    return { ...r, sicurezza: esatto ? 'certo' : 'probabile' };
+    const esatto = indice.some((x) => x.esatta && x.id === e.id && occValide(x).length > 0);
+    return { id: e.id, sicurezza: esatto ? 'certo' : 'probabile', ...o };
   }
   for (const tag of categorie ?? []) {
     const i = String(tag).indexOf(':');
@@ -89,7 +114,7 @@ const CATEGORIE = [
 const PAROLE = [
   ['dolce', ['passito', 'dolce', 'vendemmia tardiva', 'vin santo']],
   ['spumante', ['spumante', 'brut', 'frizzante', 'prosecco', 'metodo classico', 'extra dry']],
-  ['rosato', ['rosato', 'rose', 'cerasuolo']],
+  ['rosato', ['rosato', 'rose', 'cerasuolo', 'chiaretto']],
   ['bianco', ['bianco', 'bianca']],
   ['rosso', ['rosso', 'rossa']],
 ];

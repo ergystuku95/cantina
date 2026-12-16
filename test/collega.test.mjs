@@ -142,3 +142,48 @@ test('R14: vitigno dentro il nome ma non tra i vitigni della denominazione → i
   const t = 'Vino Nobile di Montepulciano', d = collega(t);
   assert.equal(collegaVitigno(t, den(d.id), d, indiceVit).id, 'sangiovese');
 });
+
+// ---- R34: una denominazione dentro il nome di un'uva non conta ----
+const D = [
+  { id: 'avola', nome: 'Avola', varianti: [], vitigni: [] },
+  { id: 'sicilia', nome: 'Sicilia', varianti: [], vitigni: ['nero-d-avola'] },
+  { id: 'prosecco', nome: 'Prosecco', varianti: [], vitigni: ['glera'] },
+  { id: 'piave', nome: 'Piave', varianti: [], vitigni: ['raboso'] },
+  { id: 'canelli', nome: 'Canelli', varianti: [], vitigni: ['moscato-bianco'] },
+];
+const V = [
+  { id: 'nero-d-avola', nome: "Nero d'Avola", varianti: [] },
+  { id: 'glera', nome: 'Glera', varianti: ['Prosecco bianco'] },
+  { id: 'raboso', nome: 'Raboso', varianti: ['Raboso Piave'] },
+  { id: 'moscato-bianco', nome: 'Moscato bianco', varianti: ['Moscato di Canelli'] },
+];
+const iD = creaIndice(D), iV = creaIndice(V), mD = new Map(D.map((d) => [d.id, d]));
+const c34 = (t) => collegaDenominazione(t, [], iD, iV, mD);
+
+test('R34: Nero d\'Avola non è la denominazione Avola', () => {
+  assert.equal(c34("Nero d'Avola"), null);
+  assert.equal(c34("Nero d'Avola rosso 2020"), null);
+});
+test('R34: se l\'uva è tra i vitigni della denominazione, resta', () => {
+  assert.equal(c34('Prosecco bianco').id, 'prosecco');
+  assert.equal(c34('Moscato di Canelli').id, 'canelli');
+  assert.equal(c34('Raboso Piave').id, 'piave');
+});
+test('R34: un\'altra occorrenza fuori dall\'uva conta; si continua a cercare', () => {
+  assert.deepEqual(pick(c34("Avola IGT Nero d'Avola")), { id: 'avola', sicurezza: 'certo' });
+  assert.equal(c34("Nero d'Avola Sicilia").id, 'sicilia');
+});
+test('R34: senza indice uve il comportamento resta quello di prima', () => {
+  assert.equal(collegaDenominazione("Nero d'Avola", [], iD).id, 'avola');
+});
+test('R34: anche il controllo "certo" ignora l\'occorrenza dentro l\'uva', () => {
+  const D2 = [{ id: 'avola', nome: 'Avola', varianti: ['Siracusa'], vitigni: [] }];
+  const r = collegaDenominazione("Siracusa Nero d'Avola", [], creaIndice(D2), iV, new Map(D2.map((d) => [d.id, d])));
+  assert.equal(r.id, 'avola');
+  assert.equal(r.sicurezza, 'probabile');
+});
+test('tipologia: chiaretto e rosé', () => {
+  assert.equal(tipologiaDa([], 'Bardolino Chiaretto'), 'rosato');
+  assert.equal(tipologiaDa([], 'Rosé di Puglia'), 'rosato');
+  assert.equal(tipologiaDa([], 'Rosè'), 'rosato');
+});

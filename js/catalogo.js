@@ -1,4 +1,5 @@
 // Da prodotto Open Food Facts a voce del catalogo. Pura: browser e Node.
+import { normalizza } from './testo.js';
 import { creaIndice, collegaDenominazione, collegaVitigno, tipologiaDa } from './collega.js';
 
 const RE_CODICE = /^(\d{8}|\d{12}|\d{13})$/;
@@ -12,11 +13,33 @@ export function creaContesto(denominazioni, vitigni) {
   };
 }
 
+// en:beers non c'è: OFF la mette anche su vini veri (Spätburgunder). Categorie e parole che escludono un prodotto anche se OFF lo mette tra i vini.
+const CATEGORIE_NON_VINO = new Set([
+  'en:herbal-teas', 'en:teas', 'en:hot-beverages', 'en:condiments', 'en:sodas', 'en:soft-drinks',
+  'en:chocolates', 'en:vinegars', 'en:waters', 'en:fruit-juices', 'en:juices-and-nectars',
+  'en:soups', 'en:cheeses', 'en:sweet-snacks', 'en:liqueurs', 'en:artisanal-spirits',
+]);
+const PAROLE_NON_VINO = ['infuso', 'infusi', 'tisana', 'tisane', 'marinata', 'pepsi', 'chocolate', 'cioccolato', 'aceto', 'birra'];
+
 export function eVino(p) {
-  return Array.isArray(p?.categories_tags) && p.categories_tags.includes('en:wines');
+  const cat = p?.categories_tags;
+  if (!Array.isArray(cat) || !cat.includes('en:wines')) return false;
+  if (cat.some((c) => CATEGORIE_NON_VINO.has(c))) return false;
+  const parole = normalizza(`${p.product_name_it ?? ''} ${p.product_name ?? ''}`).split(' ');
+  return !parole.some((w) => PAROLE_NON_VINO.includes(w));
 }
 
-const testo = (v) => (typeof v === 'string' ? v.trim() : '');
+const ENTITA = { quot: '"', amp: '&', apos: "'", lt: '<', gt: '>', nbsp: ' ' };
+/** Decodifica le entità HTML una sola volta; il risultato è testo semplice. */
+export function decodificaEntita(s) {
+  return String(s).replace(/&(?:#(\d+)|#[xX]([0-9a-fA-F]+)|([a-zA-Z]+));/g, (m, dec, hex, nome) => {
+    if (nome) return ENTITA[nome.toLowerCase()] ?? m;
+    const n = dec ? Number(dec) : parseInt(hex, 16);
+    return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : m;
+  });
+}
+
+const testo = (v) => (typeof v === 'string' ? decodificaEntita(v).trim() : '');
 
 function gradiDa(n) {
   for (const k of ['alcohol', 'alcohol_100g', 'alcohol_value']) {
@@ -35,7 +58,7 @@ export function voceDaProdotto(p, ctx) {
   const generico = testo(p.generic_name_it) || testo(p.generic_name);
   const t = `${nome} ${generico}`.trim();
 
-  const d = collegaDenominazione(t, categorie, ctx.indiceDen);
+  const d = collegaDenominazione(t, categorie, ctx.indiceDen, ctx.indiceVit, ctx.mappaDen);
   const den = d ? ctx.mappaDen.get(d.id) : null;
   const v = collegaVitigno(t, den, d, ctx.indiceVit);
   const foto = [p.image_front_small_url, p.image_small_url].find((u) => typeof u === 'string' && u.startsWith('https'));
