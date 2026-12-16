@@ -2,35 +2,18 @@
 // Si salta da sola se l'emulatore non e' raggiungibile; per lanciarla: npm run test:regole
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import { doc, getDoc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { FIRESTORE, regoleCon, saltaSeSpento } from './aiuti-emulatore.mjs';
 
-const HOST = process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8080';
-const [host, porta] = HOST.split(':');
-
-async function emulatoreRaggiungibile() {
-  try {
-    const r = await fetch(`http://${host}:${porta}/`, { signal: AbortSignal.timeout(1000) });
-    return r.ok || r.status > 0;
-  } catch { return false; }
-}
-
-const attivo = await emulatoreRaggiungibile();
-const saltare = attivo ? false : 'emulatore Firestore non raggiungibile (usa npm run test:regole)';
-
-// Copia di prova: l'elenco contiene gli uid finti al posto del segnaposto.
-const originale = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
-const SEGNAPOSTO = "function elenco() { return ['UID_ANNA']; }";
-const regole = originale.replace(SEGNAPOSTO, "function elenco() { return ['anna','dora']; }");
+const saltare = await saltaSeSpento(FIRESTORE);
 
 let env;
 before(async () => {
   if (saltare) return;
-  assert.ok(originale.includes(SEGNAPOSTO), 'segnaposto UID_ANNA non trovato in firestore.rules');
   env = await initializeTestEnvironment({
     projectId: 'demo-cantina',
-    firestore: { host, port: Number(porta), rules: regole },
+    firestore: { ...FIRESTORE, rules: regoleCon('anna', 'dora') },
   });
 });
 after(async () => { if (env) await env.cleanup(); });

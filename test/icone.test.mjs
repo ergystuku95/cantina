@@ -11,13 +11,13 @@ const pagina = () => {
   return doc;
 };
 
-test('montaIcone inserisce lo sprite una volta sola, con 87 icone', () => {
+test('montaIcone inserisce lo sprite una volta sola, con 97 icone', () => {
   const doc = pagina();
   montaIcone(doc);
   montaIcone(doc);
   assert.equal(doc.querySelectorAll('body > svg').length, 1);
-  assert.equal(doc.querySelectorAll('symbol').length, 87);
-  assert.equal(NOMI_ICONE.size, 87);
+  assert.equal(doc.querySelectorAll('symbol').length, 97);
+  assert.equal(NOMI_ICONE.size, 97);
 });
 
 test('icona: svg decorativo che rimanda allo sprite', () => {

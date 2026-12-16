@@ -15,9 +15,10 @@ const MODULI = join(RADICE, 'node_modules');
 const FIREBASE = `
   export { initializeApp } from 'firebase/app';
   export { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, onAuthStateChanged, signInWithEmailAndPassword,
-    createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from 'firebase/auth';
-  export { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, query, where, getDoc, getDocs,
-    onSnapshot, addDoc, setDoc, updateDoc, deleteDoc, arrayUnion, serverTimestamp, Timestamp } from 'firebase/firestore';
+    createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, connectAuthEmulator } from 'firebase/auth';
+  export { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, connectFirestoreEmulator, terminate,
+    clearIndexedDbPersistence, waitForPendingWrites, collection, doc, query, where, getDocFromCache, getDocs, onSnapshot, setDoc,
+    updateDoc, deleteDoc, runTransaction, arrayUnion, serverTimestamp } from 'firebase/firestore';
 `;
 // Codici a barre: solo quelli a una dimensione (EAN, UPC).
 const ZXING = `

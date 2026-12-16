@@ -14,8 +14,9 @@ test('home: tasti delle bozze, senza utente né vini da votare', async () => {
 
 test('home: con un utente il cerchio, con vini da votare la sezione', async () => {
   const daVotare = [{ id: 'a b', nome: '<i>Rosso</i>', produttore: 'Zio', tipologia: 'rosso' }, { id: 'c', nome: 'Bianco', produttore: null, tipologia: null }];
-  const doc = await disegnaVista('home', [], { utente: { uid: 'x', nome: 'anna' }, daVotare });
-  assert.equal(testoDi(doc.querySelector('a.persona[href="#info"]')), 'A');
+  const doc = await disegnaVista('home', [], { utente: { uid: 'x', email: 'anna@example.com' }, accesso: { stato: 'pronto' }, daVotare });
+  assert.equal(testoDi(doc.querySelector('a.persona[href="#accesso"]')), 'A');
+  assert.doesNotMatch(testoDi(doc.body), /Accedi|example/);
   assert.equal(testoDi(doc.querySelector('.conteggio')), '2');
   assert.deepEqual(hrefs(doc, 'a.vino'), ['#assaggio/a%20b', '#assaggio/c']);
   assert.match(testoDi(doc.querySelector('a.vino')), /<i>Rosso<\/i>/);
@@ -23,8 +24,16 @@ test('home: con un utente il cerchio, con vini da votare la sezione', async () =
   assert.ok(senzaNome.querySelector('a.persona svg'));
 });
 
+test('home: "Accedi" solo quando si sa che non c’è nessuno', async () => {
+  const con = async (accesso) => hrefs(await disegnaVista('home', [], { accesso }), 'main a').includes('#accesso');
+  assert.equal(await con(null), false, 'senza progetto Firebase');
+  assert.equal(await con({ stato: 'in-arrivo' }), false, 'comparirebbe per un attimo anche a chi è già entrato');
+  assert.equal(await con({ stato: 'pronto' }), true);
+  assert.equal(await con({ stato: 'guasto' }), true);
+});
+
 test('viste non ancora fatte: lo dicono e si torna indietro', async () => {
-  for (const v of ['assaggio', 'lista', 'gusto', 'insieme', 'stasera', 'impara', 'info', 'accesso']) {
+  for (const v of ['assaggio', 'lista', 'gusto', 'insieme', 'stasera', 'impara', 'info']) {
     const doc = await disegnaVista(v, [], { dati: null });
     assert.match(testoDi(doc.body), /Questa parte arriva presto\./, v);
     assert.ok(doc.querySelector('h1'), v);

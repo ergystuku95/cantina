@@ -187,6 +187,115 @@ test('una vista che si rompe non lascia la pagina vuota', async () => {
   assert.ok(document.querySelector('a[href="#home"]'));
 });
 
+// Al posto di #impara una vista che mostra i dati della casa; `s` raccoglie quello che succede.
+async function conVistaPersonale(prova, { personali = ['utente', 'vini'], hash = '' } = {}) {
+  const vera = VISTE.impara;
+  const s = { disegni: 0, segnali: [] };
+  VISTE.impara = { personali, disegna(contenitore, ctx) {
+    s.disegni++;
+    s.ctx = ctx;
+    s.segnali.push(ctx.segnale);
+    const note = document.createElement('textarea');
+    note.name = 'note';
+    contenitore.replaceChildren(Object.assign(document.createElement('h1'), { textContent: `Vini: ${ctx.vini.length}` }), note, document.createElement('button'));
+  } };
+  apriPagina(hash);
+  try {
+    await avvia({ carica: async () => datiProva(), apriSessione: async (verso) => Object.assign(s, verso) });
+    await finche(() => s.alCambio);
+    await prova(s);
+  } finally { VISTE.impara = vera; }
+}
+const apriImpara = async () => { location.hash = '#impara'; await finche(() => titolo()?.startsWith('Vini')); };
+
+test('i dati della casa cambiano: si ridisegna solo chi li usa, e solo per i suoi', () => conVistaPersonale(async (s) => {
+  await apriImpara();
+  s.alCambio({ vini: [{ id: 'a' }] });
+  assert.equal(titolo(), 'Vini: 1');
+  assert.equal(s.disegni, 2);
+  assert.deepEqual(s.segnali.map((x) => x.aborted), [true, false]);
+  await attimo();
+  assert.equal(document.title, 'Vini: 1 · Cantina');
+  s.alCambio({ assaggi: [{ id: 'x' }] });
+  assert.equal(s.disegni, 2);
+  location.hash = '#lista';
+  await finche(() => titolo() === 'La nostra lista');
+  const prima = document.querySelector('h1');
+  s.alCambio({ vini: [] });
+  assert.equal(document.querySelector('h1'), prima, 'chi non li usa resta com’è');
+}));
+
+test('il contesto è vivo: chi non si ridisegna trova comunque i dati di adesso', () => conVistaPersonale(async (s) => {
+  await apriImpara();
+  const { ctx } = s;
+  assert.equal(ctx.archivio, null);
+  s.alCambio({ archivio: 'archivio', casa: { id: 'c1' } });
+  assert.equal(ctx.archivio, 'archivio');
+  assert.equal(ctx.casa.id, 'c1');
+  assert.equal(ctx.vista, 'impara');
+  assert.equal({ ...ctx }.archivio, 'archivio');
+}, { personali: undefined }));
+
+test('mentre si scrive la pagina aspetta, e quello che si è scritto resta', () => conVistaPersonale(async (s) => {
+  await apriImpara();
+  const campo = document.querySelector('textarea');
+  campo.focus();
+  campo.value = 'una nota a me';
+  s.alCambio({ vini: [{ id: 'a' }] });
+  assert.equal(titolo(), 'Vini: 0');
+  assert.equal(document.querySelector('textarea'), campo);
+  campo.blur();
+  await finche(() => titolo() === 'Vini: 1');
+  await attimo();
+  assert.equal(document.querySelector('textarea').value, 'una nota a me');
+}));
+
+test('se i dati cambiano mentre la pagina si disegna, si ridisegna alla fine', () => conVistaLenta(async (lenta) => {
+  apriPagina('#impara');
+  VISTE.impara.personali = ['vini'];
+  let verso;
+  avvia({ carica: async () => datiProva(), apriSessione: async (v) => { verso = v; } });
+  await finche(() => lenta.finisci);
+  lenta.finisci();
+  await finche(() => verso);
+  delete lenta.finisci;
+  verso.alCambio({ vini: [1] });
+  await finche(() => lenta.finisci);
+  const prima = lenta.finisci;
+  verso.alCambio({ vini: [1, 2] });
+  prima();
+  await finche(() => lenta.finisci !== prima);
+  lenta.finisci();
+  await finche(() => titolo() === 'In ritardo');
+  assert.equal(lenta.ctx.vini.length, 2);
+}));
+
+test('l’accesso si carica dopo il primo disegno; se non si carica resta tutto il resto', async () => {
+  apriPagina();
+  const voce = console.error;
+  console.error = () => {};
+  let homePrima;
+  try {
+    await avvia({ carica: async () => datiProva(), apriSessione: async () => { homePrima = !!document.querySelector('.scansiona'); throw new TypeError('Load failed'); } });
+    assert.equal(homePrima, true);
+    await attimo();
+  } finally { console.error = voce; }
+  assert.ok(document.querySelector('.scansiona'));
+  location.hash = '#accesso';
+  await finche(() => /Non riesco ad aprire l’accesso/.test(document.body.textContent));
+  assert.ok([...document.querySelectorAll('button')].some((b) => /Riprova/.test(b.textContent)));
+});
+
+test('una modifica rifiutata dal server si vede in ogni pagina, finché non la si chiude', () => conVistaPersonale(async (s) => {
+  s.alGuasto({ azione: 'salvare', cosa: 'vino', id: 'x', codice: 'permission-denied' });
+  const striscia = document.querySelector('[role="alert"]');
+  assert.match(testoDi(striscia), /non è stata salvata/);
+  await apriImpara();
+  assert.match(testoDi(document.querySelector('[role="alert"]')), /non è stata salvata/);
+  striscia.querySelector('button').click();
+  assert.equal(testoDi(striscia), '');
+}));
+
 test('service worker: in rete, o con ?sw=1; in prova sul PC si toglie quello rimasto', async () => {
   const fatto = async (u) => {
     const diario = [];

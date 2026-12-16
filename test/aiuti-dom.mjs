@@ -46,7 +46,7 @@ export async function disegnaVista(nome, parametri = [], { senzaMediaDevices = f
   montaIcone(doc);
   const ctx = {
     dati: opzioni.dati ?? datiProva(), vai() {}, indietro() {},
-    utente: null, casa: null, vini: [], assaggi: [], archivio: null, segnale: new AbortController().signal,
+    utente: null, casa: null, vini: [], assaggi: [], archivio: null, accesso: null, segnale: new AbortController().signal,
     ...opzioni, vista: nome, parametri,
   };
   await VISTE[nome].disegna(doc.getElementById('vista'), ctx);

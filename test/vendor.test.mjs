@@ -15,10 +15,9 @@ test('versioni esatte', () => {
 
 test('firebase.js: solo accesso e Firestore', () => {
   const nomi = esportati('vendor/firebase.js');
-  for (const x of ['initializeApp', 'initializeAuth', 'indexedDBLocalPersistence', 'onAuthStateChanged', 'signInWithEmailAndPassword',
-    'createUserWithEmailAndPassword', 'sendPasswordResetEmail', 'signOut', 'initializeFirestore', 'persistentLocalCache',
-    'persistentMultipleTabManager', 'onSnapshot', 'query', 'where', 'setDoc', 'updateDoc', 'deleteDoc']) assert.ok(nomi.includes(x), x);
-  assert.ok(nomi.length < 30);
+  // Tutto quello che il codice chiama come F.qualcosa, e nient'altro: ogni nome in più pesa.
+  const usati = ['js/firebase.js', 'js/archivio.js'].flatMap((f) => [...readFileSync(f, 'utf8').matchAll(/\bF\.(\w+)/g)].map((m) => m[1]));
+  assert.deepEqual(nomi.sort(), [...new Set(usati)].sort());
 });
 
 test('zxing.js: lettore di codici a barre', () => {

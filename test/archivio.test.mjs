@@ -1,0 +1,227 @@
+// L'archivio contro l'emulatore di Firestore, con le regole vere. Per lanciarlo: npm run test:emulatori
+import { describe, test, before, after, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
+import * as F from 'firebase/firestore';
+import { creaArchivio } from '../js/archivio.js';
+import { FIRESTORE, finche, regoleCon, saltaSeSpento } from './aiuti-emulatore.mjs';
+
+const skip = await saltaSeSpento(FIRESTORE);
+const VINO = { codice: null, nome: 'Rosso', produttore: 'Zio', stato: 'visto', aggiuntoDa: 'UID_ANNA', inCasa: 0 };
+const ASSAGGIO = { autore: 'UID_ANNA', vinoId: 'v1', data: '2026-12-16', voto: 'adoro' };
+const CODICE = '8001234567890';
+
+describe('archivio', { skip }, () => {
+  let env;
+  before(async () => {
+    env = await initializeTestEnvironment({ projectId: 'demo-archivio', firestore: { ...FIRESTORE, rules: regoleCon('UID_ANNA', 'UID_DORA') } });
+  });
+  after(() => env.cleanup());
+  beforeEach(() => env.clearFirestore());
+
+  /** Un telefono nuovo: la sua copia locale è vuota. */
+  const telefono = (uid, opzioni) => { const db = env.authenticatedContext(uid).firestore(); return { db, ...creaArchivio(db, F, opzioni) }; };
+  const semina = (percorso, dati) => env.withSecurityRulesDisabled((c) => F.setDoc(F.doc(c.firestore(), percorso), dati));
+  /** Quello che c'è davvero sul server. */
+  async function sulServer(percorso) {
+    let dati;
+    await env.withSecurityRulesDisabled(async (c) => { dati = (await F.getDocs(F.collection(c.firestore(), percorso))).docs.map((d) => ({ id: d.id, ...d.data() })); });
+    return dati;
+  }
+  /** I dati di una casa come li vede chi ascolta; `adesso()` dà gli ultimi. */
+  function guarda(osserva) {
+    const visti = [];
+    const ferma = osserva((x) => visti.push(x));
+    return { visti, ferma, adesso: () => visti.at(-1) };
+  }
+  const casaDi = (...membri) => semina('case/c1', { membri });
+
+  test('la casa: negata a chi non è nell’elenco, assente per chi c’è, poi trovata', async () => {
+    assert.deepEqual(await telefono('estraneo').trovaCasa('estraneo'), { negato: true });
+    const anna = telefono('UID_ANNA');
+    assert.equal(await anna.trovaCasa('UID_ANNA'), null);
+    const id = await anna.creaCasa('UID_ANNA');
+    assert.deepEqual(await anna.trovaCasa('UID_ANNA'), { id, membri: ['UID_ANNA'] });
+  });
+
+  test('crearla due volte non ne fa due; chi non è il primo dell’elenco non può, e non gliene resta traccia', async () => {
+    const anna = telefono('UID_ANNA');
+    assert.equal(await anna.creaCasa('UID_ANNA'), await anna.creaCasa('UID_ANNA'));
+    assert.equal((await sulServer('case')).length, 1);
+    const dora = telefono('UID_DORA');
+    const vista = guarda((cb) => dora.osservaCasa('UID_DORA', cb));
+    await finche(() => vista.visti.length);
+    await assert.rejects(dora.creaCasa('UID_DORA'), { code: 'permission-denied' });
+    assert.deepEqual(vista.visti.filter(Boolean), [], 'non è mai comparsa');
+  });
+
+  test('aggiungere l’altro: la casa gli compare da sola, e ricrearla non lo toglie', async () => {
+    const anna = telefono('UID_ANNA');
+    const dora = telefono('UID_DORA');
+    const vista = guarda((cb) => dora.osservaCasa('UID_DORA', cb));
+    await finche(() => vista.visti.length);
+    const id = await anna.creaCasa('UID_ANNA');
+    await anna.aggiungiMembro(id, 'UID_DORA');
+    await finche(() => vista.adesso()?.id === id);
+    assert.deepEqual(vista.adesso().membri, ['UID_ANNA', 'UID_DORA']);
+    await assert.rejects(anna.creaCasa('UID_ANNA'), { code: 'permission-denied' });
+    assert.equal((await sulServer('case'))[0].membri.length, 2);
+    await assert.rejects(anna.aggiungiMembro(id, 'estraneo'), { code: 'permission-denied' });
+  });
+
+  test('senza rete, e senza averla mai letta: non si sa, e non è "negata"', async () => {
+    const anna = telefono('UID_ANNA', { silenzioMs: 30 });
+    await F.disableNetwork(anna.db);
+    assert.deepEqual(await anna.trovaCasa('UID_ANNA'), { senzaRete: true });
+    const vista = guarda((cb) => anna.osservaCasa('UID_ANNA', cb));
+    vista.ferma();
+    await new Promise((r) => setTimeout(r, 60));
+    assert.deepEqual(vista.visti, [], 'chi ha smesso di ascoltare non riceve neanche questo');
+  });
+
+  test('senza rete, ma già letta: c’è', async () => {
+    await casaDi('UID_ANNA');
+    const anna = telefono('UID_ANNA');
+    await anna.trovaCasa('UID_ANNA');
+    await F.disableNetwork(anna.db);
+    assert.equal((await anna.trovaCasa('UID_ANNA')).id, 'c1');
+  });
+
+  test('lo stesso vino due volte resta uno, e il secondo non peggiora il primo', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    const { salvaVino, aggiornaVino, osservaVini } = telefono('UID_ANNA');
+    const vini = guarda((cb) => osservaVini('c1', cb));
+    const id1 = await salvaVino('c1', { ...VINO, codice: CODICE, stato: 'in-lista', negozio: 'Enoteca' });
+    await aggiornaVino('c1', id1, { inCasa: 3 });
+    await finche(() => vini.adesso()?.[0]?.inCasa === 3);
+    const id2 = await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 9.5, produttore: null, aggiuntoDa: 'UID_DORA' });
+    assert.equal(id1, CODICE);
+    assert.equal(id1, id2);
+    await finche(async () => (await sulServer('case/c1/vini'))[0]?.prezzo === 9.5);
+    const [v, ...altri] = await sulServer('case/c1/vini');
+    assert.deepEqual(altri, []);
+    assert.deepEqual([v.stato, v.inCasa, v.negozio, v.produttore, v.aggiuntoDa], ['in-lista', 3, 'Enoteca', 'Zio', 'UID_ANNA']);
+  });
+
+  test('due tocchi insieme: il secondo aspetta il primo', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaVino } = telefono('UID_ANNA');
+    await Promise.all([salvaVino('c1', { ...VINO, codice: CODICE, stato: 'comprato' }), salvaVino('c1', { ...VINO, codice: CODICE })]);
+    await finche(async () => (await sulServer('case/c1/vini')).length);
+    assert.equal((await sulServer('case/c1/vini'))[0].stato, 'comprato');
+  });
+
+  test('senza codice ogni vino è nuovo; con il suo id è lo stesso', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaVino } = telefono('UID_ANNA');
+    const a = await salvaVino('c1', VINO);
+    const b = await salvaVino('c1', VINO);
+    assert.notEqual(a, b);
+    assert.equal(await salvaVino('c1', { ...VINO, id: a, prezzo: 5 }), a);
+    await finche(async () => (await sulServer('case/c1/vini')).length === 2);
+  });
+
+  test('senza rete: si salva subito, si rilegge, e quando torna arriva al server', async () => {
+    await casaDi('UID_ANNA');
+    const { db, salvaVino, aggiornaVino, osservaVini, salvaAssaggio, osservaAssaggi } = telefono('UID_ANNA');
+    await F.disableNetwork(db);
+    const da = Date.now();
+    const id = await salvaVino('c1', { ...VINO, codice: CODICE, stato: 'comprato', prezzo: 7 });
+    await salvaVino('c1', { ...VINO, codice: CODICE, negozio: 'Enoteca' });
+    await aggiornaVino('c1', id, { inCasa: 1 });
+    const idAssaggio = await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: id });
+    assert.ok(Date.now() - da < 2000, 'non aspetta la rete');
+    const vini = guarda((cb) => osservaVini('c1', cb));
+    const assaggi = guarda((cb) => osservaAssaggi('c1', cb));
+    await finche(() => vini.visti.length && assaggi.visti.length);
+    const [v] = vini.adesso();
+    assert.deepEqual([v.id, v.stato, v.prezzo, v.negozio, v.inCasa], [CODICE, 'comprato', 7, 'Enoteca', 1]);
+    assert.ok(v.aggiunto.toDate() instanceof Date, 'la data c’è anche prima del server');
+    assert.ok(assaggi.adesso()[0].creato.toDate() instanceof Date);
+    assert.deepEqual(await sulServer('case/c1/vini'), []);
+    await F.enableNetwork(db);
+    await finche(async () => (await sulServer('case/c1/assaggi')).length === 1 && (await sulServer('case/c1/vini'))[0]?.inCasa === 1);
+    assert.equal((await sulServer('case/c1/assaggi'))[0].id, idAssaggio);
+  });
+
+  test('quello che si scrive senza sapere che c’era già non cancella i valori del server', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    await semina(`case/c1/vini/${CODICE}`, { ...VINO, codice: CODICE, negozio: 'Enoteca', prezzo: 8 });
+    const { db, salvaVino } = telefono('UID_ANNA');
+    await F.disableNetwork(db);
+    await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 9 });
+    await F.enableNetwork(db);
+    await finche(async () => (await sulServer('case/c1/vini'))[0].prezzo === 9);
+    assert.equal((await sulServer('case/c1/vini'))[0].negozio, 'Enoteca');
+  });
+
+  test('un rifiuto del server arriva a chi ascolta, e la modifica sparisce', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    await semina('case/c1/assaggi/a1', { ...ASSAGGIO, autore: 'UID_DORA' });
+    const { salvaAssaggio, aggiornaAssaggio, osservaAssaggi, osservaErrori } = telefono('UID_ANNA');
+    const assaggi = guarda((cb) => osservaAssaggi('c1', cb));
+    await finche(() => assaggi.adesso()?.length === 1);
+    const errori = [];
+    const basta = osservaErrori((e) => errori.push(e));
+    await aggiornaAssaggio('c1', 'a1', { voto: 'no' });
+    await finche(() => errori.length);
+    assert.deepEqual(errori, [{ azione: 'salvare', cosa: 'assaggio', id: 'a1', codice: 'permission-denied' }]);
+    await finche(() => assaggi.adesso()[0].voto === 'adoro');
+    basta();
+    const id = await salvaAssaggio('c1', { ...ASSAGGIO, autore: 'UID_DORA' });
+    await finche(() => !assaggi.adesso().some((a) => a.id === id) && assaggi.visti.some((v) => v.length === 2));
+    assert.equal(errori.length, 1);
+  });
+
+  test('assaggi: si salvano, si correggono, si tolgono', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaAssaggio, aggiornaAssaggio, eliminaAssaggio } = telefono('UID_ANNA');
+    const id = await salvaAssaggio('c1', { ...ASSAGGIO, risposte: { corpo: 5 }, note: 'buono' });
+    assert.equal(await aggiornaAssaggio('c1', id, { voto: 'mi-piace', autore: 'UID_DORA' }), id);
+    await finche(async () => (await sulServer('case/c1/assaggi'))[0]?.voto === 'mi-piace');
+    const [a] = await sulServer('case/c1/assaggi');
+    assert.deepEqual([a.autore, a.risposte.corpo, a.risposte.tannino, a.note], ['UID_ANNA', 5, null, 'buono']);
+    await eliminaAssaggio('c1', id);
+    await finche(async () => (await sulServer('case/c1/assaggi')).length === 0);
+  });
+
+  test('i valori sbagliati si fermano prima di scrivere', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaVino, aggiornaVino } = telefono('UID_ANNA');
+    await assert.rejects(salvaVino('c1', { ...VINO, stato: 'bevuto' }), TypeError);
+    await assert.rejects(aggiornaVino('c1', 'x', { inCasa: -1 }), TypeError);
+    assert.equal(await aggiornaVino('c1', 'x', {}), 'x', 'niente da cambiare');
+    assert.deepEqual(await sulServer('case/c1/vini'), []);
+  });
+
+  test('chi smette di ascoltare non riceve più niente; chiudi ferma tutti', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaVino, osservaVini, chiudi } = telefono('UID_ANNA');
+    const uno = guarda((cb) => osservaVini('c1', cb));
+    const due = guarda((cb) => osservaVini('c1', cb));
+    await finche(() => uno.visti.length && due.visti.length);
+    uno.ferma();
+    await salvaVino('c1', VINO);
+    await finche(() => due.adesso().length === 1);
+    assert.deepEqual(uno.adesso(), []);
+    chiudi();
+    await salvaVino('c1', VINO);
+    await new Promise((r) => setTimeout(r, 50));
+    assert.equal(due.adesso().length, 1);
+  });
+
+  test('esporta: la casa, i vini e solo i propri assaggi, in JSON', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    const { salvaVino, salvaAssaggio, esporta } = telefono('UID_ANNA');
+    await semina('case/c1/assaggi/di-dora', { ...ASSAGGIO, autore: 'UID_DORA' });
+    await salvaVino('c1', { ...VINO, codice: CODICE });
+    await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: CODICE });
+    await finche(async () => (await sulServer('case/c1/assaggi')).length === 2);
+    const e = JSON.parse(JSON.stringify(await esporta('c1', 'UID_ANNA')));
+    assert.deepEqual(e.casa, { id: 'c1', membri: ['UID_ANNA', 'UID_DORA'] });
+    assert.deepEqual(e.vini.map((v) => v.id), [CODICE]);
+    assert.match(e.vini[0].aggiunto, /^\d{4}-\d{2}-\d{2}T/);
+    assert.deepEqual(e.assaggi.map((a) => a.autore), ['UID_ANNA']);
+    assert.match(e.esportato, /^\d{4}-/);
+  });
+});

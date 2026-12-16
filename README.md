@@ -5,8 +5,12 @@ App web (PWA) in italiano per scegliere e ricordare i vini: si scansiona l'etich
 ## Sviluppo
 
 ```
-npm test
+npm test                  # veloce, senza altri programmi
+npm run test:emulatori    # regole, archivio e accesso, con gli emulatori di Firebase (servono Java e la Firebase CLI)
+npm run servi             # il sito su http://127.0.0.1:8080/
 ```
+
+Con gli emulatori accesi, `http://127.0.0.1:8080/?emulatore=1` prova l'accesso senza toccare un progetto vero.
 
 ## Attribuzioni e licenze
 

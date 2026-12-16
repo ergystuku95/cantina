@@ -1,4 +1,5 @@
-// Lancia la prova delle regole sull'emulatore, trovando Java da solo (senza toccare le impostazioni di sistema).
+// Lancia i test dati (senza, quelli delle regole) con gli emulatori accesi, trovando Java da solo (senza toccare le
+// impostazioni di sistema). Un file alla volta: usano lo stesso emulatore.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { delimiter, join } from 'node:path';
@@ -13,6 +14,7 @@ if (!env.JAVA_HOME) {
 }
 if (env.JAVA_HOME) env.PATH = join(env.JAVA_HOME, 'bin') + delimiter + env.PATH;
 
-const r = spawnSync('firebase', ['emulators:exec', '--only', 'firestore', '--project', 'demo-cantina', '"node --test test/regole.test.mjs"'],
+const file = process.argv.length > 2 ? process.argv.slice(2) : ['test/regole.test.mjs'];
+const r = spawnSync('firebase', ['emulators:exec', '--only', 'auth,firestore', '--project', 'demo-cantina', `"node --test --test-concurrency=1 ${file.join(' ')}"`],
   { stdio: 'inherit', env, shell: true });
 process.exit(r.status ?? 1);

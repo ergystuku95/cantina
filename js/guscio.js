@@ -1,30 +1,41 @@
 // Il guscio dell'app: carica i dati, segue l'indirizzo e disegna la vista giusta.
 import { el } from './dom.js';
-import { montaIcone } from './icone.js';
+import { icona, montaIcone } from './icone.js';
 import { rottaDa } from './rotte.js';
 import { caricaDati } from './dati-vini.js';
+import { sulPc } from './config.js';
+import { quandoLibero, ricorda } from './ridisegna.js';
 import { pagina, tastoHome } from './viste/parti.js';
 import * as home from './viste/home.js';
 import * as scheda from './viste/scheda.js';
 import * as cerca from './viste/cerca.js';
 import * as scansiona from './viste/scansiona.js';
+import * as accesso from './viste/accesso.js';
 import * as inArrivo from './viste/in-arrivo.js';
 
 /**
- * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, archivio },
+ * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, archivio, accesso },
  * la rotta { vista, parametri }, le funzioni vai(rotta, { sostituisci }) e indietro(), e `segnale`, un AbortSignal che
  * scatta quando si lascia la pagina: lì una vista spegne la fotocamera o ferma quello che ha in corso.
+ *
+ * I dati sono quelli del momento in cui si leggono: `ctx.vini` è sempre l'elenco di adesso. Si è nella casa se c'è `ctx.casa?.id`.
+ * Una vista che li mostra esporta anche `personali`, i nomi di quelli che usa (per esempio ['casa', 'vini']): quando ne cambia
+ * uno si ridisegna da sola, con un `segnale` nuovo. Chi non lo fa (Scansiona, Cerca) resta com'è.
  */
 export const VISTE = {
-  home, scheda, cerca, scansiona,
+  home, scheda, cerca, scansiona, accesso,
   assaggio: inArrivo, lista: inArrivo, gusto: inArrivo, insieme: inArrivo,
-  stasera: inArrivo, impara: inArrivo, info: inArrivo, accesso: inArrivo,
+  stasera: inArrivo, impara: inArrivo, info: inArrivo,
 };
 const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona']);
 
-export async function avvia({ carica = caricaDati } = {}) {
+/** `apriSessione({ alCambio, alGuasto })`: accesso e archivio, da caricare dopo il primo disegno; senza, l'app funziona lo stesso. */
+export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
   const contenitore = document.getElementById('vista');
-  const stato = { dati: null, utente: null, casa: null, vini: [], assaggi: [], archivio: null };
+  const stato = {
+    dati: null, utente: null, casa: null, vini: [], assaggi: [], archivio: null,
+    accesso: apriSessione && { stato: 'in-arrivo' }, // null: l'accesso non c'è
+  };
 
   // Un solo scaricamento alla volta; se fallisce, il prossimo che ne ha bisogno riprova.
   let caricamento = null;
@@ -44,14 +55,21 @@ export async function avvia({ carica = caricaDati } = {}) {
   let turno = 0;
   let pronta = false; // la pagina di adesso è disegnata
   let interruttore = null;
-  async function disegna({ resta = false } = {}) {
+  let invecchiata = false; // i dati personali sono cambiati e la pagina non lo mostra ancora
+  /** `resta`: stessa pagina, si resta dove si è. `rimetti`: la funzione di ricorda(), quando la pagina si ridisegna da sola. */
+  async function disegna({ resta = false, rimetti = null } = {}) {
     const mio = ++turno;
     pronta = false;
+    invecchiata = false;
     interruttore?.abort();
     interruttore = new AbortController();
     const { signal: segnale } = interruttore;
     const rotta = rottaDa(location.hash);
-    const ctx = () => ({ ...stato, ...rotta, vai, indietro, segnale });
+    const ctx = () => {
+      const c = { ...rotta, vai, indietro, segnale };
+      for (const campo of Object.keys(stato)) Object.defineProperty(c, campo, { enumerable: true, get: () => stato[campo] });
+      return c;
+    };
     // Ogni disegno ha il suo nodo: una vista che finisce tardi scrive in uno già staccato.
     const nodo = el('div');
     contenitore.replaceChildren(nodo);
@@ -75,15 +93,33 @@ export async function avvia({ carica = caricaDati } = {}) {
     }
     if (mio !== turno) return;
     document.title = rotta.vista === 'home' ? 'Cantina' : `${nodo.querySelector('h1').textContent} · Cantina`;
-    if (resta) nodo.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    if (rimetti) rimetti();
+    else if (resta) nodo.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
     else if (mio > 1) {
       window.scrollTo(0, altezze.get(passo) ?? 0);
       if (!nodo.contains(document.activeElement)) contenitore.focus({ preventScroll: true });
     }
     pronta = true;
+    rinfresca(); // se intanto è cambiato qualcosa
+  }
+
+  // ── I dati personali ──
+  const rinfresca = quandoLibero(contenitore, () => { if (invecchiata && pronta) disegna({ rimetti: ricorda(contenitore) }); });
+  function alCambio(campi) {
+    Object.assign(stato, campi);
+    if (!VISTE[rottaDa(location.hash).vista].personali?.some((c) => c in campi)) return;
+    invecchiata = true;
+    rinfresca();
+  }
+  const striscia = el('div', { class: 'striscia', role: 'alert' });
+  function alGuasto({ azione }) {
+    striscia.replaceChildren(icona('attenzione'),
+      el('p', {}, azione === 'salvare' ? 'Una modifica non è stata salvata. Controlla e riprova.' : 'Non riesco ad aggiornare i dati della casa. Chiudi l’app e riaprila.'),
+      el('button', { type: 'button', class: 'tasto', onclick: () => striscia.replaceChildren() }, 'Chiudi'));
   }
 
   montaIcone();
+  document.body.append(striscia);
   contenitore.tabIndex = -1;
   numera();
   history.scrollRestoration = 'manual'; // al punto giusto ci riporta disegna(), quando la pagina c'è
@@ -94,12 +130,19 @@ export async function avvia({ carica = caricaDati } = {}) {
   });
   dati().catch(() => {}); // si porta avanti mentre si guarda la home; l'errore lo mostra la vista che ne ha bisogno
   await disegna();
+  if (!apriSessione) return;
+  try {
+    await apriSessione({ alCambio, alGuasto });
+  } catch (e) {
+    console.error('Accesso:', e?.code ?? e); // il resto dell'app va avanti
+    alCambio({ accesso: { stato: 'guasto', riprova: () => location.reload() } });
+  }
 }
 
 /** Il service worker, per usare l'app senza rete. In prova sul PC no, se non con ?sw=1: si vedrebbero file vecchi. */
 export async function offline({ hostname, search }, sw) {
   if (!sw) return;
-  const inProva = ['localhost', '127.0.0.1'].includes(hostname) && new URLSearchParams(search).get('sw') !== '1';
+  const inProva = sulPc(hostname) && new URLSearchParams(search).get('sw') !== '1';
   if (inProva) await (await sw.getRegistration('./'))?.unregister();
   else await sw.register('./sw.js', { scope: './' });
 }

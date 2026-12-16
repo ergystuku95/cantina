@@ -8,6 +8,7 @@
     "test": "node --test --test-isolation=none \"test/**/*.test.mjs\"",
     "controlla": "node strumenti/controlla-dati.mjs",
     "test:regole": "node strumenti/prova-regole.mjs",
+    "test:emulatori": "node strumenti/prova-regole.mjs test/regole.test.mjs test/archivio.test.mjs test/firebase.test.mjs",
     "servi": "node strumenti/servi.mjs",
     "vendor": "node strumenti/vendor.mjs"
   },

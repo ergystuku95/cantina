@@ -1,0 +1,104 @@
+// Entrare, il codice personale, la casa, uscire.
+import { el } from '../dom.js';
+import { icona } from '../icone.js';
+import { indietro, pagina } from './parti.js';
+import { bottone, risposta } from './scansiona-parti.js';
+import { modulo, spiegaErrore } from './accesso-modulo.js';
+
+export const personali = ['utente', 'casa', 'accesso'];
+
+const unAttimo = () => el('p', { class: 'attesa', role: 'status' }, 'Un attimo…');
+
+/** Il codice con il tasto per copiarlo. Se il telefono non lascia copiare, lo si seleziona. */
+function codicePersonale(uid) {
+  const codice = el('code', { class: 'codice' }, uid);
+  const detto = el('p', { class: 'nota', role: 'status' });
+  const copia = bottone('Copia', 'copia', 'primario', async () => {
+    try {
+      await navigator.clipboard.writeText(uid);
+      copia.replaceChildren(icona('spunta'), 'Copiato');
+      detto.replaceChildren();
+    } catch {
+      document.getSelection().selectAllChildren(codice);
+      detto.replaceChildren('Tieni premuto sul codice per copiarlo.');
+    }
+  });
+  return { testo: el('p', {}, 'Il tuo codice personale: ', codice), detto, copia };
+}
+
+function conCodice(segno, titolo, spiega, uid, ...altri) {
+  const { testo, detto, copia } = codicePersonale(uid);
+  return el('section', { class: 'riquadro risposta' }, icona(segno, 'xg'), titolo && el('h2', { tabindex: '-1' }, titolo),
+    testo, el('p', {}, spiega), detto, el('div', { class: 'tasti' }, copia, altri));
+}
+
+function senzaCasa(ctx) {
+  const guasto = el('p', { class: 'errore', role: 'alert' });
+  const crea = bottone('Crea la casa', 'in-casa', 'primario', async () => {
+    guasto.replaceChildren();
+    crea.disabled = true;
+    crea.replaceChildren('Creo la casa…');
+    try {
+      await ctx.accesso.creaCasa(); // la casa arriva da sola, e la pagina si ridisegna
+    } catch (e) {
+      if (e?.code === 'permission-denied') {
+        const chiedi = conCodice('con-amici', 'Chiedi di essere aggiunto alla casa', 'Mandalo a chi l’ha creata: poi questa pagina si aggiorna da sola.', ctx.utente.uid);
+        sezione.replaceWith(chiedi);
+        chiedi.querySelector('h2').focus({ preventScroll: true });
+        return;
+      }
+      guasto.replaceChildren(icona('attenzione'), spiegaErrore(e));
+      crea.disabled = false;
+      crea.replaceChildren(icona('in-casa'), 'Crea la casa');
+    }
+  });
+  const sezione = risposta({ segno: 'in-casa', titolo: 'Non hai ancora una casa', testo: 'La casa tiene insieme la lista, i vini e i voti di tutti e due.' }, guasto, crea);
+  return sezione;
+}
+
+function laCasa(ctx) {
+  const { casa, utente } = ctx;
+  const riprova = () => bottone('Riprova', 'ricomprerei', '', () => ctx.accesso.riprova());
+  if (!casa) return senzaCasa(ctx);
+  if (casa.negato) {
+    return conCodice('codice-personale', null, 'Mandalo a chi gestisce l’app. Quando ti risponde, tocca Riprova.', utente.uid, riprova());
+  }
+  if (casa.senzaRete) {
+    return risposta({ segno: 'senza-rete', titolo: 'Serve la rete la prima volta', testo: 'Poi funziona anche senza. Quando la rete torna, questa pagina si aggiorna da sola.' });
+  }
+  if (casa.errore) return risposta({ segno: 'non-risponde', titolo: 'Non riesco a leggere la casa', testo: 'Riprova tra poco.' }, riprova());
+  if (!casa.id) return unAttimo();
+  return el('section', { class: 'riquadro casa' }, icona('in-casa', 'g'),
+    el('p', {}, el('b', {}, 'La casa è pronta'), casa.membri.length > 1 ? 'Siete in due.' : 'Per ora ci sei solo tu.'));
+}
+
+/** "Esci", con una domanda se ci sono modifiche che il server non ha ancora: uscendo si perderebbero. */
+function uscita(ctx) {
+  const zona = el('div', { class: 'uscita' });
+  const esci = () => { zona.replaceChildren(unAttimo()); return ctx.accesso.esci(); };
+  const inizio = () => zona.replaceChildren(bottone('Esci', 'esci', '', async () => {
+    zona.replaceChildren(unAttimo());
+    if (!await ctx.accesso.inSospeso()) { esci(); return; }
+    const domanda = risposta({ segno: 'attenzione', titolo: 'Esci lo stesso?', testo: 'Alcune modifiche non sono ancora arrivate al server: se esci adesso le perdi.' },
+      bottone('Resta', null, 'primario', inizio), bottone('Esci lo stesso', 'esci', '', esci));
+    zona.replaceChildren(domanda);
+    domanda.querySelector('h2').focus();
+  }));
+  inizio();
+  return zona;
+}
+
+export function disegna(contenitore, ctx) {
+  const { utente, accesso } = ctx;
+  if (utente) {
+    contenitore.replaceChildren(
+      indietro(ctx), el('h1', {}, 'Il tuo account'),
+      utente.email ? el('p', { class: 'account' }, el('span', { class: 'persona', 'aria-hidden': 'true' }, utente.email[0].toUpperCase()), utente.email) : '',
+      laCasa(ctx), uscita(ctx));
+  } else if (!accesso) contenitore.replaceChildren(indietro(ctx), el('h1', {}, 'Accesso'), el('p', {}, 'L’accesso arriva presto.'));
+  else if (accesso.stato === 'in-arrivo') contenitore.replaceChildren(indietro(ctx), el('h1', {}, 'Accesso'), unAttimo());
+  else if (accesso.stato === 'guasto') {
+    contenitore.replaceChildren(...pagina(ctx, 'Non riesco ad aprire l’accesso', 'Controlla la rete e riprova. Scansionare e cercare funziona lo stesso.',
+      bottone('Riprova', 'ricomprerei', 'primario', () => accesso.riprova())));
+  } else modulo(contenitore, ctx);
+}

@@ -153,7 +153,7 @@ h2 > .i { color: var(--accento-testo); width: 22px; height: 22px; margin-top: 1p
 }
 
 /* ───────────── Home ───────────── */
-.testata-home { display: flex; align-items: center; justify-content: space-between; margin: var(--s2) 0 var(--s5); }
+.testata-home { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin: var(--s2) 0 var(--s5); }
 .testata-home h1 { margin: 0; display: flex; align-items: center; gap: 10px; }
 .testata-home h1 .i { color: var(--accento-testo); }
 .persona {
@@ -558,6 +558,43 @@ progress::-moz-progress-bar { background: var(--accento-testo); }
 .interruttore input:checked { background: var(--accento); }
 .interruttore input:checked::after { left: 23px; }
 .salva { margin-top: var(--s5); }
+
+/* ───────────── Accesso ───────────── */
+.campo.con-tasto { position: relative; }
+.campo.con-tasto input { padding-right: 56px; }
+.campo.con-tasto button {
+  position: absolute; inset: 0 0 auto auto; width: 48px; height: 48px;
+  display: grid; place-items: center; border: 0; border-radius: var(--r-tasto); background: none; color: var(--inchiostro-tenue); cursor: pointer;
+}
+.campo + .nota { margin: var(--s2) 0 0; }
+.errore { display: flex; align-items: flex-start; gap: var(--s2); margin: 0 0 var(--s4); color: var(--accento-testo); font-weight: 600; line-height: 1.35; }
+.errore .i { width: 22px; height: 22px; }
+.risposta .errore { justify-content: center; text-align: left; }
+.errore:empty, .nota:empty { display: none; }
+.tasto:disabled { opacity: .65; cursor: default; }
+.modulo .nota[role="status"] { margin: var(--s2) 0 0; text-align: center; }
+.modulo .collegamento { justify-content: center; width: 100%; margin-top: var(--s2); border: 0; background: none; cursor: pointer; }
+.account { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s5); font-weight: 600; overflow-wrap: anywhere; }
+.account .persona { flex: none; }
+.casa { display: flex; align-items: center; gap: var(--s3); }
+.casa .i { color: var(--accento-testo); }
+.casa b { display: block; }
+.codice {
+  display: block; margin-top: var(--s2); padding: var(--s3); border-radius: var(--r-piccolo); background: var(--carta-bassa);
+  font: 600 var(--t-base)/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere;
+  -webkit-user-select: all; user-select: all;
+}
+
+/* Una modifica rifiutata dal server: in fondo allo schermo, in ogni pagina */
+.striscia {
+  position: fixed; z-index: 10; left: var(--s4); right: var(--s4); bottom: calc(env(safe-area-inset-bottom) + var(--s4));
+  max-width: 28rem; margin: 0 auto; padding: var(--s3) var(--s4);
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3);
+  border-radius: var(--r-card); background: var(--avviso-fondo); border: 1.5px solid var(--avviso-bordo); line-height: 1.35;
+}
+.striscia:empty { display: none; }
+.striscia p { margin: 0; }
+.striscia .tasto { width: auto; min-height: 44px; }
 
 /* ───────────── Insieme ───────────── */
 .somiglianze { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s3); }

@@ -4,7 +4,7 @@ import { indietro } from './parti.js';
 
 const TITOLI = {
   assaggio: 'Il tuo assaggio', lista: 'La nostra lista', gusto: 'Il mio gusto', insieme: 'Insieme',
-  stasera: 'Stasera', impara: 'Impara', info: 'Info', accesso: 'Accesso',
+  stasera: 'Stasera', impara: 'Impara', info: 'Info',
 };
 
 export function disegna(contenitore, ctx) {
