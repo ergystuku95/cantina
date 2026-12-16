@@ -95,12 +95,22 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   const aggiornaVino = aggiorna('vini', 'vino', campiVino);
   const aggiornaAssaggio = aggiorna('assaggi', 'assaggio', campiAssaggio);
 
-  /** Il vino della casa: dalla copia o, se qui non si conosce, dal server entro `serverMs`. null se non c'è o non si può sapere. */
+  /** Quello che dice il server entro `serverMs`, o null. Se la pagina va in secondo piano si smette di aspettare: il telefono può fermarla. */
+  function dalServer(rif) {
+    const pagina = globalThis.document;
+    const nascosta = () => pagina?.visibilityState === 'hidden';
+    if (globalThis.navigator?.onLine === false || nascosta()) return null;
+    return new Promise((fine) => {
+      const guarda = () => { if (nascosta()) fine(null); };
+      pagina?.addEventListener('visibilitychange', guarda);
+      entro(() => F.getDocFromServer(rif), serverMs).then((d) => { pagina?.removeEventListener('visibilitychange', guarda); fine(d); });
+    });
+  }
+  /** Il vino della casa: dalla copia o, se qui non si conosce, dal server. null se non c'è o non si può sapere. */
   async function vinoDiCasa(rif) {
     const qui = await nellaCopia(rif);
     if (qui?.exists()) return leggiVino(qui);
-    if (globalThis.navigator?.onLine === false) return null;
-    const la = await entro(() => F.getDocFromServer(rif), serverMs);
+    const la = await dalServer(rif);
     return la?.exists() ? leggiVino(la) : null;
   }
   function scriviVino(rif, dati) {
@@ -121,9 +131,12 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     const id = dati.codice ?? vino.id;
     if (!id) return scriviVino(F.doc(tutti), dati);
     const mio = (file.get(id) ?? Promise.resolve()).then(() => salva(F.doc(tutti, id), casaId, dati));
-    file.set(id, mio.catch(() => {}));
+    const posto = mio.catch(() => {}).then(() => { if (file.get(id) === posto) file.delete(id); });
+    file.set(id, posto);
     return mio;
   }
+  /** Si chiude quando i salvataggi che aspettano il server sono nella copia: da lì Firestore li conta tra le scritture in sospeso. */
+  const scritte = async () => { await Promise.all(file.values()); };
 
   async function salvaAssaggio(casaId, assaggio) {
     const rif = F.doc(raccolta(casaId, 'assaggi'));
@@ -146,7 +159,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   }
 
   return {
-    osservaCasa, trovaCasa, creaCasa, aggiungiMembro, osservaVini, salvaVino, aggiornaVino,
+    osservaCasa, trovaCasa, creaCasa, aggiungiMembro, osservaVini, salvaVino, aggiornaVino, scritte,
     osservaAssaggi, salvaAssaggio, aggiornaAssaggio, eliminaAssaggio, osservaErrori, esporta, chiudi,
   };
 }

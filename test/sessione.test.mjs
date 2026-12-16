@@ -12,7 +12,7 @@ function apri(opzioni = {}) {
   const legame = { db: 'db1' };
   const fb = {
     avvia: () => legame, osservaUtente: (cb) => { s.utente = async (u) => { cb(u); await giro(); }; },
-    accedi: async () => {}, registrati: async () => {}, recuperaPassword: async () => {}, inSospeso: async () => false,
+    accedi: async () => {}, registrati: async () => {}, recuperaPassword: async () => {}, inSospeso: async () => { s.diario.push('in sospeso?'); return false; },
     preparaCopia: async (uid) => { s.diario.push(`copia di ${uid}`); },
     esci: async () => { s.diario.push('esci'); legame.db = 'db2'; await opzioni.esci?.(); },
   };
@@ -21,7 +21,7 @@ function apri(opzioni = {}) {
     const osserva = (nome) => (chi, cb) => { a.ascolti.add(nome); a[nome] = async (x) => { if (a.ascolti.has(nome)) cb(x); await giro(); }; a[`${nome}Di`] = chi; return () => a.ascolti.delete(nome); };
     Object.assign(a, {
       osservaCasa: (...a) => { opzioni.osservaCasa?.(); return osserva('casa')(...a); }, osservaVini: osserva('vini'), osservaAssaggi: osserva('assaggi'),
-      osservaErrori: (cb) => { a.errore = cb; }, creaCasa: async (uid) => { s.diario.push(`casa di ${uid}`); },
+      osservaErrori: (cb) => { a.errore = cb; }, creaCasa: async (uid) => { s.diario.push(`casa di ${uid}`); }, scritte: async () => {},
       chiudi: () => { a.chiuso = true; a.ascolti.clear(); },
     });
     s.archivi.push(a);
@@ -168,6 +168,33 @@ test('riprova non butta via l’attesa: si torna ad aspettare, e chi c’è entr
   await s.utente(UNO);
   await new Promise((r) => setTimeout(r, 40));
   assert.deepEqual([s.stato.accesso.stato, s.stato.utente, s.ricariche], ['pronto', UNO, 0]);
+});
+
+test('Riprova toccato quando l’accesso ha già risposto, o due volte prima del ridisegno: nessun falso guasto dopo', async () => {
+  for (const tocchi of [1, 2]) {
+    const s = apri();
+    await new Promise((r) => setTimeout(r, 40));
+    const { riprova } = s.stato.accesso; // il tasto di una pagina non ancora ridisegnata
+    if (tocchi === 1) await s.utente(UNO);
+    for (let i = 0; i < tocchi; i++) riprova();
+    if (tocchi === 2) await s.utente(UNO);
+    assert.equal(s.stato.accesso.stato, 'pronto');
+    await new Promise((r) => setTimeout(r, 60));
+    assert.deepEqual([s.stato.accesso.stato, s.stato.utente, s.ricariche], ['pronto', UNO, 0]);
+  }
+});
+
+test('in sospeso: prima si aspetta che i salvataggi in corso siano scritti, poi si chiede se il server ha tutto', async () => {
+  const s = apri();
+  await s.utente(UNO);
+  let scritto;
+  s.archivi[0].scritte = () => new Promise((r) => { scritto = () => { s.diario.push('scritte'); r(); }; });
+  const domanda = s.stato.accesso.inSospeso();
+  await giro();
+  assert.ok(!s.diario.includes('in sospeso?'), 'si aspetta ancora');
+  scritto();
+  assert.equal(await domanda, false);
+  assert.deepEqual(s.diario.slice(-2), ['scritte', 'in sospeso?']);
 });
 
 test('se tace da troppo è bloccato: riprova ricarica la pagina', async () => {

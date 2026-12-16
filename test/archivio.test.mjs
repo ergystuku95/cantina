@@ -75,6 +75,49 @@ test('un vino che qui non si conosce: si chiede al server, ma non più a lungo d
   }
 });
 
+/** Una pagina finta che può andare in secondo piano: `nascondi()`. */
+async function conPagina(prova) {
+  const pagina = Object.assign(new EventTarget(), { visibilityState: 'visible' });
+  globalThis.document = pagina;
+  try { await prova(() => { pagina.visibilityState = 'hidden'; pagina.dispatchEvent(new Event('visibilitychange')); }); } finally { delete globalThis.document; }
+}
+
+test('se la pagina va in secondo piano mentre si aspetta il server, si scrive subito', () => conPagina(async (nascondi) => {
+  const f = finto({ server: () => new Promise(() => {}) });
+  const { salvaVino } = creaArchivio({}, f.F, { serverMs: 3000 });
+  const da = Date.now();
+  const salvato = salvaVino('c1', { ...VINO, codice: CODICE });
+  await pausa(20);
+  assert.deepEqual(f.diario, []);
+  nascondi();
+  assert.equal(await salvato, CODICE);
+  await salvaVino('c1', { ...VINO, id: 'altro' }); // già in secondo piano: non si aspetta per niente
+  assert.ok(Date.now() - da < 500);
+  assert.deepEqual([f.diario.length, f.chieste], [2, [CODICE]]);
+}));
+
+test('scritte(): aspetta i salvataggi in corso, anche quelli che non riescono', async () => {
+  let rispondi;
+  const f = finto({ server: () => new Promise((r) => { rispondi = r; }) });
+  const { salvaVino, scritte } = creaArchivio({}, f.F);
+  await scritte(); // niente in corso
+  const salvato = salvaVino('c1', { ...VINO, codice: CODICE });
+  let fatto = false;
+  const attesa = scritte().then(() => { fatto = true; });
+  await pausa(20);
+  assert.equal(fatto, false);
+  rispondi({ exists: () => false });
+  await attesa;
+  assert.equal(f.diario.length, 1, 'è nella copia: adesso Firestore sa che c’è');
+  await salvato;
+  f.F.setDoc = () => { throw new Error('chiuso'); };
+  const guasto = salvaVino('c1', { ...VINO, id: 'b' }).catch((e) => e.message);
+  await pausa(1);
+  rispondi({ exists: () => false });
+  await scritte();
+  assert.equal(await guasto, 'chiuso');
+});
+
 test('se il telefono dice che è senza rete, o il vino è nuovo di sicuro, al server non si chiede', async () => {
   const f = finto({ server: () => new Promise(() => {}) });
   const { salvaVino } = creaArchivio({}, f.F);

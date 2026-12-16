@@ -30,7 +30,8 @@ export function apriSessione(scelta, { alCambio, alGuasto }, {
   }));
 
   const accesso = (stato, riprova = stato === 'guasto' ? ricarica : () => inFila(guardaCasa)) => ({
-    stato, riprova, entra: fb.accedi, registra: fb.registrati, recupera: fb.recuperaPassword, inSospeso: () => fb.inSospeso(),
+    stato, riprova, entra: fb.accedi, registra: fb.registrati, recupera: fb.recuperaPassword,
+    inSospeso: async () => { await archivio?.scritte(); return fb.inSospeso(); },
     esci, creaCasa: () => archivio.creaCasa(utente.uid),
   });
 
@@ -84,12 +85,19 @@ export function apriSessione(scelta, { alCambio, alGuasto }, {
   // Se Firebase tace lo si dice, ma si continua ad aspettarlo: quando risponde si entra. Ricaricare farebbe ricominciare l'attesa.
   const inizio = Date.now();
   let orologio;
+  let risposto = false; // il tasto Riprova può restare sotto il dito anche dopo
+  function riprova() {
+    if (risposto) return;
+    if (Date.now() - inizio < bloccatoMs) aspetta(); else ricarica();
+  }
   function aspetta() {
+    clearTimeout(orologio);
     alCambio({ accesso: accesso('in-arrivo') });
-    orologio = setTimeout(() => alCambio({ accesso: accesso('guasto', () => (Date.now() - inizio < bloccatoMs ? aspetta() : ricarica())) }), silenzioMs);
+    orologio = setTimeout(() => alCambio({ accesso: accesso('guasto', riprova) }), silenzioMs);
   }
   aspetta();
   fb.osservaUtente((chi) => {
+    risposto = true;
     clearTimeout(orologio);
     inFila(() => (chi ? entrato(chi) : uscito()));
   });
