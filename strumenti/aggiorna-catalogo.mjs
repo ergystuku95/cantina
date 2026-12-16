@@ -4,7 +4,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { creaContesto, voceDaProdotto, eVino } from '../js/catalogo.js';
 
-export const USER_AGENT = 'Cantina/1.0 (+https://github.com/UTENTE/cantina)'; // TODO(utente): sostituire UTENTE con il nome GitHub
+export const USER_AGENT = 'Cantina/1.0 (+https://github.com/ergystuku95/cantina)';
 
 const BASE = 'https://search.openfoodfacts.org/search';
 const CAMPI = 'code,product_name,product_name_it,generic_name,generic_name_it,brands,quantity,categories,image_front_small_url,image_small_url,nutriments';
