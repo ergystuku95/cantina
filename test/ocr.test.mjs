@@ -45,8 +45,8 @@ test('legge, racconta a che punto è e chiude il lavoratore', async () => {
   } });
   m.finti.scarica = async (o, { avanza }) => { avanza(0.5); avanza(1); };
   assert.equal(await leggiTesto('foto', { ...m.finti, avanza: (p) => passi.push(p) }), 'SOAVE\n');
-  assert.deepEqual(passi.map((p) => p.fase), ['scarico', 'scarico', 'lettura']);
-  for (let i = 1; i < passi.length; i++) assert.ok(passi[i].quanto > passi[i - 1].quanto && passi[i].quanto <= 1);
+  // finito lo scaricamento la nota sparisce subito, mentre il motore si avvia
+  assert.deepEqual(passi, [{ fase: 'scarico', quanto: 0.25 }, { fase: 'lettura', quanto: 0.5 }, { fase: 'lettura', quanto: 0.75 }]);
   assert.equal(m.chiusi, 1);
   assert.deepEqual(m.tela, { width: 0, height: 0 }, 'la memoria della foto torna libera');
 });

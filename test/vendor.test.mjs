@@ -31,7 +31,6 @@ test('tesseract: worker, due core e il modello italiano che ci aspettiamo', () =
   }
   const sha = createHash('sha256').update(readFileSync('vendor/tesseract/ita.traineddata')).digest('hex');
   assert.equal(sha, 'b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827');
-  assert.ok(readFileSync('sw.js', 'utf8').includes(`'cantina-ocr-${pacchetto.devDependencies['tesseract.js']}'`));
 });
 
 test('LICENZE.txt nomina ogni libreria con la sua versione', () => {

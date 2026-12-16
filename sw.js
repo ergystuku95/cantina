@@ -2,9 +2,9 @@
 // La versione viene sostituita con lo SHA del commit durante la pubblicazione.
 const VERSIONE = 'sviluppo';
 const CACHE = `cantina-${VERSIONE}`;
-// La lettura dell'etichetta pesa diversi MB e cambia solo con la libreria: cache a parte, col numero di tesseract.js,
-// così non si riscarica a ogni aggiornamento mensile dei dati.
-const CACHE_OCR = 'cantina-ocr-7.0.0';
+// La lettura dell'etichetta pesa diversi MB e cambia solo con le librerie: cache a parte, coi numeri di tesseract.js e
+// tesseract.js-core, così non si riscarica a ogni aggiornamento mensile dei dati.
+const CACHE_OCR = 'cantina-ocr-7.0.0-7.0.0';
 const CARTELLA_OCR = 'vendor/tesseract/';
 
 // Percorsi relativi: il sito sta in una sottocartella. test/sw.test.mjs controlla che non manchi nessun file.
@@ -89,28 +89,40 @@ async function primaLaCache(richiesta) {
 }
 
 const FERMO_MS = 20_000;
+// Se per 20 secondi non arriva niente si lascia: chi riprova non deve attaccarsi a uno scaricamento morto. L'orologio è uno per
+// tutti i file in arrivo: finché uno si muove la rete c'è, e gli altri aspettano il loro turno.
+const scaricamenti = new Set();
+let orologio;
+function vivo() {
+  clearTimeout(orologio);
+  orologio = setTimeout(() => { for (const i of scaricamenti) i.abort(); }, FERMO_MS);
+}
+function finito(interruttore) {
+  scaricamenti.delete(interruttore);
+  if (!scaricamenti.size) clearTimeout(orologio);
+}
 
 /** Scarica un file della lettura: { risposta, salvata }. `risposta` non va letta ma copiata: serve anche a chi lo chiede intanto. */
 async function scaricaOcr(indirizzo) {
-  // Se per 20 secondi non arriva niente si lascia: chi riprova non deve attaccarsi a uno scaricamento morto.
   const interruttore = new AbortController();
-  let orologio;
-  const vivo = () => { clearTimeout(orologio); orologio = setTimeout(() => interruttore.abort(), FERMO_MS); };
-  const salva = async (copia) => {
-    const pezzi = [];
-    const lettore = copia.body.getReader();
-    for (let p = await lettore.read(); !p.done; p = await lettore.read()) { vivo(); pezzi.push(p.value); }
-    clearTimeout(orologio);
-    const intera = new Response(new Blob(pezzi), { headers: { 'content-type': copia.headers.get('content-type') ?? '' } });
-    await (await caches.open(CACHE_OCR)).put(indirizzo, intera);
-  };
+  scaricamenti.add(interruttore);
   vivo();
   try {
-    const risposta = await fetch(indirizzo, { signal: interruttore.signal });
-    if (!risposta.ok) { clearTimeout(orologio); return { risposta }; }
-    return { risposta, salvata: salva(risposta.clone()).catch((e) => { clearTimeout(orologio); console.warn('Copia non salvata:', e); }) };
+    const risposta = await fetch(indirizzo, { signal: interruttore.signal, cache: 'reload' });
+    if (!risposta.ok) { finito(interruttore); return { risposta }; }
+    const lettore = risposta.clone().body.getReader();
+    const primo = await lettore.read();
+    if (primo.done) throw new TypeError(`${indirizzo}: file vuoto`); // non si salva, e la pagina lo vede come rete caduta
+    const salva = async () => {
+      const pezzi = [];
+      for (let p = primo; !p.done; p = await lettore.read()) { vivo(); pezzi.push(p.value); }
+      finito(interruttore);
+      const intera = new Response(new Blob(pezzi), { headers: { 'content-type': risposta.headers.get('content-type') ?? '' } });
+      await (await caches.open(CACHE_OCR)).put(indirizzo, intera);
+    };
+    return { risposta, salvata: salva().catch((e) => { finito(interruttore); console.warn('Copia non salvata:', e); }) };
   } catch (e) {
-    clearTimeout(orologio);
+    finito(interruttore);
     throw e;
   }
 }

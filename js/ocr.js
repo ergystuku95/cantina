@@ -119,7 +119,8 @@ export async function leggiTesto(file, { segnale, avanza = () => {}, ...finti } 
   try {
     segnale?.throwIfAborted();
     const fase = await usa.giaScaricato(opzioni) ? 'lettura' : 'scarico';
-    await usa.scarica(opzioni, { segnale, avanza: (x) => avanza({ fase, quanto: x / 2 }) });
+    // Finito lo scaricamento è già 'lettura': il motore che si avvia non sta più scaricando.
+    await usa.scarica(opzioni, { segnale, avanza: (x) => avanza({ fase: x < 1 ? fase : 'lettura', quanto: x / 2 }) });
     segnale?.throwIfAborted();
     return await riconosci(tela, opzioni, { segnale, avanza, ...usa });
   } finally {

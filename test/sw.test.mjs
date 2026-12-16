@@ -26,6 +26,7 @@ function avviaSw(rete = {}) {
   const richieste = []; // quelle dell'installazione, con ?v=
   const stato = { piena: false, saltata: false, guasto: null, salvataggio: null }; // `salvataggio`: promessa che trattiene le copie
   const scaricati = [];
+  const modi = []; // l'opzione cache di ogni scaricamento
   const ascoltatori = {};
   class Richiesta {
     constructor(url, opzioni = {}) { this.url = new URL(url, BASE).href; this.method = 'GET'; this.mode = 'cors'; Object.assign(this, opzioni); }
@@ -44,6 +45,7 @@ function avviaSw(rete = {}) {
         return new Response(`prima ${pulito}`);
       }
       scaricati.push(u);
+      modi.push(opzioni?.cache);
       if (!(u in rete)) throw new TypeError('Load failed');
       if (typeof rete[u] === 'function') return rete[u](opzioni?.signal);
       return rete[u] instanceof Response ? rete[u] : new Response(rete[u]);
@@ -73,7 +75,7 @@ function avviaSw(rete = {}) {
   };
   const avvia = (url) => manda('fetch', { request: new Richiesta(url) });
   const chiedi = (url, opzioni) => lancia('fetch', { request: new Richiesta(url, opzioni) });
-  return { contesto, stato, magazzini, richieste, scaricati, lancia, chiedi, avvia, apri, elenco: [...vm.runInContext('ELENCO', contesto)], cache: vm.runInContext('CACHE', contesto) };
+  return { contesto, stato, magazzini, richieste, scaricati, modi, lancia, chiedi, avvia, apri, elenco: [...vm.runInContext('ELENCO', contesto)], cache: vm.runInContext('CACHE', contesto) };
 }
 
 test('l’elenco contiene ogni file dell’app, e ogni file dell’elenco esiste', () => {
@@ -230,6 +232,53 @@ test('lettura dell’etichetta: uno scaricamento morto si lascia, e chi riprova 
     rete[OCR] = 'worker';
     assert.equal(await sw.chiedi(OCR), 'worker');
   }
+});
+
+test('lettura dell’etichetta: finché un file si muove, uno che tarda non si ferma; fermi tutti, si lasciano tutti', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] }); // qui 1 ms è un secondo del service worker
+  const CORE = `${BASE}vendor/tesseract/tesseract-core-lstm.wasm.js`;
+  const flussi = {};
+  const segnali = {};
+  const file = (nome) => (segnale) => new Response(new ReadableStream({
+    start: (c) => { flussi[nome] = c; segnali[nome] = segnale; c.enqueue(new TextEncoder().encode('a')); segnale.addEventListener('abort', () => c.error(segnale.reason)); },
+  }));
+  const respira = () => new Promise((r) => setImmediate(r));
+  const sw = avviaSw({ [OCR]: file('tarda'), [CORE]: file('va') });
+  const tarda = sw.avvia(OCR);
+  const va = sw.avvia(CORE);
+  await Promise.all([tarda.risposta, va.risposta]);
+  for (let i = 0; i < 4; i++) { // 60 secondi: 'tarda' non manda niente, 'va' un pezzo ogni 15
+    t.mock.timers.tick(15);
+    flussi.va.enqueue(new TextEncoder().encode('b'));
+    for (let j = 0; j < 5; j++) await respira();
+  }
+  assert.equal(segnali.tarda.aborted, false);
+  flussi.va.close();
+  assert.equal(await testo(va), 'abbbb');
+  for (let j = 0; j < 5; j++) await respira();
+  t.mock.timers.tick(21);
+  await assert.rejects(testo(tarda), { name: 'AbortError' }, 'nessuno riceve più niente da 20 secondi');
+  await Promise.all([tarda.finito, va.finito]);
+  assert.equal(await sw.chiedi(CORE), 'abbbb');
+  assert.equal(sw.scaricati.length, 2);
+});
+
+test('lettura dell’etichetta: un file vuoto è un errore di rete, e non resta in memoria', async () => {
+  const rete = { [OCR]: () => new Response('') };
+  const sw = avviaSw(rete);
+  const vuoto = sw.avvia(OCR);
+  await assert.rejects(vuoto.risposta, { name: 'TypeError' });
+  await vuoto.finito;
+  rete[OCR] = 'worker';
+  assert.equal(await sw.chiedi(OCR), 'worker');
+});
+
+test('lettura dell’etichetta: si scarica saltando la cache del browser, e il nome della copia segue le due librerie', async () => {
+  const sw = avviaSw({ [OCR]: 'worker' });
+  await sw.chiedi(OCR);
+  assert.deepEqual(sw.modi, ['reload']);
+  const { devDependencies: v } = JSON.parse(readFileSync('package.json', 'utf8'));
+  assert.equal(vm.runInContext('CACHE_OCR', sw.contesto), `cantina-ocr-${v['tesseract.js']}-${v['tesseract.js-core']}`);
 });
 
 test('lettura dell’etichetta: copia non riuscita, o rete caduta, e poi si riprova dalla rete', async () => {
