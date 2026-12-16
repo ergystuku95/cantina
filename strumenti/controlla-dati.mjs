@@ -186,7 +186,7 @@ export function controllaMeta(m) {
   return errori;
 }
 
-/** Le medie di X-Wines: { denominazione: { cantina: [[parole, tipologia, voto, voti]] } }. */
+/** Le medie di X-Wines: { denominazione: { cantina: [[parole, tipologia, somma dei voti, quanti]] } }. */
 export function controllaXwines(x, idDen) {
   if (!oggetto(x)) return ['xwines-it: deve essere un oggetto'];
   const errori = [];
@@ -199,12 +199,12 @@ export function controllaXwines(x, idDen) {
       if (!Array.isArray(vini) || vini.length === 0) { e(`${cantina}: nessun vino`); continue; }
       vini.forEach((v, i) => {
         const q = (m) => e(`${cantina}[${i}]: ${m}`);
-        if (!Array.isArray(v) || v.length !== 4) { q('servono quattro valori: parole, tipologia, voto, voti'); return; }
-        const [parole, tipologia, media, quanti] = v;
+        if (!Array.isArray(v) || v.length !== 4) { q('servono quattro valori: parole, tipologia, somma, voti'); return; }
+        const [parole, tipologia, somma, quanti] = v;
         if (typeof parole !== 'string') q(`parole ${ver(parole)} deve essere un testo`);
         if (!TIPOLOGIE.includes(tipologia)) q(`tipologia ${ver(tipologia)} non valida`);
-        if (!(typeof media === 'number' && media >= 1 && media <= 5)) q(`voto ${ver(media)} fuori da 1–5`);
         if (!intero(quanti) || quanti < 20) q(`voti ${ver(quanti)} deve essere un intero da 20 in su`);
+        else if (typeof somma !== 'number' || !intero(somma * 2) || somma < quanti || somma > quanti * 5) q(`somma ${ver(somma)} impossibile con ${quanti} voti`); // ogni voto va da 1 a 5, di mezzo in mezzo
       });
     }
   }

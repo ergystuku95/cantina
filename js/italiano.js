@@ -20,11 +20,12 @@ export function delVino(nome) {
   return `del ${nome}`;
 }
 
-/** 'Barolo' → 'i Barolo'; 'Asti' → 'gli Asti'; 'Barbera' → 'le Barbera'; 'Colli di Luni' → 'i vini Colli di Luni'. */
-export function iVini(nome) {
+/** 'Barolo' → 'dei Barolo'; 'Asti' → 'degli Asti'; 'Barbera' → 'delle Barbera'; 'Colli di Luni' → 'dei vini Colli di Luni'. */
+export function deiVini(nome) {
   const prima = nome.split(/[\s'’]/)[0].toLowerCase();
-  if (['del', 'delle', 'dei'].includes(prima)) return `i vini ${prima}${nome.slice(prima.length)}`;
-  if (prima === 'i' || PLURALI.i.includes(prima) || PLURALI.le.includes(prima)) return `i vini ${nome}`;
-  if (FEMMINILI.has(prima)) return `le ${nome}`;
-  return /^([aeiouàèéìòù]|z|x|y|gn|ps|s[^aeiouàèéìòù])/i.test(nome) ? `gli ${nome}` : `i ${nome}`;
+  if (['del', 'delle', 'dei'].includes(prima)) return `dei vini ${prima}${nome.slice(prima.length)}`;
+  if (prima === 'vino') return `dei vini${nome.slice(4)}`;
+  if (prima === 'i' || PLURALI.i.includes(prima) || PLURALI.le.includes(prima)) return `dei vini ${nome}`;
+  if (FEMMINILI.has(prima)) return `delle ${nome}`;
+  return /^([aeiouàèéìòù]|z|x|y|gn|ps|s[^aeiouàèéìòù])/i.test(nome) ? `degli ${nome}` : `dei ${nome}`;
 }

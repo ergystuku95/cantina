@@ -1,6 +1,6 @@
 // Prepara dati/xwines-it.json, le medie di chi ha già bevuto un vino, dai due file di X-Wines (github.com/rogerioxavier/X-Wines, CC0):
 //   node strumenti/prepara-xwines.mjs <XWines_Full_100K_wines.csv> <XWines_Full_21M_ratings.csv>
-// Si lancia a mano: i voti si fermano al 2021. I due file non stanno qui (i voti sono più di 1 GB), e dei singoli voti resta solo la media.
+// Si lancia a mano: i voti si fermano al 2021. I due file non stanno qui (i voti sono più di 1 GB), e dei singoli voti resta solo la somma.
 import { createReadStream, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -73,8 +73,9 @@ export async function mediaVoti(righe) {
 const CATEGORIA = { Red: 'en:red-wines', White: 'en:white-wines', 'Rosé': 'en:rose-wines', Sparkling: 'en:sparkling-wines', Dessert: 'en:dessert-wines', 'Dessert/Port': 'en:dessert-wines' };
 // Lì lo spumante ha il nome della zona, e spesso nel nome del vino non c'è.
 const SPUMANTI_DI = ['Franciacorta', 'Trento', 'Alta Langa'];
-// "Prosecco di Valdobbiadene Superiore": il catalogo conosce quel vino col nome al contrario.
-const PROSECCO_DI_COLLINA = /\b(Valdobbiadene|Conegliano|Cartizze)\b/i;
+// Il catalogo conosce questi vini con le parole in un altro ordine: "Prosecco di Valdobbiadene", "Valpolicella Superiore Ripasso".
+const PIU_PRECISE = [['prosecco', /\b(Valdobbiadene|Conegliano|Cartizze)\b/i, 'conegliano-valdobbiadene-prosecco'], ['valpolicella', /\bRipasso\b/i, 'valpolicella-ripasso'],
+  ['valpolicella', /\bAmarone\b/i, 'amarone-della-valpolicella'], ['montefalco', /\bSagrantino\b/i, 'montefalco-sagrantino']];
 
 /**
  * Denominazione, vitigno e tipologia con le regole del catalogo, o null. Conta solo il nome: la zona di X-Wines è spesso la più vicina
@@ -84,7 +85,8 @@ export function collegaXwine(x, ctx) {
   let d = collegaDenominazione(x.nome, [], ctx.indiceDen, ctx.indiceVit, ctx.mappaDen);
   if (!d && x.tipo === 'Sparkling' && SPUMANTI_DI.includes(x.zona)) d = collegaDenominazione(x.zona, [], ctx.indiceDen);
   if (!d) return null;
-  if (d.id === 'prosecco' && PROSECCO_DI_COLLINA.test(x.nome)) d = { ...d, id: 'conegliano-valdobbiadene-prosecco' };
+  const precisa = PIU_PRECISE.find(([id, parola]) => id === d.id && parola.test(x.nome));
+  if (precisa) d = { ...d, id: precisa[2] };
   const den = ctx.mappaDen.get(d.id);
   const tipologia = tipologiaDa([CATEGORIA[x.tipo]], x.nome, den);
   if (!den.tipologie.includes(tipologia)) return null;
@@ -93,7 +95,7 @@ export function collegaXwine(x, ctx) {
 
 const perNome = ([a], [b]) => (a < b ? -1 : 1);
 
-/** Il file dell'app, in ordine: { denominazione: { cantina: [[parole, tipologia, voto, voti]] } }, vedi js/chi-ha-bevuto.js. */
+/** Il file dell'app, in ordine: { denominazione: { cantina: [[parole, tipologia, somma, voti]] } }, vedi js/chi-ha-bevuto.js. */
 export function prepara(vini, voti, ctx) {
   const out = {};
   const cantine = {}; // le WineryID di ogni nome, per denominazione
@@ -101,8 +103,9 @@ export function prepara(vini, voti, ctx) {
     const v = voti.get(x.id);
     const l = v?.voti >= MINIMO && x.cantina && !NON_CANTINE.test(normalizza(x.cantina)) ? collegaXwine(x, ctx) : null;
     if (!l) continue;
-    const parole = paroleInPiu(x.nome, { den: ctx.mappaDen.get(l.den), tipologia: l.tipologia, cantine: [x.cantina] }, ctx).join(' ');
-    ((out[l.den] ??= {})[x.cantina] ??= []).push([parole, l.tipologia, Math.round(v.voto * 100) / 100, v.voti]);
+    const parole = paroleInPiu(x.nome, { den: ctx.mappaDen.get(l.den), cantine: [x.cantina] }, ctx).filter((p) => p !== l.tipologia).join(' ');
+    // La somma, che va di mezzo in mezzo: la media si arrotonda una volta sola, quando si mostra.
+    ((out[l.den] ??= {})[x.cantina] ??= []).push([parole, l.tipologia, Math.round(v.voto * v.voti * 2) / 2, v.voti]);
     (cantine[`${l.den}/${x.cantina}`] ??= new Set()).add(x.cantinaId);
   }
   // Due cantine con lo stesso nome nella stessa denominazione: non si sa quale è, e si lasciano perdere.

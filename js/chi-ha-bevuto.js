@@ -1,16 +1,17 @@
-// "Chi l'ha bevuto": la media dei voti di X-Wines per una bottiglia, solo quando si sa di che vino si parla. Pura: browser e Node.
+// Il voto degli altri: la media dei voti di X-Wines per una bottiglia, solo quando si sa di che vini si parla. Pura: browser e Node.
 // Il file dati/xwines-it.json lo prepara strumenti/prepara-xwines.mjs con le stesse funzioni di qui:
-// { denominazione: { cantina: [[parole, tipologia, voto, voti]] } }, dove `parole` è quello che il nome dice in più.
+// { denominazione: { cantina: [[parole, tipologia, somma dei voti, quanti]] } }, dove `parole` è quello che il nome dice in più.
 import { normalizza } from './testo.js';
-import { iVini, maiuscola } from './italiano.js';
+import { deiVini, maiuscola } from './italiano.js';
+import { uvaNelNome } from './collega.js';
 
 const insieme = (testo) => new Set(testo.split(' '));
-const LEGAMI = insieme('di del dei degli dell della delle dello de d da dal e ed and et');
+const LEGAMI = insieme('di del dei degli dell della delle dello de d da dal dalle e ed and et');
 const ARTICOLI = insieme('il lo la le i gli l un a ai al all alla alle in con su');
 
 // ── La cantina ──
 const GENERICHE = insieme('cantina cantine azienda aziende agricola agricole agricolo az agr soc societa coop cooperativa vitivinicola vinicola vinicole vini winery '
-  + 'wines estate tenuta tenute fattoria podere poderi castello famiglia familae casa spa srl');
+  + 'wines estate tenuta tenute fattoria podere poderi castello famiglia casa spa srl');
 const SANTI = insieme('san santo santa sant');
 // La stessa cantina con due nomi diversi nelle due fonti.
 const ALTRI_NOMI = { sartori: 'sartori verona', pasqua: 'pasqua vigneti', verga: 'natale verga', 'terre cortesi moncaro': 'moncaro', 'feudi s marzano': 's marzano',
@@ -38,33 +39,36 @@ function stessaCantina(nostra, loro, { indiceDen, indiceVit }) {
 const RUMORE = insieme('vino vini wine wein vin doc docg igt igp dop aoc italia italy italiano italiana italian bottiglia denominazione origine controllata garantita protetta '
   + 'indicazione geografica tipica vendemmia annata vol alc');
 const UNITE = { 'extra dry': 'extradry', 'extra brut': 'extrabrut', 'brut nature': 'brutnature', 'demi sec': 'demisec', 'pas dose': 'pasdose', 'gran selezione': 'granselezione' };
-const UGUALI = { rose: 'rosato', rosata: 'rosato', frizzantino: 'frizzante' };
-// La tipologia si confronta a parte: qui la sua parola non dice niente di nuovo. Un Lambrusco "rosso" spumante è quello di sempre.
-const DELLA_TIPOLOGIA = { rosso: ['rosso', 'rossa', 'red'], bianco: ['bianco', 'bianca', 'white'], rosato: ['rosato'], spumante: ['spumante', 'sparkling', 'rosso'], dolce: ['dolce'] };
-// Sull'etichetta si scrivono sempre: se il nome non li dice è un altro vino. Con `null` la frase non sa dirli.
-const ALTRO_VINO = { riserva: 'Riserva', superiore: 'Superiore', classico: 'Classico', granselezione: 'Gran Selezione', cartizze: 'Cartizze', amabile: 'amabili', rosato: 'rosé',
-  bianco: null, moscato: null, passito: null, recioto: null, tardiva: null, vergine: null, chinato: null, novello: null, ripasso: null, liquoroso: null };
+// Il tipo al maschile, al femminile e al plurale. Le altre parole che lo dicono diventano queste.
+const TIPI = { rosso: ['rosso', 'rossa', 'rossi', 'rosse'], bianco: ['bianco', 'bianca', 'bianchi', 'bianche'], rosato: ['rosato', 'rosata', 'rosati', 'rosate'],
+  spumante: ['spumante', 'spumante', 'spumanti', 'spumanti'], dolce: ['dolce', 'dolce', 'dolci', 'dolci'] };
+const UGUALI = { rossa: 'rosso', red: 'rosso', bianca: 'bianco', white: 'bianco', rose: 'rosato', rosata: 'rosato', chiaretto: 'rosato', sparkling: 'spumante', passito: 'dolce',
+  frizzantino: 'frizzante' };
+// Dicono com'è il vino, non quale: una cantina può farne tanti.
+const COM_E = insieme('riserva superiore classico granselezione cartizze amabile abboccato secco dry sec extradry extrabrut brut brutnature demisec pasdose millesimato frizzante '
+  + 'novello ripasso biologico bio organic');
 const MISURE = /(?<![\p{L}\d])\d+([.,]\d+)?\s*(%|°|(cl|ml|lt?|litri|gradi|vol)(?!\p{L}))/giu;
 const ANNATA = /(?<!\d)(19|20)\d\d(?!\d)/g;
 
 const pezzi = (testo) => normalizza(testo).split(' ').map((p) => UGUALI[p] ?? p);
 
 /**
- * Le parole che il nome dice oltre a denominazione, cantina, tipologia e uva di sempre: "Granaio Chianti Riserva 2019" → granaio, riserva.
- * `cantine`: i nomi della cantina; `bottiglia`: il nome può avere annata e misure (in X-Wines un numero è parte del nome).
+ * Le parole che il nome dice oltre a denominazione, cantina e uva di sempre: "Granaio Chianti Riserva 2019" → granaio, riserva. Il tipo
+ * c'è, se lo dice. `bottiglia`: il nome può avere annata e misure (in X-Wines un numero è parte del nome).
  */
-export function paroleInPiu(nome, { den, tipologia, cantine, bottiglia = false }, { mappaVit }) {
-  const uva = pezzi(mappaVit.get(den.vitignoPrincipale)?.nome).filter((p) => p !== 'moscato'); // un Asti e un Moscato d'Asti no, non sono lo stesso
-  const note = new Set([...pezzi(den.nome), ...uva, ...(DELLA_TIPOLOGIA[tipologia] ?? []),
-    ...cantine.flatMap((c) => [...pezzi(c), normalizza(c).replaceAll(' ', '')]).filter((p) => !(p in ALTRO_VINO))]);
+export function paroleInPiu(nome, { den, cantine, bottiglia = false }, { mappaVit }) {
+  const uva = pezzi(mappaVit.get(den.vitignoPrincipale)?.nome).filter((p) => p !== 'moscato'); // un Asti e un Moscato d'Asti non sono lo stesso
+  const note = new Set([...pezzi(den.nome), ...uva, ...cantine.flatMap((c) => [...pezzi(c), normalizza(c).replaceAll(' ', '')]).filter((p) => !COM_E.has(p))]);
   if (/ Prosecco$/.test(den.nome)) note.add('superiore'); // Asolo e Conegliano Valdobbiadene lo sono tutti
   let testo = ` ${pezzi(bottiglia ? nome.replace(MISURE, ' ').replace(ANNATA, ' ') : nome).join(' ')} `;
   for (const [due, una] of Object.entries(UNITE)) testo = testo.replaceAll(` ${due} `, ` ${una} `);
   return [...new Set(testo.trim().split(' ').filter((p) => p.length > 1 && !note.has(p) && !RUMORE.has(p) && !LEGAMI.has(p) && !ARTICOLI.has(p)))];
 }
 
+// ── La frase ──
 // "EXTRA DRY" → "Extra Dry"; "Poggio ai Pini" resta così.
-const bella = (parola) => (parola === parola.toLowerCase() || parola === parola.toUpperCase() ? maiuscola(parola.toLowerCase()) : parola);
+const scritta = (t) => /\p{Ll}/u.test(t) && /\p{Lu}/u.test(t);
+const bella = (parola) => (scritta(parola) ? parola : maiuscola(parola.toLowerCase()));
 
 /** Quelle parole come sono scritte sulla bottiglia, con gli articoli in mezzo: "Poggio ai Pini". */
 function comeScritte(nome, parole) {
@@ -72,75 +76,64 @@ function comeScritte(nome, parole) {
   const tutte = nome.split(/\s+/).map((testo) => ({ testo: testo.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ''), pezzi: pezzi(testo) }));
   const e = (t) => t?.pezzi.some((p) => cercate.has(p));
   const lega = (t) => t.pezzi.every((p) => LEGAMI.has(p) || ARTICOLI.has(p));
-  return tutte.filter((t, i) => e(t) || (lega(t) && e(tutte[i - 1]) && e(tutte[i + 1]))).map((t) => (e(t) ? bella(t.testo) : t.testo.toLowerCase())).join(' ');
+  return tutte.filter((t, i) => e(t) || (lega(t) && (!i || e(tutte[i - 1])) && e(tutte[i + 1]))).map((t) => (e(t) ? bella(t.testo) : t.testo.toLowerCase())).join(' ');
 }
 
 /** La denominazione come la dice il nome ("Amarone", "Chianti Colli Senesi"), o null. */
 const detta = (nome, den) => [den.nome, ...den.varianti].filter((f) => ` ${normalizza(nome)} `.includes(` ${normalizza(f)} `)).sort((a, b) => b.length - a.length)[0] ?? null;
 
-// ── La frase ──
-const AGGETTIVI = { rosso: ['rossi', 'rosse'], bianco: ['bianchi', 'bianche'], rosato: ['rosati', 'rosate'], spumante: ['spumanti', 'spumanti'], dolce: ['dolci', 'dolci'] };
-const SENZA_COLORE = ['dolce', 'spumante']; // uno spumante può anche essere bianco: lì "i bianchi" non basta
-const numero = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: 1, useGrouping: 'always' });
-const frase = (chi, voto, voti) => `${chi}: ${numero(voto)} su 5, ${numero(voti)} voti (dati fino al 2021)`;
+const numero = (n, decimali = 0) => n.toLocaleString('it-IT', { minimumFractionDigits: decimali, useGrouping: 'always' });
 
-/** "i Chianti non Riserva di Melini": i vini di cui si fa la media, detti in modo che sia vero. `altriTipi`, `esclusi`: quelli lasciati fuori. */
-function quali({ nome, produttore, den, tipologia }, parole, { altriTipi = [], esclusi = [] } = {}) {
-  const base = detta(nome, den.voce) ?? den.voce.nome;
-  const inPiu = comeScritte(nome, parole.filter((p) => !pezzi(base).includes(p)));
-  const zona = base.replace(/^De[li]\w*/, (p) => p.toLowerCase());
-  // Nelle zone larghe il nome del vino è l'uva: "i Primitivo Salento"; da solo è un posto: "i vini Toscana".
-  const { larga } = den.voce;
-  const vini = larga && !inPiu ? `i vini ${zona}` : iVini(larga ? `${inPiu} ${zona}` : base);
-  const propria = SENZA_COLORE.includes(tipologia.id);
-  const aggettivo = altriTipi.some((t) => propria || !SENZA_COLORE.includes(t)) && AGGETTIVI[tipologia.id][Number(vini.startsWith('le '))];
-  const non = [...esclusi.map((p) => ALTRO_VINO[p]), ...(propria ? [] : altriTipi.filter((t) => SENZA_COLORE.includes(t)).map((t) => AGGETTIVI[t][0]))];
-  return [vini, !larga && inPiu, aggettivo, non.length > 0 && `non ${non.join(' né ')}`, `di ${produttore}`].filter(Boolean).join(' ');
+/** "Chianti Riserva di Melini"; se sono tanti, "Media dei Chianti Riserva di Melini". In una zona larga il nome viene prima: "Primitivo Salento". */
+function quali({ nome, den: { voce: den }, vit }, { parole, tipi, tanti, cantina }, dati) {
+  const zona = detta(nome, den) ?? den.nome;
+  const uva = uvaNelNome(nome, vit?.voce, dati);
+  const davanti = uva && (den.larga || uva.id !== den.vitignoPrincipale) && !pezzi(zona).includes(pezzi(uva.nome)[0]) ? uva.nome : den.larga && comeScritte(nome, parole);
+  const base = davanti ? `${davanti} ${zona.replace(/^De(l|lle) /, 'de$1 ')}` : `${tanti && den.larga ? 'vini ' : ''}${zona}`;
+  const dei = deiVini(base);
+  const nuove = (p) => !pezzi(base).includes(p);
+  const forma = Number(dei.startsWith('delle ')) + (tanti ? 2 : 0);
+  return [tanti ? `Media ${dei}` : maiuscola(base), comeScritte(nome, parole.filter(nuove)), ...tipi.filter(nuove).map((t) => TIPI[t][forma]), `di ${cantina}`].filter(Boolean).join(' ');
 }
 
-/** Le altre denominazioni che nel nome hanno anche questa: Prosecco → Conegliano Valdobbiadene Prosecco. */
-const parenti = (den, { denominazioni }) => denominazioni.filter((d) => d.id !== den.id && ` ${normalizza(d.nome)} `.includes(` ${normalizza(den.nome)} `)).map((d) => d.id);
+/** La denominazione è sicura, o la dice il nome; e la cantina si sa. */
+export const puoAverlo = ({ nome, produttore, den }) => Boolean(produttore && den && (den.sicura || detta(nome, den.voce)));
 
-const puoAverla = ({ nome, produttore, den }) => Boolean(produttore && den && (den.sicura || detta(nome, den.voce)));
-const paroleSue = (m, cantine, dati) => paroleInPiu(m.nome,
-  { den: m.den.voce, tipologia: m.tipologia.indovinata ? null : m.tipologia.id, cantine: [m.produttore, ...cantine], bottiglia: true }, dati);
-
-/** Una frase lunga quanto quella che può arrivare, per tenerle il posto; null se questa bottiglia non può averla. `m`: da modelloScheda. */
-export function fraseLunga(m, dati) {
-  if (!puoAverla(m)) return null;
-  const parole = paroleSue(m, [], dati);
-  return frase(`Chi ha bevuto ${quali(m, parole, { esclusi: ['riserva', 'superiore'].filter((p) => !parole.includes(p)) })}`, 3.8, 12000);
-}
+// X-Wines segna a caso i Lambrusco tra i rossi o tra gli spumanti: lì conta il colore che dice il nome.
+const ROSSO_O_SPUMANTE = ['rosso', 'spumante'];
+const diTipo = (x, tipo, lambrusco) => x.tipologia === tipo || x.parole.includes(tipo)
+  || (lambrusco && ROSSO_O_SPUMANTE.includes(tipo) && ROSSO_O_SPUMANTE.includes(x.tipologia) && !x.parole.some((p) => p === 'bianco' || p === 'rosato'));
 
 /**
- * La frase per una bottiglia, o null. Stessa denominazione, stessa cantina, stessa tipologia se si sa; poi contano le parole del nome.
- * Un vino solo con le stesse parole: "Chi l'ha bevuto". Più vini, o uno che ne dice di più: la media, dicendo di quali.
+ * La riga per una bottiglia, { cosa, voto, sotto }, o null. `m`: da modelloScheda.
+ * "Chi l'ha bevuto" solo se il nome dice quale vino è, e in X-Wines ce n'è uno solo con le stesse parole. Se no "Voto degli altri": la
+ * media di tutti i vini di quella cantina con quella denominazione e quelle parole, dicendo quali.
  */
 export function chiHaBevuto(m, xwines, dati) {
-  if (!puoAverla(m)) return null;
+  if (!puoAverlo(m)) return null;
   const den = m.den.voce;
   const cantine = stessaCantina(m.produttore, Object.keys(xwines[den.id] ?? {}), dati);
-  const tutti = cantine.flatMap((c) => xwines[den.id][c]).map(([parole, tipologia, voto, voti]) => ({ parole: parole.split(' ').filter(Boolean), tipologia, voto, voti }));
-  const delTipo = m.tipologia.indovinata ? tutti : tutti.filter((x) => x.tipologia === m.tipologia.id);
-  const mie = paroleSue(m, cantine, dati);
-  const leMie = (x) => mie.every((p) => x.parole.includes(p));
-  // Nelle zone larghe il vino lo fa l'uva: un Primitivo Puglia non è un "Rosso Puglia".
-  const uve = new Set(den.larga ? dati.indiceVit.flatMap((e) => e.frase.split(' ')) : []);
-  const diAltri = (x) => x.parole.filter((p) => !mie.includes(p) && (p in ALTRO_VINO || uve.has(p)));
-  const simili = delTipo.filter(leMie);
-  const possibili = simili.filter((x) => !diAltri(x).length);
-  if (!possibili.length) return null;
-  const uguale = possibili.some((x) => x.parole.length === mie.length);
-  const voti = possibili.reduce((s, x) => s + x.voti, 0);
-  const voto = possibili.reduce((s, x) => s + x.voto * x.voti, 0) / voti;
-  if (possibili.length === 1 && uguale && !m.tipologia.indovinata) return frase('Chi l’ha bevuto', voto, voti);
-  // "Marca Oro Prosecco": se non c'è proprio quello, e la cantina ha un Marca Oro di Valdobbiadene, può essere l'altro.
-  const etichetta = mie.filter((p) => !(p in ALTRO_VINO));
-  const altrove = () => parenti(den, dati).some((id) => cantine.some((c) => xwines[id]?.[c]?.some(([parole]) => etichetta.every((p) => insieme(parole).has(p)))));
-  if (etichetta.length && !uguale && altrove()) return null;
-  // Se ci sono anche una Riserva o un Superiore, e manca quello senza altre parole, la bottiglia può essere una di quelle. Un rosé no: si vede.
-  const esclusi = [...new Set(simili.flatMap(diAltri))];
-  if (esclusi.some((p) => !ALTRO_VINO[p] || (!uguale && p !== 'rosato'))) return null;
-  const altriTipi = [...new Set(tutti.filter((x) => !delTipo.includes(x) && leMie(x)).map((x) => x.tipologia))];
-  return frase(`Chi ha bevuto ${quali(m, mie, { altriTipi, esclusi })}`, voto, voti);
+  const dette = paroleInPiu(m.nome, { den, cantine: [m.produttore, ...cantine], bottiglia: true }, dati);
+  const tipi = dette.filter((p) => p in TIPI);
+  const parole = dette.filter((p) => !(p in TIPI));
+  const lambrusco = /lambrusco/i.test(`${m.nome} ${den.nome}`);
+  const uve = new Set(dati.indiceVit.flatMap((e) => e.frase.split(' ')));
+  const uvaDetta = uvaNelNome(m.nome, m.vit?.voce, dati) || parole.some((p) => uve.has(p));
+  const altraUva = (p) => uvaDetta && uve.has(p) && !(p in TIPI) && !parole.includes(p); // un Cabernet Sauvignon non è un Sauvignon
+  const vini = cantine.flatMap((c) => xwines[den.id][c]).map(([p, tipologia, somma, voti]) => ({ parole: p.split(' ').filter(Boolean), tipologia, somma, voti }))
+    .filter((x) => parole.every((p) => x.parole.includes(p)) && tipi.every((t) => diTipo(x, t, lambrusco)) && !x.parole.some(altraUva)
+      && (den.id !== 'asti' || x.parole.includes('moscato') === parole.includes('moscato')));
+  if (!vini.length) return null;
+  const riga = (cosa, quelli, sotto) => {
+    const voti = quelli.reduce((s, x) => s + x.voti, 0);
+    const voto = Math.round((quelli.reduce((s, x) => s + x.somma, 0) * 10) / voti) / 10;
+    return { cosa, voto: `${numero(voto, 1)} su 5`, sotto: `${sotto}${numero(voti)} voti (dati fino al 2021)` };
+  };
+  const comuni = new Set([...COM_E, ...den.varianti.flatMap(pezzi), ...uve]);
+  const uguali = vini.filter((x) => x.parole.every((p) => dette.includes(p)));
+  if (parole.some((p) => !comuni.has(p)) && uguali.length === 1 && (m.tipologia.indovinata || diTipo(uguali[0], m.tipologia.id, lambrusco))) {
+    return riga('Chi l’ha bevuto', uguali, '');
+  }
+  const cantina = scritta(m.produttore) ? m.produttore : cantine[0];
+  return riga('Voto degli altri', vini, `${quali(m, { parole, tipi, tanti: vini.length > 1, cantina }, dati)}, `);
 }

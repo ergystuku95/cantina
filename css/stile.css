@@ -405,13 +405,7 @@ button.vino { width: 100%; border: 0; background: none; font: inherit; text-alig
 .con-icone li { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-piccolo); line-height: 1.25; }
 .con-icone .i { width: 26px; height: 26px; }
 
-/* Il voto medio degli altri: più piano del giudizio di casa. Finché il file non c'è, il posto lo tiene la frase più lunga, invisibile. */
-.chi-ha-bevuto { display: grid; grid-template-columns: 18px 1fr; gap: 0 var(--s2); font-size: var(--t-piccolo); color: var(--inchiostro-tenue); line-height: 1.4; margin: 0 var(--s1) var(--s4); }
-.chi-ha-bevuto > .i { width: 18px; height: 18px; margin-top: 2px; grid-area: 1 / 1; }
-.chi-ha-bevuto > span, .chi-ha-bevuto[data-spazio]::before { grid-area: 1 / 2; overflow-wrap: anywhere; }
-.chi-ha-bevuto[data-spazio]::before { content: attr(data-spazio); visibility: hidden; }
-
-/* Righe di dati con icona (temperatura, prezzi) */
+/* Righe di dati con icona (temperatura, prezzi, voto degli altri) */
 .righe { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
 .righe li { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; column-gap: var(--s3); min-height: 32px; }
 .righe .cosa { color: var(--inchiostro-tenue); }

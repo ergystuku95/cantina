@@ -1,8 +1,8 @@
-// "Chi l'ha bevuto": una riga sola, in piccolo, col voto medio degli altri. Non entra in nessun conto: il giudizio che conta è quello di casa.
+// Il voto degli altri: l'ultima riga dell'elenco coi prezzi. Non entra in nessun conto, e se qualcosa non va la scheda resta com'è.
 import { el } from '../dom.js';
-import { icona } from '../icone.js';
 import { caricaXwines } from '../dati-vini.js';
-import { chiHaBevuto, fraseLunga } from '../chi-ha-bevuto.js';
+import { chiHaBevuto, puoAverlo } from '../chi-ha-bevuto.js';
+import { riga } from './profilo-vino.js';
 
 // Per ogni Dati, il file pronto e quello in arrivo: si chiede una volta sola.
 const pronti = new WeakMap();
@@ -15,32 +15,23 @@ function carica({ dati, strumenti }) {
   return inArrivo.get(dati);
 }
 
-const SUBITO_MS = 200; // in così poco nessuno ha cominciato a leggere
+function leggi(m, dati) {
+  try { return chiHaBevuto(m, pronti.get(dati), dati); } catch { return null; } // il file è rovinato, o non c'è
+}
 
-/**
- * La riga per la bottiglia `m`, o null. La prima volta il file non c'è ancora: si lascia il posto per la frase più lunga, così quando
- * arriva non si sposta quello che si sta leggendo. Se arriva subito (di solito è già sul telefono), o se quel posto è ancora sotto lo
- * schermo, si stringe o si toglie: non se ne accorge nessuno.
- */
-export function rigaChiHaBevuto(ctx, m) {
-  const lunga = m.bottiglia ? fraseLunga(m, ctx.dati) : null;
-  if (!lunga) return null;
-  const riga = el('p', { class: 'chi-ha-bevuto' });
-  const scrivi = () => {
-    const testo = pronti.has(ctx.dati) ? chiHaBevuto(m, pronti.get(ctx.dati), ctx.dati) : null;
-    if (testo) riga.replaceChildren(icona('chi-ha-bevuto'), el('span', {}, testo));
-    return Boolean(testo);
+/** Mette la riga in fondo all'elenco; se l'elenco non c'è, da sola prima di "Fonti". Subito se il file c'è già, se no quando arriva. */
+export function mettiVotoAltri(pagina, ctx, m) {
+  if (!m.bottiglia || !puoAverlo(m)) return;
+  const metti = () => {
+    const v = leggi(m, ctx.dati);
+    if (!v) return;
+    const li = riga('chi-ha-bevuto', v.cosa, v.voto, v.sotto);
+    const elenco = pagina.querySelector('.righe');
+    if (elenco) { elenco.append(li); return; }
+    const sola = el('section', { class: 'riquadro', 'aria-label': 'Il voto degli altri' }, el('ul', { class: 'righe' }, li));
+    pagina.insertBefore(sola, pagina.querySelector('.fonti'));
   };
-  // Se la pagina si ridisegna e il posto c'era, resta.
-  const tenuto = document.querySelector('.chi-ha-bevuto')?.dataset.spazio === lunga;
-  if (pronti.has(ctx.dati) && !tenuto) return scrivi() ? riga : null;
-  riga.dataset.spazio = lunga;
-  if (scrivi()) return riga;
-  const disegnata = tenuto ? -Infinity : performance.now();
-  carica(ctx).then(() => {
-    if (!riga.isConnected) return;
-    const libera = performance.now() - disegnata < SUBITO_MS || riga.getBoundingClientRect().top > window.innerHeight;
-    if (!scrivi()) { if (libera) riga.remove(); } else if (libera) delete riga.dataset.spazio;
-  });
-  return riga;
+  if (pronti.has(ctx.dati)) { metti(); return; }
+  const scheda = pagina.firstElementChild;
+  carica(ctx).then(() => { if (scheda.isConnected) metti(); }); // se nel frattempo si è ridisegnata, ci pensa l'altra
 }

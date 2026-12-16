@@ -51,9 +51,11 @@ export const profumiEAbbinamenti = ({ profilo }) => el('section', { class: 'riqu
   conIcone('Profumi tipici', 'profumi', profilo.profumi, PROFUMI),
   conIcone('Abbinamenti', 'abbinamenti', profilo.abbinamenti, ABBINAMENTI));
 
+/** Una riga dell'elenco: icona, cosa, quanto, e sotto, in piccolo, il resto. */
+export const riga = (nomeIcona, cosa, quanto, sotto) => el('li', {},
+  icona(nomeIcona), el('span', { class: 'cosa' }, cosa), ' ', el('span', { class: 'quanto' }, quanto), ' ', sotto && el('span', { class: 'sotto-riga' }, sotto));
+
 export function temperaturaEPrezzi({ profilo }) {
-  const riga = (nomeIcona, cosa, quanto) => el('li', {},
-    icona(nomeIcona), el('span', { class: 'cosa' }, cosa), ' ', el('span', { class: 'quanto' }, quanto), ' ');
   return el('section', { class: 'riquadro', 'aria-label': 'Temperatura e prezzo' },
     el('ul', { class: 'righe' },
       riga('temperatura', 'Temperatura', profilo.temperatura),
