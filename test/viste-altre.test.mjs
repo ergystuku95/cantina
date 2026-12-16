@@ -24,7 +24,7 @@ test('home: con un utente il cerchio, con vini da votare la sezione', async () =
 });
 
 test('viste non ancora fatte: lo dicono e si torna indietro', async () => {
-  for (const v of ['scansiona', 'assaggio', 'lista', 'gusto', 'insieme', 'stasera', 'impara', 'info', 'accesso']) {
+  for (const v of ['assaggio', 'lista', 'gusto', 'insieme', 'stasera', 'impara', 'info', 'accesso']) {
     const doc = await disegnaVista(v, [], { dati: null });
     assert.match(testoDi(doc.body), /Questa parte arriva presto\./, v);
     assert.ok(doc.querySelector('h1'), v);

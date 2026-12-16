@@ -3,7 +3,11 @@ import { el, elSvg, soloHttps } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
 import { modelloScheda } from '../modello-scheda.js';
-import { avviso, elencoO, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
+import { cifraGiusta } from '../codici.js';
+import { cercaCodice } from '../off.js';
+import { ricorda, trovato } from '../trovati.js';
+import { spiegaCodice } from '../esiti-codice.js';
+import { avviso, daOpenFoodFacts, elencoO, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
 
 const SPIEGA_TIPO = {
@@ -109,13 +113,34 @@ function fonti({ profilo, fonte }) {
     fonte === 'catalogo' && el('p', {}, 'Bottiglia: Open Food Facts (ODbL).'));
 }
 
-export function disegna(contenitore, ctx) {
-  const { dati, parametri } = ctx;
-  const m = modelloScheda(parametri, ctx);
-  if (!m) {
-    contenitore.replaceChildren(...pagina(ctx, ...NON_TROVO[parametri[0]], tastoHome(), tastoCerca()));
+// Un codice che non è nel catalogo né tra quelli già trovati (un link, o la pagina ricaricata): si chiede in diretta.
+async function inDiretta(contenitore, ctx) {
+  const [, codice] = ctx.parametri;
+  contenitore.replaceChildren(indietro(ctx), el('h1', { role: 'status' }, 'Cerco questa bottiglia…'));
+  const cerca = ctx.strumenti?.cercaCodice ?? cercaCodice;
+  const esito = await cerca(codice, { ctx: ctx.dati, segnale: ctx.segnale }).catch((errore) => ({ errore }));
+  if (ctx.segnale.aborted) return;
+  if (esito.esito === 'vino') {
+    ricorda(esito.voce);
+    mostra(contenitore, ctx, modelloScheda(ctx.parametri, { ...ctx, trovato: () => esito.voce }));
     return;
   }
+  const { titolo, testo, riprova, daOff } = spiegaCodice(esito);
+  const riprovaQui = () => el('button', { type: 'button', class: 'tasto primario', onclick: () => inDiretta(contenitore, ctx) }, 'Riprova');
+  contenitore.replaceChildren(...pagina(ctx, titolo, testo, riprova ? riprovaQui() : tastoHome(), tastoCerca()));
+  if (daOff) contenitore.append(daOpenFoodFacts());
+}
+
+export function disegna(contenitore, ctx) {
+  const m = modelloScheda(ctx.parametri, { ...ctx, trovato });
+  if (m) return mostra(contenitore, ctx, m);
+  const [fonte, id] = ctx.parametri;
+  if (fonte === 'catalogo' && cifraGiusta(id)) return inDiretta(contenitore, ctx);
+  contenitore.replaceChildren(...pagina(ctx, ...NON_TROVO[fonte], tastoHome(), tastoCerca()));
+}
+
+function mostra(contenitore, ctx, m) {
+  const { dati } = ctx;
   const { stato } = m.profilo;
   contenitore.replaceChildren(...[
     indietro(ctx),

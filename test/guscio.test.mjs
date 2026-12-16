@@ -66,6 +66,16 @@ test('la home non aspetta i dati', async () => {
   await finche(() => document.querySelector('.scansiona'));
 });
 
+test('#scansiona aspetta il catalogo: senza, ogni vino sembrerebbe sconosciuto', async () => {
+  apriPagina('#scansiona');
+  let arrivano;
+  avvia({ carica: () => new Promise((r) => { arrivano = r; }) });
+  await finche(() => /Un attimo/.test(document.body.textContent));
+  arrivano(datiProva());
+  await finche(() => titolo() === 'Scansiona');
+  await finche(() => document.title === 'Scansiona · Cantina');
+});
+
 test('se intanto si cambia pagina, quella vecchia non torna', async () => {
   apriPagina('#cerca');
   let arrivano;

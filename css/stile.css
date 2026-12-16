@@ -390,6 +390,58 @@ h2 + .nota { margin-top: calc(-1 * var(--s2)); }
 .fonti ul { list-style: none; margin: 0 0 var(--s1); padding: 0 0 0 28px; }
 .fonti a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-underline-offset: 3px; }
 
+/* ───────────── Scansiona ───────────── */
+/* Il riquadro della fotocamera: scuro in tutti e due i temi, come uno schermo. Gli angoli sono quelli dell'icona. */
+.mirino {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s4);
+  aspect-ratio: 343 / 300; border-radius: 24px;
+  background: #171012; color: #FFFCF7;
+}
+.mirino video, .mirino .angoli { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mirino video { object-fit: cover; }
+.mirino .angoli { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .5)); }
+.mirino .linea { stroke-width: 2; opacity: .75; }
+.mirino.spento { background: var(--carta-alta); color: var(--accento-testo); padding: var(--s5); }
+.mirino.spento .i { width: 56px; height: 56px; stroke-width: 1.5; }
+.guida {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--tocco); margin: var(--s1) 0 var(--s2); font-weight: 700; text-align: center; line-height: 1.3;
+}
+.guida .i { color: var(--accento-testo); }
+.senza-codice { margin-top: var(--s4); }
+.senza-codice .nota { margin: 0 0 var(--s2); text-align: center; }
+.coppia { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.tasto.verticale .i { width: 30px; height: 30px; }
+/* Il tasto che apre la fotocamera del telefono è la sua etichetta: il campo vero sta nascosto dentro. */
+label.tasto { position: relative; }
+label.tasto:has(:focus-visible) { outline: 3px solid var(--accento-testo); outline-offset: 2px; }
+
+/* Messaggi e attese: icona grande, una frase, i tasti */
+.risposta { padding: var(--s5) var(--s4) var(--s4); }
+.risposta > .i { display: block; width: 56px; height: 56px; stroke-width: 1.5; color: var(--accento-testo); margin: 0 auto var(--s4); }
+.risposta h2 { justify-content: center; font-size: var(--t-grande); line-height: 1.15; text-align: center; margin-bottom: var(--s2); }
+.risposta h2:focus { outline: none; }
+.risposta p { text-align: center; overflow-wrap: anywhere; }
+.risposta .in-corso { font-weight: 700; }
+.risposta .tasti { margin-top: var(--s5); }
+.risposta .tasto { background: var(--carta-bassa); }
+.risposta .tasto.primario { background: var(--accento); }
+.risposta .tasto.tonale { background: var(--accento-velo); }
+progress {
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 10px; margin: 0 0 var(--s3);
+  border: 0; border-radius: 5px; overflow: hidden; background: var(--carta-bassa);
+}
+progress::-webkit-progress-bar { background: var(--carta-bassa); }
+progress::-webkit-progress-value { background: var(--accento-testo); border-radius: 5px; transition: width .3s; }
+progress::-moz-progress-bar { background: var(--accento-testo); }
+.dati-off { margin-top: var(--s4); font-size: var(--t-piccolo); color: var(--inchiostro-tenue); }
+.altro.dati-off > summary { font-weight: 400; }
+.dati-off .nota { margin-bottom: 0; text-align: left; }
+.candidati { margin-top: var(--s4); padding-block: var(--s3); }
+.candidati .elenco { margin: 0; }
+.candidati .goccia { margin: 3px 4.5px 0; } /* larga come le icone delle altre righe */
+
 /* ───────────── Assaggio guidato ───────────── */
 .vino-in-testa { display: flex; align-items: center; gap: var(--s3); margin: calc(-1 * var(--s3)) 0 var(--s2); }
 .vino-in-testa .nome { font-family: var(--serif); font-size: var(--t-medio); font-weight: 700; line-height: 1.2; display: block; }

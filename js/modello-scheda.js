@@ -2,6 +2,7 @@
 // Qui si decide cosa è certo e cosa è dedotto: la vista non deve mai confonderli.
 import { profiloBottiglia } from './profilo.js';
 import { soloHttps } from './dom.js';
+import { trovaPerCodice } from './codici.js';
 
 const certo = (x) => x.sicurezza === 'certo' || x.manuale === true;
 
@@ -66,10 +67,13 @@ function daVitigno(x, dati) {
   return m;
 }
 
-/** parametri: [fonte, id, tipologia?] della rotta #scheda. null se la voce non esiste. */
-export function modelloScheda([fonte, id, tipologia], { dati, vini }) {
+/**
+ * parametri: [fonte, id, tipologia?] della rotta #scheda. null se la voce non esiste.
+ * `trovato(codice)`: i vini trovati in diretta (trovati.js), che il catalogo non ha ancora.
+ */
+export function modelloScheda([fonte, id, tipologia], { dati, vini, trovato = () => undefined }) {
   if (fonte === 'den') return dati.mappaDen.has(id) ? daDenominazione(dati.mappaDen.get(id), tipologia, dati) : null;
   if (fonte === 'vit') return dati.mappaVit.has(id) ? daVitigno(dati.mappaVit.get(id), dati) : null;
-  const v = fonte === 'casa' ? vini.find((x) => x.id === id) : dati.perCodice.get(id);
+  const v = fonte === 'casa' ? vini.find((x) => x.id === id) : trovaPerCodice(id, dati.perCodice) ?? trovato(id);
   return v ? daVino(v, fonte, dati) : null;
 }

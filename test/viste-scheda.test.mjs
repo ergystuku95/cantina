@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { disegnaVista, datiProva, testoDi, CODICE_PECORINO } from './aiuti-dom.mjs';
 import { DOMANDE } from '../js/vocabolario.js';
+import { ErroreRete } from '../js/off.js';
+import { ricorda } from '../js/trovati.js';
 
 const avvisi = (doc) => [...doc.querySelectorAll('.avviso')].map(testoDi);
 const livelli = (doc) => [...doc.querySelectorAll('.barra .livello')].map(testoDi);
@@ -203,4 +205,58 @@ test('vino della casa', async () => {
   assert.equal(testoDi(doc.querySelector('h1')), 'Rosso di zio');
   assert.equal(doc.querySelectorAll('.barra').length, 5);
   assert.doesNotMatch(testoDi(doc.body), /Open Food Facts/);
+});
+
+const inDiretta = (codice) => ({ codice, nome: 'Riesling <i>Kabinett</i>', marca: 'Prova', formato: null, gradi: null, tipologia: 'bianco', den: null, vit: null, foto: 'http://example.org/no.jpg' });
+
+test('vino trovato in diretta: la scheda lo prende dalla memoria, senza richiederlo', async () => {
+  ricorda(inDiretta('4006381333931'));
+  const doc = await disegnaVista('scheda', ['catalogo', '4006381333931'], { strumenti: { cercaCodice: () => assert.fail('non serve') } });
+  assert.equal(testoDi(doc.querySelector('h1')), 'Riesling <i>Kabinett</i>');
+  assert.equal(doc.querySelector('main i, .foto img'), null);
+  assert.match(testoDi(doc.querySelector('.fonti')), /Open Food Facts \(ODbL\)/);
+});
+
+test('codice che non c’è né nel catalogo né in memoria: la scheda lo chiede', async () => {
+  const chiesti = [];
+  const cercaCodice = async (codice) => { chiesti.push(codice); return { esito: 'vino', voce: inDiretta(codice) }; };
+  const doc = await disegnaVista('scheda', ['catalogo', '4000000000044'], { strumenti: { cercaCodice } });
+  assert.deepEqual(chiesti, ['4000000000044']);
+  assert.match(testoDi(doc.querySelector('h1')), /^Riesling/);
+  // la seconda volta è in memoria
+  await disegnaVista('scheda', ['catalogo', '4000000000044'], { strumenti: { cercaCodice } });
+  assert.equal(chiesti.length, 1);
+});
+
+test('la scheda in diretta che non arriva: non trovato, non è un vino, senza rete', async () => {
+  const casi = [
+    [async () => ({ esito: 'non-trovato' }), /Non conosco questa bottiglia/],
+    [async () => ({ esito: 'non-vino', nome: 'Birra' }), /Non sembra un vino/],
+    [async () => { throw new ErroreRete('senza-rete'); }, /Sei senza rete/],
+  ];
+  for (const [cercaCodice, testo] of casi) {
+    const doc = await disegnaVista('scheda', ['catalogo', '4000000000051'], { strumenti: { cercaCodice } });
+    assert.match(testoDi(doc.querySelector('h1')), testo);
+    assert.ok(doc.querySelector('a.tasto[href="#cerca"]'));
+    assert.equal(/licenza ODbL/.test(testoDi(doc.body)), /vino/.test(testo.source), 'da dove viene, se c’è un dato');
+  }
+  // dopo la rete torna: Riprova
+  let prove = 0;
+  const cercaCodice = async (codice) => { if (prove++ === 0) throw new ErroreRete('senza-rete'); return { esito: 'vino', voce: inDiretta(codice) }; };
+  const doc = await disegnaVista('scheda', ['catalogo', '4000000000068'], { strumenti: { cercaCodice } });
+  [...doc.querySelectorAll('button')].find((b) => /Riprova/.test(b.textContent)).click();
+  await new Promise((r) => setTimeout(r, 10));
+  assert.match(testoDi(doc.querySelector('h1')), /^Riesling/);
+});
+
+test('se si esce mentre la scheda aspetta, non scrive più niente', async () => {
+  const a = new AbortController();
+  let rispondi;
+  const attesa = disegnaVista('scheda', ['catalogo', '4000000000075'], { segnale: a.signal, strumenti: { cercaCodice: () => new Promise((r) => { rispondi = r; }) } });
+  for (let i = 0; i < 100 && !rispondi; i++) await new Promise((r) => setTimeout(r, 2));
+  assert.match(testoDi(document.body), /Cerco questa bottiglia/);
+  a.abort();
+  rispondi({ esito: 'vino', voce: inDiretta('4000000000075') });
+  await attesa;
+  assert.doesNotMatch(testoDi(document.body), /Riesling/);
 });

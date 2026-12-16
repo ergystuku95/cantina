@@ -41,6 +41,11 @@ export const rigaVitigno = (v, href) => rigaVino({
 /** Dato dedotto o generico: riquadro tratteggiato, per non sembrare mai certo. */
 export const avviso = (nomeIcona, ...figli) => el('div', { class: 'avviso' }, icona(nomeIcona), el('div', {}, figli));
 
+/** Da dove vengono i dati presi in diretta, con le due sigle spiegate a un tocco. */
+export const daOpenFoodFacts = () => el('details', { class: 'altro dati-off' },
+  el('summary', {}, 'Dati: Open Food Facts, licenza ODbL', icona('apri', 'm')),
+  el('p', { class: 'nota' }, 'Open Food Facts è un catalogo di prodotti scritto da volontari: può avere errori. ODbL è la licenza che lascia usare i dati a tutti, dicendo da dove vengono.'));
+
 let contatore = 0;
 
 /** Il testo di una scheda: ogni parola del glossario è un tasto che apre la sua spiegazione qui sotto. */

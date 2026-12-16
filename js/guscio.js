@@ -7,6 +7,7 @@ import { pagina, tastoHome } from './viste/parti.js';
 import * as home from './viste/home.js';
 import * as scheda from './viste/scheda.js';
 import * as cerca from './viste/cerca.js';
+import * as scansiona from './viste/scansiona.js';
 import * as inArrivo from './viste/in-arrivo.js';
 
 /**
@@ -15,11 +16,11 @@ import * as inArrivo from './viste/in-arrivo.js';
  * scatta quando si lascia la pagina: lì una vista spegne la fotocamera o ferma quello che ha in corso.
  */
 export const VISTE = {
-  home, scheda, cerca,
-  scansiona: inArrivo, assaggio: inArrivo, lista: inArrivo, gusto: inArrivo, insieme: inArrivo,
+  home, scheda, cerca, scansiona,
+  assaggio: inArrivo, lista: inArrivo, gusto: inArrivo, insieme: inArrivo,
   stasera: inArrivo, impara: inArrivo, info: inArrivo, accesso: inArrivo,
 };
-const SERVONO_DATI = new Set(['scheda', 'cerca']);
+const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona']);
 
 export async function avvia({ carica = caricaDati } = {}) {
   const contenitore = document.getElementById('vista');

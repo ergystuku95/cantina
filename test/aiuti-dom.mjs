@@ -31,17 +31,22 @@ export function apriPagina(hash = '') {
   finestra.scrollTo = (x, y) => { altezza = y; };
   Object.assign(globalThis, {
     window: finestra, document: finestra.document, location: finestra.location, history: finestra.history,
+    localStorage: finestra.localStorage,
   });
   return finestra;
 }
 
-/** Disegna una vista e restituisce il documento. `opzioni` sostituisce i campi del Contesto. */
-export async function disegnaVista(nome, parametri = [], opzioni = {}) {
+/**
+ * Disegna una vista e restituisce il documento. `opzioni` sostituisce i campi del Contesto;
+ * `senzaMediaDevices: true` è un telefono senza fotocamera dal vivo, `strumenti` mette al posto di quelli veri degli attrezzi finti.
+ */
+export async function disegnaVista(nome, parametri = [], { senzaMediaDevices = false, ...opzioni } = {}) {
   const { document: doc } = apriPagina();
+  if (senzaMediaDevices) Object.defineProperty(globalThis, 'navigator', { value: { onLine: true }, configurable: true, writable: true });
   montaIcone(doc);
   const ctx = {
     dati: opzioni.dati ?? datiProva(), vai() {}, indietro() {},
-    utente: null, casa: null, vini: [], assaggi: [], archivio: null,
+    utente: null, casa: null, vini: [], assaggi: [], archivio: null, segnale: new AbortController().signal,
     ...opzioni, vista: nome, parametri,
   };
   await VISTE[nome].disegna(doc.getElementById('vista'), ctx);
