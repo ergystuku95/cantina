@@ -3,25 +3,75 @@ name: Pubblica
 on:
   push:
     branches: [main]
+  schedule:
+    # Il 1° di ogni mese alle 4 (UTC): aggiorna l'elenco dei vini e ripubblica.
+    - cron: '0 4 1 * *'
   workflow_dispatch:
 
+# In cima solo lettura: i permessi in più stanno nei singoli job.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
 jobs:
-  pubblica:
+  # Gira solo il 1° del mese o se lo avvii a mano. Un commit fatto con GITHUB_TOKEN
+  # non fa partire altri workflow: per questo la pubblicazione sta qui sotto, nello stesso file.
+  aggiorna:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      # Lo script usa solo moduli del repository: non serve installare dipendenze.
+      # Se il download fallisce o il catalogo si riduce troppo, esce con errore e il job si ferma.
+      - name: Scarica il catalogo
+        run: node strumenti/aggiorna-catalogo.mjs
+
+      - name: Controlla i dati
+        run: npm run controlla
+
+      # meta.controllato cambia a ogni giro: c'è un commit al mese e il repository resta attivo (regola dei 60 giorni).
+      # Se non è cambiato niente (secondo avvio a mano nello stesso giorno) non fa il commit e va avanti.
+      - name: Commit e push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dati/catalogo.json dati/meta.json
+          if git diff --cached --quiet; then
+            echo "Niente da cambiare."
+          else
+            git commit -m "Catalogo di $(date -u +%Y-%m)"
+            git push origin HEAD:main
+          fi
+
+  # Pubblica sempre l'ultima versione di main (dopo "aggiorna" è un commit nuovo).
+  # Se "aggiorna" fallisce non parte: il sito resta com'era e GitHub manda l'email.
+  pubblica:
+    needs: aggiorna
+    if: always() && (needs.aggiorna.result == 'success' || needs.aggiorna.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Prepara il sito
         run: |
@@ -29,7 +79,9 @@ jobs:
           for voce in index.html manifest.webmanifest sw.js css js vendor dati icone; do
             if [ -e "$voce" ]; then cp -r "$voce" _sito/; fi
           done
-          sed -i "s/'sviluppo'/'${GITHUB_SHA}'/" _sito/sw.js
+          # La versione è il commit davvero scaricato, non quello che ha fatto partire il workflow.
+          VERSIONE=$(git rev-parse HEAD)
+          sed -i "s/'sviluppo'/'${VERSIONE}'/" _sito/sw.js
 
       - uses: actions/configure-pages@v5
 
