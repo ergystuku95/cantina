@@ -88,6 +88,11 @@ test('le parole comuni non diventano nomi che si scrivono quasi uguale', () => {
   assert.equal(ids('uve vermentina')[0], 'vermentino', 'una parola lunga è difficile che sia un’altra');
 });
 
+test('un testo enorme si taglia: contano i primi 4.000 caratteri', () => {
+  assert.deepEqual(ids(`${'x '.repeat(1900)}\nBAROLO`), ['barolo']);
+  assert.deepEqual(ids(`${'x '.repeat(2000)}\nBAROLO`), []);
+});
+
 test('al massimo 5, senza doppioni', () => {
   const t = 'BAROLO\nBARBARESCO\nSOAVE\nGAVI\nLANGHE\nROERO\nNEBBIOLO\nBARBERA\nBarolo';
   const c = estraiCandidati(t, iD, iV);

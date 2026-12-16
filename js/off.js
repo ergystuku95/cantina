@@ -7,13 +7,20 @@ const CAMPI = ['code', 'product_name', 'product_name_it', 'generic_name', 'gener
   'nutriments', 'image_front_small_url', 'image_small_url'].join(',');
 const TEMPO_MS = 10_000;
 
-/** `tipo`: 'senza-rete' (il telefono non raggiunge il sito) o 'non-risponde' (il sito c'è ma non dà una risposta buona). */
+/** `tipo`: 'senza-rete' (lo dice il telefono), 'irraggiungibile' (il sito non si raggiunge) o 'non-risponde' (c'è, ma non dà una risposta buona). */
 export class ErroreRete extends Error {
   constructor(tipo, causa) {
     super(tipo, { cause: causa });
     this.name = 'ErroreRete';
     this.tipo = tipo;
   }
+}
+
+/** L'ErroreRete giusto per una richiesta fallita. "Senza rete" si dice solo se lo sa il telefono: un sito può mancare anche con la rete. */
+export function comeErroreRete(e) {
+  if (e instanceof ErroreRete) return e;
+  if (globalThis.navigator?.onLine === false) return new ErroreRete('senza-rete', e);
+  return new ErroreRete(e instanceof TypeError ? 'irraggiungibile' : 'non-risponde', e); // TypeError: fetch non è arrivato al sito
 }
 
 // Il prodotto, o null se non c'è.
@@ -45,9 +52,7 @@ export async function cercaCodice(codice, { fetch = globalThis.fetch, ctx, segna
     }
   } catch (e) {
     segnale?.throwIfAborted();
-    if (e instanceof ErroreRete) throw e;
-    // TypeError è la rete che manca. Un JSON illeggibile o un'attesa troppo lunga no, a meno che il telefono dica di essere isolato.
-    throw new ErroreRete(e instanceof TypeError || globalThis.navigator?.onLine === false ? 'senza-rete' : 'non-risponde', e);
+    throw comeErroreRete(e);
   } finally {
     clearTimeout(orologio);
     segnale?.removeEventListener('abort', esci);

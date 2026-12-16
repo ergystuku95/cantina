@@ -88,13 +88,52 @@ async function primaLaCache(richiesta) {
   return (await (await caches.open(CACHE)).match(richiesta)) ?? fetch(richiesta);
 }
 
-// In cache al primo uso.
-async function ocr(richiesta) {
-  const copia = await (await caches.open(CACHE_OCR)).match(richiesta);
-  if (copia) return copia;
-  const risposta = await fetch(richiesta);
-  if (risposta.ok) await conserva(CACHE_OCR, richiesta, risposta);
-  return risposta;
+const FERMO_MS = 20_000;
+
+/** Scarica un file della lettura: { risposta, salvata }. `risposta` non va letta ma copiata: serve anche a chi lo chiede intanto. */
+async function scaricaOcr(indirizzo) {
+  // Se per 20 secondi non arriva niente si lascia: chi riprova non deve attaccarsi a uno scaricamento morto.
+  const interruttore = new AbortController();
+  let orologio;
+  const vivo = () => { clearTimeout(orologio); orologio = setTimeout(() => interruttore.abort(), FERMO_MS); };
+  const salva = async (copia) => {
+    const pezzi = [];
+    const lettore = copia.body.getReader();
+    for (let p = await lettore.read(); !p.done; p = await lettore.read()) { vivo(); pezzi.push(p.value); }
+    clearTimeout(orologio);
+    const intera = new Response(new Blob(pezzi), { headers: { 'content-type': copia.headers.get('content-type') ?? '' } });
+    await (await caches.open(CACHE_OCR)).put(indirizzo, intera);
+  };
+  vivo();
+  try {
+    const risposta = await fetch(indirizzo, { signal: interruttore.signal });
+    if (!risposta.ok) { clearTimeout(orologio); return { risposta }; }
+    return { risposta, salvata: salva(risposta.clone()).catch((e) => { clearTimeout(orologio); console.warn('Copia non salvata:', e); }) };
+  } catch (e) {
+    clearTimeout(orologio);
+    throw e;
+  }
+}
+
+// I file della lettura in arrivo: indirizzo → promessa di { risposta, salvata }, finché la copia non è salvata.
+const inArrivo = new Map();
+
+// In cache al primo uso. La risposta parte subito, così la pagina vede i byte arrivare. Chi chiede un file già in arrivo
+// (il motore che parte, o chi annulla e riprova) riceve gli stessi byte dall'inizio: si scarica una volta sola.
+function ocr(evento, indirizzo) {
+  const prima = inArrivo.get(indirizzo);
+  const giro = (async () => {
+    const gia = await prima?.catch(() => null);
+    if (gia?.salvata) return gia;
+    const copia = await (await caches.open(CACHE_OCR)).match(indirizzo);
+    return copia ? { risposta: copia } : scaricaOcr(indirizzo);
+  })();
+  inArrivo.set(indirizzo, giro);
+  evento.waitUntil(giro.then(({ salvata }) => salvata).catch(() => {}).then(() => {
+    if (inArrivo.get(indirizzo) === giro) inArrivo.delete(indirizzo);
+  }));
+  // Solo quella in arrivo serve anche ad altri: le altre si danno così, senza tenerne una copia in memoria.
+  evento.respondWith(giro.then(({ risposta, salvata }) => (salvata ? risposta.clone() : risposta)));
 }
 
 // Subito la copia, e intanto si scarica quella nuova per la prossima volta.
@@ -116,6 +155,6 @@ self.addEventListener('fetch', (evento) => {
   const percorso = request.url.slice(scope.length).replace(/[?#].*$/, '');
   if (percorso === '' || percorso === 'index.html') evento.respondWith(primaLaCache(scope));
   else if (percorso.startsWith('dati/')) dati(evento);
-  else if (percorso.startsWith(CARTELLA_OCR)) evento.respondWith(ocr(request));
+  else if (percorso.startsWith(CARTELLA_OCR)) ocr(evento, scope + percorso);
   else evento.respondWith(primaLaCache(request));
 });

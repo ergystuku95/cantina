@@ -9,12 +9,15 @@ export function spiegaCodice({ esito, nome, incompleto, errore }) {
     return { segno: 'senza-rete', titolo: 'Sei senza rete', riprova: true,
       testo: 'Non riesco a raggiungere il catalogo online. Riprova quando il telefono prende, oppure cerca il vino per nome.' };
   }
+  if (errore?.tipo === 'irraggiungibile') {
+    return { segno: 'non-risponde', titolo: 'Non riesco a raggiungere il catalogo online', riprova: true, testo: 'Riprova tra poco, oppure cerca il vino per nome.' };
+  }
   if (errore) {
     return { segno: 'non-risponde', titolo: 'Non riesco a cercarlo', riprova: true, testo: 'Il catalogo online non risponde. Riprova tra poco.' };
   }
   if (esito === 'non-vino') {
     return { segno: 'non-vino', titolo: 'Non sembra un vino', daOff: true,
-      testo: nome ? `Nel catalogo online si chiama «${nome}».` : 'Nel catalogo online è un altro prodotto.' };
+      testo: nome ? `Nel catalogo online si chiama «${nome}».` : 'Nel catalogo online non risulta tra i vini.' };
   }
   if (incompleto) {
     return { segno: 'non-so', titolo: 'Non conosco questa bottiglia', daOff: true, testo: 'Nel catalogo online c’è, ma mancano i dati che mi servono.' };

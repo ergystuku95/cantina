@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { cercaCodice, ErroreRete } from '../js/off.js';
+import { conOnLine, rete } from './aiuti-rete.mjs';
 import { creaContesto } from '../js/catalogo.js';
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`./fixture/${f}`, import.meta.url), 'utf8'));
@@ -10,14 +11,6 @@ const json = (corpo, status = 200) => new Response(JSON.stringify(corpo), { stat
 const risposta = (corpo, status) => async () => json(corpo, status);
 const vino = (altro = {}) => ({ status: 1, product: { code: '8000000000101', product_name: "Montepulciano d'Abruzzo", brands: 'Cantina Prova,Altra',
   quantity: '750 ml', categories_tags: ['en:beverages', 'en:wines', 'en:red-wines'], nutriments: { alcohol: 13 }, image_front_small_url: 'https://example.org/f.jpg', ...altro } });
-const rete = (tipo) => (e) => e instanceof ErroreRete && e.tipo === tipo;
-
-/** Cambia navigator.onLine per la durata della prova. */
-async function conOnLine(onLine, prova) {
-  const vero = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
-  Object.defineProperty(globalThis, 'navigator', { value: { onLine }, configurable: true });
-  try { await prova(); } finally { Object.defineProperty(globalThis, 'navigator', vero); }
-}
 
 test('un vino: la voce come quelle del catalogo', async () => {
   const e = await cercaCodice('8000000000101', { fetch: risposta(vino()), ctx });
@@ -76,10 +69,14 @@ test('codice che non è un codice: nessuna richiesta', async () => {
 
 test('senza rete', async () => {
   await assert.rejects(cercaCodice('8000000000003', { fetch: () => Promise.reject(new TypeError('Load failed')), ctx }), ErroreRete);
-  await assert.rejects(cercaCodice('8000000000003', { fetch: () => Promise.reject(new TypeError('Load failed')), ctx }), rete('senza-rete'));
+  const giu = () => Promise.reject(new TypeError('Load failed'));
+  await conOnLine(false, () => assert.rejects(cercaCodice('8000000000003', { fetch: giu, ctx }), rete('senza-rete')));
+  // il telefono si dice collegato: non si può dire che è senza rete
+  await conOnLine(true, () => assert.rejects(cercaCodice('8000000000003', { fetch: giu, ctx }), rete('irraggiungibile')));
   // la risposta si interrompe a metà
   const rotta = async () => ({ ok: true, status: 200, json: () => Promise.reject(new TypeError('Load failed')) });
-  await assert.rejects(cercaCodice('8000000000003', { fetch: rotta, ctx }), rete('senza-rete'));
+  await conOnLine(false, () => assert.rejects(cercaCodice('8000000000003', { fetch: rotta, ctx }), rete('senza-rete')));
+  await conOnLine(true, () => assert.rejects(cercaCodice('8000000000003', { fetch: rotta, ctx }), rete('irraggiungibile')));
 });
 
 test('il catalogo online non risponde: 429, 5xx, HTML, JSON strano', async () => {

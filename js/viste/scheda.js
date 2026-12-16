@@ -34,9 +34,11 @@ const bottiglia = (tinta) => elSvg('svg', { viewBox: '0 0 48 124', 'aria-hidden'
 function foto({ foto: indirizzo, tipologia }) {
   const disegno = bottiglia(tipologia?.sicura ? `t-${tipologia.id}` : null);
   if (!indirizzo) return el('div', { class: 'foto' }, disegno);
-  const img = el('img', { alt: 'Foto della bottiglia', src: indirizzo, referrerpolicy: 'no-referrer', decoding: 'async' });
-  const cornice = el('div', { class: 'foto vera' }, img);
-  img.addEventListener('error', () => { cornice.className = 'foto'; cornice.replaceChildren(disegno); });
+  // Il disegno c'è da subito: la foto prende il suo posto solo quando è arrivata, e può anche non arrivare mai.
+  const img = el('img', { alt: 'Foto della bottiglia', hidden: true, src: indirizzo, referrerpolicy: 'no-referrer', decoding: 'async' });
+  const cornice = el('div', { class: 'foto' }, disegno, img);
+  img.addEventListener('load', () => { img.hidden = false; cornice.className = 'foto vera'; cornice.replaceChildren(img); });
+  img.addEventListener('error', () => img.remove());
   return cornice;
 }
 

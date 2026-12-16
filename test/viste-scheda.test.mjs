@@ -76,17 +76,35 @@ test('i dati di Open Food Facts restano testo', async () => {
   assert.equal(globalThis.colpito, undefined);
 });
 
-test('foto: solo https, senza dire da dove si arriva, e bottiglia disegnata se non si carica', async () => {
+test('foto: solo https, senza dire da dove si arriva', async () => {
   const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO]);
   const img = doc.querySelector('.foto img');
   assert.equal(img.getAttribute('src'), 'https://example.org/pecorino.jpg');
   assert.equal(img.getAttribute('referrerpolicy'), 'no-referrer');
-  img.dispatchEvent(new window.Event('error'));
-  assert.equal(doc.querySelector('.foto img'), null);
-  assert.ok(doc.querySelector('.foto svg'));
   const senza = await disegnaVista('scheda', ['catalogo', '8000000000104']);
   assert.equal(senza.querySelector('.foto img'), null);
   assert.ok(senza.querySelector('.foto svg'));
+});
+
+test('foto: finché non arriva, o se non arriva, c’è la bottiglia disegnata', async () => {
+  const apri = async () => {
+    const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO]);
+    return { cornice: doc.querySelector('.foto'), img: doc.querySelector('.foto img') };
+  };
+  const { cornice, img } = await apri();
+  assert.ok(cornice.querySelector('svg'), 'in attesa: il disegno');
+  assert.equal(img.hidden, true, 'la foto non occupa posto e non viene letta ad alta voce');
+  assert.equal(cornice.classList.contains('vera'), false, 'niente riquadro bianco');
+  img.dispatchEvent(new window.Event('load'));
+  assert.deepEqual([...cornice.children], [img]);
+  assert.equal(img.hidden, false);
+  assert.ok(cornice.classList.contains('vera'));
+
+  const rotta = await apri();
+  rotta.img.dispatchEvent(new window.Event('error'));
+  assert.equal(rotta.cornice.querySelector('img'), null);
+  assert.ok(rotta.cornice.querySelector('svg'));
+  assert.equal(rotta.cornice.className, 'foto');
 });
 
 test('collegamento probabile: "Probabilmente", mai tra i dati certi', async () => {
@@ -233,12 +251,13 @@ test('la scheda in diretta che non arriva: non trovato, non è un vino, senza re
     [async () => ({ esito: 'non-trovato' }), /Non conosco questa bottiglia/],
     [async () => ({ esito: 'non-vino', nome: 'Birra' }), /Non sembra un vino/],
     [async () => { throw new ErroreRete('senza-rete'); }, /Sei senza rete/],
+    [async () => { throw new ErroreRete('irraggiungibile'); }, /Non riesco a raggiungere il catalogo online/],
   ];
   for (const [cercaCodice, testo] of casi) {
     const doc = await disegnaVista('scheda', ['catalogo', '4000000000051'], { strumenti: { cercaCodice } });
     assert.match(testoDi(doc.querySelector('h1')), testo);
     assert.ok(doc.querySelector('a.tasto[href="#cerca"]'));
-    assert.equal(/licenza ODbL/.test(testoDi(doc.body)), /vino/.test(testo.source), 'da dove viene, se c’è un dato');
+    assert.equal(/licenza ODbL/.test(testoDi(doc.body)), /un vino/.test(testo.source), 'da dove viene, se c’è un dato');
   }
   // dopo la rete torna: Riprova
   let prove = 0;

@@ -4,6 +4,7 @@ import { distanzaModifica, normalizza } from './testo.js';
 
 const MASSIMO = 5;
 const MIN_ERRORE = 5; // sotto le 5 lettere la parola dev'essere identica
+const MAX_TESTO = 4000; // un'etichetta ne ha molti meno: oltre è solo confusione, e il confronto diventa lento
 const LUNGA = 7; // da qui in su un errore solo non basta a farne un'altra parola
 // Parole piccole, che la lettura spesso sbaglia o perde: il confronto le salta da tutte e due le parti.
 const LEGAMI = new Set(['d', 'di', 'da', 'de', 'del', 'dei', 'degli', 'dell', 'della', 'delle', 'dello', 'e', 'ed', 'o', 'in', 'i', 'il', 'l', 'la', 'le', 'lo', 'gli']);
@@ -122,7 +123,7 @@ const stesso = (m, o) => m.da === o.da && m.a === o.a;
  * denominazione; per saperlo serve `mappaDen`, facoltativa. Il vitigno dentro una denominazione resta: è un'ipotesi utile.
  */
 export function estraiCandidati(testo, indiceDen, indiceVit, mappaDen = null) {
-  const lette = leggiParole(testo);
+  const lette = leggiParole(String(testo ?? '').slice(0, MAX_TESTO));
   const tutte = [...trovaFrasi('denominazione', lette, indiceDen), ...trovaFrasi('vitigno', lette, indiceVit)];
   const copre = (o, m) => {
     if (stesso(o, m)) return o.sbagli === 0 && m.sbagli > 0;

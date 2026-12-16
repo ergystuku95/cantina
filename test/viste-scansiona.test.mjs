@@ -183,7 +183,7 @@ test('codice nuovo: lo cerca in diretta, lo ricorda e apre la scheda', async () 
 test('non è un vino, non trovato, incompleto: una frase e una via d’uscita', async () => {
   const esiti = [
     [{ esito: 'non-vino', nome: '<b>Birra</b>' }, /Non sembra un vino.*«<b>Birra<\/b>»/, true],
-    [{ esito: 'non-vino', nome: null }, /Non sembra un vino/, true],
+    [{ esito: 'non-vino', nome: null }, /Non sembra un vino.*Nel catalogo online non risulta tra i vini\./, true],
     [{ esito: 'non-trovato' }, /Non conosco questa bottiglia/, false],
     [{ esito: 'non-trovato', incompleto: true }, /Non conosco questa bottiglia.*mancano/, true],
   ];
@@ -201,14 +201,16 @@ test('non è un vino, non trovato, incompleto: una frase e una via d’uscita', 
   }
 });
 
-test('senza rete, o catalogo online fermo: due messaggi diversi, e Riprova', async () => {
+test('senza rete, catalogo irraggiungibile o fermo: tre messaggi diversi, e Riprova', async () => {
   // I vini trovati restano in memoria per tutti i test: ogni giro ha il suo codice.
-  for (const [tipo, testo, codice] of [['senza-rete', /Sei senza rete/, '4000000000082'], ['non-risponde', /Il catalogo online non risponde\. Riprova tra poco\./, '4000000000099']]) {
+  for (const [tipo, testo, codice] of [['senza-rete', /Sei senza rete/, '4000000000082'],
+    ['irraggiungibile', /Non riesco a raggiungere il catalogo online/, '4000000000129'], ['non-risponde', /Il catalogo online non risponde\. Riprova tra poco\./, '4000000000099']]) {
     let prove = 0;
     const a = await apri({ cercaCodice: async () => { if (prove++ === 0) throw new ErroreRete(tipo); return { esito: 'vino', voce: voce(codice) }; } });
     a.leggi(codice);
     await attimo();
     assert.ok(ha(a.doc, testo), tipo);
+    assert.equal(ha(a.doc, /senza rete/i), tipo === 'senza-rete');
     assert.ok(tasto(a.doc, /Cerca a mano/));
     tasto(a.doc, /Riprova/).click();
     await attimo();
@@ -265,10 +267,13 @@ test('etichetta: avanzamento, poi "È uno di questi?"', async () => {
   assert.equal(a.accesi, 0);
   const barra = a.doc.querySelector('progress');
   assert.ok(barra.hasAttribute('aria-label') || barra.closest('label'));
+  assert.equal(ha(a.doc, /Scarico il lettore/), false, 'non si sa ancora se serve');
   avanza({ fase: 'scarico', quanto: 0.25 });
   assert.equal(barra.value, 0.25);
   assert.ok(ha(a.doc, /Sto leggendo l’etichetta…/));
-  assert.ok(ha(a.doc, /La prima volta ci vuole qualche secondo in più/));
+  assert.ok(ha(a.doc, /Scarico il lettore, circa 6,5 MB/));
+  avanza({ fase: 'lettura', quanto: 0.6 });
+  assert.equal(ha(a.doc, /Scarico il lettore/), false, 'solo mentre scarica');
   assert.ok(tasto(a.doc, /Annulla/));
   finisci('CHIANTI\nSangiovese 2021');
   await attimo();
@@ -294,6 +299,38 @@ test('tornando indietro da una scheda si ritrova l’elenco; Indietro riporta al
   assert.equal(b.accesi, 1);
 });
 
+test('etichetta: i nomi della bottiglia di prima non tornano', async () => {
+  const testi = ['CHIANTI', 'Zzyx Qwerty'];
+  const a = await apri({ leggiTesto: async () => testi.shift() });
+  scatta(a.doc, /Leggi l’etichetta/);
+  await finche(() => a.doc.querySelector('a.vino'));
+  scatta(a.doc, /un’altra foto/);
+  await finche(() => ha(a.doc, /Non riconosco nessun vino/));
+  // "Cerca a mano" e poi Indietro
+  const b = attrezzi();
+  await VISTE.scansiona.disegna(a.doc.getElementById('vista'), { ...b.opzioni, dati: datiProva(), vista: 'scansiona', parametri: [] });
+  await attimo();
+  assert.equal(a.doc.querySelector('a.vino'), null);
+  assert.equal(testoDi(a.doc.querySelector('h1')), 'Scansiona');
+});
+
+test('etichetta: se è la rete che manca lo dice, e si riprova con la stessa foto', async () => {
+  for (const [tipo, testo] of [['senza-rete', /Sei senza rete.*prima volta/], ['irraggiungibile', /Non riesco a scaricare il lettore/], ['non-risponde', /Non riesco a scaricare il lettore/]]) {
+    const lette = [];
+    const a = await apri({ leggiTesto: async (file) => { lette.push(file); if (lette.length === 1) throw new ErroreRete(tipo); return 'CHIANTI'; } });
+    scatta(a.doc, /Leggi l’etichetta/);
+    await attimo();
+    assert.ok(ha(a.doc, testo), testoDi(a.doc.body));
+    assert.equal(ha(a.doc, /senza rete/i), tipo === 'senza-rete');
+    assert.doesNotMatch(testoDi(a.doc.body), /un’altra foto|Non riesco a leggere/, 'la foto va bene');
+    assert.ok(tasto(a.doc, /Cerca a mano/));
+    tasto(a.doc, /Riprova/).click();
+    await attimo();
+    assert.ok(a.doc.querySelector('a.vino'));
+    assert.equal(lette[1], lette[0]);
+  }
+});
+
 test('etichetta: annullare torna allo scanner', async () => {
   let segnale;
   const a = await apri({ leggiTesto: (file, o) => { segnale = o.segnale; return new Promise((ok, ko) => o.segnale.addEventListener('abort', () => ko(o.segnale.reason))); } });
@@ -306,12 +343,11 @@ test('etichetta: annullare torna allo scanner', async () => {
   assert.doesNotMatch(testoDi(a.doc.body), /Non riesco/);
 });
 
-test('etichetta: niente di leggibile, nessun candidato, guasto, senza rete', async () => {
+test('etichetta: niente di leggibile, nessun candidato, guasto', async () => {
   const casi = [
     [async () => ' \n', /Non riesco a leggere l’etichetta/],
     [async () => 'Zzyx Qwerty', /Non riconosco nessun vino/],
     [async () => { throw new Error('La lettura si è fermata'); }, /Non riesco a leggere l’etichetta/],
-    [async () => { throw new ErroreRete('senza-rete'); }, /Sei senza rete.*prima volta/],
   ];
   for (const [leggiTesto, testo] of casi) {
     const a = await apri({ leggiTesto });

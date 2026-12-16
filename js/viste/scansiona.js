@@ -178,21 +178,27 @@ export function disegna(contenitore, ctx) {
   // ── L'etichetta ──
   async function daEtichetta(file) {
     const segnale = comincia();
-    const { nodo, aggiorna } = attesa({
-      segno: 'etichetta', testo: 'Sto leggendo l’etichetta…', nota: 'La prima volta ci vuole qualche secondo in più: scarico il lettore, circa 6,5 MB.',
-    }, ricomincia);
+    segnaEtichetta(null); // se no, tornando qui, ricompaiono i nomi della bottiglia di prima
+    const { nodo, aggiorna } = attesa({ segno: 'etichetta', testo: 'Sto leggendo l’etichetta…', conBarra: true }, ricomincia);
     mostra('Scansiona', nodo);
-    const { testo = '', errore } = await s.leggiTesto(file, { segnale, avanza: ({ quanto }) => aggiorna(quanto) })
-      .then((t) => ({ testo: t }), (e) => ({ errore: e }));
+    const avanza = ({ fase, quanto }) => aggiorna(quanto, fase === 'scarico' ? 'Scarico il lettore, circa 6,5 MB' : '');
+    const { testo = '', errore } = await s.leggiTesto(file, { segnale, avanza }).then((t) => ({ testo: t }), (e) => ({ errore: e }));
     if (segnale.aborted) return;
-    if (errore && !(errore instanceof ErroreRete)) console.error(errore);
+    if (errore instanceof ErroreRete) { lettoreNonScaricato(errore, file); return; }
+    if (errore) console.error(errore);
     if (candidati(testo)) { segnaEtichetta(testo); return; }
-    const m = errore instanceof ErroreRete
-      ? { segno: 'senza-rete', titolo: errore.tipo === 'senza-rete' ? 'Sei senza rete' : 'Non riesco a scaricare il lettore', testo: 'Per leggere le etichette la prima volta serve internet. Dopo funziona anche senza.' }
-      : testo.trim()
-        ? { segno: 'non-so', titolo: 'Non riconosco nessun vino', testo: 'Ho letto la foto, ma non trovo zone o uve che conosco. Prova con la parte dove c’è il nome del vino.' }
-        : { segno: 'etichetta', titolo: 'Non riesco a leggere l’etichetta', testo: 'Scattala dritta, da vicino, con tanta luce e senza riflessi.' };
+    const m = testo.trim()
+      ? { segno: 'non-so', titolo: 'Non riconosco nessun vino', testo: 'Ho letto la foto, ma non trovo zone o uve che conosco. Prova con la parte dove c’è il nome del vino.' }
+      : { segno: 'etichetta', titolo: 'Non riesco a leggere l’etichetta', testo: 'Scattala dritta, da vicino, con tanta luce e senza riflessi.' };
     mostra('Scansiona', risposta(m, scattaEtichetta('primario', 'Scatta un’altra foto'), cercaAMano('tonale', daCercare(testo, dati)), altraBottiglia('')));
+  }
+
+  // Qui la foto va bene: è mancata la rete. Si riprova con la stessa.
+  function lettoreNonScaricato({ tipo }, file) {
+    const m = tipo === 'senza-rete'
+      ? { segno: 'senza-rete', titolo: 'Sei senza rete', testo: 'Per leggere le etichette la prima volta serve internet. Dopo funziona anche senza.' }
+      : { segno: 'non-risponde', titolo: 'Non riesco a scaricare il lettore', testo: 'Serve solo la prima volta. Riprova tra poco.' };
+    mostra('Scansiona', risposta(m, bottone('Riprova', 'ricomprerei', 'primario', () => daEtichetta(file)), cercaAMano('tonale'), altraBottiglia('')));
   }
 
   /** Mostra le ipotesi lette nel testo; falso se non ce ne sono. */

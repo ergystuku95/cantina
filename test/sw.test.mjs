@@ -15,18 +15,24 @@ function avviaSw(rete = {}) {
     const m = magazzini.get(nome);
     return {
       match: async (r) => m.get(chiave(r))?.clone(),
-      put: async (r, risposta) => { if (stato.piena) throw new Error('QuotaExceededError'); m.set(chiave(r), risposta); },
+      put: async (r, risposta) => {
+        if (stato.piena) throw new Error('QuotaExceededError');
+        const copia = new Response(await risposta.text(), risposta); // come quello vero: legge tutto, poi salva
+        await stato.salvataggio;
+        m.set(chiave(r), copia);
+      },
     };
   };
   const richieste = []; // quelle dell'installazione, con ?v=
-  const stato = { piena: false, saltata: false, guasto: null };
+  const stato = { piena: false, saltata: false, guasto: null, salvataggio: null }; // `salvataggio`: promessa che trattiene le copie
   const scaricati = [];
   const ascoltatori = {};
   class Richiesta {
     constructor(url, opzioni = {}) { this.url = new URL(url, BASE).href; this.method = 'GET'; this.mode = 'cors'; Object.assign(this, opzioni); }
   }
   const contesto = vm.createContext({
-    URL, Response, Request: Richiesta, Promise, Set, console: { warn() {} },
+    URL, Response, Request: Richiesta, Promise, Set, Blob, AbortController, console: { warn() {} },
+    setTimeout: (f, ms) => setTimeout(f, ms / 1000), clearTimeout, // i secondi del service worker qui sono millesimi
     location: new URL(`${BASE}sw.js`),
     caches: { open: async (n) => apri(n), keys: async () => [...magazzini.keys()], delete: async (n) => magazzini.delete(n) },
     fetch: async (r, opzioni) => {
@@ -39,7 +45,8 @@ function avviaSw(rete = {}) {
       }
       scaricati.push(u);
       if (!(u in rete)) throw new TypeError('Load failed');
-      return new Response(rete[u]);
+      if (typeof rete[u] === 'function') return rete[u](opzioni?.signal);
+      return rete[u] instanceof Response ? rete[u] : new Response(rete[u]);
     },
     self: {
       addEventListener: (tipo, f) => { ascoltatori[tipo] = f; }, skipWaiting: async () => { stato.saltata = true; }, clients: { claim: async () => {} },
@@ -47,16 +54,26 @@ function avviaSw(rete = {}) {
     },
   });
   vm.runInContext(codice, contesto);
-  const lancia = async (tipo, campi = {}) => {
+  /** { risposta, finito }: la risposta si può leggere prima che il lavoro lasciato a waitUntil sia finito. */
+  const manda = (tipo, campi = {}) => {
     const attese = [];
-    let risposta;
-    ascoltatori[tipo]({ ...campi, waitUntil: (p) => attese.push(p), respondWith: (p) => { risposta = p; } });
+    let risposta, attivo = true;
+    ascoltatori[tipo]({
+      ...campi, respondWith: (p) => { risposta = p; },
+      waitUntil: (p) => { if (!attivo) throw new Error('InvalidStateError: evento già finito'); attese.push(p); },
+    });
+    attivo = false;
+    return { risposta, finito: Promise.all(attese) };
+  };
+  const lancia = async (tipo, campi) => {
+    const { risposta, finito } = manda(tipo, campi);
     const r = await risposta;
-    await Promise.all(attese);
+    await finito;
     return r && r.text();
   };
+  const avvia = (url) => manda('fetch', { request: new Richiesta(url) });
   const chiedi = (url, opzioni) => lancia('fetch', { request: new Richiesta(url, opzioni) });
-  return { contesto, stato, magazzini, richieste, scaricati, lancia, chiedi, apri, elenco: [...vm.runInContext('ELENCO', contesto)], cache: vm.runInContext('CACHE', contesto) };
+  return { contesto, stato, magazzini, richieste, scaricati, lancia, chiedi, avvia, apri, elenco: [...vm.runInContext('ELENCO', contesto)], cache: vm.runInContext('CACHE', contesto) };
 }
 
 test('l’elenco contiene ogni file dell’app, e ogni file dell’elenco esiste', () => {
@@ -142,6 +159,102 @@ test('lettura dell’etichetta: in cache al primo uso', async () => {
   const sw = avviaSw({ [u]: 'worker' });
   assert.equal(await sw.chiedi(u), 'worker');
   assert.equal(await sw.chiedi(u), 'worker');
+  assert.equal(sw.scaricati.length, 1);
+});
+
+const OCR = `${BASE}vendor/tesseract/worker.min.js`;
+const testo = async ({ risposta }) => (await risposta).text();
+/** Vero se la promessa è già finita. */
+const pronta = (p) => Promise.race([p.then(() => true, () => true), new Promise((r) => setTimeout(() => r(false), 5))]);
+
+test('lettura dell’etichetta: i byte arrivano mentre il file si scarica, non alla fine', async () => {
+  let manda;
+  const corpo = new ReadableStream({ start: (c) => { manda = c; } });
+  const sw = avviaSw({ [OCR]: new Response(corpo) });
+  const { risposta, finito } = sw.avvia(OCR);
+  manda.enqueue(new TextEncoder().encode('wor'));
+  assert.equal(await pronta(risposta), true, 'la risposta non aspetta la copia');
+  const lettore = (await risposta).body.getReader();
+  assert.equal(new TextDecoder().decode((await lettore.read()).value), 'wor');
+  assert.equal(await pronta(finito), false, 'il service worker resta vivo finché la copia non è salvata');
+  manda.enqueue(new TextEncoder().encode('ker'));
+  manda.close();
+  await finito;
+  assert.equal(await sw.chiedi(OCR), 'worker');
+  assert.equal(sw.scaricati.length, 1);
+});
+
+test('lettura dell’etichetta: chi chiede un file che si sta salvando non lo scarica di nuovo', async () => {
+  const sw = avviaSw({ [OCR]: 'worker' });
+  let salva;
+  sw.stato.salvataggio = new Promise((r) => { salva = r; });
+  const insieme = [sw.avvia(OCR), sw.avvia(OCR)]; // anche nello stesso istante
+  assert.equal(await testo(insieme[0]), 'worker');
+  const dopo = sw.avvia(OCR); // il motore che parte appena finita la barra
+  await pronta(dopo.risposta);
+  salva();
+  assert.deepEqual([await testo(insieme[1]), await testo(dopo)], ['worker', 'worker']);
+  await Promise.all([...insieme, dopo].map((x) => x.finito));
+  assert.equal(sw.scaricati.length, 1);
+});
+
+test('lettura dell’etichetta: chi riprova a metà riceve subito i byte già arrivati, poi gli altri', async () => {
+  let manda;
+  const sw = avviaSw({ [OCR]: new Response(new ReadableStream({ start: (c) => { manda = c; } })) });
+  const annullata = sw.avvia(OCR);
+  manda.enqueue(new TextEncoder().encode('wor'));
+  (await annullata.risposta).body.cancel(); // Annulla; non si aspetta: l'altra copia sta ancora leggendo
+  const ancora = sw.avvia(OCR);
+  assert.equal(await pronta(ancora.risposta), true, 'non aspetta la fine del file');
+  const lettore = (await ancora.risposta).body.getReader();
+  assert.equal(new TextDecoder().decode((await lettore.read()).value), 'wor');
+  manda.enqueue(new TextEncoder().encode('ker'));
+  manda.close();
+  assert.equal(new TextDecoder().decode((await lettore.read()).value), 'ker');
+  await ancora.finito;
+  assert.equal(await sw.chiedi(OCR), 'worker');
+  assert.equal(sw.scaricati.length, 1);
+});
+
+test('lettura dell’etichetta: uno scaricamento morto si lascia, e chi riprova riparte da capo', async () => {
+  const morto = (segnale) => new Response(new ReadableStream({
+    start: (c) => { c.enqueue(new TextEncoder().encode('wo')); segnale.addEventListener('abort', () => c.error(segnale.reason)); },
+  }));
+  const mai = (segnale) => new Promise((ok, ko) => segnale.addEventListener('abort', () => ko(segnale.reason)));
+  for (const guasto of [morto, mai]) {
+    const rete = { [OCR]: guasto };
+    const sw = avviaSw(rete);
+    const prima = sw.avvia(OCR);
+    await assert.rejects(testo(prima), { name: 'AbortError' });
+    await prima.finito;
+    rete[OCR] = 'worker';
+    assert.equal(await sw.chiedi(OCR), 'worker');
+  }
+});
+
+test('lettura dell’etichetta: copia non riuscita, o rete caduta, e poi si riprova dalla rete', async () => {
+  const piena = avviaSw({ [OCR]: 'worker' });
+  piena.stato.piena = true;
+  const due = [piena.avvia(OCR), piena.avvia(OCR)];
+  assert.deepEqual([await testo(due[0]), await testo(due[1])], ['worker', 'worker']);
+  await Promise.all(due.map((x) => x.finito));
+  assert.equal(await piena.chiedi(OCR), 'worker');
+
+  const rete = {};
+  const sw = avviaSw(rete);
+  const giu = sw.avvia(OCR);
+  await assert.rejects(giu.risposta, TypeError);
+  await giu.finito;
+  rete[OCR] = new Response('non c’è', { status: 404 });
+  assert.equal(await sw.chiedi(OCR), 'non c’è');
+  rete[OCR] = 'worker';
+  assert.equal(await sw.chiedi(OCR), 'worker', 'un 404 non resta in memoria');
+});
+
+test('lettura dell’etichetta: con ?prova= è lo stesso file', async () => {
+  const sw = avviaSw({ [OCR]: 'worker' });
+  await sw.chiedi(OCR);
+  assert.equal(await sw.chiedi(`${OCR}?prova=1`), 'worker');
   assert.equal(sw.scaricati.length, 1);
 });
 

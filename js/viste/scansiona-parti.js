@@ -34,14 +34,15 @@ export function risposta({ segno, titolo, testo, daOff }, ...tasti) {
     el('div', { class: 'tasti' }, tasti), daOff && daOpenFoodFacts());
 }
 
-/** Un'attesa che si può annullare. Con `nota` ha anche la barra; `aggiorna(da 0 a 1)` la fa avanzare. */
-export function attesa({ segno, testo, nota }, annulla) {
-  const barra = nota && el('progress', { max: 1, value: 0, 'aria-label': testo });
+/** Un'attesa che si può annullare. `conBarra`: anche la barra, e `aggiorna(da 0 a 1, nota)` la fa avanzare con una riga sotto. */
+export function attesa({ segno, testo, conBarra = false }, annulla) {
+  const barra = conBarra && el('progress', { max: 1, value: 0, 'aria-label': testo });
+  const riga = conBarra && el('p', { class: 'nota' }); // vuota tiene il posto: i tasti non si spostano
   return {
     nodo: el('section', { class: 'riquadro risposta' },
-      icona(segno, 'xg'), el('p', { class: 'in-corso', role: 'status' }, testo), barra, nota && el('p', { class: 'nota' }, nota),
+      icona(segno, 'xg'), el('p', { class: 'in-corso', role: 'status' }, testo), barra, riga,
       el('div', { class: 'tasti' }, bottone('Annulla', null, '', annulla))),
-    aggiorna: (x) => { barra.value = x; },
+    aggiorna: (x, nota = '') => { barra.value = x; if (riga.textContent !== nota) riga.textContent = nota; },
   };
 }
 
