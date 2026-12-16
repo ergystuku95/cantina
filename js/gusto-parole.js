@@ -118,7 +118,7 @@ function scartiVeri({ palato }, altri, parte = 2 / 3) {
 }
 
 /** Somiglia davvero a un vino piaciuto, ma non al gusto in generale. */
-const percheMeta = (voce, tipologia) => `Somiglia a ${citato(voce)}, ma non a tutti ${VINO[tipologia].i} che ti piacciono.`;
+export const percheMeta = (voce, tipologia) => `Somiglia a ${citato(voce)}, ma non a tutti ${VINO[tipologia].i} che ti piacciono.`;
 
 /** 'Più tannico dei rossi che ti piacciono.': 'di solito' se vale per i più ma non per tutti. `simile`: quello piaciuto che gli somiglia, o null. */
 export function percheDiverso(profilo, piaciute, simile) {
@@ -134,8 +134,9 @@ export function percheSoloInMedia({ palato, tipologia }, simile) {
   return `Tra ${VINO[tipologia].i} che ti piacciono il più simile è «${simile.vino.nome}»: questo è ${testo || 'un po’ diverso'}.`;
 }
 
-/** Quasi identico a un vino che non è piaciuto, e più che a tutti quelli piaciuti. */
-export const percheGemello = (voce, tipologia) => `Somiglia a ${citato(voce)}, più che ${VINO[tipologia].ai} che ti piacciono.`;
+/** Quasi identico a un vino che non è piaciuto, e più che a tutti quelli piaciuti. `pari`: quello piaciuto che gli somiglia altrettanto, o null. */
+export const percheGemello = (voce, tipologia, pari = null) => (
+  pari ? `Somiglia a ${citato(pari)}, ma anche a ${citato(voce)}.` : `Somiglia a ${citato(voce)}, più che ${VINO[tipologia].ai} che ti piacciono.`);
 
 /** Quando di quella tipologia non è piaciuto niente. `simile`: il vino bocciato a cui somiglia, o null. */
 export function percheBocciati(profilo, bocciate, simile) {

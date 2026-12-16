@@ -14,7 +14,7 @@ const POCHI = { livello: 'pochi', mancano: 2, dellaTipologia: 0 };
 // Gli stessi cinque vini per Anna (io) e Dora (l'altra persona), più uno a testa.
 const ANNA = [voce('w1', 'adoro', '13233'), voce('w2', 'mi-piace', '13233'), voce('w3', 'no', '14544'), voce('w4', 'mi-piace', '14-33', { tipologia: 'bianco' }),
   voce('w5', 'adoro', '13333'), voce('solo-anna', 'mi-piace', '13233')];
-const DORA = [voce('w4', 'adoro', '14-33', { tipologia: 'bianco' }), voce('w1', 'mi-piace', '13233'), voce('w2', 'cosi-cosi', '13233'), voce('w3', 'no', '14544'),
+const DORA = [voce('w4', 'adoro', '14-33', { tipologia: 'bianco' }), voce('w1', 'mi-piace', '13233'), voce('w2', 'cosi-cosi', '11255'), voce('w3', 'no', '14544'),
   voce('w5', 'mi-piace', '13333'), voce('solo-dora', 'adoro', '13234')];
 
 test('per voi: serve il giudizio di tutti e due; nessuno lontano e almeno uno vicino', () => {

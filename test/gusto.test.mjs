@@ -185,6 +185,29 @@ test('per te: il gemello di un vino bocciato non è mai vicino, e la frase lo no
   assert.ok(g.punteggio < SOGLIE.vicino && g.punteggio >= SOGLIE.daProvare);
 });
 
+test('per te: il gemello di un vino piaciuto non è mai lontano, e la frase lo nomina', () => {
+  const g = perTeNovita(trova('schiava'), persona(MISTI));
+  assert.deepEqual([g.livello, g.perche], ['da-provare', 'Somiglia a «Schiava», che ti è piaciuto, ma non a tutti i rossi che ti piacciono.']);
+  assert.ok(g.punteggio >= SOGLIE.daProvare && g.punteggio < SOGLIE.vicino);
+  // Anche quando a "da provare" ci arriva da solo, o quando è l'uva a portarlo giù.
+  const dora = persona({ 'vit:merlot': 'mi-piace', 'vit:montepulciano': 'mi-piace', 'vit:aleatico': 'adoro', 'vit:nebbiolo': 'no', 'vit:aglianico': 'no' });
+  assert.equal(perTeNovita(trova('aleatico'), dora).perche, 'Somiglia a «Aleatico», che hai adorato, ma non a tutti i rossi che ti piacciono.');
+  const voci = [voce('Leggero', 'adoro', '13111'), voce('Pieno', 'adoro', '14555'), voce('Barolo', 'no', '15555', { vit: 'nebbiolo' }), ...BIANCHI];
+  const giu = perTe(profilo('13111'), vino('Nuovo', { vit: 'nebbiolo' }), voci);
+  assert.deepEqual([giu.livello, giu.perche], ['da-provare', 'Somiglia a «Leggero», che hai adorato, ma non a tutti i rossi che ti piacciono. E «Barolo», della stessa uva, non ti è piaciuto.']);
+  // Simile ma non gemello (due punti): decide la media.
+  assert.equal(perTe(profilo('12211'), NUOVO, voci).livello, 'lontano');
+});
+
+test('per te: ugualmente vicino a uno piaciuto e a uno bocciato, conta quello bocciato', () => {
+  const con = (cifre, voto, ...altri) => perTe(profilo(cifre), NUOVO, [voce('Buono', 'adoro', '13233'), voce('Cattivo', voto, '13233'), ...altri, ...BIANCHI]);
+  const pari = con('13233', 'no', voce('Altro', 'mi-piace', '13233'));
+  assert.deepEqual([pari.livello, pari.perche], ['da-provare', 'Somiglia a «Buono», che hai adorato, ma anche a «Cattivo», che non ti è piaciuto.']);
+  assert.equal(con('13233', 'cosi-cosi', voce('Altro', 'mi-piace', '13233')).perche, 'Somiglia a «Buono», che hai adorato, ma anche a «Cattivo», che ti è sembrato così così.');
+  assert.equal(con('13233', 'no', voce('Pieno', 'adoro', '15555'), voce('Pieno 2', 'adoro', '15555')).livello, 'lontano', 'pari non basta per salire');
+  assert.equal(con('13133', 'no', voce('Più simile', 'mi-piace', '13133')).livello, 'vicino', 'uno piaciuto è più vicino ancora');
+});
+
 test('per te: vicino vuole un vino piaciuto che gli somiglia davvero, non solo la media', () => {
   const voci = [voce('Leggero', 'adoro', '14211'), voce('Pieno', 'adoro', '14455'), voce('Altro', 'cosi-cosi', '11155'), ...BIANCHI];
   const g = perTe(profilo('14333'), NUOVO, voci);
@@ -250,7 +273,7 @@ test('il perché di un vino diverso: solo quello che vale per due terzi dei vini
   for (const id of ['merlot', 'cesanese', 'susumaniello', 'nero-d-avola']) assert.doesNotMatch(perTeNovita(trova(id), dora).perche, /dolce/, id);
   assert.equal(perTeNovita(trova('merlot'), dora).perche, 'Rosso fresco e un po’ tannico, come «Merlot», che ti è piaciuto.');
   const di = (cifre, ...piaciuti) => perTe(profilo(cifre), NUOVO, [...piaciuti.map((p, i) => voce(`v${i}`, 'mi-piace', p)), ...BIANCHI]).perche;
-  assert.equal(di('13355', '13311', '13311', '13355'), 'Molto più corposo e più alcolico dei rossi che ti piacciono di solito.', 'due su tre');
+  assert.equal(di('13355', '13311', '13311', '15155'), 'Molto più corposo e più alcolico dei rossi che ti piacciono di solito.', 'due su tre');
   assert.equal(di('13355', '13311', '13311', '13311'), 'Molto più corposo e più alcolico dei rossi che ti piacciono.', 'tutti');
   assert.equal(di('15344', '11333', '14333', '14333'), 'Più corposo e più fresco dei rossi che ti piacciono.', '«molto» solo se sono due punti per due su tre');
   // Ognuno è diverso in una cosa sola: nessun confronto è vero per due su tre.
