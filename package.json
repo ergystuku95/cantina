@@ -10,7 +10,8 @@
     "test:regole": "node strumenti/prova-regole.mjs"
   },
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^6.0.0",
-    "firebase": "^13.5.0"
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.5.0",
+    "jsdom": "31.3.0"
   }
 }

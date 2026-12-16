@@ -14,3 +14,4 @@ npm test
 - X-Wines: de Azambuja, R.X.; Morais, A.J.; Filipe, V. X-Wines: A Wine Dataset for Recommender Systems and Machine Learning. Big Data Cogn. Comput. 2023, 7, 20. https://doi.org/10.3390/bdcc7010020
 - L'elenco delle denominazioni proviene dal MASAF (Ministero dell'agricoltura, della sovranità alimentare e delle foreste).
 - Il file `dati/catalogo.json`, derivato da queste fonti, è distribuito con licenza [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- Icone: [Lucide](https://lucide.dev/) (licenza ISC), alcune ridisegnate nello stesso stile.
