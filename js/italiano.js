@@ -19,3 +19,12 @@ export function delVino(nome) {
   if (/^(z|x|y|gn|ps|s[^aeiouàèéìòù])/i.test(nome)) return `dello ${nome}`;
   return `del ${nome}`;
 }
+
+/** 'Barolo' → 'i Barolo'; 'Asti' → 'gli Asti'; 'Barbera' → 'le Barbera'; 'Colli di Luni' → 'i vini Colli di Luni'. */
+export function iVini(nome) {
+  const prima = nome.split(/[\s'’]/)[0].toLowerCase();
+  if (['del', 'delle', 'dei'].includes(prima)) return `i vini ${prima}${nome.slice(prima.length)}`;
+  if (prima === 'i' || PLURALI.i.includes(prima) || PLURALI.le.includes(prima)) return `i vini ${nome}`;
+  if (FEMMINILI.has(prima)) return `le ${nome}`;
+  return /^([aeiouàèéìòù]|z|x|y|gn|ps|s[^aeiouàèéìòù])/i.test(nome) ? `gli ${nome}` : `i ${nome}`;
+}

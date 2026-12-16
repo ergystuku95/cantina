@@ -8,6 +8,7 @@ const CACHE_OCR = 'cantina-ocr-7.0.0-7.0.0';
 const CARTELLA_OCR = 'vendor/tesseract/';
 
 // Percorsi relativi: il sito sta in una sottocartella. test/sw.test.mjs controlla che non manchi nessun file.
+// Manca apposta dati/xwines-it.json: serve solo a una riga della scheda, e si salva al primo uso come tutti i dati.
 const ELENCO = [
   './',
   'manifest.webmanifest',
@@ -18,6 +19,7 @@ const ELENCO = [
   'js/bozze.js',
   'js/candidati.js',
   'js/catalogo.js',
+  'js/chi-ha-bevuto.js',
   'js/codici.js',
   'js/collega.js',
   'js/config.js',
@@ -59,6 +61,7 @@ const ELENCO = [
   'js/vini-casa.js',
   'js/viste/accesso-modulo.js',
   'js/viste/accesso.js',
+  'js/viste/altri.js',
   'js/viste/aperti.js',
   'js/viste/assaggio-dopo.js',
   'js/viste/assaggio-modulo.js',

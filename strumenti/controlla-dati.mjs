@@ -186,6 +186,31 @@ export function controllaMeta(m) {
   return errori;
 }
 
+/** Le medie di X-Wines: { denominazione: { cantina: [[parole, tipologia, voto, voti]] } }. */
+export function controllaXwines(x, idDen) {
+  if (!oggetto(x)) return ['xwines-it: deve essere un oggetto'];
+  const errori = [];
+  for (const [den, cantine] of Object.entries(x)) {
+    const e = (m) => errori.push(`xwines-it: ${den}: ${m}`);
+    if (idDen && !idDen.has(den)) e('la denominazione non esiste');
+    if (!oggetto(cantine)) { e('le cantine devono essere un oggetto'); continue; }
+    for (const [cantina, vini] of Object.entries(cantine)) {
+      if (!stringa(cantina)) e('cantina senza nome');
+      if (!Array.isArray(vini) || vini.length === 0) { e(`${cantina}: nessun vino`); continue; }
+      vini.forEach((v, i) => {
+        const q = (m) => e(`${cantina}[${i}]: ${m}`);
+        if (!Array.isArray(v) || v.length !== 4) { q('servono quattro valori: parole, tipologia, voto, voti'); return; }
+        const [parole, tipologia, media, quanti] = v;
+        if (typeof parole !== 'string') q(`parole ${ver(parole)} deve essere un testo`);
+        if (!TIPOLOGIE.includes(tipologia)) q(`tipologia ${ver(tipologia)} non valida`);
+        if (!(typeof media === 'number' && media >= 1 && media <= 5)) q(`voto ${ver(media)} fuori da 1–5`);
+        if (!intero(quanti) || quanti < 20) q(`voti ${ver(quanti)} deve essere un intero da 20 in su`);
+      });
+    }
+  }
+  return errori;
+}
+
 // ---- riga di comando ----
 async function principale(cartella) {
   const { existsSync, readFileSync } = await import('node:fs');
@@ -201,11 +226,13 @@ async function principale(cartella) {
     console.log(`Niente da controllare: in ${cartella} non c'è nessun file di dati.`);
     return 0;
   }
+  // Si carica a parte, e l'app funziona anche senza: se non c'è non si dice niente.
+  const xwines = leggi('xwines-it.json');
   const errori = [];
   const avvisi = [];
   const righe = [];
   const ok = (f) => f.dati !== undefined;
-  for (const [n, f] of Object.entries(file)) if (f.errore) errori.push(f.errore);
+  for (const f of [...Object.values(file), xwines]) if (f.errore) errori.push(f.errore);
   const idDi = (f) => (ok(f) && Array.isArray(f.dati) ? new Set(f.dati.map((x) => x?.id)) : null);
   const idDen = idDi(file.denominazioni);
   const idVit = idDi(file.vitigni);
@@ -227,6 +254,11 @@ async function principale(cartella) {
     righe.push(`catalogo: ${file.catalogo.dati.length ?? '?'} voci`);
   }
   if (ok(file.meta)) { errori.push(...controllaMeta(file.meta.dati)); righe.push('meta: 1 file'); }
+  if (ok(xwines)) {
+    manca('denominazioni', 'xwines-it');
+    errori.push(...controllaXwines(xwines.dati, idDen));
+    righe.push(`xwines-it: ${Object.keys(xwines.dati ?? {}).length} denominazioni`);
+  }
   for (const r of righe) console.log(r);
   for (const a of avvisi) console.log(`Attenzione: ${a}`);
   if (errori.length === 0) { console.log('Nessun errore.'); return 0; }

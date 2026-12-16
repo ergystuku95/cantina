@@ -1,0 +1,4 @@
+WineID,WineName,Type,Elaborate,Grapes,Harmonize,ABV,Body,Acidity,Code,Country,RegionID,RegionName,WineryID,WineryName,Website,Vintages
+1,Chianti Riserva,Red,Varietal/100%,['Sangiovese'],"['Beef', 'Pasta']",13.5,Full-bodied,High,IT,Italy,10,Chianti,100,Cantina Prova,http://example.org,"[2018, 2017, 'N.V.']"
+2,Vin de Prova,Red,Varietal/100%,['Merlot'],['Beef'],13.0,Full-bodied,Medium,FR,France,11,Bordeaux,101,Domaine Prova,,"[2018]"
+3,"Bianco ""Prova"", Alto Adige",White,Varietal/100%,['Chardonnay'],"['Fish', 'Italy']",12.5,Light-bodied,High,IT,Italy,12,Südtirol-Alto Adige,102,"Prova, Figli",,"[2019]"

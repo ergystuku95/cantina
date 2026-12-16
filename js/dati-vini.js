@@ -18,3 +18,10 @@ export async function caricaDati({ fetch = globalThis.fetch } = {}) {
   };
   return componiDati(Object.fromEntries(await Promise.all(['denominazioni', 'vitigni', 'catalogo', 'meta'].map(leggi))));
 }
+
+/** Le medie di X-Wines (chi-ha-bevuto.js): a parte, perché servono solo in fondo alla scheda di una bottiglia. */
+export async function caricaXwines({ fetch = globalThis.fetch } = {}) {
+  const r = await fetch('dati/xwines-it.json');
+  if (!r.ok) throw new Error(`dati/xwines-it.json: risposta ${r.status}`);
+  return r.json();
+}

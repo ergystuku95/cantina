@@ -82,7 +82,9 @@ test('l’elenco contiene ogni file dell’app, e ogni file dell’elenco esiste
   const { elenco } = avviaSw();
   const file = (cartella) => readdirSync(cartella, { recursive: true, withFileTypes: true }).filter((d) => d.isFile())
     .map((d) => `${d.parentPath}/${d.name}`.replaceAll('\\', '/'));
-  for (const f of [...file('js'), ...file('css'), ...file('dati'), 'manifest.webmanifest', 'vendor/zxing.js', 'vendor/firebase.js',
+  const alPrimoUso = 'dati/xwines-it.json';
+  assert.ok(!elenco.includes(alPrimoUso), 'non si scarica installando l’app');
+  for (const f of [...file('js'), ...file('css'), ...file('dati').filter((d) => d !== alPrimoUso), 'manifest.webmanifest', 'vendor/zxing.js', 'vendor/firebase.js',
     'icone/apple-touch-icon.png', 'icone/icona-192.png', 'icone/icona-512.png']) assert.ok(elenco.includes(f), `manca in sw.js: ${f}`);
   assert.ok(elenco.includes('./'));
   for (const f of elenco) {
@@ -154,6 +156,16 @@ test('dati senza rete: resta la copia', async () => {
   await sw.lancia('install');
   assert.equal(await sw.chiedi(u), `prima ${u}`);
   assert.equal(await sw.chiedi(u), `prima ${u}`);
+});
+
+test('le medie di X-Wines: in cache al primo uso, poi anche senza rete', async () => {
+  const u = `${BASE}dati/xwines-it.json`;
+  const rete = { [u]: 'medie' };
+  const sw = avviaSw(rete);
+  await sw.lancia('install');
+  assert.equal(await sw.chiedi(u), 'medie');
+  delete rete[u];
+  assert.equal(await sw.chiedi(u), 'medie');
 });
 
 test('lettura dell’etichetta: in cache al primo uso', async () => {

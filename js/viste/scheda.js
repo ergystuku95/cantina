@@ -10,6 +10,7 @@ import { spiegaCodice } from '../esiti-codice.js';
 import { daSalvare } from '../vini-casa.js';
 import { azioni } from './azioni.js';
 import { perTePerVoi } from './per-te.js';
+import { rigaChiHaBevuto } from './altri.js';
 import { invito, primaLaCasa, segnaGuasto } from './casa-parti.js';
 import { avviso, coloreUva, daOpenFoodFacts, elencoO, iconaTipologia, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
@@ -199,6 +200,7 @@ function mostra(contenitore, ctx, m) {
     m.scelte.length > 0 && scelta(m, ctx),
     perTePerVoi(ctx, m),
     azioni(ctx) ?? invito(ctx),
+    rigaChiHaBevuto(ctx, m),
     ...(stato === 'completo' ? [palato(m), profumiEAbbinamenti(m), temperaturaEPrezzi(m), provaAnche(m, dati)] : []),
     stato === 'in-arrivo' && inArrivo(m),
     stato === 'sconosciuto' && sconosciuto(m, ctx),
