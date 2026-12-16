@@ -11,7 +11,7 @@ import { daSalvare } from '../vini-casa.js';
 import { azioni } from './azioni.js';
 import { perTePerVoi } from './per-te.js';
 import { invito, primaLaCasa, segnaGuasto } from './casa-parti.js';
-import { avviso, daOpenFoodFacts, elencoO, iconaTipologia, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
+import { avviso, coloreUva, daOpenFoodFacts, elencoO, iconaTipologia, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
 
 export const personali = ['utente', 'casa', 'vini', 'assaggi', 'accesso', 'caricati'];
@@ -66,7 +66,7 @@ function datiVino(m) {
     const sigla = el('span', { class: 'sigla' }, den.voce.tipo);
     voci.push(voce('Denominazione', icona('denominazione'), fonte === 'den' ? sigla : el('span', {}, den.voce.nome, ' ', sigla), fonte !== 'den'));
   }
-  if (fonte === 'vit') voci.push(voce('Colore', iconaTipologia(tipologia), tipologia.id === 'bianco' ? 'Uva bianca' : 'Uva rossa'));
+  if (fonte === 'vit') voci.push(voce('Colore', iconaTipologia(tipologia), coloreUva(tipologia.id)));
   else if (tipologia) voci.push(voce('Tipologia', iconaTipologia(tipologia), nomeTipologia(m)));
   if (den?.sicura) voci.push(voce('Regione', icona('regione'), den.voce.regione));
   if (vit?.sicura && fonte !== 'vit') voci.push(voce('Vitigno', icona('vitigno'), vit.voce.nome));

@@ -233,6 +233,9 @@ button.vino { width: 100%; border: 0; background: none; font: inherit; text-alig
 .sotto > span { display: inline-flex; align-items: center; gap: 6px; }
 .sotto > span:has(> b) { flex-wrap: wrap; } /* un nome lungo va sopra al suo voto, che resta intero */
 .sotto .i { width: 18px; height: 18px; }
+.sotto .giudizio.in-riga { flex-wrap: wrap; font-weight: 400; }
+.elenco + .altre { margin-top: var(--s3); }
+.altre + .gruppo-titolo { margin-top: var(--s5); }
 .sotto .chi { color: var(--inchiostro-tenue); }
 .sotto b { font-weight: 600; color: var(--inchiostro-tenue); }
 
@@ -695,15 +698,26 @@ h1.fatto .i { width: 34px; height: 34px; color: var(--accento-testo); }
 .su-cosa { margin: calc(-1 * var(--s3)) 0 var(--s4); }
 .su-cosa .nota { display: block; }
 
+/* ───────────── Il mio gusto ───────────── */
+.frasi { list-style: none; margin: 0; padding: 0; }
+.frase + .frase { border-top: 1px solid var(--bordo); margin-top: var(--s1); padding-top: var(--s3); }
+.detta { display: flex; gap: 10px; align-items: flex-start; margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.4; }
+.detta .goccia { margin-top: 8px; }
+.frase .altro > summary { color: var(--accento-testo); font-size: var(--t-piccolo); }
+.frase .altro > div { padding-bottom: var(--s4); }
+.frase:last-child .altro { margin-bottom: calc(-1 * var(--s2)); }
+.riquadro > p + .tasto { margin-top: var(--s4); }
+
 /* ───────────── Insieme ───────────── */
 .somiglianze { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; gap: var(--s3); }
 .somiglianze li { display: flex; gap: var(--s3); align-items: flex-start; }
 .somiglianze .i { width: 22px; height: 22px; margin-top: 1px; }
 .somiglianze .uguale { color: var(--accento-testo); }
 .somiglianze .diverso { color: var(--inchiostro-tenue); }
-.legenda { display: flex; align-items: center; gap: var(--s4); font-size: var(--t-piccolo); color: var(--inchiostro-tenue); margin: 0 0 var(--s3); }
+.legenda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); font-size: var(--t-piccolo); color: var(--inchiostro-tenue); margin: 0 0 var(--s3); }
 .legenda b { color: var(--inchiostro); margin-right: auto; }
-.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.legenda i { flex: none; }
 .duo { display: grid; grid-template-columns: 112px 1fr; gap: 14px var(--s3); align-items: center; }
 .binario { position: relative; height: 22px; }
 .binario::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--bordo); border-radius: 1px; }
@@ -712,14 +726,19 @@ h1.fatto .i { width: 34px; height: 34px; color: var(--accento-testo); }
 .segno-altro { border: 3px solid var(--inchiostro); z-index: 2; }
 .legenda .segno-tu, .legenda .segno-altro { position: static; transform: none; display: inline-block; }
 .estremi { grid-column: 2; display: flex; justify-content: space-between; font-size: var(--t-piccolo); color: var(--inchiostro-tenue); margin-top: -6px; }
-.gruppo-titolo { font-size: var(--t-piccolo); font-weight: 700; color: var(--inchiostro-tenue); margin: var(--s4) 0 0; display: flex; align-items: center; gap: var(--s2); }
+.gruppo-titolo { font-size: var(--t-piccolo); font-weight: 700; color: var(--inchiostro-tenue); margin: var(--s4) 0 var(--s2); overflow-wrap: anywhere; }
 .gruppo-titolo:first-of-type { margin-top: 0; }
 
 /* ───────────── Stasera ───────────── */
 .domanda-stasera { margin: 0 0 20px; }
 .domanda-stasera:last-child { margin-bottom: 0; }
-.proposta .tipo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--accento-testo); margin: 0 0 var(--s2); }
+.idee > .nota { margin: var(--s5) 0 0; text-align: center; }
+.titolo-risposte:focus, .vuota h2:focus { outline: none; }
+.vuota h2 { justify-content: center; }
+.vuota p + p { margin-top: var(--s2); }
+.proposta .tipo { display: flex; align-items: center; gap: 10px; font-size: inherit; font-weight: 700; color: var(--accento-testo); margin: 0 0 var(--s2); }
 .proposta .tipo .i { width: 26px; height: 26px; }
+.proposta { overflow-wrap: anywhere; }
 .proposta .nome-vino { font-size: 22px; margin: 0 0 2px; }
 .proposta .perche { margin: var(--s3) 0 0; }
 .proposta .collegamento { margin-top: var(--s2); }

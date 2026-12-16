@@ -3,18 +3,13 @@ import { percheSomiglia, piuSimile } from './gusto-parole.js';
 import { fascia, piaciuta } from './gusto-voci.js';
 import { SOGLIE } from './gusto.js';
 import { maiuscola } from './italiano.js';
+import { conPreposizione } from './persone.js';
 import { VOTI } from './vocabolario.js';
 
 const COL_CIBO = {
   'carne-rossa': 'con la carne rossa', 'carne-bianca': 'con la carne bianca', pesce: 'con il pesce', pizza: 'con la pizza', formaggi: 'con i formaggi',
   aperitivo: 'per l’aperitivo',
 };
-
-/** 'a Dora', 'ad Anna', 'di Dora', o 'all’altra persona' se il nome non c'è. */
-function conPreposizione(nome) {
-  if (!nome) return { soggetto: 'l’altra persona', a: 'all’altra persona', di: 'dell’altra persona', per: 'per l’altra persona' };
-  return { soggetto: nome, a: `${/^[aàá]/i.test(nome) ? 'ad' : 'a'} ${nome}`, di: `di ${nome}`, per: `per ${nome}` };
-}
 
 // Quando non si può dire: mancano gli assaggi, la tipologia del vino, la sua scheda, o qualcosa da confrontare.
 function nonSiSa({ livello }, { stato, palato }, piacera) {

@@ -5,9 +5,13 @@ import { spezza } from '../glossario.js';
 
 /** 8,50 € · 8 € */
 export const euro = (n) => `${n.toLocaleString('it-IT', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+/** 4–7 €, o 5 € se gli estremi sono uguali. */
+export const euroDaA = ([min, max]) => (min === max ? `${min} €` : `${min}–${max} €`);
 export const iconaVoto = (voto) => icona(voto === 'no' ? 'non-mi-piace' : voto);
 
 export const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
+
+export const coloreUva = (colore) => (colore === 'bianco' ? 'Uva bianca' : 'Uva rossa');
 
 /** 'rosso, bianco o dolce' */
 export const elencoO = (voci) => voci.join(', ').replace(/, ([^,]*)$/, ' o $1');
@@ -20,12 +24,19 @@ export function indietro(ctx) {
 /** Un bottone con icona e testo; senza icona `segno` è null. */
 export const bottone = (testo, segno, classe, fai) => el('button', { type: 'button', class: `tasto ${classe}`.trim(), onclick: fai }, segno && icona(segno), testo);
 export const tastoHome = () => el('a', { class: 'tasto primario', href: '#home' }, 'Torna alla home');
+export const tastoScansiona = () => el('a', { class: 'tasto primario', href: '#scansiona' }, icona('scansiona'), 'Scansiona');
 export const tastoCerca = () => el('a', { class: 'tasto tonale', href: '#cerca' }, icona('cerca'), 'Cerca');
 
 /** Una pagina con solo un titolo, una frase e qualche tasto. */
 export const pagina = (ctx, titolo, testo, ...tasti) => [
   indietro(ctx), el('h1', {}, titolo), el('p', {}, testo), el('div', { class: 'tasti' }, tasti),
 ];
+
+/** Una sezione col suo titolo; `id`: unico nella pagina. */
+export const riquadro = (id, segno, titolo, ...figli) => el('section', { class: 'riquadro', 'aria-labelledby': `t-${id}` },
+  el('h2', { id: `t-${id}` }, icona(segno), titolo), ' ', figli);
+/** Una parte di un riquadro, col suo titolo piccolo. */
+export const gruppo = (titolo, ...figli) => [el('h3', { class: 'gruppo-titolo' }, titolo), ' ', figli, ' '];
 
 /** L'icona di una tipologia, colorata solo quando è sicura. */
 export const iconaTipologia = ({ id, sicura }) => icona(id === 'spumante' ? 'spumante' : 'tipologia', sicura ? `t-${id}` : '');
@@ -47,7 +58,7 @@ export const rigaDenominazione = (d, verso) => rigaVino({ ...verso, segno: icona
 
 /** Riga di un vitigno. `verso`: { href } o { fai }. */
 export const rigaVitigno = (v, verso) => rigaVino({
-  ...verso, segno: goccia(v.colore), nome: v.nome, meta: v.colore === 'bianco' ? 'Uva bianca' : 'Uva rossa',
+  ...verso, segno: goccia(v.colore), nome: v.nome, meta: coloreUva(v.colore),
 });
 
 /** Dato dedotto o generico: riquadro tratteggiato, per non sembrare mai certo. */

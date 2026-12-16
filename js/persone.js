@@ -25,4 +25,10 @@ export function daChi(casa, io, uid) {
   return nome ? `da ${nome}` : 'dall’altra persona';
 }
 
+/** Un nome con le preposizioni: { soggetto: 'Anna', a: 'ad Anna', di: 'di Anna', per: 'per Anna' }; se manca, 'l’altra persona'. */
+export function conPreposizione(nome) {
+  if (!nome) return { soggetto: 'l’altra persona', a: 'all’altra persona', di: 'dell’altra persona', per: 'per l’altra persona' };
+  return { soggetto: nome, a: `${/^[aàá]/i.test(nome) ? 'ad' : 'a'} ${nome}`, di: `di ${nome}`, per: `per ${nome}` };
+}
+
 export const iniziale = (testo) => [...testo][0].toUpperCase();

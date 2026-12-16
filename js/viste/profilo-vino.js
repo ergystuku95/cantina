@@ -4,7 +4,7 @@ import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
 import { delVino } from '../italiano.js';
 import { DOMANDE, PROFUMI, ABBINAMENTI } from '../vocabolario.js';
-import { avviso, elencoO, goccia, rigaVino, testoSpiegato } from './parti.js';
+import { avviso, elencoO, euroDaA, goccia, rigaVino, testoSpiegato } from './parti.js';
 
 // 1–2 → prima etichetta, 3 → seconda, 4–5 → terza.
 const etichetta = (d, valore) => d.etichette[valore <= 2 ? 0 : valore === 3 ? 1 : 2];
@@ -51,16 +51,14 @@ export const profumiEAbbinamenti = ({ profilo }) => el('section', { class: 'riqu
   conIcone('Profumi tipici', 'profumi', profilo.profumi, PROFUMI),
   conIcone('Abbinamenti', 'abbinamenti', profilo.abbinamenti, ABBINAMENTI));
 
-const euro = ([min, max]) => (min === max ? `${min} €` : `${min}–${max} €`);
-
 export function temperaturaEPrezzi({ profilo }) {
   const riga = (nomeIcona, cosa, quanto) => el('li', {},
     icona(nomeIcona), el('span', { class: 'cosa' }, cosa), ' ', el('span', { class: 'quanto' }, quanto), ' ');
   return el('section', { class: 'riquadro', 'aria-label': 'Temperatura e prezzo' },
     el('ul', { class: 'righe' },
       riga('temperatura', 'Temperatura', profilo.temperatura),
-      riga('supermercato', 'Supermercato', euro(profilo.prezzo.supermercato)),
-      riga('enoteca', 'Enoteca', euro(profilo.prezzo.enoteca))),
+      riga('supermercato', 'Supermercato', euroDaA(profilo.prezzo.supermercato)),
+      riga('enoteca', 'Enoteca', euroDaA(profilo.prezzo.enoteca))),
     el('p', { class: 'nota' }, 'Prezzi indicativi, 2026.'));
 }
 

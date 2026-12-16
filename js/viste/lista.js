@@ -2,14 +2,14 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
-import { filtra, SCHEDE, schede, ultimoAssaggio } from '../lista.js';
+import { filtra, SCHEDE, schede } from '../lista.js';
 import { altro, chi, daChi } from '../persone.js';
 import { intero } from '../vini-casa.js';
 import { tipoSicuro } from '../modello-scheda.js';
 import { trovato } from '../trovati.js';
 import { ETICHETTE_VOTO, TIPOLOGIE } from '../vocabolario.js';
-import { bottone, euro, goccia, iconaVoto, indietro, maiuscola, rigaVino } from './parti.js';
-import { primaLaCasa } from './casa-parti.js';
+import { bottone, euro, goccia, iconaVoto, indietro, maiuscola, rigaVino, tastoScansiona } from './parti.js';
+import { primaLaCasa, votiDi } from './casa-parti.js';
 import { adesso, contatore, guasto, muovi, quandoSiMuove } from './azioni.js';
 
 export const personali = ['utente', 'casa', 'vini', 'assaggi', 'accesso', 'caricati'];
@@ -20,16 +20,15 @@ const NOMI = {
 };
 
 const link = (vista, parametri, segno, testo, classe) => el('a', { class: `tasto ${classe}`, href: rotta(vista, ...parametri) }, icona(segno), testo);
-const scansiona = () => link('scansiona', [], 'scansiona', 'Scansiona', 'primario');
 /** Una scheda senza vini: cosa ci finisce, e da dove si comincia. */
 const VUOTE = {
-  'da-comprare': () => ['Niente da comprare. Quando un vino vi incuriosisce, apri la sua scheda e tocca «Aggiungi alla lista».', scansiona(), link('cerca', [], 'cerca', 'Cerca', 'tonale')],
+  'da-comprare': () => ['Niente da comprare. Quando un vino vi incuriosisce, apri la sua scheda e tocca «Aggiungi alla lista».', tastoScansiona(), link('cerca', [], 'cerca', 'Cerca', 'tonale')],
   comprati: (s) => ['Nessuna bottiglia da assaggiare. Qui trovi quelle comprate, finché uno dei due non le assaggia.',
-    s['da-comprare'].length ? link('lista', ['da-comprare'], 'supermercato', 'Vedi da comprare', 'primario') : scansiona()],
+    s['da-comprare'].length ? link('lista', ['da-comprare'], 'supermercato', 'Vedi da comprare', 'primario') : tastoScansiona()],
   assaggiati: (s) => ['Ancora nessun assaggio. Dopo il primo sorso tocca «L’ho assaggiato»: qui restano i vostri voti.',
-    s.comprati.length ? link('lista', ['comprati'], 'comprato', 'Vedi i comprati', 'primario') : scansiona()],
+    s.comprati.length ? link('lista', ['comprati'], 'comprato', 'Vedi i comprati', 'primario') : tastoScansiona()],
   'in-casa': (s) => ['Nessuna bottiglia in casa. Si aggiungono da sole quando tocchi «L’abbiamo comprato».',
-    s['da-comprare'].length ? link('lista', ['da-comprare'], 'supermercato', 'Vedi da comprare', 'primario') : scansiona()],
+    s['da-comprare'].length ? link('lista', ['da-comprare'], 'supermercato', 'Vedi da comprare', 'primario') : tastoScansiona()],
 };
 
 // I filtri restano con la pagina: si ritrovano tornando indietro da una scheda.
@@ -63,12 +62,10 @@ function filtri(ctx, vini, rifai) {
 }
 
 function dettagli(ctx, v, scheda) {
-  const { casa, utente, assaggi } = ctx;
+  const { casa, utente } = ctx;
   const voce = (segno, testo, classe) => el('span', { class: classe }, segno && icona(segno), testo);
   const spesa = (v.prezzo !== null || v.negozio) && voce('prezzo', [v.prezzo !== null && euro(v.prezzo), v.negozio].filter(Boolean).join(' · '));
-  const voti = () => casa.membri.map((uid) => [uid, ultimoAssaggio(assaggi, v.id, uid)]).filter(([, a]) => a)
-    .sort(([a]) => (a === utente.uid ? -1 : 1))
-    .map(([uid, a]) => el('span', {}, el('b', {}, `${chi(casa, utente.uid, uid)}: `), iconaVoto(a.voto), ETICHETTE_VOTO[a.voto]));
+  const voti = () => votiDi(ctx, v.id);
   const bottiglie = v.inCasa > 0 && voce('in-casa', `${v.inCasa} in casa`);
   const da = daChi(casa, utente.uid, v.aggiuntoDa);
   const aggiunto = da && voce(null, `Aggiunto ${da}`, 'chi');

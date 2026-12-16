@@ -23,7 +23,7 @@ export const pillola = (livello) => el('span', { class: `giudizio ${livello}` },
 export function giudizio({ livello }, { di = null, chi = null, soloPallino = false } = {}) {
   const parola = (di ? INTERI[di] : BREVI)[livello];
   const segno = livello in FORME && pallino(livello);
-  return el('span', { class: segno ? 'giudizio in-riga' : 'nota' }, chi && [el('span', { class: 'chi' }, chi), ' '], segno,
+  return el('span', { class: segno ? 'giudizio in-riga' : 'nota' }, chi && el('b', {}, `${chi}: `), segno,
     segno && soloPallino ? el('span', { class: 'nascosto' }, parola) : parola);
 }
 

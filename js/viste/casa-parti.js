@@ -2,7 +2,10 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
-import { indietro } from './parti.js';
+import { ultimoAssaggio } from '../lista.js';
+import { chi } from '../persone.js';
+import { ETICHETTE_VOTO } from '../vocabolario.js';
+import { iconaVoto, indietro } from './parti.js';
 
 export const NON_SALVATO = 'Non sono riuscito a salvare. Riprova.';
 /** In console solo il codice dell'errore: il resto può contenere dati. */
@@ -25,6 +28,12 @@ export function invito(ctx) {
   if (!ctx.accesso || ctx.accesso.stato === 'in-arrivo' || ctx.casa?.attesa || ctx.casa?.id) return null;
   return el('a', { class: 'tasto tonale invito', href: rotta('accesso') }, icona('accedi'), ctx.utente ? 'Apri la casa per salvare i vini' : 'Entra per salvare i vini');
 }
+
+/** 'Tu: Lo adoro', per la riga sotto il nome di un vino. */
+export const votoDi = ({ casa, utente }, uid, voto) => el('span', {}, el('b', {}, `${chi(casa, utente.uid, uid)}: `), iconaVoto(voto), ETICHETTE_VOTO[voto]);
+/** I voti di adesso di chi è nella casa, il mio per primo. */
+export const votiDi = (ctx, vinoId) => ctx.casa.membri.map((uid) => [uid, ultimoAssaggio(ctx.assaggi, vinoId, uid)]).filter(([, a]) => a)
+  .sort(([a]) => (a === ctx.utente.uid ? -1 : 1)).map(([uid, a]) => [votoDi(ctx, uid, a.voto), ' ']);
 
 // ── Annulla ── Sta fuori dalla pagina: resta anche se quella si ridisegna o si cambia.
 let striscia = null;

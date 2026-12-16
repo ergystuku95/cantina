@@ -18,6 +18,9 @@ import * as lista from './viste/lista.js';
 import * as correggi from './viste/correggi.js';
 import * as nuovo from './viste/nuovo.js';
 import * as assaggio from './viste/assaggio.js';
+import * as gusto from './viste/gusto.js';
+import * as insieme from './viste/insieme.js';
+import * as stasera from './viste/stasera.js';
 import * as inArrivo from './viste/in-arrivo.js';
 
 /**
@@ -33,10 +36,10 @@ import * as inArrivo from './viste/in-arrivo.js';
  */
 export const VISTE = {
   home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo, assaggio,
-  gusto: inArrivo, insieme: inArrivo,
-  stasera: inArrivo, impara: inArrivo, info: inArrivo,
+  gusto, insieme, stasera,
+  impara: inArrivo, info: inArrivo,
 };
-const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo', 'assaggio']);
+const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo', 'assaggio', 'gusto', 'insieme', 'stasera']);
 
 /** `apriSessione({ alCambio, alGuasto })`: accesso e archivio, da caricare dopo il primo disegno; senza, l'app funziona lo stesso. */
 export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
@@ -125,6 +128,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
       togliAnnulla();
       togliBozze();
       tieniEtichetta(null);
+      stasera.dimentica();
     }
     if (!VISTE[rottaDa(location.hash).vista].personali?.some((c) => c in campi)) return;
     invecchia();
