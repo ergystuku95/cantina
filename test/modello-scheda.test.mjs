@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { modelloScheda, tipologiaDi } from '../js/modello-scheda.js';
+import { modelloScheda, modelloVino, tipologiaDi } from '../js/modello-scheda.js';
 import { profiloBottiglia } from '../js/profilo.js';
 import { datiProva, CODICE_PECORINO } from './aiuti-dom.mjs';
 
@@ -30,6 +30,49 @@ test('tipologia: sicura solo se scritta, unica o di un’uva bianca', () => {
   assert.deepEqual(di(c('terre-di-chieti'), null), { id: 'rosso', sicura: false, indovinata: true });
   assert.equal(di(null, null), null);
   assert.equal(di(c('non-esiste'), c('neppure')), null);
+});
+
+// Le denominazioni vere con più tipologie, ridotte a quello che serve qui.
+const ZONE = { chianti: ['rosso', 'rosato'], bardolino: ['rosso', 'rosato', 'spumante'], custoza: ['bianco', 'spumante', 'dolce'], bolgheri: ['rosso', 'bianco', 'rosato'],
+  asti: ['spumante', 'dolce'], prosecco: ['spumante', 'bianco', 'rosato'] };
+const UVE = { corvina: 'rosso', 'moscato-bianco': 'bianco', 'pinot-grigio': 'bianco', sangiovese: 'rosso' };
+const zone = { mappaDen: new Map(Object.entries(ZONE).map(([id, tipologie]) => [id, { id, nome: id, tipo: 'DOC', regione: 'Veneto', tipologie, vitigni: Object.keys(UVE) }])),
+  mappaVit: new Map(Object.entries(UVE).map(([id, colore]) => [id, { id, nome: id, colore }])) };
+const inZona = (nome, den, altro = {}) => ({ nome, den: c(den), vit: null, tipologia: null, ...altro });
+
+test('tipologia: se la zona fa un solo vino fermo, è quello; gli altri sull’etichetta si scrivono', () => {
+  const di = (...x) => { const t = tipologiaDi(inZona(...x), zone); return [t.id, t.sicura, t.indovinata]; };
+  for (const [nome, den, id] of [['Chianti', 'chianti', 'rosso'], ['Bardolino Classico', 'bardolino', 'rosso'], ['Custoza', 'custoza', 'bianco'], ['La mia bottiglia', 'custoza', 'bianco']]) {
+    assert.deepEqual(di(nome, den), [id, false, false], nome);
+  }
+  assert.deepEqual(di('Chianti', 'chianti', { vit: c('moscato-bianco') }), ['rosso', false, false], 'un’uva del colore sbagliato non c’entra');
+  // Due vini fermi, nessuno, o uno che non è il vino della zona: non si può dire.
+  assert.deepEqual(di('Bolgheri', 'bolgheri'), ['rosso', false, true]);
+  assert.deepEqual(di('Asti', 'asti', { vit: c('moscato-bianco') }), ['spumante', false, true]);
+  assert.deepEqual(di('Bollicine', 'prosecco'), ['spumante', false, true]);
+});
+
+test('tipologia: rosato, spumante e dolce valgono se lo dice il nome, e se la zona li fa', () => {
+  const di = (...x) => { const t = tipologiaDi(inZona(...x), zone); return [t.id, t.sicura, t.indovinata]; };
+  for (const [nome, den, id] of [['Chianti Rosato', 'chianti', 'rosato'], ['Bardolino Chiaretto', 'bardolino', 'rosato'], ['Bardolino Rosé', 'bardolino', 'rosato'], ['Custoza Brut', 'custoza', 'spumante'],
+    ['Custoza Spumante', 'custoza', 'spumante'], ['Custoza Passito', 'custoza', 'dolce'], ['Custoza dolce', 'custoza', 'dolce'], ['Bolgheri rosato', 'bolgheri', 'rosato'], ['Prosecco di zia', 'prosecco', 'spumante']]) {
+    assert.deepEqual(di(nome, den), [id, false, false], nome);
+  }
+  assert.deepEqual(di('Bardolino Chiaretto', 'bardolino', { vit: c('corvina') }), ['rosato', false, false], 'anche se l’uva è rossa');
+  assert.deepEqual(di('Chianti Dolce Vita', 'chianti'), ['rosso', false, false], 'un Chianti dolce non c’è');
+  assert.deepEqual(di('Bardolino Chiaretto', 'bardolino', { tipologia: 'rosso' }), ['rosso', true, false], 'quello che è scritto nei dati vince');
+});
+
+test('tipologia probabile: nessuna alternativa, solo le uve del suo colore, e lo stesso profilo', () => {
+  const m = modelloVino(inZona('Bardolino', 'bardolino'), zone);
+  assert.deepEqual([m.altreTipologie, m.uve.map((v) => v.id)], [[], ['corvina', 'sangiovese']]);
+  assert.deepEqual(modelloVino(inZona('Bolgheri', 'bolgheri'), zone).altreTipologie, ['bianco', 'rosato']);
+  const schede = { rosso: { parole: 'Rosso' }, rosato: { parole: 'Rosato' }, spumante: { parole: 'Spumante' } };
+  const conSchede = { ...zone, mappaDen: new Map([['bardolino', { ...zone.mappaDen.get('bardolino'), schede }]]) };
+  for (const [nome, id] of [['Bardolino', 'rosso'], ['Bardolino Chiaretto', 'rosato'], ['Bardolino Brut', 'spumante']]) {
+    const x = modelloVino(inZona(nome, 'bardolino'), conSchede);
+    assert.deepEqual([x.tipologia.id, x.profilo.tipologia, x.profilo.parole.toLowerCase()], [id, id, id], nome);
+  }
 });
 
 test('vino del catalogo', () => {

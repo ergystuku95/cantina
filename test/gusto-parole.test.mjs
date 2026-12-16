@@ -27,6 +27,17 @@ test('se sono piaciuti tutti, si dice solo quello che spicca', () => {
   assert.deepEqual(testi(['adoro', '24-22', 'spumante'], ['mi-piace', '24-22', 'spumante'], ['adoro', '14-22', 'spumante']), ['Ti piacciono gli spumanti secchi e molto freschi.']);
 });
 
+test('se sono piaciuti quasi tutti, il solo bocciato deve stare dall’altra parte', () => {
+  const alcolici = [['adoro', '13334'], ['adoro', '13334'], ['mi-piace', '13334']];
+  assert.deepEqual(testi(...alcolici, ['no', '13332']), ['Ti piacciono i rossi alcolici.']);
+  assert.deepEqual(testi(...alcolici, ['no', '13335']), [], 'è ancora più alcolico: non dimostra niente');
+  assert.deepEqual(testi(['adoro', '13335'], ['adoro', '13335'], ['mi-piace', '13335'], ['no', '13334']), [], 'è alcolico anche quello bocciato');
+  assert.deepEqual(testi(...alcolici, ['no', '1333-']), [], 'di quello bocciato non si sa');
+  const leggeri = [['adoro', '13323'], ['adoro', '13323'], ['mi-piace', '13323']];
+  assert.deepEqual(testi(...leggeri, ['no', '13353']), ['Ti piacciono i rossi leggeri.']);
+  assert.deepEqual(testi(...leggeri, ['no', '13313']), []);
+});
+
 test('«secchi» si dice quando la differenza sta proprio lì', () => {
   assert.deepEqual(testi(['adoro', '13-33', 'bianco'], ['mi-piace', '13-33', 'bianco'], ['no', '53-33', 'bianco'], ['no', '43-33', 'bianco']), ['Ti piacciono i bianchi secchi.']);
   assert.deepEqual(testi(['adoro', '43-44', 'dolce'], ['mi-piace', '33-44', 'dolce'], ['no', '53-44', 'dolce'], ['no', '53-44', 'dolce']), ['Tra i vini dolci preferisci quelli meno dolci.']);

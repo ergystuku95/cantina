@@ -57,7 +57,7 @@ test('in casa: una tipologia indovinata non passa nessun filtro', () => {
   for (const tipologia of TIPOLOGIE) for (const { id: cibo } of CIBI) assert.equal(con({ tipologia, cibo }), null, `${tipologia} ${cibo}`);
   for (const { id: cibo } of CIBI.filter((c) => c.id !== 'niente')) assert.equal(con({ tipologia: null, cibo }), null, cibo);
   const libera = con({ tipologia: null, cibo: 'niente' }, persona(PERSONE.freschi));
-  assert.deepEqual([nome(libera), libera.perche, libera.prezzo], ["Monte pulciano d'Abruzzo", 'Non so se è un rosso, un bianco o altro, quindi non so dire se ti piacerà.', null]);
+  assert.deepEqual([nome(libera), libera.perche, libera.prezzo], ["Monte pulciano d'Abruzzo", 'Non so di che tipo è, quindi non so dire se ti piacerà.', null]);
 });
 
 test('mai un vino lontano o bocciato; un "così così" solo se non c’è altro', () => {

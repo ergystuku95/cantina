@@ -8,8 +8,8 @@ import { CARATTERISTICHE, VOTI } from './vocabolario.js';
 export const fascia = (n) => (n < 2.5 ? 0 : n <= 3.5 ? 1 : 2);
 export const piaciuta = (voce) => VOTI[voce.assaggio.voto] > 0;
 export const media = (numeri) => numeri.reduce((a, b) => a + b, 0) / numeri.length;
-// Almeno due su tre: sotto, una frase sui "vini che ti piacciono" è falsa per troppi di loro.
-const iPiu = (voci, vero) => 3 * voci.filter(vero).length >= 2 * voci.length;
+/** Almeno due su tre: sotto, una frase sui "vini che ti piacciono" è falsa per troppi di loro. */
+export const iPiu = (voci, vero) => 3 * voci.filter(vero).length >= 2 * voci.length;
 /** Se una parola (una fascia) è vera per quei vini: la media di uno leggero e uno pieno è "medio", ma nessuno dei due lo è. */
 export const vale = (voci, c, parola) => iPiu(voci, (v) => v.valori[c] !== null && fascia(v.valori[c]) === parola);
 
@@ -90,9 +90,18 @@ export function profiloPreferito(voci, tipologia) {
 /** Le caratteristiche che si conoscono di tutti e due i profili. */
 export const confrontabili = (a, b) => CARATTERISTICHE.filter((c) => a[c] != null && b[c] != null);
 
-/** Quanto si somigliano due profili, da 0 a 1: 1 − distanza media / 4. null se non c'è niente da confrontare, oltre alla dolcezza. */
+// Quante caratteristiche bisogna conoscere di tutti e due, oltre alla dolcezza, per dire che si somigliano. Con una o due sembrano gemelli
+// troppi vini che non lo sono.
+const MINIMO_IN_COMUNE = 3;
+/** Quanto si somigliano due profili, da 0 a 1: 1 − distanza media / 4. null se se ne sa troppo poco. */
 export function punteggio(palato, preferito) {
   const comuni = confrontabili(palato, preferito);
-  if (!comuni.some((c) => c !== 'dolcezza')) return null;
+  if (comuni.filter((c) => c !== 'dolcezza').length < MINIMO_IN_COMUNE) return null;
   return 1 - media(comuni.map((c) => Math.abs(scarto(c, palato[c], preferito[c])))) / 4;
+}
+
+/** Quanto si somiglierebbero se quello che di `valori` non si sa fosse uguale: se è poco, sono diversi di sicuro. Mai null. */
+export function punteggioMassimo(palato, valori) {
+  const scarti = CARATTERISTICHE.filter((c) => palato[c] != null).map((c) => (valori[c] === null ? 0 : Math.abs(scarto(c, palato[c], valori[c]))));
+  return 1 - media(scarti) / 4;
 }

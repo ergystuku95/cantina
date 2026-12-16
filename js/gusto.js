@@ -2,7 +2,7 @@
 import {
   maBocciata, percheAssaggiato, percheBocciati, percheDiverso, percheGemello, percheMeta, percheSoloInMedia, percheVicino, piuSimile,
 } from './gusto-parole.js';
-import { media, piaciuta, profiloPreferito, punteggio } from './gusto-voci.js';
+import { iPiu, media, piaciuta, profiloPreferito, punteggio, punteggioMassimo } from './gusto-voci.js';
 import { modelloScheda, tipologiaDi } from './modello-scheda.js';
 import { VOTI } from './vocabolario.js';
 
@@ -35,7 +35,8 @@ function parenti(vino, voci) {
   return { spinta: bocciata ? -SOGLIE.malus : 0, bocciata };
 }
 
-// Di questa tipologia non è piaciuto niente: lontano se somiglia a uno bocciato, da provare se è diverso o somiglia a un "così così".
+// Di questa tipologia non è piaciuto niente, o di quelli piaciuti si sa troppo poco: lontano se somiglia a uno bocciato, da provare se
+// somiglia a un "così così". Se è diverso è da provare, ma solo se non è piaciuto niente davvero.
 function senzaPreferiti(profilo, vino, voci) {
   const spinta = parenti(vino, voci).bocciata ? SOGLIE.malus : 0;
   const simile = (elenco) => piuSimile(elenco, profilo.palato, SOGLIE.simile - spinta);
@@ -44,7 +45,7 @@ function senzaPreferiti(profilo, vino, voci) {
   const cosiCosi = simile(voci);
   if (cosiCosi) return { livello: 'da-provare', punteggio: SOGLIE.daProvare, perche: percheBocciati(profilo, voci, cosiCosi.voce) };
   const vicinanza = piuSimile(voci, profilo.palato)?.quanto;
-  if (vicinanza === undefined) return { livello: 'sconosciuto' };
+  if (vicinanza === undefined || voci.some(piaciuta)) return { livello: 'sconosciuto' };
   // Più è diverso meglio è, ma senza un vino piaciuto non si può dire "vicino".
   return { livello: 'da-provare', punteggio: SOGLIE.daProvare + (SOGLIE.vicino - SOGLIE.daProvare) * (1 - vicinanza), perche: percheBocciati(profilo, voci, null) };
 }
@@ -53,8 +54,8 @@ function senzaPreferiti(profilo, vino, voci) {
  * Quanto un vino è nei gusti di chi ha dato `voci` (vociDi). `profilo` viene da profiloCerto, se no una tipologia indovinata passa per vera;
  * `vino` ha `id`, `den` e `vit`, se ci sono.
  * { livello: 'vicino' | 'da-provare' | 'lontano', punteggio, perche }, con `assaggiato: true` se è il suo voto;
- * { livello: 'pochi', mancano, dellaTipologia } con pochi assaggi; { livello: 'sconosciuto' } se la scheda non c'è o non si
- * sa la tipologia.
+ * { livello: 'pochi', mancano, dellaTipologia } con pochi assaggi; { livello: 'sconosciuto' } se la scheda non c'è, se non si sa la
+ * tipologia, o se di com'erano i vini piaciuti si sa troppo poco.
  */
 export function perTe(profilo, vino, voci) {
   const sua = vino?.id != null && voci.find((v) => v.vino.id === vino.id);
@@ -67,28 +68,34 @@ export function perTe(profilo, vino, voci) {
   const mancano = quantiMancano(voci, tipologia);
   if (mancano.mancano) return { livello: 'pochi', ...mancano };
   const sue = voci.filter((v) => v.tipologia === tipologia);
-  const preferito = profiloPreferito(sue, tipologia);
-  if (!preferito) return senzaPreferiti(profilo, vino, sue);
-  const base = punteggio(palato, preferito);
-  if (base === null) return { livello: 'sconosciuto' };
-  const { spinta, bocciata } = parenti(vino, sue);
   const piaciute = sue.filter(piaciuta);
   const piuVicino = piuSimile(piaciute, palato);
-  const simile = piuVicino?.quanto >= SOGLIE.simile ? piuVicino.voce : null;
-  const bocciato = piuSimile(sue.filter((v) => !piaciuta(v)), palato, SOGLIE.identico);
-  const daBocciato = bocciato && bocciato.quanto >= piuVicino.quanto; // alla pari conta quello bocciato
-  const daPiaciuto = piuVicino.quanto >= SOGLIE.identico && !daBocciato;
-  // Decide la media, ma non contro i vini: "vicino" ne vuole uno piaciuto che somigli davvero, e il gemello di uno bocciato non lo è mai;
-  // il gemello di uno piaciuto non è mai lontano.
-  const inMedia = Math.min(1, Math.max(daPiaciuto ? SOGLIE.daProvare : 0, base + spinta));
-  const punti = simile && !daBocciato ? inMedia : Math.min(inMedia, SOGLIE.vicino - 0.01);
+  if (!piuVicino) return senzaPreferiti(profilo, vino, sue);
+  // Nella media entrano tutti i vini piaciuti; da prova fanno solo quelli di cui si sa abbastanza (piuSimile).
+  const preferito = profiloPreferito(sue, tipologia);
+  const { spinta, bocciata } = parenti(vino, sue);
+  const simile = piuVicino.quanto >= SOGLIE.simile ? piuVicino.voce : null;
+  const peggio = piuSimile(sue.filter((v) => !piaciuta(v)), palato, SOGLIE.identico);
+  const bocciato = peggio?.quanto >= piuVicino.quanto ? peggio.voce : null; // alla pari conta quello bocciato
+  const pari = bocciato && peggio.quanto === piuVicino.quanto;
+  const daPiaciuto = piuVicino.quanto >= SOGLIE.identico && (!bocciato || (pari && bocciato.assaggio.voto !== 'no'));
+  const diversi = piaciute.filter((v) => (punteggio(palato, v.valori) ?? punteggioMassimo(palato, v.valori)) < SOGLIE.simile);
+  // Decide la media, ma non contro i vini: "vicino" ne vuole uno piaciuto che somigli davvero, e il gemello di uno bocciato non lo è mai. Il
+  // gemello di uno piaciuto non è mai lontano, nemmeno se lo è altrettanto di un "così così"; e nemmeno quello che somiglia a tutti.
+  const inMedia = Math.min(1, Math.max(daPiaciuto || (!bocciato && !diversi.length) ? SOGLIE.daProvare : 0, punteggio(palato, preferito) + spinta));
+  const punti = simile && !bocciato ? inMedia : Math.min(inMedia, SOGLIE.vicino - 0.01);
   const livello = livelloDi(punti);
-  if (daBocciato) return { livello, punteggio: punti, perche: percheGemello(bocciato.voce, tipologia, bocciato.quanto === piuVicino.quanto ? piuVicino.voce : null) };
+  if (bocciato) {
+    const siSa = iPiu(piaciute, (v) => punteggio(palato, v.valori) !== null);
+    return { livello, punteggio: punti, perche: percheGemello(bocciato, tipologia, { pari: pari ? piuVicino.voce : null, siSa }) };
+  }
+  const quasiTutti = iPiu(piaciute, (v) => diversi.includes(v));
   // Se somiglia a tutti quelli piaciuti si dice, anche quando l'uva bocciata lo ferma a "da provare".
-  const buono = livello === 'vicino' || piaciute.every((v) => punteggio(palato, v.valori) >= SOGLIE.simile);
+  const buono = livello === 'vicino' || !diversi.length;
   const perche = buono ? percheVicino(profilo, simile, preferito)
     : daPiaciuto ? percheMeta(simile, tipologia)
-      : !simile && inMedia >= SOGLIE.vicino ? percheSoloInMedia(profilo, piuVicino.voce) : percheDiverso(profilo, piaciute, simile);
+      : !simile && quasiTutti && inMedia >= SOGLIE.vicino ? percheSoloInMedia(profilo, piuVicino.voce)
+        : percheDiverso(profilo, piaciute, { simile, quasiTutti, piuVicino: piuVicino.voce });
   const ma = bocciata ? maBocciata(bocciata, stessa(vino, 'den')(bocciata) ? 'denominazione' : 'uva', buono) : '';
   return { livello, punteggio: punti, perche: perche + ma };
 }

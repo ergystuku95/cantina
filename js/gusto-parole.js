@@ -66,7 +66,10 @@ const GIA = {
 };
 export const percheAssaggiato = (voce) => GIA[voce.assaggio.voto];
 
-/** La voce più simile a un profilo, se lo è almeno `minimo`: { voce, quanto } o null. A parità quella col voto più deciso, poi la più recente. */
+/**
+ * La voce più simile a un profilo, se lo è almeno `minimo`: { voce, quanto } o null. Solo tra quelle di cui si sa abbastanza. A parità quella
+ * col voto più deciso, poi la più recente.
+ */
 export function piuSimile(voci, palato, minimo = 0) {
   const forza = ({ voce }) => Math.abs(VOTI[voce.assaggio.voto]);
   return voci.map((voce) => ({ voce, quanto: punteggio(palato, voce.valori) })).filter((x) => x.quanto !== null && x.quanto >= minimo)
@@ -91,7 +94,7 @@ export function percheSomiglia(profilo, voce, { preferito = null, chi = 'ti' } =
 
 /** `simile`: il vino piaciuto che giustifica il giudizio. */
 export function percheVicino(profilo, simile, preferito) {
-  return percheSomiglia(profilo, simile, { preferito }) ?? `${VINO[profilo.tipologia].uno} vicino ai tuoi gusti: quello che gli somiglia di più è ${citato(simile)}.`;
+  return percheSomiglia(profilo, simile, { preferito }) ?? `${VINO[profilo.tipologia].uno} vicino ai tuoi gusti: somiglia a ${citato(simile)}.`;
 }
 
 // Le differenze più grandi, una o due: 'molto più dolce e meno fresco'. Solo quelle di almeno un punto. Un vino dolce tra quelli secchi si
@@ -120,12 +123,16 @@ function scartiVeri({ palato }, altri, parte = 2 / 3) {
 /** Somiglia davvero a un vino piaciuto, ma non al gusto in generale. */
 export const percheMeta = (voce, tipologia) => `Somiglia a ${citato(voce)}, ma non a tutti ${VINO[tipologia].i} che ti piacciono.`;
 
-/** 'Più tannico dei rossi che ti piacciono.': 'di solito' se vale per i più ma non per tutti. `simile`: quello piaciuto che gli somiglia, o null. */
-export function percheDiverso(profilo, piaciute, simile) {
+/**
+ * 'Più tannico dei rossi che ti piacciono.': 'di solito' se vale per i più ma non per tutti. `simile`: quello piaciuto che gli somiglia, o
+ * null; `quasiTutti`: se è diverso da due su tre; se no, perché di troppi si sa poco, si nomina `piuVicino`.
+ */
+export function percheDiverso(profilo, piaciute, { simile, quasiTutti, piuVicino }) {
   const { testo, scelte } = differenze(scartiVeri(profilo, piaciute));
   const { dei, ai } = VINO[profilo.tipologia];
   if (scelte.length) return `${maiuscola(testo)} ${dei} che ti piacciono${scelte.every((x) => x.tutti) ? '' : ' di solito'}.`;
-  return simile ? percheMeta(simile, profilo.tipologia) : `Non somiglia molto ${ai} che ti piacciono.`;
+  if (simile) return percheMeta(simile, profilo.tipologia);
+  return `Non somiglia molto ${quasiTutti ? `${ai} che ti piacciono` : `a ${citato(piuVicino)}`}.`;
 }
 
 /** La media dice vicino, ma nessuno dei vini piaciuti gli somiglia davvero: cosa cambia dal più simile. */
@@ -134,16 +141,20 @@ export function percheSoloInMedia({ palato, tipologia }, simile) {
   return `Tra ${VINO[tipologia].i} che ti piacciono il più simile è «${simile.vino.nome}»: questo è ${testo || 'un po’ diverso'}.`;
 }
 
-/** Quasi identico a un vino che non è piaciuto, e più che a tutti quelli piaciuti. `pari`: quello piaciuto che gli somiglia altrettanto, o null. */
-export const percheGemello = (voce, tipologia, pari = null) => (
-  pari ? `Somiglia a ${citato(pari)}, ma anche a ${citato(voce)}.` : `Somiglia a ${citato(voce)}, più che ${VINO[tipologia].ai} che ti piacciono.`);
+/**
+ * Quasi identico a un vino che non è piaciuto, e più che a quelli piaciuti. `pari`: quello piaciuto che gli somiglia altrettanto, o null;
+ * `siSa`: se di quelli piaciuti si sa abbastanza per dire "più che".
+ */
+export const percheGemello = (voce, tipologia, { pari, siSa }) => (
+  pari ? `Somiglia a ${citato(pari)}, ma anche a ${citato(voce)}.` : `Somiglia a ${citato(voce)}${siSa ? `, più che ${VINO[tipologia].ai} che ti piacciono` : ''}.`);
 
 /** Quando di quella tipologia non è piaciuto niente. `simile`: il vino bocciato a cui somiglia, o null. */
 export function percheBocciati(profilo, bocciate, simile) {
   const { tipologia } = profilo;
   if (simile) return percheSomiglia(profilo, simile) ?? `Somiglia a ${citato(simile)}.`;
   const { testo } = differenze(scartiVeri(profilo, bocciate, 1));
-  return `Finora ${VINO[tipologia].nessuno} ti è piaciuto: questo è ${testo ? `diverso, ${testo}` : 'un po’ diverso'}.`;
+  const diSicuro = testo ? `: questo è diverso, ${testo}` : bocciate.every((v) => punteggio(profilo.palato, v.valori) !== null) ? ': questo è un po’ diverso' : '';
+  return `Finora ${VINO[tipologia].nessuno} ti è piaciuto${diSicuro}.`;
 }
 
 /** ' Ma «Barolo», della stessa uva, non ti è piaciuto.': un vino vicino ai gusti, ma di un'uva o di una zona già bocciata. */

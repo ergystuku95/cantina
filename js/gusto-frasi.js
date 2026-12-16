@@ -19,9 +19,10 @@ function segno(c, tipologia, piaciute, altre) {
     const stessaParola = vale(altre, c, fascia(m)) || (c === 'dolcezza' && tipologia === 'dolce');
     return differenza ? { c, forza: Math.abs(differenza), media: m, differenza, inConfronto: stessaParola || !parola } : null;
   }
-  // Piaciuti quasi tutti: conta solo quello che spicca, se il solo bocciato non lo smentisce.
+  // Piaciuti quasi tutti: conta solo quello che spicca, e solo se quello bocciato è diverso e non si direbbe con la stessa parola.
   const spicca = piaciute.length >= 3 && (m <= 2 || m >= 4) && parola && !ovvia(tipologia, c, m);
-  return spicca && (differenza || !altre.length) ? { c, forza: Math.abs(m - 3), media: m, differenza, inConfronto: false } : null;
+  const smentita = altre.length > 0 && (!differenza || vale(altre, c, fascia(m)));
+  return spicca && !smentita ? { c, forza: Math.abs(m - 3), media: m, differenza, inConfronto: false } : null;
 }
 
 /**

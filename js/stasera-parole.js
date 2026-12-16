@@ -19,7 +19,7 @@ function conPreposizione(nome) {
 // Quando non si può dire: mancano gli assaggi, la tipologia del vino, la sua scheda, o qualcosa da confrontare.
 function nonSiSa({ livello }, { stato, palato }, piacera) {
   if (livello === 'pochi') return `Ancora pochi assaggi per dire se ${piacera}.`;
-  if (stato === 'tipologia-incerta') return `Non so se è un rosso, un bianco o altro, quindi non so dire se ${piacera}.`;
+  if (stato === 'tipologia-incerta') return `Non so di che tipo è, quindi non so dire se ${piacera}.`;
   return palato ? `Non so ancora dire se ${piacera}.` : `La scheda di questo vino non c’è ancora: non so dire se ${piacera}.`;
 }
 const siSa = ({ giudizio }) => 'punteggio' in giudizio;

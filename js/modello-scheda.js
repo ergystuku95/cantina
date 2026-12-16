@@ -1,6 +1,6 @@
 // Tutto quello che la scheda mostra di un vino, di una denominazione o di un vitigno, senza DOM.
 // Qui si decide cosa è certo e cosa è dedotto: la vista non deve mai confonderli.
-import { profiloBottiglia } from './profilo.js';
+import { profiloBottiglia, tipologiaDedotta } from './profilo.js';
 import { soloHttps } from './dom.js';
 import { cercaBottiglia } from './vini-casa.js';
 
@@ -15,20 +15,17 @@ function collegamento(x, mappa) {
 
 /**
  * La tipologia del vino, la stessa che sceglie il profilo: { id, sicura, indovinata } o null.
- * `sicura`: scritta, unica della denominazione, oppure di un'uva bianca. `indovinata`: nessun indizio, è la prima possibile.
+ * `sicura`: scritta, unica della denominazione, oppure di un'uva bianca. `indovinata`: nessun indizio, è la prima possibile. Né l'una né
+ * l'altra: probabile, e nei conti vale come saputa.
  */
 export function tipologiaDi(v, dati) {
   const den = collegamento(v.den, dati.mappaDen);
   const vit = collegamento(v.vit, dati.mappaVit);
-  const esito = (id, sicura, indovinata = false) => ({ id, sicura, indovinata });
-  if (v.tipologia) return esito(v.tipologia, true);
-  if (den) {
-    const { tipologie } = den.voce;
-    if (tipologie.length === 1) return esito(tipologie[0], den.sicura);
-    if (!vit || !tipologie.includes(vit.voce.colore)) return esito(tipologie[0], false, true);
-  }
+  const t = tipologiaDedotta(v, den?.voce ?? null, vit?.voce ?? null);
+  if (!t) return null;
   // Da un'uva rossa si fanno anche rosati; da una bianca, se non c'è scritto altro, un bianco.
-  return vit ? esito(vit.voce.colore, vit.voce.colore === 'bianco' && vit.sicura) : null;
+  const sicura = { dati: true, unica: den?.sicura, uva: t.id === 'bianco' && vit?.sicura }[t.da] ?? false;
+  return { id: t.id, sicura, indovinata: t.da === 'caso' };
 }
 
 // Le uve della denominazione, solo quelle del colore giusto: in un Offida bianco non c'è il Montepulciano.
