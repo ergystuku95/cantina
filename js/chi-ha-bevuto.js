@@ -107,7 +107,8 @@ const diTipo = (x, tipo, lambrusco) => x.tipologia === tipo || x.parole.includes
 /**
  * La riga per una bottiglia, { cosa, voto, sotto }, o null. `m`: da modelloScheda.
  * "Chi l'ha bevuto" solo se il nome dice quale vino è, e in X-Wines ce n'è uno solo con le stesse parole. Se no "Voto degli altri": la
- * media di tutti i vini di quella cantina con quella denominazione e quelle parole, dicendo quali.
+ * media di tutti i vini di quella cantina con quella denominazione e quelle parole, dicendo quali. Se ce n'è uno solo, e il suo nome dice
+ * di più (un'etichetta, un'uva, "Riserva"), può essere un altro vino: niente.
  */
 export function chiHaBevuto(m, xwines, dati) {
   if (!puoAverlo(m)) return null;
@@ -134,6 +135,9 @@ export function chiHaBevuto(m, xwines, dati) {
   if (parole.some((p) => !comuni.has(p)) && uguali.length === 1 && (m.tipologia.indovinata || diTipo(uguali[0], m.tipologia.id, lambrusco))) {
     return riga('Chi l’ha bevuto', uguali, '');
   }
+  // Un Prosecco spumante è sempre Brut, Extra Dry o simile, e il catalogo spesso non lo riporta: lì non vuol dire un altro vino.
+  const diPiu = (p) => !dette.includes(p) && !(/Prosecco$/.test(den.nome) && ['brut', 'extradry'].includes(p));
+  if (vini.length === 1 && vini[0].parole.some(diPiu)) return null;
   const cantina = scritta(m.produttore) ? m.produttore : cantine[0];
   return riga('Voto degli altri', vini, `${quali(m, { parole, tipi, tanti: vini.length > 1, cantina }, dati)}, `);
 }

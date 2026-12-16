@@ -90,7 +90,6 @@ test('“Voto degli altri”: la media di tutti quelli con le parole del nome', 
   const f = file([CP, 'Chianti', 3, 300], [CP, 'Granaio Chianti', 3, 300], [CP, 'Chianti Riserva', 4, 500], [CP, 'Granaio Chianti Superiore Riserva', 4, 100]);
   assert.equal(riga('Chianti', CP, f), 'Voto degli altri | 3,5 su 5 | Media dei Chianti di Cantina Prova, 1.200 voti');
   assert.equal(riga('chianti riserva', CP, f), 'Voto degli altri | 4,0 su 5 | Media dei Chianti Riserva di Cantina Prova, 600 voti');
-  assert.equal(riga('Chianti riserva superiore', CP, f), 'Voto degli altri | 4,0 su 5 | Chianti Riserva Superiore di Cantina Prova, 100 voti', 'uno solo, col nome più lungo');
   const g = file([CP, 'Poggio ai Pini Bolgheri Vecchie Viti'], [CP, 'Poggio ai Pini Bolgheri Superiore']);
   assert.equal(riga('poggio ai pini bolgheri', CP, g), 'Voto degli altri | 3,8 su 5 | Media dei Bolgheri Poggio ai Pini di Cantina Prova, 2.400 voti');
 });
@@ -104,6 +103,18 @@ test('il nome dice una cosa che in X-Wines non c’è: niente', () => {
   const asti = file([CP, "Moscato d'Asti", 4, 99, BOLLE]);
   assert.equal(riga('Asti', CP, asti), null, 'il Moscato d’Asti è un’altra cosa');
   assert.equal(riga("Moscato d'Asti", CP, asti), "Voto degli altri | 4,0 su 5 | Moscato d'Asti di Cantina Prova, 99 voti");
+});
+
+test('un vino solo, ma il suo nome dice di più: niente', () => {
+  assert.equal(riga('Vino rosso puglia', 'Cantine Due Palme', xVeri), null); // 8020685008148: è il Pillastro Primitivo
+  assert.equal(riga('Teroldego rotaliano', 'Cavit', xVeri), null); // 8007890115649: è il Maso Cervara Superiore Riserva
+  for (const nome of ['Granaio Chianti', 'Chianti Riserva', 'Chianti Superiore', 'Chianti Colli Senesi']) assert.equal(riga('Chianti', CP, file([CP, nome])), null, nome);
+  for (const nome of ['Soave Classico', 'Merlot Veneto', 'Prosecco Treviso', 'Prosecco Frizzante', 'Prosecco Rosé']) {
+    assert.equal(riga(nome.split(' ').find((p) => ['Soave', 'Veneto', 'Prosecco'].includes(p)), CP, file([CP, nome, 4, 99, nome.startsWith('Prosecco') ? BOLLE : {}])), null, nome);
+  }
+  // Brut ed Extra Dry no: un Prosecco spumante lo è sempre, e il nome spesso non lo riporta.
+  for (const nome of ['Prosecco Brut', 'Prosecco Extra Dry']) assert.equal(riga('Prosecco', CP, file([CP, nome, 4, 99, BOLLE])), 'Voto degli altri | 4,0 su 5 | Prosecco di Cantina Prova, 99 voti');
+  assert.match(riga('Chianti', CP, file([CP, 'Granaio Chianti'], [CP, 'Chianti Riserva'])), /Media dei Chianti/, 'se sono di più la frase dice che è una media');
 });
 
 test('se il nome dice l’uva, niente vini con altre uve', () => {
@@ -148,7 +159,7 @@ test('la frase: uva e zona, e la cantina scritta bene', () => {
   assert.equal(sotto('primitivo del salento', 'Red'), 'Media dei Primitivo Salento di Signoria dei Dogi, 100 voti');
   assert.equal(sotto("barbera d'asti", 'Red', 'Signoria Dogi'), "Media delle Barbera d'Asti di Signoria Dogi, 100 voti");
   assert.equal(sotto('cabernet veneto', 'Red'), 'Media dei Cabernet Veneto di Signoria dei Dogi, 100 voti');
-  assert.match(riga('Le poiane Chianti', CP, file([CP, 'Le Poiane Chianti Superiore'])), / Chianti le Poiane di Cantina Prova,/);
+  assert.match(riga('Le poiane Chianti', CP, file([CP, 'Le Poiane Chianti Superiore'], [CP, 'Le Poiane Chianti Riserva'])), /Media dei Chianti le Poiane di Cantina Prova,/);
 });
 
 test('deiVini: l’articolo giusto', () => {
@@ -192,7 +203,7 @@ test('sull’etichetta c’è un altro vino: mai “Chi l’ha bevuto”', () =>
 
 test('la media si arrotonda una volta sola', () => {
   const casi = [['brunello di montalcino 2018', 'Carpineto', '4,2'], ['Prosecco Brut Millesimato', 'Tenimenti Civa', '3,5'], ['Valpolicella', 'Cadis 1898', '3,0'],
-    ['Vermentino di sardegna', 'Cantina Santa Maria La Palma', '3,5'], ['Prosecco', 'Canella', '3,6'], ["Dolcetto d'alba", 'Fontanafredda', '3,5']];
+    ['Prosecco', 'Canella', '3,6'], ["Dolcetto d'alba", 'Fontanafredda', '3,5']];
   for (const [nome, marca, voto] of casi) assert.equal(String(riga(nome, marca, xVeri)).split(' | ')[1], `${voto} su 5`, `${marca}: ${nome}`);
 });
 
@@ -318,7 +329,7 @@ test('scheda: nella casa sta sotto tutto il resto, e non cambia il giudizio', as
 test('scheda: i nomi restano testo', async () => {
   const cattivo = '<img src=x onerror="globalThis.colpito=1">';
   const d = datiProva((g) => { g.catalogo[3].marca = cattivo; });
-  const doc = await disegnaVista('scheda', CHIANTI, { dati: d, strumenti: { caricaXwines: async () => ({ chianti: { [cattivo]: [['uno', 'rosso', 120, 30]] } }) } });
+  const doc = await disegnaVista('scheda', CHIANTI, { dati: d, strumenti: { caricaXwines: async () => ({ chianti: { [cattivo]: [['', 'rosso', 120, 30]] } }) } });
   await finche(() => righeVoto(doc).length);
   assert.ok(testoDi(righeVoto(doc)[0]).includes(`di ${cattivo}, 30 voti`));
   assert.equal(righeVoto(doc)[0].querySelector('img'), null);
