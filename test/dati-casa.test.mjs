@@ -57,6 +57,13 @@ test('lo stesso vino di nuovo: si aggiunge, non si peggiora', () => {
   assert.deepEqual(unisciVino({ ...vecchio, stato: 'visto' }, vinoDaSalvare({ ...VINO, stato: 'in-lista' })), { stato: 'in-lista' });
 });
 
+test('lo stesso vino di nuovo: nome e produttore che ci sono già non cambiano, quelli che mancano si aggiungono', () => {
+  const nuovo = vinoDaSalvare({ ...VINO, nome: 'Nome di OFF', produttore: 'Produttore di OFF' });
+  assert.deepEqual(unisciVino(vinoDaSalvare({ ...VINO, produttore: 'Zio' }), nuovo), {});
+  assert.deepEqual(unisciVino(vinoDaSalvare(VINO), nuovo), { produttore: 'Produttore di OFF' });
+  assert.deepEqual(unisciVino({ ...vinoDaSalvare(VINO), nome: '' }, nuovo), { nome: 'Nome di OFF', produttore: 'Produttore di OFF' });
+});
+
 test('lo stesso vino di nuovo: la scelta a mano vince sempre, il certo vince sul probabile', () => {
   const con = (den, altro = {}) => vinoDaSalvare({ ...VINO, den, ...altro });
   const amano = { id: 'offida', sicurezza: 'certo', manuale: true };

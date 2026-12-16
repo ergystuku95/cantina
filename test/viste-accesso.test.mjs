@@ -138,6 +138,16 @@ test('crea account: almeno 8 caratteri, l’email già scritta resta, errori suo
   assert.equal(campo(doc, 'email').value, EMAIL);
 });
 
+test('passando da "Accedi" a "Crea account" e ritorno, il fuoco va al titolo e il nome della pagina cambia', async () => {
+  const doc = await apri(accesso());
+  for (const [re, titolo] of [[/^Crea account$/, 'Crea account'], [/Ho già un account/, 'Accedi']]) {
+    tasto(doc, re).click();
+    assert.equal(doc.activeElement, doc.querySelector('h1'));
+    assert.equal(testoDi(doc.activeElement), titolo);
+    assert.equal(doc.title, `${titolo} · Cantina`);
+  }
+});
+
 test('password dimenticata: risponde allo stesso modo, che l’email ci sia o no', async () => {
   const frase = 'Se l’indirizzo è registrato, trovi un’email per cambiare la password. Guarda anche nello spam.';
   for (const recupera of [async () => {}, ...['auth/user-not-found', 'auth/too-many-requests', 'auth/invalid-email'].map((c) => async () => { throw errore(c); })]) {
@@ -225,6 +235,16 @@ test('rete assente, guasto e attesa non fanno mai vedere il codice né "Crea la 
     assert.doesNotMatch(testoDi(doc.body), /codice personale|Crea la casa/);
     assert.ok(tasto(doc, /^Esci$/));
   }
+});
+
+test('se l’archivio non si apre si vede il guasto, non un’attesa senza fine; e si può uscire', async () => {
+  const a = accesso({ stato: 'guasto' });
+  const doc = await apri({ ...a, utente: UTENTE, casa: { attesa: true } });
+  assert.match(testoDi(doc.body), /Non riesco ad aprire i dati della casa/);
+  assert.doesNotMatch(testoDi(doc.body), /Un attimo|codice personale|Crea la casa/);
+  assert.ok(tasto(doc, /^Esci$/));
+  tasto(doc, /Riprova/).click();
+  assert.deepEqual(a.detto.map(([n]) => n), ['riprova']);
 });
 
 test('nella casa: quanti si è, e chi è entrato', async () => {

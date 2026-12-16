@@ -3,6 +3,7 @@ import * as firebase from './firebase.js';
 import { creaArchivio } from './archivio.js';
 
 const SILENZIO_MS = 15_000;
+const BLOCCATO_MS = 60_000; // su una rete che non risponde Firebase Auth si arrende da solo dopo 30 s
 const NESSUNO = { utente: null, casa: null, vini: [], assaggi: [], archivio: null };
 const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -11,7 +12,9 @@ const uguali = (a, b) => JSON.stringify(a) === JSON.stringify(b);
  * `alGuasto(errore)`: una scrittura rifiutata o una lettura interrotta (vedi archivio.js).
  * accesso: { stato: 'in-arrivo' | 'pronto' | 'guasto', entra, registra, recupera, inSospeso, esci, creaCasa, riprova }.
  */
-export function apriSessione(scelta, { alCambio, alGuasto }, { fb = firebase, crea = creaArchivio, silenzioMs = SILENZIO_MS } = {}) {
+export function apriSessione(scelta, { alCambio, alGuasto }, {
+  fb = firebase, crea = creaArchivio, silenzioMs = SILENZIO_MS, bloccatoMs = BLOCCATO_MS, ricarica = () => location.reload(),
+} = {}) {
   const legame = fb.avvia(scelta);
   let utente = null;
   let archivio = null;
@@ -26,10 +29,9 @@ export function apriSessione(scelta, { alCambio, alGuasto }, { fb = firebase, cr
     alCambio({ accesso: accesso('guasto') });
   }));
 
-  const accesso = (stato) => ({
-    stato, entra: fb.accedi, registra: fb.registrati, recupera: fb.recuperaPassword, inSospeso: () => fb.inSospeso(),
+  const accesso = (stato, riprova = stato === 'guasto' ? ricarica : () => inFila(guardaCasa)) => ({
+    stato, riprova, entra: fb.accedi, registra: fb.registrati, recupera: fb.recuperaPassword, inSospeso: () => fb.inSospeso(),
     esci, creaCasa: () => archivio.creaCasa(utente.uid),
-    riprova: stato === 'guasto' ? () => location.reload() : guardaCasa,
   });
 
   function spegni() {
@@ -49,6 +51,7 @@ export function apriSessione(scelta, { alCambio, alGuasto }, { fb = firebase, cr
     ferma = casa?.id ? [archivio.osservaVini(casa.id, (vini) => alCambio({ vini })), archivio.osservaAssaggi(casa.id, (assaggi) => alCambio({ assaggi }))] : [];
   }
   function guardaCasa() {
+    if (!archivio) return; // nessuno è ancora entrato
     fermaCasa();
     conCasa({ attesa: true });
     fermaCasa = archivio.osservaCasa(utente.uid, conCasa);
@@ -78,8 +81,14 @@ export function apriSessione(scelta, { alCambio, alGuasto }, { fb = firebase, cr
     });
   }
 
-  alCambio({ accesso: accesso('in-arrivo') });
-  const orologio = setTimeout(() => alCambio({ accesso: accesso('guasto') }), silenzioMs);
+  // Se Firebase tace lo si dice, ma si continua ad aspettarlo: quando risponde si entra. Ricaricare farebbe ricominciare l'attesa.
+  const inizio = Date.now();
+  let orologio;
+  function aspetta() {
+    alCambio({ accesso: accesso('in-arrivo') });
+    orologio = setTimeout(() => alCambio({ accesso: accesso('guasto', () => (Date.now() - inizio < bloccatoMs ? aspetta() : ricarica())) }), silenzioMs);
+  }
+  aspetta();
   fb.osservaUtente((chi) => {
     clearTimeout(orologio);
     inFila(() => (chi ? entrato(chi) : uscito()));

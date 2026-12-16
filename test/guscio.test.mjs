@@ -294,6 +294,11 @@ test('una modifica rifiutata dal server si vede in ogni pagina, finché non la s
   assert.match(testoDi(document.querySelector('[role="alert"]')), /non è stata salvata/);
   striscia.querySelector('button').click();
   assert.equal(testoDi(striscia), '');
+  s.alGuasto({ azione: 'leggere', cosa: 'vino', codice: 'permission-denied' });
+  s.alCambio({ vini: [] });
+  assert.match(testoDi(striscia), /Non riesco ad aggiornare/);
+  s.alCambio({ utente: null, vini: [] });
+  assert.equal(testoDi(striscia), '', 'di chi esce non resta neanche l’avviso');
 }));
 
 test('service worker: in rete, o con ?sw=1; in prova sul PC si toglie quello rimasto', async () => {

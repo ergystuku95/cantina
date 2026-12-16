@@ -17,6 +17,9 @@ function completa(nodo, attributi, figli) {
 export const el = (tag, attributi = {}, ...figli) => completa(document.createElement(tag), attributi, figli);
 export const elSvg = (tag, attributi = {}, ...figli) => completa(document.createElementNS(SVG, tag), attributi, figli);
 
+/** Il nome della pagina: lo mostra il browser e lo legge VoiceOver. */
+export const intitola = (testo) => { document.title = testo ? `${testo} · Cantina` : 'Cantina'; };
+
 /** L'indirizzo se è https, altrimenti null. */
 export function soloHttps(u) {
   try {

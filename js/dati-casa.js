@@ -75,13 +75,14 @@ const peggiora = (vecchio, nuovo) => !!vecchio && !nuovo.manuale
   && (vecchio.manuale === true || (vecchio.sicurezza === 'certo' && nuovo.sicurezza === 'probabile'));
 
 /**
- * Lo stesso vino aggiunto di nuovo: i campi da cambiare in quello che c'è già, senza peggiorarlo. Quante bottiglie ci sono e
- * chi l'ha aggiunto restano, lo stato non torna indietro, un valore che manca non cancella quello che c'era.
+ * Lo stesso vino aggiunto di nuovo: i campi da cambiare in quello che c'è già, senza peggiorarlo. Quante bottiglie ci sono, chi
+ * l'ha aggiunto, nome e produttore restano (li cambia solo aggiornaVino), lo stato non torna indietro, un valore che manca non
+ * cancella quello che c'era.
  */
 export function unisciVino(vecchio, nuovo) {
   const amano = vecchio.den?.manuale || vecchio.vit?.manuale;
   const cambia = {
-    nome: true, produttore: true, annata: true, prezzo: true, negozio: true, miniatura: true,
+    nome: !vecchio.nome, produttore: !vecchio.produttore, annata: true, prezzo: true, negozio: true, miniatura: true,
     den: nuovo.den && !peggiora(vecchio.den, nuovo.den),
     vit: nuovo.vit && !peggiora(vecchio.vit, nuovo.vit),
     tipologia: !(amano && vecchio.tipologia && !nuovo.den?.manuale && !nuovo.vit?.manuale), // va insieme a den e vit

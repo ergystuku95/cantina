@@ -421,7 +421,7 @@ label.tasto:has(:focus-visible) { outline: 3px solid var(--accento-testo); outli
 .risposta { padding: var(--s5) var(--s4) var(--s4); }
 .risposta > .i { display: block; width: 56px; height: 56px; stroke-width: 1.5; color: var(--accento-testo); margin: 0 auto var(--s4); }
 .risposta h2 { justify-content: center; font-size: var(--t-grande); line-height: 1.15; text-align: center; margin-bottom: var(--s2); }
-.risposta h2:focus { outline: none; }
+h1:focus, .risposta h2:focus { outline: none; }
 .risposta p { text-align: center; overflow-wrap: anywhere; }
 .risposta .in-corso { font-weight: 700; }
 .risposta .tasti { margin-top: var(--s5); }

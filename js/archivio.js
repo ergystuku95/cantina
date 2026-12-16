@@ -1,7 +1,9 @@
 // La casa, i vini e gli assaggi su Firestore. Si scrive prima nella copia locale: funziona anche senza rete.
 import * as SDK from '../vendor/firebase.js';
+import { entro } from './firebase.js';
 import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from './dati-casa.js';
 
+// Quello che vale quando nel documento manca: chi legge passa sempre da leggiVino.
 const VINO_VUOTO = {
   codice: null, nome: '', produttore: null, den: null, vit: null, tipologia: null, annata: null, stato: 'visto', aggiuntoDa: null,
   inCasa: 0, prezzo: null, negozio: null, aggiunto: null, miniatura: null,
@@ -11,13 +13,14 @@ const leggi = (d) => ({ ...d.data({ serverTimestamps: 'estimate' }), id: d.id })
 const leggiVino = (d) => ({ ...VINO_VUOTO, ...leggi(d) });
 
 const SILENZIO_MS = 5000;
+const SERVER_MS = 2500;
 
 /**
  * Le funzioni dell'archivio per un Firestore aperto. `F`: le funzioni di Firebase (i test usano quelle di npm).
  * Chi salva riceve l'id appena la copia locale è scritta; se poi il server rifiuta, lo sa chi ha chiamato osservaErrori.
  * Ogni osserva* restituisce la funzione per smettere.
  */
-export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS } = {}) {
+export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs = SERVER_MS } = {}) {
   const raccolta = (casaId, nome) => F.collection(db, 'case', casaId, nome);
   const nellaCopia = (rif) => F.getDocFromCache(rif).catch(() => null);
 
@@ -92,22 +95,33 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS } = {}) {
   const aggiornaVino = aggiorna('vini', 'vino', campiVino);
   const aggiornaAssaggio = aggiorna('assaggi', 'assaggio', campiAssaggio);
 
-  async function salva(casaId, vino) {
+  /** Il vino della casa: dalla copia o, se qui non si conosce, dal server entro `serverMs`. null se non c'è o non si può sapere. */
+  async function vinoDiCasa(rif) {
+    const qui = await nellaCopia(rif);
+    if (qui?.exists()) return leggiVino(qui);
+    if (globalThis.navigator?.onLine === false) return null;
+    const la = await entro(() => F.getDocFromServer(rif), serverMs);
+    return la?.exists() ? leggiVino(la) : null;
+  }
+  function scriviVino(rif, dati) {
+    // Se la casa ce l'ha e qui non si è potuto sapere, quello che non si scrive resta: si lascia fuori ciò che non dice niente.
+    // R42, accettato: lì vincono comunque uno stato oltre 'visto', bottiglie, den/vit/tipologia automatici, nome, produttore, aggiuntoDa, aggiunto.
+    const mergeFields = [...Object.keys(dati).filter((c) => dati[c] !== VINO_VUOTO[c]), 'aggiunto'];
+    return scrivi(rif, 'vino', F.setDoc(rif, { ...dati, aggiunto: F.serverTimestamp() }, { mergeFields }));
+  }
+  async function salva(rif, casaId, dati) {
+    const vecchio = await vinoDiCasa(rif);
+    return vecchio ? aggiornaVino(casaId, rif.id, unisciVino(vecchio, dati)) : scriviVino(rif, dati);
+  }
+  // Lo stesso vino, un salvataggio alla volta: il secondo tocco deve vedere quello che ha scritto il primo.
+  const file = new Map();
+  async function salvaVino(casaId, vino) {
     const dati = vinoDaSalvare(vino);
     const tutti = raccolta(casaId, 'vini');
     const id = dati.codice ?? vino.id;
-    const rif = id ? F.doc(tutti, id) : F.doc(tutti);
-    const vecchio = id && await nellaCopia(rif);
-    if (vecchio?.exists()) return aggiornaVino(casaId, id, unisciVino(leggiVino(vecchio), dati));
-    // Si scrivono solo i valori che ci sono: se sul server c'è già e qui non si sapeva, gli altri restano.
-    const mergeFields = [...Object.keys(dati).filter((c) => dati[c] !== null), 'aggiunto'];
-    return scrivi(rif, 'vino', F.setDoc(rif, { ...dati, aggiunto: F.serverTimestamp() }, { mergeFields }));
-  }
-  // Uno alla volta: il secondo tocco deve vedere quello che ha scritto il primo.
-  let fila = Promise.resolve();
-  function salvaVino(casaId, vino) {
-    const mio = fila.then(() => salva(casaId, vino));
-    fila = mio.catch(() => {});
+    if (!id) return scriviVino(F.doc(tutti), dati);
+    const mio = (file.get(id) ?? Promise.resolve()).then(() => salva(F.doc(tutti, id), casaId, dati));
+    file.set(id, mio.catch(() => {}));
     return mio;
   }
 

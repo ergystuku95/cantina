@@ -1,5 +1,5 @@
 // Il guscio dell'app: carica i dati, segue l'indirizzo e disegna la vista giusta.
-import { el } from './dom.js';
+import { el, intitola } from './dom.js';
 import { icona, montaIcone } from './icone.js';
 import { rottaDa } from './rotte.js';
 import { caricaDati } from './dati-vini.js';
@@ -92,7 +92,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
       nodo.replaceChildren(...pagina(ctx(), 'Qualcosa è andato storto', 'Non riesco a mostrare questa pagina.', tastoHome()));
     }
     if (mio !== turno) return;
-    document.title = rotta.vista === 'home' ? 'Cantina' : `${nodo.querySelector('h1').textContent} · Cantina`;
+    intitola(rotta.vista !== 'home' && nodo.querySelector('h1').textContent);
     if (rimetti) rimetti();
     else if (resta) nodo.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
     else if (mio > 1) {
@@ -107,6 +107,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
   const rinfresca = quandoLibero(contenitore, () => { if (invecchiata && pronta) disegna({ rimetti: ricorda(contenitore) }); });
   function alCambio(campi) {
     Object.assign(stato, campi);
+    if (campi.utente === null) striscia.replaceChildren(); // l'avviso era per chi è uscito
     if (!VISTE[rottaDa(location.hash).vista].personali?.some((c) => c in campi)) return;
     invecchiata = true;
     rinfresca();

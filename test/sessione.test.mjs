@@ -8,7 +8,7 @@ const giro = () => new Promise((r) => setTimeout(r, 2));
 
 /** La sessione con Firebase e archivio finti: `s.stato` è quello che vede l'app. */
 function apri(opzioni = {}) {
-  const s = { stato: {}, cambi: [], guasti: [], diario: [], archivi: [] };
+  const s = { stato: {}, cambi: [], guasti: [], diario: [], archivi: [], ricariche: 0 };
   const legame = { db: 'db1' };
   const fb = {
     avvia: () => legame, osservaUtente: (cb) => { s.utente = async (u) => { cb(u); await giro(); }; },
@@ -20,14 +20,14 @@ function apri(opzioni = {}) {
     const a = { db, ascolti: new Set(), chiuso: false };
     const osserva = (nome) => (chi, cb) => { a.ascolti.add(nome); a[nome] = async (x) => { if (a.ascolti.has(nome)) cb(x); await giro(); }; a[`${nome}Di`] = chi; return () => a.ascolti.delete(nome); };
     Object.assign(a, {
-      osservaCasa: osserva('casa'), osservaVini: osserva('vini'), osservaAssaggi: osserva('assaggi'),
+      osservaCasa: (...a) => { opzioni.osservaCasa?.(); return osserva('casa')(...a); }, osservaVini: osserva('vini'), osservaAssaggi: osserva('assaggi'),
       osservaErrori: (cb) => { a.errore = cb; }, creaCasa: async (uid) => { s.diario.push(`casa di ${uid}`); },
       chiudi: () => { a.chiuso = true; a.ascolti.clear(); },
     });
     s.archivi.push(a);
     return a;
   };
-  apriSessione({}, { alCambio: (c) => { s.cambi.push(Object.keys(c)); Object.assign(s.stato, c); }, alGuasto: (e) => s.guasti.push(e) }, { fb, crea, silenzioMs: 20, ...opzioni });
+  apriSessione({}, { alCambio: (c) => { s.cambi.push(Object.keys(c)); Object.assign(s.stato, c); }, alGuasto: (e) => s.guasti.push(e) }, { fb, crea, silenzioMs: 20, ricarica: () => { s.ricariche++; }, ...opzioni });
   return s;
 }
 const CASA = { id: 'c1', membri: ['uno'] };
@@ -98,7 +98,7 @@ test('riprova chiede di nuovo la casa; creaCasa la crea per chi è entrato', asy
   await s.utente(UNO);
   const [a] = s.archivi;
   await a.casa({ negato: true });
-  s.stato.accesso.riprova();
+  await s.stato.accesso.riprova();
   assert.deepEqual(s.stato.casa, { attesa: true });
   await a.casa(null);
   await s.stato.accesso.creaCasa();
@@ -154,6 +154,48 @@ test('se l’accesso tace lo dice, e se poi risponde va avanti', async () => {
   assert.equal(s.stato.accesso.stato, 'guasto');
   await s.utente(UNO);
   assert.equal(s.stato.accesso.stato, 'pronto');
+});
+
+test('riprova non butta via l’attesa: si torna ad aspettare, e chi c’è entra da solo', async () => {
+  const s = apri();
+  for (let i = 0; i < 2; i++) {
+    await new Promise((r) => setTimeout(r, 40));
+    assert.equal(s.stato.accesso.stato, 'guasto');
+    s.stato.accesso.riprova();
+    await s.stato.accesso.riprova(); // il doppio tocco
+    assert.equal(s.stato.accesso.stato, 'in-arrivo', 'si aspetta ancora');
+  }
+  await s.utente(UNO);
+  await new Promise((r) => setTimeout(r, 40));
+  assert.deepEqual([s.stato.accesso.stato, s.stato.utente, s.ricariche], ['pronto', UNO, 0]);
+});
+
+test('se tace da troppo è bloccato: riprova ricarica la pagina', async () => {
+  const s = apri({ bloccatoMs: 30 });
+  await new Promise((r) => setTimeout(r, 40));
+  s.stato.accesso.riprova();
+  assert.deepEqual([s.stato.accesso.stato, s.ricariche], ['guasto', 1]);
+});
+
+test('se l’archivio non si apre lo dice, e riprova ricarica; anche quando succede riprovando', async () => {
+  const voce = console.error;
+  console.error = () => {};
+  try {
+    const chiuso = () => { throw Object.assign(new Error('terminated'), { code: 'failed-precondition' }); };
+    const s = apri({ osservaCasa: chiuso });
+    await s.utente(UNO);
+    assert.deepEqual([s.stato.utente, s.stato.accesso.stato], [UNO, 'guasto']);
+    s.stato.accesso.riprova();
+    assert.equal(s.ricariche, 1);
+
+    let guasta = false;
+    const t = apri({ osservaCasa: () => { if (guasta) chiuso(); } });
+    await t.utente(UNO);
+    await t.archivi[0].casa({ negato: true });
+    guasta = true;
+    await t.stato.accesso.riprova();
+    assert.equal(t.stato.accesso.stato, 'guasto');
+  } finally { console.error = voce; }
 });
 
 test('se uscire non riesce lo dice, e in console non va nessun dato', async () => {

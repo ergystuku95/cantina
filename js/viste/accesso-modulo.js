@@ -1,5 +1,5 @@
 // Il modulo per entrare o creare l'account. Email e password restano nei loro campi: mai in console, nell'indirizzo o nei messaggi.
-import { el } from '../dom.js';
+import { el, intitola } from '../dom.js';
 import { icona } from '../icone.js';
 import { indietro } from './parti.js';
 import { bottone } from './scansiona-parti.js';
@@ -102,7 +102,7 @@ export function modulo(contenitore, ctx, modo = 'entra', scritta = '') {
   pronto();
   contenitore.replaceChildren(
     indietro(ctx),
-    el('h1', {}, m.titolo),
+    el('h1', { tabindex: '-1' }, m.titolo),
     el('form', { class: 'riquadro modulo', novalidate: true, onsubmit: invia },
       gruppo('email', 'Email', 'email', el('div', { class: 'campo' }, email)),
       gruppo('password', 'Password', 'password', el('div', { class: 'campo con-tasto' }, password, occhio),
@@ -110,6 +110,10 @@ export function modulo(contenitore, ctx, modo = 'entra', scritta = '') {
       guasto, invio,
       modo === 'entra' && el('button', { type: 'button', class: 'collegamento', onclick: dimenticata }, 'Password dimenticata'),
       nota),
-    bottone(m.cambia, m.segnoAltro, 'tonale', () => modulo(contenitore, ctx, m.altro, email.value)),
+    bottone(m.cambia, m.segnoAltro, 'tonale', () => {
+      modulo(contenitore, ctx, m.altro, email.value);
+      intitola(MODI[m.altro].titolo);
+      contenitore.querySelector('h1').focus({ preventScroll: true }); // non al campo: la tastiera coprirebbe la pagina
+    }),
   );
 }

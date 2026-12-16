@@ -59,6 +59,9 @@ function senzaCasa(ctx) {
 function laCasa(ctx) {
   const { casa, utente } = ctx;
   const riprova = () => bottone('Riprova', 'ricomprerei', '', () => ctx.accesso.riprova());
+  if (ctx.accesso?.stato === 'guasto') {
+    return risposta({ segno: 'non-risponde', titolo: 'Non riesco ad aprire i dati della casa', testo: 'Tocca Riprova: l’app si ricarica.' }, riprova());
+  }
   if (!casa) return senzaCasa(ctx);
   if (casa.negato) {
     return conCodice('codice-personale', null, 'Mandalo a chi gestisce l’app. Quando ti risponde, tocca Riprova.', utente.uid, riprova());

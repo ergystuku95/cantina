@@ -14,7 +14,7 @@ function finto({ cancella = async () => {}, attese = () => Promise.resolve() } =
   let n = 0;
   const segna = (nome, r) => (...a) => { diario.push(nome); return typeof r === 'function' ? r(...a) : r; };
   const sdk = {
-    initializeApp: () => 'app', initializeAuth: (app, o) => { sdk.opzioni = o; return {}; },
+    setLogLevel: (livello) => { sdk.livello = livello; }, initializeApp: () => 'app', initializeAuth: (app, o) => { sdk.opzioni = o; return {}; },
     indexedDBLocalPersistence: 'idb', browserLocalPersistence: 'local',
     persistentLocalCache: () => 'disco', persistentMultipleTabManager: () => 'schede',
     initializeFirestore: (app, { localCache = 'memoria' }) => { diario.push(`apre ${localCache}`); return { n: ++n, localCache }; },
@@ -36,6 +36,7 @@ test('avvia: accesso che resta, copia su disco, emulatori solo se chiesti', () =
   const { sdk, diario } = finto();
   const legame = avvia({ config: CONFIG }, sdk);
   assert.deepEqual(sdk.opzioni, { persistence: ['idb', 'local'] });
+  assert.equal(sdk.livello, 'error', 'negli avvisi di Firestore ci sono gli uid e i dati scritti');
   assert.equal(legame.auth.languageCode, 'it', 'le email di Firebase arrivano in italiano');
   assert.deepEqual(diario, ['apre disco']);
   const prova = finto();
@@ -50,13 +51,35 @@ test('la copia locale di un altro si cancella prima di leggerla; la propria rest
   await preparaCopia('uno');
   const suo = legame.db;
   diario.length = 0;
-  await preparaCopia('uno');
-  assert.deepEqual(diario, []);
-  assert.equal(legame.db, suo);
   await preparaCopia('due');
   assert.deepEqual(diario, ['chiude', 'cancella', 'apre disco']);
   assert.notEqual(legame.db, suo);
   assert.deepEqual([...m.values()], ['due']);
+});
+
+test('all’avvio la propria copia si apre com’è', async () => {
+  conMemoria({ 'cantina-copia-di': 'uno' });
+  const { sdk, diario } = finto();
+  avvia({ config: CONFIG }, sdk);
+  await preparaCopia('uno');
+  assert.deepEqual(diario, ['apre disco']);
+});
+
+// Cancellare la copia in una scheda chiude il Firestore delle altre, che non lo sanno.
+test('chi rientra dopo essere uscito da un’altra scheda non riusa il Firestore di prima, e non cancella la copia che l’altra sta usando', async () => {
+  const m = conMemoria({ 'cantina-copia-di': 'uno' });
+  for (const chi of ['uno', 'due']) {
+    m.set('cantina-copia-di', 'uno');
+    const { sdk, diario } = finto();
+    const legame = avvia({ config: CONFIG }, sdk);
+    await preparaCopia('uno');
+    const vecchio = legame.db;
+    m.set('cantina-copia-di', chi); // l'altra scheda: esce, cancella, rientra
+    diario.length = 0;
+    await preparaCopia(chi);
+    assert.notEqual(legame.db, vecchio);
+    assert.deepEqual(diario, ['chiude', 'apre disco'], chi);
+  }
 });
 
 test('esci: prima si esce, poi si cancella la copia, e di chi c’era non resta il nome', async () => {
@@ -68,6 +91,10 @@ test('esci: prima si esce, poi si cancella la copia, e di chi c’era non resta 
   await esci();
   assert.deepEqual(diario, ['esce', 'chiude', 'cancella', 'apre disco']);
   assert.equal(m.size, 0);
+  diario.length = 0;
+  m.set('cantina-copia-di', 'uno');
+  await preparaCopia('uno');
+  assert.deepEqual(diario, [], 'quello appena aperto va bene');
 });
 
 test('se la copia non si cancella, quella vecchia non si apre: si lavora in memoria e si riprova la volta dopo', async () => {
@@ -92,6 +119,8 @@ test('inSospeso: vero se il server non ha ancora tutto', async () => {
   assert.equal(await inSospeso(20), true);
   avvia({ config: CONFIG }, finto({ attese: () => Promise.reject(new Error('x')) }).sdk);
   assert.equal(await inSospeso(20), true, 'nel dubbio si chiede');
+  avvia({ config: CONFIG }, finto({ attese: () => { throw new Error('chiuso da un’altra scheda'); } }).sdk);
+  assert.equal(await inSospeso(20), true);
 });
 
 const skip = await saltaSeSpento(PORTA_AUTH);

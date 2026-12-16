@@ -5,12 +5,14 @@ let F; // le funzioni di Firebase: nei test sono finte
 let scelta;
 let app;
 const legame = { auth: null, db: null }; // db cambia quando si cancella la copia locale
+let usato = false; // vero se con questo db qualcuno è già entrato
 
-/** Vero se la promessa riesce entro `ms`. */
-const riesce = (promessa, ms) => new Promise((fine) => {
-  const orologio = setTimeout(() => fine(false), ms);
-  promessa.then(() => true, () => false).then((si) => { clearTimeout(orologio); fine(si); });
+/** Quello che dà `fai` se riesce entro `ms`, se no null. */
+export const entro = (fai, ms) => new Promise((fine) => {
+  const orologio = setTimeout(() => fine(null), ms);
+  Promise.resolve().then(fai).catch(() => null).then((x) => { clearTimeout(orologio); fine(x); });
 });
+const riesce = async (fai, ms) => await entro(async () => { await fai(); return true; }, ms) === true;
 
 // Se il telefono non lascia usare IndexedDB, Firestore passa da solo alla memoria.
 function apriDb({ suDisco }) {
@@ -23,6 +25,8 @@ function apriDb({ suDisco }) {
 export function avvia(nuova, sdk = SDK) {
   F = sdk;
   scelta = nuova;
+  usato = false;
+  F.setLogLevel('error'); // negli avvisi di Firestore ci sono gli uid e i dati scritti
   app = F.initializeApp(scelta.config);
   // Senza popupRedirectResolver: qui si entra solo con la password, e le finestre di Google non servono.
   legame.auth = F.initializeAuth(app, { persistence: [F.indexedDBLocalPersistence, F.browserLocalPersistence] });
@@ -38,7 +42,7 @@ export async function registrati(email, password) { await F.createUserWithEmailA
 export async function recuperaPassword(email) { await F.sendPasswordResetEmail(legame.auth, email.trim()); }
 
 /** Vero se entro `ms` il server non ha ricevuto tutto quello che si è scritto, anche in un'altra apertura dell'app. */
-export const inSospeso = async (ms = 3000) => !await riesce(F.waitForPendingWrites(legame.db), ms);
+export const inSospeso = async (ms = 3000) => !await riesce(() => F.waitForPendingWrites(legame.db), ms);
 
 // ── La copia locale ha un padrone: i dati di uno non devono restare per l'altro ──
 const CHIAVE = 'cantina-copia-di';
@@ -49,17 +53,25 @@ const segna = (uid) => { try { if (uid) localStorage.setItem(CHIAVE, uid); else 
 async function cancellaCopia(ms) {
   const vecchio = legame.db;
   await F.terminate(vecchio);
-  const fatto = await riesce(F.clearIndexedDbPersistence(vecchio), ms);
+  const fatto = await riesce(() => F.clearIndexedDbPersistence(vecchio), ms);
   legame.db = apriDb({ suDisco: fatto });
   return fatto;
 }
 
-/** Da chiamare prima di leggere i dati di `uid`: se la copia è di un altro, o non si sa, si riparte da zero. */
+/** Da chiamare quando `uid` entra, prima di leggere i suoi dati: se la copia è di un altro, o non si sa, si riparte da zero. */
 export async function preparaCopia(uid, ms = 5000) {
-  if (padrone() !== uid && await cancellaCopia(ms)) segna(uid);
+  if (padrone() !== uid) {
+    if (await cancellaCopia(ms)) segna(uid);
+  } else if (usato) {
+    // Chi c'era è uscito da un'altra scheda, che cancellando la copia ha chiuso anche questo db. Adesso la copia è di nuovo sua.
+    await F.terminate(legame.db);
+    legame.db = apriDb({ suDisco: true });
+  }
+  usato = true;
 }
 
 export async function esci(ms = 5000) {
   await F.signOut(legame.auth);
   if (await cancellaCopia(ms)) segna(null);
+  usato = false;
 }

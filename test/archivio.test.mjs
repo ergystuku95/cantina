@@ -1,15 +1,99 @@
 // L'archivio contro l'emulatore di Firestore, con le regole vere. Per lanciarlo: npm run test:emulatori
-import { describe, test, before, after, beforeEach } from 'node:test';
+import { describe, test, before, after, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeTestEnvironment } from '@firebase/rules-unit-testing';
 import * as F from 'firebase/firestore';
 import { creaArchivio } from '../js/archivio.js';
 import { FIRESTORE, finche, regoleCon, saltaSeSpento } from './aiuti-emulatore.mjs';
+import { conOnLine } from './aiuti-rete.mjs';
 
 const skip = await saltaSeSpento(FIRESTORE);
 const VINO = { codice: null, nome: 'Rosso', produttore: 'Zio', stato: 'visto', aggiuntoDa: 'UID_ANNA', inCasa: 0 };
 const ASSAGGIO = { autore: 'UID_ANNA', vinoId: 'v1', data: '2026-12-16', voto: 'adoro' };
 const CODICE = '8001234567890';
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ── Con un Firestore finto: quello che con l'emulatore non si può far succedere a comando ──
+/** `diario`: le scritture. `guasto(codice)` e `dato(docs, dallaCopia)`: cosa riceve chi ascolta. `server`: la risposta a getDocFromServer. */
+function finto({ server = async () => ({ exists: () => false }) } = {}) {
+  const f = { diario: [], chieste: [] };
+  const scrive = (nome) => async (rif, dati, opzioni) => { f.diario.push([nome, rif.id, dati, opzioni?.mergeFields]); };
+  f.F = {
+    collection: (db, ...p) => p.join('/'), doc: (_, id = 'nuovo') => ({ id }), query: () => 'domanda', where: () => {}, serverTimestamp: () => 'adesso',
+    getDocFromCache: async () => { throw new Error('non c’è'); },
+    getDocFromServer: async (rif) => { f.chieste.push(rif.id); return server(rif); },
+    setDoc: scrive('setDoc'), updateDoc: scrive('updateDoc'),
+    onSnapshot: (_, opzioni, dato, guasto) => {
+      f.dato = (docs, fromCache) => dato({ docs, metadata: { fromCache } });
+      f.guasto = (code) => guasto(Object.assign(new Error('x'), { code }));
+      return () => {};
+    },
+  };
+  return f;
+}
+
+test('la casa: solo permission-denied è "negata"; ogni altro guasto è un guasto', () => {
+  for (const [codice, atteso] of [['permission-denied', { negato: true }], ['unavailable', { errore: true }], ['internal', { errore: true }], ['failed-precondition', { errore: true }]]) {
+    const f = finto();
+    const visti = [];
+    creaArchivio({}, f.F).osservaCasa('x', (c) => visti.push(c));
+    f.guasto(codice);
+    assert.deepEqual(visti, [atteso], codice);
+  }
+});
+
+test('la casa: la copia vuota aspetta il server; chi risponde, si guasta o smette di ascoltare ferma l’attesa', async () => {
+  const casa = { id: 'c1', data: () => ({ membri: ['x'] }) };
+  const casi = [
+    [() => {}, [{ senzaRete: true }]],
+    [(f) => f.dato([], false), [null]],
+    [(f) => f.dato([casa], true), [{ id: 'c1', membri: ['x'] }]],
+    [(f) => f.guasto('unavailable'), [{ errore: true }]],
+    [(f, ferma) => ferma(), []],
+  ];
+  for (const [poi, atteso] of casi) {
+    const f = finto();
+    const visti = [];
+    const ferma = creaArchivio({}, f.F, { silenzioMs: 20 }).osservaCasa('x', (c) => visti.push(c));
+    f.dato([], true);
+    assert.deepEqual(visti, [], 'non si sa ancora');
+    poi(f, ferma);
+    await pausa(50);
+    assert.deepEqual(visti, atteso);
+  }
+});
+
+test('un vino che qui non si conosce: si chiede al server, ma non più a lungo del tempo dato', async () => {
+  for (const server of [() => new Promise(() => {}), async () => { throw new Error('unavailable'); }]) {
+    const f = finto({ server });
+    const { salvaVino } = creaArchivio({}, f.F, { serverMs: 60 });
+    const da = Date.now();
+    assert.deepEqual(await Promise.all([salvaVino('c1', { ...VINO, codice: CODICE }), salvaVino('c1', { ...VINO, id: 'altro' })]), [CODICE, 'altro']);
+    assert.ok(Date.now() - da < 110, 'un vino non aspetta l’altro');
+    assert.deepEqual(f.chieste, [CODICE, 'altro']);
+    assert.deepEqual(f.diario.map(([n, id]) => [n, id]), [['setDoc', CODICE], ['setDoc', 'altro']]);
+  }
+});
+
+test('se il telefono dice che è senza rete, o il vino è nuovo di sicuro, al server non si chiede', async () => {
+  const f = finto({ server: () => new Promise(() => {}) });
+  const { salvaVino } = creaArchivio({}, f.F);
+  const da = Date.now();
+  await conOnLine(false, () => salvaVino('c1', { ...VINO, codice: CODICE }));
+  await salvaVino('c1', VINO);
+  assert.ok(Date.now() - da < 200);
+  assert.deepEqual(f.chieste, []);
+  assert.equal(f.diario.length, 2);
+});
+
+test('di un vino che non si conosce non si scrive quello che non dice niente', async () => {
+  const f = finto();
+  const { salvaVino } = creaArchivio({}, f.F);
+  await salvaVino('c1', { ...VINO, codice: CODICE });
+  await salvaVino('c1', { ...VINO, id: 'b', stato: 'comprato', inCasa: 2 });
+  assert.deepEqual(f.diario.map((d) => d[3].sort()), [
+    ['aggiunto', 'aggiuntoDa', 'codice', 'nome', 'produttore'], ['aggiunto', 'aggiuntoDa', 'inCasa', 'nome', 'produttore', 'stato']]);
+});
 
 describe('archivio', { skip }, () => {
   let env;
@@ -18,9 +102,12 @@ describe('archivio', { skip }, () => {
   });
   after(() => env.cleanup());
   beforeEach(() => env.clearFirestore());
+  // Con una scrittura ancora in viaggio l'emulatore non riesce a svuotarsi per il test dopo ("Transaction lock timeout").
+  let telefoni = [];
+  afterEach(async () => { await Promise.all(telefoni.map((db) => F.waitForPendingWrites(db))); telefoni = []; });
 
   /** Un telefono nuovo: la sua copia locale è vuota. */
-  const telefono = (uid, opzioni) => { const db = env.authenticatedContext(uid).firestore(); return { db, ...creaArchivio(db, F, opzioni) }; };
+  const telefono = (uid, opzioni) => { const db = env.authenticatedContext(uid).firestore(); telefoni.push(db); return { db, ...creaArchivio(db, F, opzioni) }; };
   const semina = (percorso, dati) => env.withSecurityRulesDisabled((c) => F.setDoc(F.doc(c.firestore(), percorso), dati));
   /** Quello che c'è davvero sul server. */
   async function sulServer(percorso) {
@@ -73,10 +160,6 @@ describe('archivio', { skip }, () => {
     const anna = telefono('UID_ANNA', { silenzioMs: 30 });
     await F.disableNetwork(anna.db);
     assert.deepEqual(await anna.trovaCasa('UID_ANNA'), { senzaRete: true });
-    const vista = guarda((cb) => anna.osservaCasa('UID_ANNA', cb));
-    vista.ferma();
-    await new Promise((r) => setTimeout(r, 60));
-    assert.deepEqual(vista.visti, [], 'chi ha smesso di ascoltare non riceve neanche questo');
   });
 
   test('senza rete, ma già letta: c’è', async () => {
@@ -144,15 +227,48 @@ describe('archivio', { skip }, () => {
     assert.equal((await sulServer('case/c1/assaggi'))[0].id, idAssaggio);
   });
 
-  test('quello che si scrive senza sapere che c’era già non cancella i valori del server', async () => {
+  // Il vino com'è per la casa, e lo stesso codice salvato da un telefono che non l'ha mai visto.
+  const DELLA_CASA = {
+    ...VINO, codice: CODICE, nome: 'Nome corretto', produttore: 'Zio Corretto', stato: 'comprato', inCasa: 3, den: { id: 'offida', sicurezza: 'certo', manuale: true },
+    negozio: 'Enoteca', prezzo: 8, aggiuntoDa: 'UID_DORA', aggiunto: F.Timestamp.fromMillis(1_700_000_000_000),
+  };
+  const DI_NUOVO = { ...VINO, codice: CODICE, nome: 'Nome di OFF', den: { id: 'conero', sicurezza: 'probabile' }, prezzo: 9 };
+
+  test('un vino della casa che questo telefono non conosce, con la rete: si aggiunge e basta', async () => {
     await casaDi('UID_ANNA', 'UID_DORA');
-    await semina(`case/c1/vini/${CODICE}`, { ...VINO, codice: CODICE, negozio: 'Enoteca', prezzo: 8 });
+    await semina(`case/c1/vini/${CODICE}`, DELLA_CASA);
+    assert.equal(await telefono('UID_ANNA').salvaVino('c1', DI_NUOVO), CODICE);
+    await finche(async () => (await sulServer('case/c1/vini'))[0].prezzo === 9);
+    const [{ id, ...v }] = await sulServer('case/c1/vini');
+    assert.deepEqual(v, { ...DELLA_CASA, prezzo: 9 });
+  });
+
+  test('lo stesso senza rete: quante bottiglie, a che punto è e i valori che qui mancano restano', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    await semina(`case/c1/vini/${CODICE}`, DELLA_CASA);
     const { db, salvaVino } = telefono('UID_ANNA');
     await F.disableNetwork(db);
-    await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 9 });
+    await salvaVino('c1', DI_NUOVO);
     await F.enableNetwork(db);
     await finche(async () => (await sulServer('case/c1/vini'))[0].prezzo === 9);
-    assert.equal((await sulServer('case/c1/vini'))[0].negozio, 'Enoteca');
+    const [v] = await sulServer('case/c1/vini');
+    assert.deepEqual([v.stato, v.inCasa, v.negozio], ['comprato', 3, 'Enoteca']);
+  });
+
+  test('un vino salvato senza stato né bottiglie: le regole lo accettano, e chi legge li trova', async () => {
+    await casaDi('UID_ANNA');
+    const { salvaVino, aggiornaVino, osservaVini, esporta } = telefono('UID_ANNA');
+    const vini = guarda((cb) => osservaVini('c1', cb));
+    await salvaVino('c1', { ...VINO, codice: CODICE });
+    await finche(async () => (await sulServer('case/c1/vini')).length);
+    const [v] = await sulServer('case/c1/vini');
+    assert.ok(!('stato' in v) && !('inCasa' in v));
+    await finche(() => vini.adesso()?.length);
+    for (const letto of [vini.adesso()[0], (await esporta('c1', 'UID_ANNA')).vini[0]]) assert.deepEqual([letto.stato, letto.inCasa, letto.prezzo], ['visto', 0, null]);
+    await salvaVino('c1', { ...VINO, codice: CODICE, stato: 'comprato' });
+    await aggiornaVino('c1', CODICE, { inCasa: 1 });
+    await finche(() => vini.adesso()[0].inCasa === 1);
+    assert.equal(vini.adesso()[0].stato, 'comprato');
   });
 
   test('un rifiuto del server arriva a chi ascolta, e la modifica sparisce', async () => {
