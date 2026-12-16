@@ -1,6 +1,6 @@
 // Da prodotto Open Food Facts a voce del catalogo. Pura: browser e Node.
 import { normalizza } from './testo.js';
-import { creaIndice, collegaDenominazione, collegaVitigno, coloreSbagliato, fuoriZona, tipologiaDa } from './collega.js';
+import { creaIndice, collegaDenominazione, collegaVitigno, fuoriZona, tipologiaDa } from './collega.js';
 
 const RE_CODICE = /^(\d{8}|\d{12}|\d{13})$/;
 
@@ -69,8 +69,8 @@ export function voceDaProdotto(p, ctx) {
   const uva = v ? ctx.mappaVit.get(v.id) : null;
   const uvaNelNome = !!v && ctx.indiceVit.some((e) => e.id === v.id && ` ${normalizza(t)} `.includes(` ${e.frase} `));
   const tipologia = tipologiaDa(categorie, t, den, uvaNelNome ? uva : null);
-  // Un'uva che viene dalla zona non è certa se il colore non torna: l'Etna bianco non è di Nerello.
-  const uvaDubbia = !uvaNelNome && coloreSbagliato(tipologia, uva);
+  // L'uva della zona vale solo se è del colore del vino: l'Etna bianco non è di Nerello.
+  const altroColore = ['bianco', 'rosso'].includes(tipologia) && tipologia !== uva?.colore;
   const foto = [p.image_front_small_url, p.image_small_url].find((u) => typeof u === 'string' && u.startsWith('https'));
   return {
     codice,
@@ -80,7 +80,7 @@ export function voceDaProdotto(p, ctx) {
     gradi: gradiDa(p.nutriments),
     tipologia,
     den: d ? { id: d.id, sicurezza: fuoriZona(t, den) ? 'probabile' : d.sicurezza } : null,
-    vit: v ? { id: v.id, sicurezza: uvaDubbia ? 'probabile' : v.sicurezza } : null,
+    vit: v && (uvaNelNome || !altroColore) ? { id: v.id, sicurezza: v.sicurezza } : null,
     foto: foto ?? null,
   };
 }

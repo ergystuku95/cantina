@@ -151,6 +151,9 @@ test('uve della denominazione: quelle del colore scelto', () => {
   assert.deepEqual(uve('den', 'prosecco'), ['glera']);
   assert.deepEqual(uve('catalogo', '8000000000106'), ['pecorino', 'montepulciano']);
   assert.deepEqual(uve('catalogo', '8000000000105'), []);
+  // Da un'uva bianca non si fa un rosso, da una rossa un bianco sì.
+  const diVino = (den, tipologia) => modelloVino({ nome: 'x', den: c(den), vit: null, tipologia }, dati).uve.map((v) => v.id);
+  assert.deepEqual([diVino('prosecco', 'rosso'), diVino('prosecco', 'rosato'), diVino('chianti', 'bianco')], [[], ['glera'], ['sangiovese']]);
 });
 
 test('tipologia tirata a indovinare: le altre possibili', () => {

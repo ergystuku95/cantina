@@ -98,11 +98,13 @@ test('la categoria Prosecco vale solo se lo dice anche l’etichetta: "Secco" no
   assert.equal(marca.den.id, 'prosecco', 'anche se lo dice la marca');
 });
 
-test('un’uva scritta nel nome smentisce la categoria, e il vitigno ereditato dalla zona non è certo se il colore non torna', () => {
+test('un’uva bianca scritta nel nome smentisce la categoria "rosso"; l’uva della zona, se è dell’altro colore, non si eredita', () => {
   assert.deepEqual([vino('Pecorino', 'en:red-wines').tipologia, vino('Pecorino', 'en:rose-wines').tipologia], [null, 'rosato']);
   assert.equal(vino('Barolo', 'en:red-wines').tipologia, 'rosso');
-  for (const [nome, id] of [['Fuoco Rosso IGT Delle Venezie', 'pinot-grigio'], ['Etna bianco D.O.C', 'nerello-mascalese'], ['Colli maceratesi  rosso', 'ribona']]) {
-    assert.deepEqual(vino(nome).vit, { id, sicurezza: 'probabile' }, nome);
+  const inBianco = vino('Pinot nero', 'en:white-wines');
+  assert.deepEqual([inBianco.tipologia, inBianco.vit], ['bianco', { id: 'pinot-nero', sicurezza: 'certo' }], 'il Pinot nero in bianco esiste');
+  for (const [nome, den] of [['Fuoco Rosso IGT Delle Venezie', 'delle-venezie'], ['Coste del Vulcano Etna bianco', 'etna'], ['Etna bianco D.O.C', 'etna'], ['Colli maceratesi  rosso', 'colli-maceratesi']]) {
+    assert.deepEqual([vino(nome).den.id, vino(nome).vit], [den, null], nome);
   }
   for (const [nome, id] of [['Etna rosso', 'nerello-mascalese'], ['Pinot Grigio delle Venezie rosato', 'pinot-grigio'], ['Barolo', 'nebbiolo']]) assert.deepEqual(vino(nome).vit, { id, sicurezza: 'certo' }, nome);
 });

@@ -173,8 +173,8 @@ function dette(testo, den) {
   return tipi;
 }
 
-/** Il vino non è del colore dell'uva: un Pecorino rosso, un Sangiovese bianco. */
-export const coloreSbagliato = (tipologia, uva) => !!uva && ['bianco', 'rosso'].includes(tipologia) && tipologia !== uva.colore;
+/** Da un'uva bianca non si fa un rosso. Da una rossa un bianco sì: il Pinot nero in bianco. */
+export const impossibile = (tipologia, uva) => tipologia === 'rosso' && uva?.colore === 'bianco';
 
 /**
  * La tipologia dalle categorie di Open Food Facts e dal nome, o null. Tra i colori vale quello del nome; se no la più specifica: un
@@ -185,9 +185,9 @@ export function tipologiaDa(categorie, testo, den = null, uva = null) {
   const { dice } = leggiNome(testo);
   const nome = dette(testo, den);
   const colore = COLORI.some((c) => nome.has(c));
-  const vale = (tip) => (COLORI.includes(tip) ? !colore && !coloreSbagliato(tip, uva) && diceFermo(tip, den, false) : !(tip === 'spumante' && dice('tranquillo')));
+  const vale = (tip) => (COLORI.includes(tip) ? !colore && !impossibile(tip, uva) && diceFermo(tip, den, false) : !(tip === 'spumante' && dice('tranquillo')));
   const trovata = CATEGORIE.find(([tip, lista]) => nome.has(tip) || (vale(tip) && lista.some((c) => tag.includes(c))))
-    ?? DEBOLI.find(([tip, lista]) => lista.some(dice) && !coloreSbagliato(tip, uva) && diceFermo(tip, den, true) && (!den || den.tipologie.includes(tip)));
+    ?? DEBOLI.find(([tip, lista]) => lista.some(dice) && !impossibile(tip, uva) && diceFermo(tip, den, true) && (!den || den.tipologie.includes(tip)));
   return trovata?.[0] ?? null;
 }
 

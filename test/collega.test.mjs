@@ -274,10 +274,11 @@ test('parole straniere: dicono il colore se non c’è altro', () => {
   assert.equal(tipologiaDa([], 'Vigna la Cava'), null);
 });
 
-test('se il nome dice un’uva, non si crede alla categoria dell’altro colore', () => {
+test('se il nome dice un’uva bianca, non si crede a chi dice rosso; da un’uva rossa invece un bianco si fa', () => {
   const pecorino = { colore: 'bianco' }, sangiovese = { colore: 'rosso' };
   assert.equal(tipologiaDa(['en:red-wines'], 'Pecorino', null, pecorino), null);
-  assert.equal(tipologiaDa(['en:white-wines'], 'Sangiovese', null, sangiovese), null);
+  assert.equal(tipologiaDa(['en:white-wines'], 'Pinot nero', null, sangiovese), 'bianco');
+  assert.equal(tipologiaDa([], 'Pinot noir blanc', null, sangiovese), 'bianco');
   assert.equal(tipologiaDa(['en:white-wines'], 'Pecorino', null, pecorino), 'bianco');
   assert.equal(tipologiaDa([], 'Notte Rossa Fiano', null, pecorino), null);
   assert.equal(tipologiaDa(['en:rose-wines'], 'Pinot Grigio', null, pecorino), 'rosato');

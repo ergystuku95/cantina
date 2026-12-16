@@ -1,5 +1,6 @@
 // Tutto quello che la scheda mostra di un vino, di una denominazione o di un vitigno, senza DOM.
 // Qui si decide cosa è certo e cosa è dedotto: la vista non deve mai confonderli.
+import { impossibile } from './collega.js';
 import { profiloBottiglia, tipologiaDedotta } from './profilo.js';
 import { soloHttps } from './dom.js';
 import { cercaBottiglia } from './vini-casa.js';
@@ -34,12 +35,13 @@ export function tipoSicuro(v, dati) {
   return t?.sicura ? t.id : null;
 }
 
-// Le uve della denominazione, solo quelle del colore giusto: in un Offida bianco non c'è il Montepulciano.
+// Le uve della denominazione, solo quelle del colore giusto: in un Offida bianco non c'è il Montepulciano. Se non ce ne sono, tutte quelle
+// con cui quel vino si può fare.
 function uveDi(den, tipologia, dati) {
   const tutte = (den?.voce.vitigni ?? []).map((id) => dati.mappaVit.get(id)).filter(Boolean);
   const colore = tipologia?.indovinata ? null : { bianco: 'bianco', rosso: 'rosso', rosato: 'rosso' }[tipologia?.id];
   const giuste = tutte.filter((v) => v.colore === colore);
-  return giuste.length ? giuste : tutte;
+  return giuste.length ? giuste : tutte.filter((v) => !colore || !impossibile(tipologia.id, v));
 }
 
 const numero = (n) => n.toLocaleString('it-IT');
