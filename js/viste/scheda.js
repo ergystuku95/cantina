@@ -64,7 +64,7 @@ function datiVino(m) {
 function testata(m) {
   const { den, vit } = m;
   const incerti = [
-    den && !den.sicura && avviso('denominazione', 'Probabilmente: ', el('b', {}, den.voce.nome), ' ', el('span', { class: 'sigla' }, den.voce.tipo)),
+    den && !den.sicura && avviso('denominazione', 'Probabilmente: ', el('b', {}, den.voce.nome), ' ', el('span', { class: 'sigla' }, den.voce.tipo), ` · ${den.voce.regione}`),
     vit && !vit.sicura && avviso('vitigno', 'Probabilmente: ', el('b', {}, vit.voce.nome)),
   ].filter(Boolean);
   return el('section', { class: 'riquadro etichetta', 'aria-label': 'Il vino' },
@@ -76,7 +76,7 @@ function testata(m) {
     datiVino(m),
     incerti,
     incerti.length > 0 && el('p', { class: 'spiega-breve' }, 'L’ho dedotto dai dati della bottiglia: non è sicuro.'),
-    den?.sicura && el('p', { class: 'spiega-breve' }, SPIEGA_TIPO[den.voce.tipo]));
+    den && el('p', { class: 'spiega-breve' }, SPIEGA_TIPO[den.voce.tipo]));
 }
 
 const scelta = ({ den, scelte, tipologia }, ctx) => el('div', { class: 'chips scelta-tipologia', role: 'group', 'aria-label': 'Quale tipologia' },

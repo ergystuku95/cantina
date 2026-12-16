@@ -48,7 +48,13 @@ const ELENCO = [
 self.addEventListener('install', (evento) => {
   evento.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(ELENCO.map((f) => new Request(f, { cache: 'reload' })));
+    // Dopo una pubblicazione GitHub Pages può dare ancora per un po' i file vecchi: ?v= li chiede nuovi, e 'reload' salta
+    // la cache del browser. Se ne manca uno l'installazione fallisce e resta la versione di prima, intera.
+    await Promise.all(ELENCO.map(async (f) => {
+      const risposta = await fetch(`${f}?v=${VERSIONE}`, { cache: 'reload' });
+      if (!risposta.ok) throw new Error(`${f}: risposta ${risposta.status}`);
+      await cache.put(f, risposta);
+    }));
     await self.skipWaiting();
   })());
 });
@@ -62,17 +68,22 @@ self.addEventListener('activate', (evento) => {
   })());
 });
 
+// Se la memoria è piena si resta senza copia, non senza risposta.
+async function conserva(nome, richiesta, risposta) {
+  const copia = risposta.clone();
+  try { await (await caches.open(nome)).put(richiesta, copia); } catch (e) { console.warn('Copia non salvata:', e); }
+}
+
 async function primaLaCache(richiesta) {
   return (await (await caches.open(CACHE)).match(richiesta)) ?? fetch(richiesta);
 }
 
 // In cache al primo uso.
 async function ocr(richiesta) {
-  const cache = await caches.open(CACHE_OCR);
-  const copia = await cache.match(richiesta);
+  const copia = await (await caches.open(CACHE_OCR)).match(richiesta);
   if (copia) return copia;
   const risposta = await fetch(richiesta);
-  if (risposta.ok) await cache.put(richiesta, risposta.clone());
+  if (risposta.ok) await conserva(CACHE_OCR, richiesta, risposta);
   return risposta;
 }
 
@@ -80,7 +91,7 @@ async function ocr(richiesta) {
 function dati(evento) {
   const nuova = (async () => {
     const risposta = await fetch(evento.request, { cache: 'no-cache' });
-    if (risposta.ok) await (await caches.open(CACHE)).put(evento.request, risposta.clone());
+    if (risposta.ok) await conserva(CACHE, evento.request, risposta);
     return risposta;
   })();
   evento.waitUntil(nuova.catch(() => {}));

@@ -11,7 +11,8 @@ import * as inArrivo from './viste/in-arrivo.js';
 
 /**
  * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, archivio },
- * la rotta { vista, parametri } e le funzioni vai(rotta, { sostituisci }) e indietro().
+ * la rotta { vista, parametri }, le funzioni vai(rotta, { sostituisci }) e indietro(), e `segnale`, un AbortSignal che
+ * scatta quando si lascia la pagina: lì una vista spegne la fotocamera o ferma quello che ha in corso.
  */
 export const VISTE = {
   home, scheda, cerca,
@@ -38,41 +39,56 @@ export async function avvia({ carica = caricaDati } = {}) {
     disegna({ resta: true });
   }
 
+  const altezze = new Map(); // passo → dove si era nella pagina
   let turno = 0;
+  let pronta = false; // la pagina di adesso è disegnata
+  let interruttore = null;
   async function disegna({ resta = false } = {}) {
     const mio = ++turno;
+    pronta = false;
+    interruttore?.abort();
+    interruttore = new AbortController();
+    const { signal: segnale } = interruttore;
     const rotta = rottaDa(location.hash);
-    const ctx = () => ({ ...stato, ...rotta, vai, indietro });
+    const ctx = () => ({ ...stato, ...rotta, vai, indietro, segnale });
+    // Ogni disegno ha il suo nodo: una vista che finisce tardi scrive in uno già staccato.
+    const nodo = el('div');
+    contenitore.replaceChildren(nodo);
     if (SERVONO_DATI.has(rotta.vista) && !stato.dati) {
-      contenitore.replaceChildren(el('p', { class: 'attesa', role: 'status' }, 'Un attimo…'));
+      nodo.replaceChildren(el('p', { class: 'attesa', role: 'status' }, 'Un attimo…'));
       const errore = await dati().then(() => null, (e) => e);
       if (mio !== turno) return; // intanto si è andati altrove
       if (errore) {
         console.error(errore);
-        contenitore.replaceChildren(...pagina(ctx(), 'Non riesco a caricare i dati', 'Controlla la rete e riprova.',
+        nodo.replaceChildren(...pagina(ctx(), 'Non riesco a caricare i dati', 'Controlla la rete e riprova.',
           el('button', { type: 'button', class: 'tasto primario', onclick: () => disegna() }, 'Riprova')));
         return;
       }
     }
     try {
-      await VISTE[rotta.vista].disegna(contenitore, ctx());
+      await VISTE[rotta.vista].disegna(nodo, ctx());
     } catch (e) {
+      if (mio !== turno) return;
       console.error(e);
-      contenitore.replaceChildren(...pagina(ctx(), 'Qualcosa è andato storto', 'Non riesco a mostrare questa pagina.', tastoHome()));
+      nodo.replaceChildren(...pagina(ctx(), 'Qualcosa è andato storto', 'Non riesco a mostrare questa pagina.', tastoHome()));
     }
-    document.title = rotta.vista === 'home' ? 'Cantina' : `${contenitore.querySelector('h1').textContent} · Cantina`;
-    if (resta) contenitore.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    if (mio !== turno) return;
+    document.title = rotta.vista === 'home' ? 'Cantina' : `${nodo.querySelector('h1').textContent} · Cantina`;
+    if (resta) nodo.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
     else if (mio > 1) {
-      window.scrollTo(0, 0);
-      if (!contenitore.contains(document.activeElement)) contenitore.focus({ preventScroll: true });
+      window.scrollTo(0, altezze.get(passo) ?? 0);
+      if (!nodo.contains(document.activeElement)) contenitore.focus({ preventScroll: true });
     }
+    pronta = true;
   }
 
   montaIcone();
   contenitore.tabIndex = -1;
   numera();
+  history.scrollRestoration = 'manual'; // al punto giusto ci riporta disegna(), quando la pagina c'è
   window.addEventListener('hashchange', () => {
-    if (history.state?.passo === undefined) { passo++; numera(); } else passo = history.state.passo;
+    if (pronta) altezze.set(passo, window.scrollY);
+    if (history.state?.passo === undefined) { passo++; numera(); altezze.delete(passo); } else passo = history.state.passo;
     disegna();
   });
   dati().catch(() => {}); // si porta avanti mentre si guarda la home; l'errore lo mostra la vista che ne ha bisogno

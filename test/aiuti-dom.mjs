@@ -25,7 +25,10 @@ export function datiProva(cambia = () => {}) {
 export function apriPagina(hash = '') {
   const finestra = new JSDOM('<!doctype html><html lang="it"><body><main id="vista"></main></body></html>',
     { url: `http://localhost/${hash}` }).window;
-  finestra.scrollTo = () => {};
+  // jsdom non ha una pagina da scorrere: basta ricordare dove si è.
+  let altezza = 0;
+  Object.defineProperty(finestra, 'scrollY', { get: () => altezza });
+  finestra.scrollTo = (x, y) => { altezza = y; };
   Object.assign(globalThis, {
     window: finestra, document: finestra.document, location: finestra.location, history: finestra.history,
   });

@@ -97,6 +97,18 @@ test('collegamento probabile: "Probabilmente", mai tra i dati certi', async () =
   assert.doesNotMatch(certi, /Verdicchio|DOC|Marche/);
   assert.equal(testoDi(doc.querySelector('.dati-vino .dedotto')), 'Probabilmente bianco');
   assert.match(testoDi(doc.body), /non è sicuro/);
+  // la sigla si spiega e la regione si dice anche qui, ma la regione resta tra i dati incerti
+  assert.match(testoDi(doc.querySelector('.etichetta')), /DOC: vino di una zona precisa/);
+  assert.equal(a[0], 'Probabilmente: Verdicchio dei Castelli di Jesi DOC · Marche');
+});
+
+test('scheda in arrivo con la denominazione probabile: regione e sigla spiegata', async () => {
+  const dati = datiProva((g) => { g.catalogo.find((v) => v.nome === 'Chianti').den.sicurezza = 'probabile'; });
+  const doc = await disegnaVista('scheda', ['catalogo', '8000000000104'], { dati });
+  assert.match(testoDi(doc.body), /Scheda in arrivo/);
+  assert.deepEqual(avvisi(doc), ['Probabilmente: Chianti DOCG · Toscana']);
+  assert.doesNotMatch(testoDi(doc.querySelector('.dati-vino')), /Toscana/);
+  assert.match(testoDi(doc.querySelector('.etichetta')), /DOCG: vino di una zona precisa/);
 });
 
 test('tipologia tirata a indovinare: lo dice e porta alle altre', async () => {

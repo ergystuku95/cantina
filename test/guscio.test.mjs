@@ -78,6 +78,96 @@ test('se intanto si cambia pagina, quella vecchia non torna', async () => {
   assert.equal(titolo(), 'La nostra lista');
 });
 
+// Una vista che finisce quando lo dice il test, al posto di #impara.
+async function conVistaLenta(prova) {
+  const vera = VISTE.impara;
+  const voce = console.error;
+  const lenta = { errori: [] };
+  VISTE.impara = { disegna: async (contenitore, ctx) => {
+    lenta.ctx = ctx;
+    await new Promise((finisci, rompi) => Object.assign(lenta, { finisci, rompi }));
+    contenitore.replaceChildren(Object.assign(document.createElement('h1'), { textContent: 'In ritardo' }));
+  } };
+  console.error = (e) => lenta.errori.push(e);
+  try { await prova(lenta); } finally { VISTE.impara = vera; console.error = voce; }
+}
+const attimo = () => new Promise((r) => setTimeout(r, 20));
+
+for (const [come, fine] of [['finisce', (l) => l.finisci()], ['si rompe', (l) => l.rompi(new Error('tardi'))]]) {
+  test(`una vista che ${come} in ritardo non tocca la pagina nuova`, () => conVistaLenta(async (lenta) => {
+    apriPagina();
+    await avvia({ carica: async () => datiProva() });
+    location.hash = '#impara';
+    await finche(() => lenta.finisci);
+    location.hash = '#lista';
+    await finche(() => titolo() === 'La nostra lista');
+    window.scrollTo(0, 300);
+    fine(lenta);
+    await attimo();
+    assert.equal(titolo(), 'La nostra lista');
+    assert.equal(document.querySelectorAll('h1').length, 1);
+    assert.equal(document.title, 'La nostra lista · Cantina');
+    assert.equal(window.scrollY, 300);
+    assert.deepEqual(lenta.errori, []);
+  }));
+}
+
+test('segnale: si interrompe quando si cambia pagina, non prima', () => conVistaLenta(async (lenta) => {
+  apriPagina();
+  await avvia({ carica: async () => datiProva() });
+  location.hash = '#impara';
+  await finche(() => lenta.finisci);
+  lenta.finisci();
+  await finche(() => titolo() === 'In ritardo');
+  assert.equal(lenta.ctx.segnale.aborted, false, 'la vista è ancora aperta');
+  location.hash = '#lista';
+  await finche(() => titolo() === 'La nostra lista');
+  assert.equal(lenta.ctx.segnale.aborted, true);
+}));
+
+test('Indietro ritrova il punto della pagina; una pagina nuova parte dall’alto', async () => {
+  apriPagina();
+  await avvia({ carica: async () => datiProva() });
+  location.hash = '#cerca/pecorino';
+  await finche(() => document.querySelector('input'));
+  window.scrollTo(0, 1500);
+  location.hash = '#scheda/vit/pecorino';
+  await finche(() => document.querySelector('.barra'));
+  assert.equal(window.scrollY, 0);
+  window.scrollTo(0, 700);
+  document.querySelector('a.indietro').click();
+  await finche(() => document.querySelector('input'));
+  assert.equal(window.scrollY, 1500);
+  location.hash = '#lista'; // stesso numero della scheda di prima, ma è un'altra pagina
+  await finche(() => titolo() === 'La nostra lista');
+  assert.equal(window.scrollY, 0);
+  assert.equal(history.scrollRestoration, 'manual', 'se no il browser sposta la pagina prima di noi');
+});
+
+test('lasciare una pagina ancora vuota non fa perdere il punto di prima', () => conVistaLenta(async (lenta) => {
+  apriPagina();
+  await avvia({ carica: async () => datiProva() });
+  location.hash = '#impara';
+  await finche(() => lenta.finisci);
+  lenta.finisci();
+  await finche(() => titolo() === 'In ritardo');
+  window.scrollTo(0, 900);
+  location.hash = '#lista';
+  await finche(() => titolo() === 'La nostra lista');
+  delete lenta.finisci;
+  history.back();
+  await finche(() => lenta.finisci); // ancora da disegnare
+  window.scrollTo(0, 0);
+  history.forward();
+  await finche(() => titolo() === 'La nostra lista');
+  delete lenta.finisci;
+  history.back();
+  await finche(() => lenta.finisci);
+  lenta.finisci();
+  await finche(() => titolo() === 'In ritardo');
+  assert.equal(window.scrollY, 900);
+}));
+
 test('una vista che si rompe non lascia la pagina vuota', async () => {
   apriPagina('#scheda/den/x');
   const voce = console.error;
