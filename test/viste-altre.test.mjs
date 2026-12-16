@@ -73,15 +73,6 @@ test('home: "Accedi" solo quando si sa che non c’è nessuno', async () => {
   assert.equal(await con({ stato: 'guasto' }), true);
 });
 
-test('viste non ancora fatte: lo dicono e si torna indietro', async () => {
-  for (const v of ['impara', 'info']) {
-    const doc = await disegnaVista(v, [], { dati: null });
-    assert.match(testoDi(doc.body), /Questa parte arriva presto\./, v);
-    assert.ok(doc.querySelector('h1'), v);
-    assert.match(testoDi(doc.querySelector('a.indietro')), /Indietro/, v);
-  }
-});
-
 test('Indietro usa la cronologia dell’app', async () => {
   let tornato = 0;
   const doc = await disegnaVista('info', [], { indietro: () => { tornato++; } });

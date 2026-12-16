@@ -21,7 +21,8 @@ import * as assaggio from './viste/assaggio.js';
 import * as gusto from './viste/gusto.js';
 import * as insieme from './viste/insieme.js';
 import * as stasera from './viste/stasera.js';
-import * as inArrivo from './viste/in-arrivo.js';
+import * as impara from './viste/impara.js';
+import * as info from './viste/info.js';
 
 /**
  * Ogni vista esporta disegna(contenitore, ctx). Il Contesto ha { dati, utente, casa, vini, assaggi, caricati,
@@ -36,8 +37,7 @@ import * as inArrivo from './viste/in-arrivo.js';
  */
 export const VISTE = {
   home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo, assaggio,
-  gusto, insieme, stasera,
-  impara: inArrivo, info: inArrivo,
+  gusto, insieme, stasera, impara, info,
 };
 const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo', 'assaggio', 'gusto', 'insieme', 'stasera']);
 

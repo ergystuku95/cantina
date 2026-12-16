@@ -42,6 +42,12 @@ export function confronta(risposte, palato, tipologia) {
 // ── Date ── Il giorno è quello del telefono: con l'ora di Londra, dopo mezzanotte sarebbe ancora ieri.
 export const oggi = (d = new Date()) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 
+/** '14 novembre 2025' */
+export function dataEstesa(data) {
+  const [anno, mese, giorno] = data.split('-').map(Number);
+  return new Date(anno, mese - 1, giorno).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
 /** 'oggi', 'ieri', '14 novembre' o '14 novembre 2025'. */
 export function dataBreve(data, adesso = new Date()) {
   if (data === oggi(adesso)) return 'oggi';

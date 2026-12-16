@@ -698,6 +698,21 @@ h1.fatto .i { width: 34px; height: 34px; color: var(--accento-testo); }
 .su-cosa { margin: calc(-1 * var(--s3)) 0 var(--s4); }
 .su-cosa .nota { display: block; }
 
+/* ───────────── Impara, Info ───────────── */
+.lezione { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.lezione li { display: grid; grid-template-columns: 26px 1fr; gap: 0 var(--s3); }
+.lezione .i { color: var(--accento-testo); margin-top: 1px; }
+.lezione h3, .glossario dt { font-size: var(--t-base); font-weight: 700; margin: 0; }
+.lezione p, .glossario dd { margin: 0; line-height: 1.4; }
+.lezione .nota { margin-top: 2px; }
+.glossario { margin: 0; display: grid; gap: 2px; }
+.glossario dd + dt { margin-top: var(--s3); }
+.riquadro > .campo { margin: var(--s4) 0; }
+.miei-dati > .nota { margin: var(--s2) 0 0; text-align: center; }
+.riquadro > .gruppo-titolo + p { margin-top: calc(-1 * var(--s1)); }
+.riquadro > .link { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin: calc(-1 * var(--s3)) 0 0; }
+.versione { text-align: center; margin: var(--s5) 0 0; }
+
 /* ───────────── Il mio gusto ───────────── */
 .frasi { list-style: none; margin: 0; padding: 0; }
 .frase + .frase { border-top: 1px solid var(--bordo); margin-top: var(--s1); padding-top: var(--s3); }
