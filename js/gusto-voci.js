@@ -1,0 +1,71 @@
+// Gli assaggi di una persona pronti per i conti: una voce per vino, il profilo che le piace, quanto due profili si somigliano. Pura.
+import { schede, ultimoAssaggio } from './lista.js';
+import { modelloVino } from './modello-scheda.js';
+import { intero } from './vini-casa.js';
+import { CARATTERISTICHE, VOTI } from './vocabolario.js';
+
+/** 0, 1 o 2: le tre parole di ogni caratteristica, le stesse della scheda (1–2, 3, 4–5). Le medie vanno alla più vicina. */
+export const fascia = (n) => (n < 2.5 ? 0 : n <= 3.5 ? 1 : 2);
+export const piaciuta = (voce) => VOTI[voce.assaggio.voto] > 0;
+export const media = (numeri) => numeri.reduce((a, b) => a + b, 0) / numeri.length;
+/** Se la media si può dire a parole: quella di un vino leggero e uno pieno è "medio", ma nessuno dei due lo è. */
+export const vale = (numeri) => numeri.filter((n) => fascia(n) === fascia(media(numeri))).length / numeri.length >= 2 / 3;
+const palatoDa = (valore) => Object.fromEntries(CARATTERISTICHE.map((c) => [c, valore(c)]));
+
+/** Map<vinoId, Assaggio>: l'ultimo di ogni vino, che è il voto di adesso. */
+export function ultimiAssaggi(assaggi, uid) {
+  const suoi = assaggi.filter((a) => a.autore === uid);
+  return new Map(suoi.map((a) => [a.vinoId, ultimoAssaggio(suoi, a.vinoId, uid)]));
+}
+
+/**
+ * Cosa ha sentito, da 1 a 5: la risposta, o la scheda dove ha detto "non so"; null se non si sa. Le risposte sono tre e i numeri della scheda
+ * cinque: se dicono la stessa parola ("Pieno" è 4 e anche 5) vale il numero della scheda, se no chi risponde sempre giusto sembrerebbe
+ * avere un gusto più estremo dei vini che beve. Il tannino conta solo nei rossi.
+ */
+export function valoriAssaggio({ risposte }, { palato, tipologia: dellaScheda }, tipologia = dellaScheda) {
+  return palatoDa((c) => {
+    if (c === 'tannino' && tipologia !== 'rosso') return null;
+    const sentito = risposte?.[c] ?? null;
+    const scheda = palato?.[c] ?? null;
+    return sentito === null || (scheda !== null && fascia(sentito) === fascia(scheda)) ? scheda : sentito;
+  });
+}
+
+/**
+ * Le voci di una persona, dall'assaggio più recente: { vino, assaggio, profilo, valori, tipologia, den, vit }. `vino`: quello della casa
+ * unito al catalogo; `tipologia`: il suo id o null; `den` e `vit`: le voci dei dati, o null.
+ */
+export function vociDi(uid, assaggi, vini, dati) {
+  const suoi = assaggi.filter((a) => a.autore === uid);
+  const ultimi = ultimiAssaggi(suoi, uid);
+  return schede(vini, suoi).assaggiati.map((v) => {
+    const vino = intero(v, { dati });
+    const assaggio = ultimi.get(v.id);
+    const m = modelloVino(vino, dati);
+    const tipologia = m.tipologia?.id ?? null;
+    return { vino, assaggio, profilo: m.profilo, valori: valoriAssaggio(assaggio, m.profilo, tipologia), tipologia, den: m.den?.voce ?? null, vit: m.vit?.voce ?? null };
+  });
+}
+
+/** La media dei vini piaciuti di una tipologia, pesata col voto; null se non ne è piaciuto nessuno. */
+export function profiloPreferito(voci, tipologia) {
+  const piaciute = voci.filter((v) => v.tipologia === tipologia && piaciuta(v));
+  if (!piaciute.length) return null;
+  return palatoDa((c) => {
+    const note = piaciute.filter((v) => v.valori[c] !== null);
+    const peso = note.reduce((somma, v) => somma + VOTI[v.assaggio.voto], 0);
+    return peso ? note.reduce((somma, v) => somma + v.valori[c] * VOTI[v.assaggio.voto], 0) / peso : null;
+  });
+}
+
+/** Le caratteristiche da confrontare. La dolcezza di due vini secchi no: quasi tutti lo sono, e li farebbe sembrare più vicini. */
+export const confrontabili = (a, b) => CARATTERISTICHE.filter((c) => a[c] != null && b[c] != null && !(c === 'dolcezza' && a[c] <= 2 && b[c] <= 2));
+
+/** Quanto si somigliano due profili, da 0 a 1: 1 − distanza media / 4. null se non c'è niente da confrontare. */
+export function punteggio(palato, preferito) {
+  const comuni = confrontabili(palato, preferito);
+  // Tra un secco e un dolce è la prima cosa che si sente: lì la dolcezza vale doppio.
+  const distanze = comuni.flatMap((c) => Array(c === 'dolcezza' ? 2 : 1).fill(Math.abs(palato[c] - preferito[c])));
+  return comuni.length ? 1 - media(distanze) / 4 : null;
+}
