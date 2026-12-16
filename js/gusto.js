@@ -133,3 +133,21 @@ export function candidati(dati) {
 
 /** Il giudizio su un candidato. Il suo id non è quello di un vino della casa. */
 export const perTeNovita = ({ profilo, den, vit }, voci) => perTe(profilo, { den, vit }, voci);
+
+/** Solo quelli mai assaggiati da chi ha dato `voci`. Un'uva è già assaggiata anche dentro la denominazione che ne è fatta. */
+export function maiAssaggiati(elenco, voci) {
+  const zone = new Set(voci.map((v) => v.vino.den?.id));
+  const uve = new Set(voci.flatMap((v) => [v.vino.vit?.id, v.den?.vitignoPrincipale]));
+  return elenco.filter((c) => !(c.tipo === 'den' ? zone : uve).has(c.id));
+}
+
+/** Senza i vitigni che hanno nell'elenco una denominazione fatta con loro: sarebbe due volte lo stesso vino. */
+export function senzaDoppioni(elenco) {
+  const chiave = (c) => `${c.vit?.id} ${c.tipologia}`;
+  const uve = new Set(elenco.filter((c) => c.tipo === 'den').map(chiave));
+  return elenco.filter((c) => c.tipo === 'den' || !uve.has(chiave(c)));
+}
+
+const alPasso = (punti) => Math.round(punti * 20); // passi di 0,05: di meno, in bocca, non si sente
+/** L'ordine delle proposte con un `punteggio`: prima il gusto; quasi pari, prima quelle che si trovano di più; poi per nome. */
+export const perGusto = (a, b) => alPasso(b.punteggio) - alPasso(a.punteggio) || b.quanti - a.quanti || a.nome.localeCompare(b.nome, 'it');

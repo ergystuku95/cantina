@@ -35,6 +35,7 @@ const ELENCO = [
   'js/gusto.js',
   'js/icone.js',
   'js/immagini.js',
+  'js/insieme.js',
   'js/italiano.js',
   'js/lista.js',
   'js/miniatura.js',
