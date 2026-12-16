@@ -187,3 +187,8 @@ test('tipologia: chiaretto e rosé', () => {
   assert.equal(tipologiaDa([], 'Rosé di Puglia'), 'rosato');
   assert.equal(tipologiaDa([], 'Rosè'), 'rosato');
 });
+test('R34: la categoria it:avola non salva Nero d\'Avola; it:sicilia sì', () => {
+  assert.equal(collegaDenominazione("Nero d'Avola", ['it:avola'], iD, iV, mD), null);
+  assert.equal(collegaDenominazione("Nero d'Avola", ['it:avola', 'it:sicilia'], iD, iV, mD).id, 'sicilia');
+  assert.equal(collegaDenominazione('Rosso', ['it:avola'], iD, iV, mD).id, 'avola');
+});

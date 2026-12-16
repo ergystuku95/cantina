@@ -80,7 +80,9 @@ export function collegaDenominazione(testo, categorie, indice, indiceVit = null,
     const parte = normalizza(tag.slice(i + 1)).replace(/ /g, '-');
     if (!parte) continue;
     const e = indice.find((x) => x.esatta && (x.id === parte || x.frase.replace(/ /g, '-') === parte));
-    if (e) return { id: e.id, sicurezza: 'probabile', da: null, a: null };
+    if (e && !(occorrenze(t, e.frase).length > 0 && occValide(e).length === 0)) {
+      return { id: e.id, sicurezza: 'probabile', da: null, a: null };
+    }
   }
   return null;
 }
