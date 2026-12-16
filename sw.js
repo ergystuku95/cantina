@@ -48,6 +48,8 @@ const ELENCO = [
   'js/rotte.js',
   'js/scanner.js',
   'js/sessione.js',
+  'js/stasera-parole.js',
+  'js/stasera.js',
   'js/testo.js',
   'js/trova.js',
   'js/trovati.js',
