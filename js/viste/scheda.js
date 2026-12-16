@@ -9,9 +9,9 @@ import { ricorda, trovato } from '../trovati.js';
 import { spiegaCodice } from '../esiti-codice.js';
 import { daSalvare } from '../vini-casa.js';
 import { azioni } from './azioni.js';
-import { voti } from './voti.js';
+import { perTePerVoi } from './per-te.js';
 import { invito, primaLaCasa, segnaGuasto } from './casa-parti.js';
-import { avviso, daOpenFoodFacts, elencoO, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
+import { avviso, daOpenFoodFacts, elencoO, iconaTipologia, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
 
 export const personali = ['utente', 'casa', 'vini', 'assaggi', 'accesso', 'caricati'];
@@ -27,9 +27,6 @@ const NON_TROVO = {
   den: ['Non trovo questa denominazione', 'Forse il link è vecchio. Prova a cercarla per nome.'],
   vit: ['Non trovo questo vitigno', 'Forse il link è vecchio. Prova a cercarlo per nome.'],
 };
-
-// Colore solo quando la tipologia è sicura.
-const iconaTipologia = ({ id, sicura }) => icona(id === 'spumante' ? 'spumante' : 'tipologia', sicura ? `t-${id}` : '');
 
 const bottiglia = (tinta) => elSvg('svg', { viewBox: '0 0 48 124', 'aria-hidden': 'true', class: tinta },
   elSvg('path', { class: 'bottiglia-vetro', d: 'M19 3h10v30c0 5 11 9 11 22v62a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V55c0-13 11-17 11-22Z' }),
@@ -200,7 +197,7 @@ function mostra(contenitore, ctx, m) {
     indietro(ctx),
     testata(m, ctx),
     m.scelte.length > 0 && scelta(m, ctx),
-    ctx.casa?.id && voti(ctx, m.bottiglia?.casa),
+    perTePerVoi(ctx, m),
     azioni(ctx) ?? invito(ctx),
     ...(stato === 'completo' ? [palato(m), profumiEAbbinamenti(m), temperaturaEPrezzi(m), provaAnche(m, dati)] : []),
     stato === 'in-arrivo' && inArrivo(m),

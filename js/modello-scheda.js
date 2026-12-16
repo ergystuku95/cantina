@@ -28,6 +28,12 @@ export function tipologiaDi(v, dati) {
   return { id: t.id, sicura, indovinata: t.da === 'caso' };
 }
 
+/** La tipologia per la goccia di un vino già unito al catalogo: solo se è sicura, se no null. */
+export function tipoSicuro(v, dati) {
+  const t = tipologiaDi(v, dati);
+  return t?.sicura ? t.id : null;
+}
+
 // Le uve della denominazione, solo quelle del colore giusto: in un Offida bianco non c'è il Montepulciano.
 function uveDi(den, tipologia, dati) {
   const tutte = (den?.voce.vitigni ?? []).map((id) => dati.mappaVit.get(id)).filter(Boolean);

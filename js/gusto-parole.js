@@ -30,13 +30,24 @@ const PAROLE = {
 const IMPORTANZA = ['tannino', 'corpo', 'acidita', 'dolcezza', 'alcol'];
 export const perImportanza = (caratteristiche) => IMPORTANZA.filter((c) => caratteristiche.includes(c));
 
-const nomi = (uno, tanti, nessun = 'nessun', i = 'i', dei = 'dei', ai = 'ai') => (
-  { uno, nessuno: `${nessun} ${uno.toLowerCase()}`, tanti, i: `${i} ${tanti}`, dei: `${dei} ${tanti}`, ai: `${ai} ${tanti}` });
-/** Come si chiamano i vini di una tipologia: { uno: 'Rosso', nessuno: 'nessun rosso', tanti: 'rossi', i: 'i rossi', dei: 'dei rossi', ai: 'ai rossi' }. */
+const nomi = (uno, tanti, { un = 'un', i = 'i', dei = 'dei', ai = 'ai', vini = tanti } = {}) => (
+  { uno, un: `${un} ${uno.toLowerCase()}`, nessuno: `ness${un} ${uno.toLowerCase()}`, tanti, vini, i: `${i} ${tanti}`, dei: `${dei} ${tanti}`, ai: `${ai} ${tanti}` });
+/**
+ * Come si chiamano i vini di una tipologia: { uno: 'Rosso', un: 'un rosso', nessuno: 'nessun rosso', tanti: 'rossi', vini: 'vini rossi',
+ * i: 'i rossi', dei: 'dei rossi', ai: 'ai rossi' }.
+ */
 export const VINO = {
-  rosso: nomi('Rosso', 'rossi'), bianco: nomi('Bianco', 'bianchi'), rosato: nomi('Rosato', 'rosati'),
-  spumante: nomi('Spumante', 'spumanti', 'nessuno', 'gli', 'degli', 'agli'), dolce: nomi('Vino dolce', 'vini dolci'),
+  rosso: nomi('Rosso', 'rossi', { vini: 'vini rossi' }), bianco: nomi('Bianco', 'bianchi', { vini: 'vini bianchi' }),
+  rosato: nomi('Rosato', 'rosati', { vini: 'vini rosati' }), spumante: nomi('Spumante', 'spumanti', { un: 'uno', i: 'gli', dei: 'degli', ai: 'agli' }),
+  dolce: nomi('Vino dolce', 'vini dolci'),
 };
+
+/** Da quantiMancano: 'Servono ancora 3 assaggi, almeno 1 di un rosso.' */
+export function servono({ mancano, dellaTipologia }, tipologia) {
+  const di = `di ${dellaTipologia === 1 ? VINO[tipologia].un : VINO[tipologia].vini}`;
+  const quali = !dellaTipologia ? '' : dellaTipologia === mancano ? ` ${di}` : `, almeno ${dellaTipologia} ${di}`;
+  return `${mancano === 1 ? 'Serve ancora 1 assaggio' : `Servono ancora ${mancano} assaggi`}${quali}.`;
+}
 
 /** Quello che vale per quasi tutti i vini di una tipologia: dirlo non insegna niente. */
 const OVVIE = { rosso: { dolcezza: 0 }, bianco: { dolcezza: 0 }, rosato: { dolcezza: 0 }, spumante: { corpo: 0, alcol: 0 }, dolce: { dolcezza: 2, corpo: 2, alcol: 2 } };

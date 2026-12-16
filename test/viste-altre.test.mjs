@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { disegnaVista, datiProva, testoDi } from './aiuti-dom.mjs';
+import { appFinta, assaggioProva, casaFinta, disegnaVista, datiProva, finche, testoDi, vinoProva } from './aiuti-dom.mjs';
+import { oggi } from '../js/assaggio.js';
 
 const hrefs = (doc, sel) => [...doc.querySelectorAll(sel)].map((a) => a.getAttribute('href'));
 
@@ -12,18 +13,56 @@ test('home: tasti delle bozze, senza utente né vini da votare', async () => {
   assert.equal(doc.querySelector('.persona'), null);
 });
 
-test('home: con un utente il cerchio, con vini da votare la sezione', async () => {
-  const daVotare = [{ id: 'a b', nome: '<i>Rosso</i>', produttore: 'Zio', tipologia: 'rosso' }, { id: 'c', nome: 'Bianco', produttore: null, tipologia: null }];
-  const doc = await disegnaVista('home', [], { utente: { uid: 'x', email: 'anna@example.com' }, accesso: { stato: 'pronto' }, daVotare });
+test('home: con un utente il cerchio', async () => {
+  const doc = await disegnaVista('home', [], { utente: { uid: 'x', email: 'anna@example.com' }, accesso: { stato: 'pronto' } });
   assert.equal(testoDi(doc.querySelector('a.persona[href="#accesso"]')), 'A');
   assert.doesNotMatch(testoDi(doc.body), /Accedi|example/);
-  assert.equal(testoDi(doc.querySelector('.conteggio')), '2');
-  assert.deepEqual(hrefs(doc, 'a.vino'), ['#assaggio/a%20b', '#assaggio/c']);
-  assert.match(testoDi(doc.querySelector('a.vino')), /<i>Rosso<\/i>/);
   const conNome = await disegnaVista('home', [], { utente: { uid: 'x', email: 'anna@example.com' }, casa: { id: 'c', membri: ['x'], nomi: { x: 'élia' } } });
   assert.equal(testoDi(conNome.querySelector('a.persona')), 'É');
   const senzaNome = await disegnaVista('home', [], { utente: { uid: 'x' } });
   assert.ok(senzaNome.querySelector('a.persona svg'));
+});
+
+// Quello che Dora ha bevuto con me: `quando` sono i giorni fa.
+const giorniFa = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return oggi(d); };
+const suo = (vinoId, n, altro = {}) => assaggioProva(vinoId, { autore: 'lei', conChi: 'altro', data: giorniFa(n), ...altro });
+
+test('home: "Da votare", quello che l’altra persona ha bevuto con me e io non ho votato', async () => {
+  const vini = [vinoProva('a b', { nome: '<i>Rosso</i>', tipologia: 'rosso' }), vinoProva('c', { nome: 'Boh' }), vinoProva('d'), vinoProva('e'), vinoProva('f')];
+  const assaggi = [suo('a b', 1), suo('c', 0), suo('d', 0), assaggioProva('d'), suo('e', 0, { conChi: 'solo' }), assaggioProva('f', { conChi: 'altro' })];
+  const doc = await disegnaVista('home', [], casaFinta({ vini, assaggi }));
+  const sezione = doc.querySelector('[aria-labelledby="t-da-votare"]');
+  assert.equal(testoDi(sezione.querySelector('h2')), 'Da votare 2');
+  assert.deepEqual(hrefs(doc, 'a.vino'), ['#assaggio/c', '#assaggio/a%20b'], 'i più recenti prima');
+  assert.deepEqual([...sezione.querySelectorAll('a.vino')].map(testoDi), ['Boh Con Dora, oggiVota', '<i>Rosso</i> Con Dora, ieriVota']);
+  assert.deepEqual([...sezione.querySelectorAll('.goccia')].map((g) => g.className), ['goccia', 'goccia t-rosso']);
+  const senzaNome = await disegnaVista('home', [], casaFinta({ vini, assaggi, nomi: {} }));
+  assert.match(testoDi(senzaNome.body), /Con l’altra persona, ieri/);
+});
+
+test('home: "Da votare" non c’è da soli, fuori dalla casa, o finché i dati arrivano', async () => {
+  const vini = [vinoProva('a')];
+  const assaggi = [suo('a', 1)];
+  for (const opzioni of [casaFinta({ vini, assaggi: [] }), casaFinta({ vini, assaggi, membri: ['io'] }), { ...casaFinta({ vini, assaggi }), caricati: false }]) {
+    assert.doesNotMatch(testoDi((await disegnaVista('home', [], opzioni)).body), /Da votare/);
+  }
+  assert.match(testoDi((await disegnaVista('home', [], { ...casaFinta({ vini, assaggi }), dati: null })).body), /Da votare/, 'il catalogo può arrivare dopo');
+});
+
+test('home: arriva da sola, si vota e sparisce; la goccia si colora quando c’è il catalogo', async () => {
+  const c = casaFinta({ vini: [vinoProva('v', { nome: 'Chianti', den: { id: 'chianti', sicurezza: 'certo' } })], assaggi: [] });
+  let arriva;
+  const doc = await appFinta('', c, { carica: () => new Promise((r) => { arriva = () => r(datiProva()); }) });
+  assert.doesNotMatch(testoDi(doc.body), /Da votare/);
+  c.assaggi.push(suo('v', 0));
+  doc.altra('v', () => {});
+  await finche(() => doc.querySelector('a.vino[href="#assaggio/v"]'));
+  assert.equal(doc.querySelector('.vino .goccia').className, 'goccia');
+  arriva();
+  await finche(() => doc.querySelector('.vino .goccia.t-rosso'));
+  c.assaggi.push(assaggioProva('v'));
+  doc.altra('v', () => {});
+  await finche(() => !/Da votare/.test(testoDi(doc.body)));
 });
 
 test('home: "Accedi" solo quando si sa che non c’è nessuno', async () => {

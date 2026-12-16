@@ -293,13 +293,16 @@ button.vino { width: 100%; border: 0; background: none; font: inherit; text-alig
 .perche { margin: var(--s3) 0 0; }
 
 .blocco + .blocco { margin-top: var(--s5); padding-top: var(--s5); border-top: 1px solid var(--bordo); }
-.persone { display: grid; grid-template-columns: 32px 1fr; gap: 10px var(--s2); align-items: center; }
-.persone .chi { font-weight: 700; }
+.blocco > h2 + p, .blocco > :last-child { margin-bottom: 0; }
+.gusti .blocco > p + .nota { margin: var(--s1) 0 0; }
+.gusti > .voti { margin-top: var(--s5); }
+.che-vino .nota, .che-vino .errore { margin: var(--s2) 0 0; }
+.persone { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 10px var(--s3); align-items: center; }
+.persone .chi { font-weight: 700; overflow-wrap: anywhere; }
 .persone .voto { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 600; }
 .persone .voto .i { width: 20px; height: 20px; color: var(--accento-testo); }
 .persone .nota { margin: 0; }
 /* I voti già dati, nella scheda: ogni riga apre il suo assaggio. */
-.voti h2 { margin-bottom: var(--s2); }
 .voti .persone { display: block; list-style: none; margin: 0; padding: 0; }
 .voti .persone .voto, .voti .senza { display: flex; align-items: center; gap: var(--s2); min-height: 52px; color: var(--inchiostro); text-decoration: none; line-height: 1.3; }
 .voti .persone li + li { border-top: 1px solid var(--bordo); }
@@ -315,7 +318,7 @@ button.vino { width: 100%; border: 0; background: none; font: inherit; text-alig
   background: var(--accento-velo); color: var(--accento-testo);
   font: 700 var(--t-base)/1.2 var(--serif);
 }
-.voti-titolo { display: flex; align-items: center; gap: var(--s2); font-weight: 700; margin: var(--s4) 0 var(--s2); }
+.voti-titolo { display: flex; align-items: center; gap: var(--s2); font-size: inherit; font-weight: 700; margin: var(--s4) 0 var(--s2); }
 .voti-titolo .i { width: 20px; height: 20px; color: var(--accento-testo); }
 
 /* Azioni (subito dopo i giudizi: R21) */

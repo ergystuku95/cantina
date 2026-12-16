@@ -28,7 +28,8 @@ import * as inArrivo from './viste/in-arrivo.js';
  *
  * I dati sono quelli del momento in cui si leggono: `ctx.vini` è sempre l'elenco di adesso. Si è nella casa se c'è `ctx.casa?.id`.
  * Una vista che li mostra esporta anche `personali`, i nomi di quelli che usa (per esempio ['casa', 'vini']): quando ne cambia
- * uno si ridisegna da sola, con un `segnale` nuovo. Chi non lo fa (Scansiona, Cerca) resta com'è.
+ * uno si ridisegna da sola, con un `segnale` nuovo. Chi non lo fa (Scansiona, Cerca) resta com'è. Tra questi c'è anche 'dati', il catalogo,
+ * per chi si mostra senza aspettarlo e lo usa quando arriva.
  */
 export const VISTE = {
   home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo, assaggio,
@@ -47,7 +48,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
 
   // Un solo scaricamento alla volta; se fallisce, il prossimo che ne ha bisogno riprova.
   let caricamento = null;
-  const dati = () => (caricamento ??= carica().then((d) => { stato.dati = d; }, (e) => { caricamento = null; throw e; }));
+  const dati = () => (caricamento ??= carica().then((d) => alCambio({ dati: d }), (e) => { caricamento = null; throw e; }));
 
   // Ogni pagina della cronologia ha il suo numero. La 0 è quella da cui si è entrati: lì Indietro porta alla home.
   let passo = history.state?.passo ?? 0;

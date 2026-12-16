@@ -5,7 +5,7 @@ import { rotta } from '../rotte.js';
 import { filtra, SCHEDE, schede, ultimoAssaggio } from '../lista.js';
 import { altro, chi, daChi } from '../persone.js';
 import { intero } from '../vini-casa.js';
-import { tipologiaDi } from '../modello-scheda.js';
+import { tipoSicuro } from '../modello-scheda.js';
 import { trovato } from '../trovati.js';
 import { ETICHETTE_VOTO, TIPOLOGIE } from '../vocabolario.js';
 import { bottone, euro, goccia, iconaVoto, indietro, maiuscola, rigaVino } from './parti.js';
@@ -95,10 +95,7 @@ function riga(ctx, v, scheda) {
 function riempi(contenitore, ctx) {
   const scheda = SCHEDE.includes(ctx.parametri[0]) ? ctx.parametri[0] : SCHEDE[0];
   // `tipo`: la tipologia solo quando è sicura; quella dedotta non colora la goccia e non passa il filtro.
-  const vini = ctx.vini.map((v) => {
-    const t = tipologiaDi(intero(v, { dati: ctx.dati, trovato }), ctx.dati);
-    return { ...v, ...adesso(ctx, v.id), tipo: t?.sicura ? t.id : null };
-  });
+  const vini = ctx.vini.map((v) => ({ ...v, ...adesso(ctx, v.id), tipo: tipoSicuro(intero(v, { dati: ctx.dati, trovato }), ctx.dati) }));
   const tutte = schede(vini, ctx.assaggi);
   const qui = tutte[scheda];
   const aperto = contenitore.querySelector('details.filtri')?.open;

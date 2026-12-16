@@ -27,6 +27,9 @@ export const pagina = (ctx, titolo, testo, ...tasti) => [
   indietro(ctx), el('h1', {}, titolo), el('p', {}, testo), el('div', { class: 'tasti' }, tasti),
 ];
 
+/** L'icona di una tipologia, colorata solo quando è sicura. */
+export const iconaTipologia = ({ id, sicura }) => icona(id === 'spumante' ? 'spumante' : 'tipologia', sicura ? `t-${id}` : '');
+
 /** Goccia col colore della tipologia; vuota quando non è sicura. */
 export const goccia = (tipologia = null) => el('span', {
   class: `goccia ${tipologia ? `t-${tipologia}` : ''}`.trim(),

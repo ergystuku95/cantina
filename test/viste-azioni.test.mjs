@@ -31,8 +31,7 @@ test('i tasti ci sono solo nella casa; senza progetto niente, senza accesso una 
   assert.equal(tasto(azioni(dentro), /assaggiato/).getAttribute('href'), `#assaggio/${CODICE_PECORINO}`);
   assert.equal(quante(dentro), '0');
   const sezioni = [...dentro.querySelectorAll('main section')].map((s) => s.className);
-  assert.equal(sezioni.indexOf('azioni'), 1, 'subito sotto il vino');
-  assert.doesNotMatch(testoDi(dentro.body), /Per te|Per voi/, 'arrivano al Task 22');
+  assert.equal(sezioni.indexOf('azioni'), 2, 'sotto il vino e i gusti');
 });
 
 test('aggiungi alla lista: si vede subito, un tocco solo, e "In lista" solo quando è salvato', async () => {

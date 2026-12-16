@@ -108,12 +108,12 @@ export async function finche(condizione) {
 /**
  * L'app intera con la casa finta. Come con l'archivio vero, gli elenchi nuovi arrivano un attimo dopo la scrittura, con oggetti nuovi, e
  * la pagina si ridisegna. `prima` e `dopo`: quanti ms ci mette ogni funzione a scrivere nella copia, e poi a rispondere; `elenco`: quanti
- * ne passano prima che arrivi l'elenco nuovo.
+ * ne passano prima che arrivi l'elenco nuovo; `carica`: da dove viene il catalogo.
  * `doc.altra(id, cambia)`: l'altra persona cambia quel vino, e qui arriva.
  */
-export async function appFinta(hash, casa, { prima = {}, dopo = {}, elenco = 0 } = {}) {
+export async function appFinta(hash, casa, { prima = {}, dopo = {}, elenco = 0, carica = async () => casa.dati ?? datiProva() } = {}) {
   apriPagina(hash);
-  const { archivio: finto, scritto, vini, assaggi, ...resto } = casa;
+  const { archivio: finto, scritto, vini, assaggi, dati, ...resto } = casa;
   const elenchi = () => ({ vini: vini.map((v) => ({ ...v })), assaggi: assaggi.map((a) => ({ ...a })) });
   let manda;
   const archivio = Object.fromEntries(Object.entries(finto).map(([nome, f]) => [nome, async (...a) => {
@@ -123,7 +123,7 @@ export async function appFinta(hash, casa, { prima = {}, dopo = {}, elenco = 0 }
     await passa(dopo[nome] ?? 0);
     return id;
   }]));
-  await avvia({ carica: async () => datiProva(), apriSessione: async ({ alCambio }) => { manda = alCambio; alCambio({ ...resto, archivio, ...elenchi() }); } });
+  await avvia({ carica, apriSessione: async ({ alCambio }) => { manda = alCambio; alCambio({ ...resto, archivio, ...elenchi() }); } });
   document.altra = (id, cambia) => { cambia(vini.find((v) => v.id === id)); manda(elenchi()); };
   return document;
 }
