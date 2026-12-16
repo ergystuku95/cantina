@@ -4,14 +4,17 @@ import { entro } from './firebase.js';
 import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from './dati-casa.js';
 import { pulisciNome } from './persone.js';
 
-// Quello che vale quando nel documento manca: chi legge passa sempre da leggiVino.
+// Quello che vale quando nel documento manca: chi legge passa sempre da leggiVino. `statoDal`, da quando il vino è in quello stato, può
+// mancare: non è mai cambiato, e vale `aggiunto`.
 const VINO_VUOTO = {
   codice: null, nome: '', produttore: null, den: null, vit: null, tipologia: null, annata: null, stato: 'visto', aggiuntoDa: null,
   inCasa: 0, prezzo: null, negozio: null, aggiunto: null, miniatura: null,
 };
 // Finché il server non risponde, la data di creazione è quella del telefono.
 const leggi = (d) => ({ ...d.data({ serverTimestamps: 'estimate' }), id: d.id });
-const leggiVino = (d) => ({ ...VINO_VUOTO, ...leggi(d) });
+const vinoScritto = (d) => ({ ...VINO_VUOTO, ...leggi(d) });
+// Se tutti e due tolgono l'ultima bottiglia senza rete, il numero scritto va sotto zero: chi legge vede zero.
+const leggiVino = (d) => { const v = vinoScritto(d); return { ...v, inCasa: Math.max(0, v.inCasa) }; };
 
 const SILENZIO_MS = 5000;
 const SERVER_MS = 2500;
@@ -94,13 +97,44 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     const rif = F.doc(db, 'case', casaId);
     await scrivi(rif, 'casa', F.setDoc(rif, conNome(uid, nome), { merge: true }));
   }
-  const aggiorna = (nome, cosa, controlla) => async (casaId, id, campi) => {
-    const puliti = controlla(campi);
-    const rif = F.doc(raccolta(casaId, nome), id);
-    return Object.keys(puliti).length ? scrivi(rif, cosa, F.updateDoc(rif, puliti)) : id;
-  };
-  const aggiornaVino = aggiorna('vini', 'vino', campiVino);
-  const aggiornaAssaggio = aggiorna('assaggi', 'assaggio', campiAssaggio);
+  async function aggiornaAssaggio(casaId, id, campi) {
+    const puliti = campiAssaggio(campi);
+    const rif = F.doc(raccolta(casaId, 'assaggi'), id);
+    return Object.keys(puliti).length ? scrivi(rif, 'assaggio', F.updateDoc(rif, puliti)) : id;
+  }
+
+  /**
+   * Cambia un vino che c'è. `vecchio`: com'è nella copia, null se non si sa. Le bottiglie si scrivono come differenza, così quello che fanno
+   * due telefoni si somma anche senza rete; solo se il numero è già sotto zero si riparte da zero.
+   */
+  async function cambiaVino(rif, vecchio, { bottiglie, ...campi }) {
+    const dati = {
+      ...campi,
+      ...(bottiglie && { inCasa: vecchio?.inCasa < 0 ? Math.max(0, bottiglie) : F.increment(bottiglie) }),
+      ...(campi.stato && campi.stato !== vecchio?.stato && { statoDal: F.serverTimestamp() }),
+    };
+    return Object.keys(dati).length ? scrivi(rif, 'vino', F.updateDoc(rif, dati)) : rif.id;
+  }
+  // Lo stesso vino, una scrittura alla volta: il secondo tocco deve vedere quello che ha scritto il primo.
+  const file = new Map();
+  function inFila(id, fai) {
+    const mio = (file.get(id) ?? Promise.resolve()).then(fai);
+    const posto = mio.catch(() => {}).then(() => { if (file.get(id) === posto) file.delete(id); });
+    file.set(id, posto);
+    return mio;
+  }
+  /** Si chiude quando le scritture cominciate qui sono nella copia: da lì Firestore le conta tra quelle in sospeso. */
+  const scritte = async () => { await Promise.all(file.values()); };
+
+  /** `campi`: vedi campiVino. Nel vino cambia solo quello che si dà; `statoDal` si segna da solo quando lo stato cambia davvero. */
+  async function aggiornaVino(casaId, id, campi) {
+    const puliti = campiVino(campi);
+    const rif = F.doc(raccolta(casaId, 'vini'), id);
+    return inFila(id, async () => {
+      const qui = await nellaCopia(rif);
+      return cambiaVino(rif, qui?.exists() ? vinoScritto(qui) : null, puliti);
+    });
+  }
 
   /** Quello che dice il server entro `serverMs`, o null. Se la pagina va in secondo piano si smette di aspettare: il telefono può fermarla. */
   function dalServer(rif) {
@@ -116,34 +150,41 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   /** Il vino della casa: dalla copia o, se qui non si conosce, dal server. null se non c'è o non si può sapere. */
   async function vinoDiCasa(rif) {
     const qui = await nellaCopia(rif);
-    if (qui?.exists()) return leggiVino(qui);
+    if (qui?.exists()) return vinoScritto(qui);
     const la = await dalServer(rif);
-    return la?.exists() ? leggiVino(la) : null;
+    return la?.exists() ? vinoScritto(la) : null;
   }
   function scriviVino(rif, dati) {
     // Se la casa ce l'ha e qui non si è potuto sapere, quello che non si scrive resta: si lascia fuori ciò che non dice niente.
-    // R42, accettato: lì vincono comunque uno stato oltre 'visto', bottiglie, den/vit/tipologia automatici, nome, produttore, aggiuntoDa, aggiunto.
-    const mergeFields = [...Object.keys(dati).filter((c) => dati[c] !== VINO_VUOTO[c]), 'aggiunto'];
-    return scrivi(rif, 'vino', F.setDoc(rif, { ...dati, aggiunto: F.serverTimestamp() }, { mergeFields }));
+    // R42, accettato: lì vincono comunque uno stato oltre 'visto', den/vit/tipologia automatici, nome, produttore, aggiuntoDa, aggiunto. Le
+    // bottiglie invece si sommano.
+    const detti = Object.fromEntries(Object.entries(dati).filter(([c, v]) => v !== VINO_VUOTO[c]));
+    const adesso = F.serverTimestamp();
+    const tutto = { ...detti, ...(detti.inCasa && { inCasa: F.increment(detti.inCasa) }), ...(detti.stato && { statoDal: adesso }), aggiunto: adesso };
+    return scrivi(rif, 'vino', F.setDoc(rif, tutto, { mergeFields: Object.keys(tutto) })); // non merge: den e vit si sostituiscono interi
   }
-  async function salva(rif, casaId, dati) {
-    const vecchio = await vinoDiCasa(rif);
-    return vecchio ? aggiornaVino(casaId, rif.id, unisciVino(vecchio, dati)) : scriviVino(rif, dati);
+  /**
+   * Dove va una bottiglia con un codice: nel vino della casa che ce l'ha già, anche con un altro id; se no in quello indicato, se un codice
+   * non ce l'ha (scritto a mano, e riconosciuto dopo); se no è un vino nuovo, e il codice è il suo id.
+   */
+  async function dove(tutti, codice, id) {
+    const stesso = await F.getDocsFromCache(F.query(tutti, F.where('codice', '==', codice))).catch(() => null);
+    if (stesso?.docs.length) return stesso.docs[0].id;
+    const indicato = id ? await nellaCopia(F.doc(tutti, id)) : null;
+    return indicato?.exists() && !indicato.data().codice ? id : codice;
   }
-  // Lo stesso vino, un salvataggio alla volta: il secondo tocco deve vedere quello che ha scritto il primo.
-  const file = new Map();
+  /** Aggiunge un vino, o lo unisce a quello che c'è già: lo stesso codice, o lo stesso `id`. Restituisce il suo id. */
   async function salvaVino(casaId, vino) {
     const dati = vinoDaSalvare(vino);
     const tutti = raccolta(casaId, 'vini');
-    const id = dati.codice ?? vino.id;
-    if (!id) return scriviVino(F.doc(tutti), dati);
-    const mio = (file.get(id) ?? Promise.resolve()).then(() => salva(F.doc(tutti, id), casaId, dati));
-    const posto = mio.catch(() => {}).then(() => { if (file.get(id) === posto) file.delete(id); });
-    file.set(id, posto);
-    return mio;
+    const { codice } = dati;
+    if (!codice && !vino.id) return scriviVino(F.doc(tutti), dati);
+    return inFila(codice ?? vino.id, async () => {
+      const rif = F.doc(tutti, codice ? await dove(tutti, codice, vino.id) : vino.id);
+      const vecchio = await vinoDiCasa(rif);
+      return vecchio ? cambiaVino(rif, vecchio, unisciVino(vecchio, dati)) : scriviVino(rif, dati);
+    });
   }
-  /** Si chiude quando i salvataggi che aspettano il server sono nella copia: da lì Firestore li conta tra le scritture in sospeso. */
-  const scritte = async () => { await Promise.all(file.values()); };
 
   async function salvaAssaggio(casaId, assaggio) {
     const rif = F.doc(raccolta(casaId, 'assaggi'));

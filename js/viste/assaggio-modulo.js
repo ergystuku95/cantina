@@ -8,10 +8,10 @@ import { forme } from '../codici.js';
 import { LUNGHEZZE } from '../dati-casa.js';
 import { modelloVino, tipologiaDi } from '../modello-scheda.js';
 import { altro, conAltro } from '../persone.js';
-import { daSalvare } from '../vini-casa.js';
 import { CIBI, DOMANDE, ETICHETTE_VOTO, PROFUMI, TIPOLOGIE } from '../vocabolario.js';
 import { segnaSalvato } from './assaggio-dopo.js';
 import { confronto, domanda, elimina, passo, scelte, vinoInTesta } from './assaggio-parti.js';
+import { salvaAssaggio } from './assaggio-salva.js';
 import { NON_SALVATO, segnaGuasto } from './casa-parti.js';
 import { goccia, iconaVoto, indietro, maiuscola } from './parti.js';
 
@@ -29,14 +29,6 @@ const iniziale = (nostro, a) => ({
   data: a?.data ?? oggi(), note: a?.note ?? '',
 });
 
-/** Il vino dell'assaggio: si salva se nella casa non c'è; se c'è, cambiano solo i campi diversi. Restituisce il suo id. */
-async function salvaVino({ archivio, casa, utente }, { vino, casa: nostro }, campi) {
-  if (!nostro) return archivio.salvaVino(casa.id, daSalvare(vino, utente.uid, campi));
-  const cambiati = Object.fromEntries(Object.entries(campi).filter(([c, v]) => v !== (nostro[c] ?? null)));
-  if (Object.keys(cambiati).length) await archivio.aggiornaVino(casa.id, nostro.id, cambiati);
-  return nostro.id;
-}
-
 /**
  * `cerca()`: la bottiglia com'è adesso. `quandoSalvato(assaggio)` e `quandoEliminato(id)` avvisano chi sceglie la pagina, perché
  * l'elenco degli assaggi può arrivare un attimo dopo.
@@ -47,7 +39,8 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
   const k = [casa.id, utente.uid, vino.codice ? forme(vino.codice)[0] : nostro.id, a?.id ?? 'nuovo'].join('/');
   // Nella bozza solo quello che si è toccato: il resto segue i dati della casa.
   const bozza = leggiBozza(k) ?? {};
-  const s = { ...iniziale(nostro, a), ...bozza };
+  const partenza = iniziale(nostro, a);
+  const s = { ...partenza, ...bozza };
   // Che vino era si chiede finché non lo dice il catalogo: se lo si è detto qui si può ancora correggere.
   const chiede = !tipologiaDi({ ...vino, tipologia: voce?.tipologia ?? null }, dati)?.sicura;
   const tipologia = () => (chiede ? s.tipologia : tipologiaDi(vino, dati).id);
@@ -57,6 +50,7 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
   function segna(campi) {
     Object.assign(s, campi);
     Object.assign(bozza, campi);
+    for (const c of Object.keys(campi)) if (bozza[c] === partenza[c]) delete bozza[c]; // scritto e rimesso com'era: non si è toccato
     tieniBozza(k, bozza);
     if (lavori.get(k) === 'guasto') lavori.delete(k);
     mostra();
@@ -163,22 +157,16 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
     lavori.set(k, 'salvo');
     mostra();
     try {
-      const { archivio } = ctx;
-      const vinoId = await salvaVino(ctx, cerca(), {
-        ...(chiede && s.tipologia && { tipologia: s.tipologia }), prezzo: leggiPrezzo(s.prezzo), negozio: s.negozio.trim() || null,
-      });
       const campi = {
         voto: s.voto, risposte: risposte(), profumi: s.profumi, cibo: s.cibo, conChi: s.conChi, ricomprerei: s.ricomprerei, data: s.data || oggi(), note: s.note,
       };
-      const nuovo = { ...campi, autore: utente.uid, vinoId };
-      if (a) await archivio.aggiornaAssaggio(casa.id, a.id, campi);
-      const id = a?.id ?? await archivio.salvaAssaggio(casa.id, nuovo);
-      quandoSalvato({ ...nuovo, id, tipologia: tipologia() });
+      const salvato = await salvaAssaggio(ctx, cerca(), { id: a?.id, bozza: { ...bozza, tipologia: chiede ? bozza.tipologia : undefined }, campi });
+      quandoSalvato({ ...salvato, tipologia: tipologia() });
       lavori.delete(k);
       togliBozza(k);
       if (location.hash !== qui) return; // intanto si è andati altrove
-      segnaSalvato(id);
-      ctx.vai(rotta('assaggio', vinoId, id), { sostituisci: true });
+      segnaSalvato(salvato.id);
+      ctx.vai(rotta('assaggio', salvato.vinoId, salvato.id), { sostituisci: true });
       window.scrollTo(0, 0);
       document.querySelector('#vista h1')?.focus({ preventScroll: true });
     } catch (e) {

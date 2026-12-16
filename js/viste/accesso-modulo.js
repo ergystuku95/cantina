@@ -1,8 +1,7 @@
 // Il modulo per entrare o creare l'account. Email e password restano nei loro campi: mai in console, nell'indirizzo o nei messaggi.
 import { el, intitola } from '../dom.js';
 import { icona } from '../icone.js';
-import { indietro } from './parti.js';
-import { bottone } from './scansiona-parti.js';
+import { bottone, indietro } from './parti.js';
 
 const MINIMO = 8;
 const SPAM = 'Se l’indirizzo è registrato, trovi un’email per cambiare la password. Guarda anche nello spam.';

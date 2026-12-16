@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { apriPagina, assaggioProva, casaFinta, datiProva, disegnaVista, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { appFinta, assaggioProva, casaFinta, disegnaVista, finche, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
 import { oggi } from '../js/assaggio.js';
+import { salvaAssaggio } from '../js/viste/assaggio-salva.js';
 import { togliBozze } from '../js/bozze.js';
-import { avvia } from '../js/guscio.js';
 
 const SANGIOVESE = { id: 'sangiovese', sicurezza: 'certo' };
 const rosso = (altro = {}) => vinoProva('rosso', { nome: 'Rosso di zio', produttore: 'Zio', vit: SANGIOVESE, tipologia: 'rosso', ...altro });
@@ -315,27 +315,30 @@ test('quello che non c’è, o non ancora: una frase e una via d’uscita', asyn
   assert.ok((await apri({ accesso: { stato: 'pronto' } }, 'rosso')).querySelector('a.tasto[href="#accesso"]'));
 });
 
+test('salvaAssaggio: nel vino solo i campi toccati, e solo se sono diversi', async () => {
+  const campi = { voto: 'adoro', data: '2026-12-01' };
+  const salvato = async (vini, bozza, id) => {
+    const c = casaFinta({ vini, assaggi: id ? [{ ...assaggioProva('rosso'), id }] : [] });
+    const a = await salvaAssaggio(c, { vino: { codice: CODICE_PECORINO, nome: 'Pecorino', marca: 'Zio', tipologia: 'bianco' }, casa: vini[0] ?? null }, { id, bozza, campi });
+    return { a, chiamate: c.scritto.map(([nome, , ...resto]) => [nome, ...resto]), c };
+  };
+  const nostro = () => [rosso({ prezzo: 8.5, negozio: 'Bottega' })];
+  const niente = await salvato(nostro(), {});
+  assert.deepEqual(niente.chiamate.map(([n]) => n), ['salvaAssaggio']);
+  assert.deepEqual([niente.a.vinoId, niente.a.autore, niente.a.voto, niente.a.id], ['rosso', 'io', 'adoro', niente.c.assaggi[0].id]);
+  assert.deepEqual((await salvato(nostro(), { prezzo: '8,50', negozio: ' Bottega ' })).chiamate.length, 1, 'uguali: non si riscrivono');
+  assert.deepEqual((await salvato(nostro(), { prezzo: '9' })).chiamate[0], ['aggiornaVino', 'rosso', { prezzo: 9 }]);
+  assert.deepEqual((await salvato(nostro(), { prezzo: '', tipologia: 'bianco' })).chiamate[0], ['aggiornaVino', 'rosso', { tipologia: 'bianco', prezzo: null }]);
+  const nuovo = await salvato([], { negozio: 'Bar' });
+  assert.deepEqual([nuovo.a.vinoId, nuovo.c.vini[0].negozio, nuovo.c.vini[0].prezzo, nuovo.c.vini[0].produttore], [CODICE_PECORINO, 'Bar', null, 'Zio']);
+  const cambiato = await salvato(nostro(), {}, 'a1');
+  assert.deepEqual(cambiato.chiamate, [['aggiornaAssaggio', 'a1', campi]]);
+  assert.equal(cambiato.a.id, 'a1');
+});
+
 // ── Nell'app intera ──
 
-const finche = async (condizione) => {
-  for (let i = 0; i < 200; i++) { if (condizione()) return; await passa(); }
-  assert.fail(`non è successo: ${condizione}`);
-};
-/** L'app con la casa finta: come con l'archivio vero, gli elenchi nuovi arrivano un attimo dopo la scrittura e la pagina si ridisegna. */
-async function app(hash, casa, lento = {}) {
-  togliBozze();
-  apriPagina(hash);
-  const { archivio: finto, scritto, vini, assaggi, ...resto } = casa;
-  let manda;
-  const archivio = Object.fromEntries(Object.entries(finto).map(([nome, f]) => [nome, async (...a) => {
-    const id = await f(...a);
-    setTimeout(() => manda({ vini: [...vini], assaggi: [...assaggi] }));
-    await passa(lento[nome] ?? 0);
-    return id;
-  }]));
-  await avvia({ carica: async () => datiProva(), apriSessione: async ({ alCambio }) => { manda = alCambio; alCambio({ ...resto, archivio, vini: [...vini], assaggi: [...assaggi] }); } });
-  return document;
-}
+const app = (hash, casa, dopo = {}) => { togliBozze(); return appFinta(hash, casa, { dopo }); };
 const titolo = () => testoDi(document.querySelector('h1'));
 
 test('app: gli elenchi che arrivano mentre si salva non fanno perdere niente; dopo si torna alla scheda di prima', async () => {
@@ -378,15 +381,70 @@ test('app: eliminare riporta indietro, e chi sta scrivendo non perde niente se l
   location.hash = doc.querySelector('.voti a').getAttribute('href');
   await finche(() => doc.querySelector('[data-salva]'));
   scegli(doc, 'voto', 'adoro');
-  c.vini[0].prezzo = 12;
-  await c.archivio.aggiornaVino('c', 'rosso', {});
+  doc.altra('rosso', (v) => { v.prezzo = 12; });
   scegli(doc, 'cibo', 'pizza');
   assert.deepEqual([scelto(doc, 'voto'), scelto(doc, 'cibo')], [['adoro'], ['pizza']]);
+  assert.equal(doc.querySelector('[name="prezzo"]').value, '12', 'il suo prezzo è arrivato anche nel modulo');
+  await salva(doc);
+  await finche(() => titolo() === 'Salvato');
+  assert.equal(c.vini[0].prezzo, 12, 'salvando il mio assaggio resta');
+  assert.deepEqual([c.assaggi[0].voto, c.assaggi[0].cibo], ['adoro', 'pizza']);
+  tasto(doc, /Cambia qualcosa/).click();
+  await finche(() => tasto(doc, /^Elimina l’assaggio$/));
   tasto(doc, /^Elimina l’assaggio$/).click();
   tasto(doc, /^Elimina$/).click();
   await finche(() => location.hash === '#scheda/casa/rosso' && doc.querySelector('.azioni'));
   await finche(() => !doc.querySelector('.voti'));
   assert.equal(c.assaggi.length, 0);
+});
+
+test('app: salvare l’assaggio non cancella prezzo e negozio che l’altra persona ha scritto mentre il modulo era aperto', async () => {
+  const note = (doc) => { const n = doc.querySelector('[name="note"]'); n.closest('details').open = true; n.focus(); scrivi(doc, 'note', 'buono'); };
+  const ripensato = (doc) => { const p = doc.querySelector('[name="prezzo"]'); p.closest('details').open = true; p.focus(); scrivi(doc, 'prezzo', '7'); scrivi(doc, 'prezzo', ''); };
+  for (const [tocca, prezzo, negozio] of [
+    [() => {}, 8.5, 'Bottega'], [note, 8.5, 'Bottega'], [ripensato, 8.5, 'Bottega'],
+    [(doc) => scrivi(doc, 'negozio', 'Enoteca'), 8.5, 'Enoteca'], [(doc) => scrivi(doc, 'prezzo', '9'), 9, 'Bottega'],
+  ]) {
+    const c = casaFinta({ vini: [rosso()] });
+    const doc = await app('#assaggio/rosso', c);
+    await finche(() => doc.querySelector('[data-salva]'));
+    scegli(doc, 'voto', 'adoro');
+    tocca(doc);
+    doc.altra('rosso', (v) => Object.assign(v, { prezzo: 8.5, negozio: 'Bottega' }));
+    await salva(doc);
+    await finche(() => titolo() === 'Salvato');
+    assert.deepEqual([c.vini[0].prezzo, c.vini[0].negozio], [prezzo, negozio], String(tocca));
+  }
+});
+
+test('app: un prezzo che c’era, tolto apposta, si toglie', async () => {
+  const c = casaFinta({ vini: [rosso({ prezzo: 8.5, negozio: 'Bottega' })] });
+  const doc = await app('#assaggio/rosso', c);
+  await finche(() => doc.querySelector('[data-salva]'));
+  scegli(doc, 'voto', 'adoro');
+  scrivi(doc, 'prezzo', '');
+  await salva(doc);
+  await finche(() => titolo() === 'Salvato');
+  assert.deepEqual([c.vini[0].prezzo, c.vini[0].negozio], [null, 'Bottega']);
+});
+
+test('app: "Rimetti in lista" e subito "Togline una": contano tutti e due, anche se l’altra persona ne aggiunge una', async () => {
+  const c = casaFinta({ vini: [rosso({ stato: 'comprato', inCasa: 2 })] });
+  togliBozze();
+  const doc = await appFinta('#assaggio/rosso', c, { prima: { aggiornaVino: 30 }, dopo: { aggiornaVino: 30 } });
+  await finche(() => doc.querySelector('[data-salva]'));
+  scegli(doc, 'voto', 'adoro');
+  doc.querySelector('[name="ricomprerei"]').click();
+  await salva(doc);
+  await finche(() => titolo() === 'Salvato');
+  tasto(doc, /Rimetti in lista/).click();
+  tasto(doc, /Togline una/).click();
+  doc.altra('rosso', (v) => { v.inCasa++; });
+  await passa(150);
+  assert.deepEqual([c.vini[0].stato, c.vini[0].inCasa], ['in-lista', 2]);
+  assert.match(t(doc), /Ne avete ancora 2 in casa/);
+  assert.match(t(doc), /In lista/);
+  assert.equal(tasto(doc, /Togline una/), undefined);
 });
 
 test('app: "Togline una" si ricorda di averla tolta anche se gli elenchi arrivano prima; se non riesce si riprova', async () => {

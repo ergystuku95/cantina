@@ -3,7 +3,7 @@ import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { confronta, dataBreve } from '../assaggio.js';
 import { delVino } from '../italiano.js';
-import { avviso, goccia } from './parti.js';
+import { avviso, bottone, goccia } from './parti.js';
 
 /**
  * Bottoni tra cui scegliere: { nodo, segna(scelti, pieno) }. `voci`: [valore, testo, segno()]; senza segno, quello scelto prende la spunta.
@@ -71,18 +71,17 @@ export function confronto(m, risposte, tipologia) {
 /** Il tasto per eliminare, che prima chiede. `fai()`: lo elimina; se lancia si può riprovare. */
 export function elimina(fai) {
   const nodo = el('div', { class: 'elimina' });
-  const bottone = (classe, onclick, ...dentro) => el('button', { type: 'button', class: `tasto ${classe}`.trim(), onclick }, dentro);
   function chiedi() {
-    const tieni = bottone('', () => { riposo(); nodo.querySelector('button').focus({ preventScroll: true }); }, 'Tienilo');
-    const via = bottone('tonale', async () => {
+    const tieni = bottone('Tienilo', null, '', () => { riposo(); nodo.querySelector('button').focus({ preventScroll: true }); });
+    const via = bottone('Elimina', null, 'tonale', async () => {
       if (via.disabled) return;
       via.disabled = true;
       if (!await fai()) via.disabled = false;
-    }, 'Elimina');
+    });
     nodo.replaceChildren(el('p', { role: 'alert' }, 'Elimini questo assaggio? Non si può recuperare.'), el('div', { class: 'tasti' }, via, tieni));
     tieni.focus({ preventScroll: true });
   }
-  const riposo = () => nodo.replaceChildren(bottone('', chiedi, icona('elimina'), 'Elimina l’assaggio'));
+  const riposo = () => nodo.replaceChildren(bottone('Elimina l’assaggio', 'elimina', '', chiedi));
   riposo();
   return nodo;
 }

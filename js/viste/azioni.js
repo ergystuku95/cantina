@@ -2,30 +2,32 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
-import { compra, conBottiglie, FUORI_LISTA, IN_LISTA } from '../lista.js';
-import { cercaBottiglia, daSalvare } from '../vini-casa.js';
+import { COMPRA, conMossa, fuoriLista, IN_LISTA, rovescio } from '../lista.js';
+import { cercaBottiglia, daSalvare, nellaCasa } from '../vini-casa.js';
 import { trovato } from '../trovati.js';
 import { NON_SALVATO, proponiAnnulla, segnaGuasto } from './casa-parti.js';
 
-// Ogni mossa: i campi che cambiano, cosa si dice quando è fatta (solo se si può annullare) e i campi per annullarla.
+// Ogni mossa: cosa cambia nel vino com'è adesso, e cosa si dice quando è fatta (solo se si può annullare).
 const MOSSE = {
-  lista: {
-    campi: () => IN_LISTA, detto: (prima) => prima.stato === 'comprato' && 'Rimesso in lista.', annulla: (ora, prima) => ({ stato: prima.stato }),
-  },
-  togli: { campi: () => FUORI_LISTA, detto: () => 'Tolto dalla lista.', annulla: () => IN_LISTA },
-  comprato: {
-    campi: compra, detto: () => 'Comprato: +1 in casa.', annulla: (ora, prima) => ({ stato: prima.stato, ...conBottiglie(ora, -1) }),
-  },
-  piu: { campi: (v) => conBottiglie(v, 1), detto: () => null },
-  meno: { campi: (v) => conBottiglie(v, -1), detto: (prima) => prima.inCasa === 1 && 'Non ce ne sono più in casa.', annulla: (ora) => conBottiglie(ora, 1) },
+  lista: { fai: () => IN_LISTA, detto: (prima) => prima.stato === 'comprato' && 'Rimesso in lista.' },
+  togli: { fai: fuoriLista, detto: () => 'Tolto dalla lista.' },
+  comprato: { fai: () => COMPRA, detto: () => 'Comprato: +1 in casa.' },
+  piu: { fai: () => ({ bottiglie: 1 }), detto: () => null },
+  meno: { fai: () => ({ bottiglie: -1 }), detto: (prima) => prima.inCasa === 1 && 'Non ce ne sono più in casa.' },
 };
+const MAI_SALVATO = { stato: 'visto', inCasa: 0 };
+const ELENCO_MS = 300; // quanto può tardare l'elenco nuovo dopo che una mossa è salvata
 
-const inCorso = new Map(); // casa e vino → la mossa che si sta salvando: finché non finisce non se ne comincia un'altra
+// Le mosse che si stanno salvando, per casa e vino: si vedono subito, e nessun tocco si perde. { base, mosse, mancano, visto, orologio, prima, id }
+// base: il vino al primo tocco; mancano: le scritture non finite; visto: il vino nell'elenco all'ultimo tocco, per sapere se ne è arrivato uno
+// nuovo; prima e id: il salvataggio, e poi l'id, di un vino che nella casa non c'era.
+const inCorso = new Map();
 const guasti = new Set(); // quelli il cui ultimo salvataggio è fallito
-let ridisegna = () => {}; // la parte della pagina da rifare quando una mossa comincia, finisce o si annulla
+let ridisegna = () => {}; // la parte della pagina da rifare quando una mossa comincia o non riesce
 
-const chiave = (ctx, id) => `${ctx.casa.id}/${id}`;
+const chiave = (ctx, id) => `${ctx.casa.id}/${nellaCasa(id, ctx.vini)?.id ?? id}`;
 const bottiglia = (ctx, id) => cercaBottiglia(id, { dati: ctx.dati, vini: ctx.vini, trovato });
+const conLeMosse = ({ base, mosse }) => mosse.reduce(conMossa, base);
 
 /** Chi mostra i vini dice come rifarsi: vale finché la pagina è questa. */
 export function quandoSiMuove(ctx, rifai) {
@@ -35,55 +37,110 @@ export function quandoSiMuove(ctx, rifai) {
 export const rifaiPagina = () => ridisegna();
 export const guasto = (ctx, id) => guasti.has(chiave(ctx, id)) && el('p', { class: 'errore', role: 'alert' }, icona('attenzione'), NON_SALVATO);
 
-/** Fa una mossa su un vino, della casa o del catalogo. Un tocco mentre si salva non conta. */
-export async function muovi(ctx, id, nome) {
+/** { stato, inCasa, statoDal }: il vino com'è adesso, con le mosse che si stanno ancora salvando. */
+export function adesso(ctx, id) {
+  const nostro = nellaCasa(id, ctx.vini);
   const k = chiave(ctx, id);
-  if (inCorso.has(k)) return;
-  const { archivio, casa, utente } = ctx;
-  const b = bottiglia(ctx, id);
-  const prima = b.casa ? { stato: b.casa.stato, inCasa: b.casa.inCasa } : { stato: 'visto', inCasa: 0 };
-  const mossa = MOSSE[nome];
-  const campi = mossa.campi(prima);
-  inCorso.set(k, nome);
-  guasti.delete(k);
-  if (!b.casa) ridisegna(); // salvarlo la prima volta può metterci un paio di secondi
-  try {
-    const salvato = b.casa ? await archivio.aggiornaVino(casa.id, b.casa.id, campi) : await archivio.salvaVino(casa.id, daSalvare(b.vino, utente.uid, campi));
-    const detto = mossa.detto(prima);
-    if (detto) {
-      proponiAnnulla(detto, async () => {
-        const ora = ctx.vini.find((v) => v.id === salvato) ?? { ...prima, ...campi };
-        await archivio.aggiornaVino(casa.id, salvato, mossa.annulla(ora, prima));
-        ridisegna();
-      });
-    }
-  } catch (e) {
-    segnaGuasto(e);
-    guasti.add(k);
-  }
-  inCorso.delete(k);
-  ridisegna();
+  const c = inCorso.get(k);
+  if (c && !c.mancano && nostro !== c.visto) inCorso.delete(k); // è arrivato l'elenco nuovo: vale quello
+  else if (c) return { ...conLeMosse(c), statoDal: c.mosse.some((m) => m.stato) ? null : nostro?.statoDal };
+  const { stato, inCasa, statoDal } = nostro ?? MAI_SALVATO;
+  return { stato, inCasa, statoDal };
 }
 
-/** "− n +" per le bottiglie in casa. */
-export function contatore(ctx, id, quante, etichetta) {
-  const aspetta = inCorso.get(chiave(ctx, id));
-  const tasto = (mossa, segno, nome, altro) => el('button', { type: 'button', name: `${mossa}-${id}`, 'aria-label': nome, onclick: () => muovi(ctx, id, mossa), ...altro }, icona(segno));
-  return el('div', { class: 'contatore' },
-    etichetta && el('span', { class: 'cosa' }, icona('in-casa'), etichetta),
-    el('span', { class: 'controlli' },
-      tasto('meno', 'meno', 'Una in meno', { disabled: quante === 0 }),
-      el('output', { 'aria-label': 'Bottiglie in casa' }, aspetta === 'piu' || aspetta === 'meno' ? '…' : quante),
-      tasto('piu', 'piu', 'Una in più')));
+/** La mossa che sta aggiungendo alla casa un vino che non c'era, o null: può metterci un paio di secondi, e lo stato nuovo aspetta. */
+function siAggiunge(ctx, id) {
+  const c = inCorso.get(chiave(ctx, id));
+  return c && !c.id && !nellaCasa(id, ctx.vini) ? c.mosse.find((m) => m.stato)?.nome ?? null : null;
+}
+
+async function scrivi(ctx, id, c, mossa) {
+  const { archivio, casa, utente } = ctx;
+  const suo = () => nellaCasa(id, ctx.vini)?.id ?? c.id;
+  if (!suo()) await c.prima?.catch(() => {}); // lo sta già aggiungendo il tocco di prima
+  if (suo()) return archivio.aggiornaVino(casa.id, suo(), mossa);
+  const { stato = 'visto', bottiglie = 0 } = mossa;
+  c.prima = archivio.salvaVino(casa.id, daSalvare(bottiglia(ctx, id).vino, utente.uid, { stato, inCasa: Math.max(0, bottiglie) }));
+  c.id = await c.prima;
+  return c.id;
+}
+
+/** Finite le scritture vale di nuovo l'elenco della casa, appena è arrivato quello che le contiene. */
+function finite(ctx, id, k, c) {
+  const nostro = nellaCasa(id, ctx.vini);
+  const basta = () => { if (inCorso.get(k) === c) inCorso.delete(k); };
+  const [scritto, mostrato] = [nostro ?? MAI_SALVATO, conLeMosse(c)];
+  if (scritto.stato === mostrato.stato && scritto.inCasa === mostrato.inCasa) basta();
+  else if (nostro !== c.visto) { basta(); ridisegna(); } // c'è anche quello che ha fatto l'altra persona
+  else { c.orologio = setTimeout(() => { basta(); ridisegna(); }, ELENCO_MS); c.orologio.unref?.(); }
+}
+
+/** Mostra una mossa e la salva. Restituisce l'id del vino; se non riesce lancia, e il vino torna com'era. */
+async function sposta(ctx, id, mossa, nome) {
+  if (!mossa.stato && !mossa.bottiglie) return id; // annullare quello che l'altra persona ha già cambiato
+  const base = adesso(ctx, id);
+  const k = chiave(ctx, id);
+  const c = inCorso.get(k) ?? { base, mosse: [], mancano: 0 };
+  const mia = { ...mossa, nome };
+  clearTimeout(c.orologio);
+  c.mosse.push(mia);
+  c.mancano++;
+  c.visto = nellaCasa(id, ctx.vini);
+  inCorso.set(k, c);
+  guasti.delete(k);
+  ridisegna();
+  const finita = () => { c.mancano--; if (!c.mancano) finite(ctx, id, k, c); };
+  try {
+    const salvato = await scrivi(ctx, id, c, mossa);
+    finita();
+    // La pagina mostra già la mossa: si rifà solo se il vino prima non c'era. Se no si cambierebbe sotto il dito di chi tocca veloce.
+    if (c.prima) ridisegna();
+    return salvato;
+  } catch (e) {
+    c.mosse.splice(c.mosse.indexOf(mia), 1);
+    guasti.add(k);
+    finita();
+    ridisegna();
+    throw e;
+  }
+}
+
+/** Fa una mossa su un vino, della casa o del catalogo. Restituisce se è riuscita. */
+export async function muovi(ctx, id, nome) {
+  const prima = adesso(ctx, id);
+  const mossa = MOSSE[nome].fai(prima);
+  if ((mossa.stato && siAggiunge(ctx, id)) || (mossa.bottiglie < 0 && !prima.inCasa)) return false;
+  let salvato;
+  try { salvato = await sposta(ctx, id, mossa, nome); } catch (e) { segnaGuasto(e); return false; }
+  const detto = MOSSE[nome].detto(prima);
+  if (detto) proponiAnnulla(detto, () => sposta(ctx, salvato, rovescio(mossa, prima, adesso(ctx, salvato)), 'annulla'));
+  return true;
+}
+
+/** "− n +" per le bottiglie in casa. `aggiorna()` riscrive il numero senza cambiare i tasti: chi tocca veloce ha il dito lì sopra. */
+export function contatore(ctx, id, etichetta) {
+  const tasto = (mossa, segno, nome) => el('button', { type: 'button', name: `${mossa}-${id}`, 'aria-label': nome, onclick: () => muovi(ctx, id, mossa) }, icona(segno));
+  const [meno, piu] = [tasto('meno', 'meno', 'Una in meno'), tasto('piu', 'piu', 'Una in più')];
+  const numero = el('output', { 'aria-label': 'Bottiglie in casa' });
+  const nodo = el('div', { class: 'contatore' },
+    etichetta && el('span', { class: 'cosa' }, icona('in-casa'), etichetta), el('span', { class: 'controlli' }, meno, numero, piu));
+  function aggiorna() {
+    const { inCasa } = adesso(ctx, id);
+    numero.textContent = inCasa;
+    meno.disabled = inCasa === 0;
+    piu.disabled = inCasa >= 999;
+  }
+  aggiorna();
+  return { nodo, aggiorna };
 }
 
 /** La riga che dice a che punto è il vino, col tasto per tornare indietro. */
 const statoConTasto = (segno, testo, tasto) => el('div', { class: 'contatore stato-vino' }, el('span', { class: 'cosa' }, icona(segno), testo), tasto);
 
-function riempi(nodo, ctx, id) {
+function riempi(nodo, quante, ctx, id) {
   const { casa, vino } = bottiglia(ctx, id);
-  const stato = casa?.stato ?? 'visto';
-  const aspetta = inCorso.get(chiave(ctx, id));
+  const aspetta = siAggiunge(ctx, id);
+  const stato = aspetta ? 'visto' : adesso(ctx, id).stato;
   // aria-disabled e non disabled: il tasto toccato tiene il fuoco.
   const tasto = (mossa, nome, classe, segno, testo) => el('button', {
     type: 'button', name: nome, class: `tasto ${classe}`, 'aria-disabled': aspetta && 'true', onclick: () => muovi(ctx, id, mossa),
@@ -91,12 +148,13 @@ function riempi(nodo, ctx, id) {
   const assaggiato = (classe) => el('a', { class: `tasto tonale ${classe}`, href: rotta('assaggio', casa?.id ?? vino.codice) }, icona('assaggiato'), 'L’ho assaggiato');
   const comprato = tasto('comprato', 'comprato', 'tonale verticale', 'comprato', 'L’abbiamo comprato');
   const fuoco = nodo.contains(document.activeElement) ? document.activeElement.name : null;
-  nodo.replaceChildren(...[
+  while (nodo.firstChild !== quante.nodo) nodo.firstChild.remove();
+  quante.aggiorna();
+  quante.nodo.before(...[
     guasto(ctx, id),
     stato === 'visto' && [tasto('lista', 'lista', 'primario', 'aggiungi-lista', 'Aggiungi alla lista'), comprato, assaggiato('verticale')],
     stato === 'in-lista' && [statoConTasto('lista', 'In lista', tasto('togli', 'lista', 'piccolo', 'togli-lista', 'Togli dalla lista')), comprato, assaggiato('verticale')],
     stato === 'comprato' && [statoConTasto('spunta', 'Comprato', tasto('lista', 'lista', 'piccolo', 'aggiungi-lista', 'Rimetti in lista')), assaggiato('intero')],
-    contatore(ctx, id, casa?.inCasa ?? 0, 'In casa'),
   ].flat().filter(Boolean));
   if (fuoco) [...nodo.querySelectorAll('button')].find((b) => b.name === fuoco)?.focus({ preventScroll: true });
 }
@@ -110,7 +168,9 @@ export function azioni(ctx) {
     nodo.append(el('a', { class: 'tasto primario', href: rotta('nuovo', 'scheda', fonte, id, ...(tipologia ? [tipologia] : [])) }, icona('aggiungi-lista'), 'Aggiungi alla lista'));
     return nodo;
   }
-  const rifai = () => riempi(nodo, ctx, id);
+  const quante = contatore(ctx, id, 'In casa');
+  nodo.append(quante.nodo);
+  const rifai = () => riempi(nodo, quante, ctx, id);
   quandoSiMuove(ctx, rifai);
   rifai();
   return nodo;

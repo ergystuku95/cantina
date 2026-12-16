@@ -18,7 +18,7 @@ const FIREBASE = `
     createUserWithEmailAndPassword, sendPasswordResetEmail, signOut, connectAuthEmulator } from 'firebase/auth';
   export { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, connectFirestoreEmulator, terminate,
     clearIndexedDbPersistence, waitForPendingWrites, setLogLevel, collection, doc, query, where, getDocFromCache, getDocFromServer,
-    getDocs, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction, arrayUnion, serverTimestamp } from 'firebase/firestore';
+    getDocs, getDocsFromCache, onSnapshot, setDoc, updateDoc, deleteDoc, runTransaction, arrayUnion, increment, serverTimestamp } from 'firebase/firestore';
 `;
 // Codici a barre: solo quelli a una dimensione (EAN, UPC).
 const ZXING = `

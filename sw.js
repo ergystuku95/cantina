@@ -52,6 +52,7 @@ const ELENCO = [
   'js/viste/assaggio-dopo.js',
   'js/viste/assaggio-modulo.js',
   'js/viste/assaggio-parti.js',
+  'js/viste/assaggio-salva.js',
   'js/viste/assaggio.js',
   'js/viste/azioni.js',
   'js/viste/casa-parti.js',

@@ -35,3 +35,10 @@ test('theme-color e manifest hanno il colore della carta', () => {
   assert.equal(m.background_color, chiaro['--carta']);
   assert.equal(m.theme_color, chiaro['--carta']);
 });
+
+// Misurato col browser a 375 px: un nome di 20 «M» senza spazi.
+test('dove c’è il nome di una persona il testo va a capo anche senza spazi', () => {
+  const regola = (selettore) => css.match(new RegExp(`(?:^|\\})\\s*${selettore.replaceAll('.', '\\.')} \\{([^}]*)\\}`))?.[1] ?? '';
+  for (const s of ['h1', '.chip', '.segmentato button', '.voti .chi', '.titoli, .vino .testo']) assert.match(regola(s), /overflow-wrap: anywhere/, s);
+  assert.match(regola('.segmentato'), /minmax\(0, 1fr\)/, 'se no la colonna si allarga col nome');
+});

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { casaFinta, disegnaVista, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { appFinta, casaFinta, disegnaVista, finche, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
 import { tieniEtichetta, etichettaTenuta } from '../js/etichetta-letta.js';
 
 const VERDICCHIO = '8000000000102';
@@ -37,6 +37,30 @@ test('un vino già nella casa: cambia quello, e lo stato resta', async () => {
   await passa();
   assert.equal(c.scritto[0][0], 'aggiornaVino');
   assert.deepEqual([c.vini[0].den, c.vini[0].stato, c.vini[0].inCasa], [{ id: null, manuale: true }, 'comprato', 1]);
+});
+
+test('correggere la zona non cancella l’uva che intanto ha scelto l’altra persona', async () => {
+  const c = casaFinta({ vini: [vinoProva(VERDICCHIO, { codice: VERDICCHIO, nome: 'Riserva' })] });
+  const doc = await appFinta(`#correggi/casa/${VERDICCHIO}/den`, c);
+  await finche(() => doc.querySelector('input[type="search"]'));
+  const vit = { id: 'pecorino', sicurezza: 'certo', manuale: true };
+  doc.altra(VERDICCHIO, (v) => { v.vit = vit; });
+  scrivi(doc, 'chianti');
+  tasto(doc.querySelector('.elenco'), /Chianti/).click();
+  await finche(() => c.scritto.length);
+  assert.deepEqual([c.vini[0].den.id, c.vini[0].vit], ['chianti', vit]);
+  assert.ok(!('vit' in c.scritto[0][3]), 'si scrive solo quello che cambia');
+});
+
+test('"Non lo so" vale per la zona che si vedeva, non per quella che intanto ha scelto l’altra persona', async () => {
+  const c = casaFinta({ vini: [vinoProva('x', { nome: 'Riserva', den: { id: 'chianti', sicurezza: 'probabile' } })] });
+  const doc = await appFinta('#correggi/casa/x/den', c);
+  await finche(() => tasto(doc, /Non lo so/));
+  const den = { id: 'prosecco', sicurezza: 'certo', manuale: true };
+  doc.altra('x', (v) => { v.den = den; });
+  tasto(doc, /Non lo so/).click();
+  await finche(() => !/Qual è la zona/.test(testoDi(doc.querySelector('h1'))));
+  assert.deepEqual(c.vini[0].den, den);
 });
 
 test('senza niente da rifiutare non c’è "Non lo so"', async () => {
@@ -149,6 +173,30 @@ test('lo stesso vino salvato di nuovo, con lo stesso produttore, resta uno', asy
   assert.equal(c.vini[0].stato, 'in-lista', 'lo si è chiesto adesso');
   await salva('');
   assert.equal(c.vini.length, 2, 'senza produttore non si può sapere');
+});
+
+test('scritto a mano e poi, in negozio, riconosciuto dall’etichetta: è lo stesso vino, e prende il codice', async () => {
+  const den = { id: 'chianti', sicurezza: 'certo', manuale: true };
+  const mano = (altro) => vinoProva('x', { nome: 'Chianti', produttore: 'Zio', den, ...altro });
+  const dallEtichetta = async (vini, intanto = () => {}) => {
+    const c = casaFinta({ vini });
+    tieniEtichetta({ file: null, codice: '4006381333931' });
+    const doc = await appFinta('#nuovo/etichetta/den/chianti', c);
+    await finche(() => campo(doc, 'produttore'));
+    campo(doc, 'produttore').value = 'zio';
+    intanto(doc);
+    await invia(doc);
+    await finche(() => location.hash.startsWith('#scheda/'));
+    return c;
+  };
+  // Intanto l'altra persona l'ha messo in lista: ci resta.
+  const c = await dallEtichetta([mano()], (doc) => doc.altra('x', (v) => { v.stato = 'in-lista'; }));
+  assert.deepEqual(c.vini.map((v) => [v.id, v.codice, v.stato]), [['x', '4006381333931', 'in-lista']]);
+  assert.equal(location.hash, '#scheda/casa/x');
+  const altro = await dallEtichetta([mano({ codice: '8001234567890' })]);
+  assert.deepEqual(altro.vini.map((v) => v.codice), ['8001234567890', '4006381333931'], 'con un altro codice è un’altra bottiglia');
+  const due = await dallEtichetta([mano({ codice: '8001234567890' }), { ...mano(), id: 'y' }]);
+  assert.deepEqual(due.vini.map((v) => [v.id, v.codice]), [['x', '8001234567890'], ['y', '4006381333931']]);
 });
 
 // ── Cerca ──

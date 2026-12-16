@@ -17,6 +17,8 @@ export function indietro(ctx) {
   return el('div', { class: 'su' }, el('a', { class: 'indietro', href: '#home', onclick: torna }, icona('indietro'), 'Indietro'));
 }
 
+/** Un bottone con icona e testo; senza icona `segno` è null. */
+export const bottone = (testo, segno, classe, fai) => el('button', { type: 'button', class: `tasto ${classe}`.trim(), onclick: fai }, segno && icona(segno), testo);
 export const tastoHome = () => el('a', { class: 'tasto primario', href: '#home' }, 'Torna alla home');
 export const tastoCerca = () => el('a', { class: 'tasto tonale', href: '#cerca' }, icona('cerca'), 'Cerca');
 

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assaggioProva, casaFinta, disegnaVista, passa, tasto, testoDi, vinoProva } from './aiuti-dom.mjs';
+import { appFinta, assaggioProva, casaFinta, disegnaVista, finche, passa, quando, tasto, testoDi, vinoProva } from './aiuti-dom.mjs';
 
 const lista = (opzioni, ...parametri) => disegnaVista('lista', parametri, opzioni);
 const righe = (doc) => [...doc.querySelectorAll('.riga-lista')].map(testoDi);
@@ -158,4 +158,29 @@ test('nomi, negozi e produttori restano testo; i collegamenti probabili non colo
   const doc = await lista(casaFinta({ vini, nomi: { lei: '<u>lei</u>' } }));
   assert.equal(doc.querySelector('.riga-lista img, .riga-lista b, .riga-lista i, .riga-lista u'), null);
   assert.equal(doc.querySelector('.riga-lista .goccia').className, 'goccia');
+});
+
+test('i più recenti in alto: conta quando un vino è arrivato in lista, non quando è entrato nella casa', async () => {
+  const c = casaFinta({ vini: [vinoProva('vecchio', { aggiunto: quando(1) }), vinoProva('nuovo', { stato: 'in-lista', aggiunto: quando(9) })] });
+  await c.archivio.aggiornaVino('c', 'vecchio', { stato: 'in-lista' }); // lo mette in lista l'altra persona, adesso
+  assert.deepEqual(nomi(await lista(c)), ['vecchio', 'nuovo']);
+});
+
+test('in lista un tocco si vede subito: il vino cambia scheda, e il contatore tiene il fuoco', async () => {
+  const c = piena();
+  const doc = await appFinta('#lista', c, { prima: { aggiornaVino: 30 } });
+  await finche(() => doc.querySelector('.riga-lista'));
+  tasto(riga(doc, 'Rosso'), /comprato/).click();
+  assert.deepEqual(schede(doc), ['Da comprare 0', 'Comprati 2', 'Assaggiati 2', 'In casa 3']);
+  doc.altra('a', (v) => { v.inCasa++; });
+  await finche(() => c.vini[0].stato === 'comprato');
+  assert.equal(c.vini[0].inCasa, 2);
+  location.hash = '#lista/in-casa';
+  await finche(() => riga(doc, 'Bianco bevuto'));
+  const piu = () => tasto(riga(doc, 'Bianco bevuto'), /Una in più/);
+  piu().focus();
+  piu().click();
+  assert.equal(testoDi(riga(doc, 'Bianco bevuto').querySelector('output')), '2');
+  assert.equal(document.activeElement, piu());
+  await passa(50);
 });

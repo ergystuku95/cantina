@@ -2,8 +2,8 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { iniziale, nomeDi, NOME_MAX, pulisciNome } from '../persone.js';
-import { indietro, pagina } from './parti.js';
-import { bottone, risposta } from './scansiona-parti.js';
+import { bottone, indietro, pagina } from './parti.js';
+import { risposta } from './scansiona-parti.js';
 import { modulo, spiegaErrore } from './accesso-modulo.js';
 import { NON_SALVATO, segnaGuasto } from './casa-parti.js';
 

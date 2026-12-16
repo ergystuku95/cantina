@@ -12,11 +12,14 @@ export const assaggiDi = (assaggi, vinoId) => assaggi.filter((a) => a.vinoId ===
 /** L'ultimo assaggio di una persona: è il suo voto di adesso. null se non l'ha assaggiato. */
 export const ultimoAssaggio = (assaggi, vinoId, uid) => assaggiDi(assaggi, vinoId).find((a) => a.autore === uid) ?? null;
 
+// Da quando un vino è dove si trova. Un'ora che il server non ha ancora dato è adesso; chi non ha mai cambiato stato è lì da quando è entrato.
+const arrivato = (v) => (v.statoDal === null ? Infinity : millis(v.statoDal ?? v.aggiunto));
+
 /** { 'da-comprare', comprati, assaggiati, 'in-casa' }: i vini di ogni scheda, i più recenti in alto. Uno può stare in più schede. */
 export function schede(vini, assaggi) {
   const ultimi = new Map();
   for (const a of [...assaggi].sort(perData)) if (!ultimi.has(a.vinoId)) ultimi.set(a.vinoId, a);
-  const recenti = [...vini].sort((a, b) => millis(b.aggiunto) - millis(a.aggiunto));
+  const recenti = [...vini].sort((a, b) => (arrivato(a) === arrivato(b) ? 0 : arrivato(b) - arrivato(a)));
   return {
     'da-comprare': recenti.filter((v) => v.stato === 'in-lista'),
     comprati: recenti.filter((v) => v.stato === 'comprato' && !ultimi.has(v.id)),
@@ -39,8 +42,15 @@ export function filtra(vini, assaggi, { voto, tipologia, chi }, { io, altro, tip
   return voto || tipologia || chi ? vini.filter(passa) : vini;
 }
 
-// ── Cosa cambia con ogni tasto ──
+// ── Cosa cambia con ogni tasto ── `{ stato, bottiglie }`: le bottiglie sono quante in più o in meno, così due telefoni si sommano.
 export const IN_LISTA = { stato: 'in-lista' };
-export const FUORI_LISTA = { stato: 'visto' };
-export const conBottiglie = (v, quante) => ({ inCasa: Math.min(999, Math.max(0, v.inCasa + quante)) });
-export const compra = (v) => ({ stato: 'comprato', ...conBottiglie(v, 1) });
+export const COMPRA = { stato: 'comprato', bottiglie: 1 };
+/** Tolto dalla lista: quello che è in casa resta tra i comprati. */
+export const fuoriLista = (v) => ({ stato: v.inCasa > 0 ? 'comprato' : 'visto' });
+
+/** Stato e bottiglie di un vino dopo una mossa. */
+export const conMossa = (v, { stato = v.stato, bottiglie = 0 }) => ({ ...v, stato, inCasa: Math.max(0, v.inCasa + bottiglie) });
+/** La mossa che la disfa. Lo stato torna quello di `prima` solo se `ora` è ancora quello messo da lei: se no intanto l'ha cambiato qualcun altro. */
+export const rovescio = (mossa, prima, ora) => ({
+  ...(mossa.stato && ora.stato === mossa.stato && { stato: prima.stato }), ...(mossa.bottiglie && { bottiglie: -mossa.bottiglie }),
+});

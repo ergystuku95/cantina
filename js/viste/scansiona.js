@@ -10,8 +10,8 @@ import { estraiCandidati } from '../candidati.js';
 import { leggiTesto } from '../ocr.js';
 import { spiegaCodice } from '../esiti-codice.js';
 import { avviaScanner, leggiCodiceDaFoto, permessoFotocamera, puoScansionareDalVivo } from '../scanner.js';
-import { indietro } from './parti.js';
-import { attesa, bottone, cercaAMano, daCercare, elencoCandidati, mirino, risposta, tastoFoto } from './scansiona-parti.js';
+import { bottone, indietro } from './parti.js';
+import { attesa, cercaAMano, daCercare, elencoCandidati, mirino, risposta, tastoFoto } from './scansiona-parti.js';
 
 // I test ne mettono di finti con ctx.strumenti.
 const STRUMENTI = { puoDalVivo: puoScansionareDalVivo, permesso: permessoFotocamera, avviaScanner, leggiCodiceDaFoto, cercaCodice, leggiTesto };
@@ -191,7 +191,11 @@ export function disegna(contenitore, ctx) {
     if (segnale.aborted) return;
     if (errore instanceof ErroreRete) { lettoreNonScaricato(errore, file); return; }
     if (errore) console.error(errore);
-    if (candidati(testo)) { segnaEtichetta(testo, ignoto); return; }
+    if (candidati(testo)) {
+      segnaEtichetta(testo, ignoto);
+      tieniEtichetta({ file, codice: ignoto, testo: etichettaLetta() });
+      return;
+    }
     const m = testo.trim()
       ? { segno: 'non-so', titolo: 'Non riconosco nessun vino', testo: 'Ho letto la foto, ma non trovo zone o uve che conosco. Prova con la parte dove c’è il nome del vino.' }
       : { segno: 'etichetta', titolo: 'Non riesco a leggere l’etichetta', testo: 'Scattala dritta, da vicino, con tanta luce e senza riflessi.' };
@@ -231,8 +235,11 @@ export function disegna(contenitore, ctx) {
 
   if (etichettaLetta()) {
     ignoto = history.state.codice ?? null;
-    if (!etichettaTenuta() && ignoto) tieniEtichetta({ file: null, codice: ignoto }); // la pagina è stata ricaricata: la foto non c'è più
-    if (candidati(etichettaLetta())) return undefined;
+    const testo = etichettaLetta();
+    const tenuta = etichettaTenuta();
+    // La pagina è stata ricaricata, o intanto si è letta un'altra bottiglia: la foto di questa non c'è più, il codice sì.
+    if (tenuta?.testo !== testo || tenuta.codice !== ignoto) tieniEtichetta({ file: null, codice: ignoto, testo });
+    if (candidati(testo)) return undefined;
   }
   return ricomincia();
 }

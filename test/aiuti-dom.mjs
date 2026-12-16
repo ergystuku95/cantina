@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { componiDati } from '../js/dati-vini.js';
 import { montaIcone } from '../js/icone.js';
-import { VISTE } from '../js/guscio.js';
+import { avvia, VISTE } from '../js/guscio.js';
 import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`./fixture/${f}`, import.meta.url), 'utf8'));
@@ -56,7 +56,7 @@ export async function disegnaVista(nome, parametri = [], { senzaMediaDevices = f
   return doc;
 }
 
-const quando = (ms) => ({ toMillis: () => ms });
+export const quando = (ms) => ({ toMillis: () => ms });
 /** Un vino e un assaggio come li dà l'archivio. */
 export const vinoProva = (id, altro = {}) => ({ ...vinoDaSalvare({ nome: id, stato: 'visto', aggiuntoDa: 'io', ...altro }), id, aggiunto: quando(1), ...altro });
 export const assaggioProva = (vinoId, altro = {}) => ({
@@ -71,15 +71,23 @@ export function casaFinta({ vini = [], assaggi = [], nomi = { io: 'Anna', lei: '
   const scritto = [];
   let numero = 0;
   const trova = (elenco, id) => elenco.find((x) => x.id === id);
+  // Come l'archivio vero: le bottiglie sono una differenza, e si segna quando lo stato cambia davvero.
+  function cambiaVino(v, { bottiglie = 0, ...campi }) {
+    if (campi.stato && campi.stato !== v.stato) v.statoDal = quando(1000 + ++numero);
+    Object.assign(v, campi);
+    v.inCasa = Math.max(0, v.inCasa + bottiglie);
+  }
   const funzioni = {
     salvaVino: async (casaId, v) => {
       const dati = vinoDaSalvare(v);
+      const indicato = trova(vini, v.id);
+      const vecchio = dati.codice ? vini.find((x) => x.codice === dati.codice) ?? (indicato?.codice === null ? indicato : null) : indicato;
+      if (vecchio) { cambiaVino(vecchio, unisciVino(vecchio, dati)); return vecchio.id; }
       const id = dati.codice ?? v.id ?? `nuovo-${++numero}`;
-      const vecchio = trova(vini, id);
-      if (vecchio) Object.assign(vecchio, unisciVino(vecchio, dati)); else vini.push({ ...dati, id, aggiunto: quando(1000 + numero) });
+      vini.push({ ...dati, id, aggiunto: quando(1000 + ++numero) });
       return id;
     },
-    aggiornaVino: async (casaId, id, campi) => { Object.assign(trova(vini, id), campiVino(campi)); return id; },
+    aggiornaVino: async (casaId, id, campi) => { cambiaVino(trova(vini, id), campiVino(campi)); return id; },
     salvaAssaggio: async (casaId, a) => { const id = `assaggio-${++numero}`; assaggi.push({ ...assaggioDaSalvare(a), id, creato: quando(1000 + numero) }); return id; },
     aggiornaAssaggio: async (casaId, id, campi) => { Object.assign(trova(assaggi, id), campiAssaggio(campi)); return id; },
     eliminaAssaggio: async (casaId, id) => { assaggi.splice(assaggi.indexOf(trova(assaggi, id)), 1); },
@@ -91,6 +99,32 @@ export function casaFinta({ vini = [], assaggi = [], nomi = { io: 'Anna', lei: '
 }
 
 export const passa = (ms = 5) => new Promise((r) => setTimeout(r, ms));
+export async function finche(condizione) {
+  for (let i = 0; i < 200; i++) { if (condizione()) return; await passa(); }
+  throw new Error(`non è successo: ${condizione}`);
+}
+
+/**
+ * L'app intera con la casa finta. Come con l'archivio vero, gli elenchi nuovi arrivano un attimo dopo la scrittura, con oggetti nuovi, e
+ * la pagina si ridisegna. `prima` e `dopo`: quanti ms ci mette ogni funzione a scrivere nella copia, e poi a rispondere.
+ * `doc.altra(id, cambia)`: l'altra persona cambia quel vino, e qui arriva.
+ */
+export async function appFinta(hash, casa, { prima = {}, dopo = {} } = {}) {
+  apriPagina(hash);
+  const { archivio: finto, scritto, vini, assaggi, ...resto } = casa;
+  const elenchi = () => ({ vini: vini.map((v) => ({ ...v })), assaggi: assaggi.map((a) => ({ ...a })) });
+  let manda;
+  const archivio = Object.fromEntries(Object.entries(finto).map(([nome, f]) => [nome, async (...a) => {
+    if (prima[nome]) await passa(prima[nome]);
+    const id = await f(...a);
+    setTimeout(() => manda(elenchi()));
+    await passa(dopo[nome] ?? 0);
+    return id;
+  }]));
+  await avvia({ carica: async () => datiProva(), apriSessione: async ({ alCambio }) => { manda = alCambio; alCambio({ ...resto, archivio, ...elenchi() }); } });
+  document.altra = (id, cambia) => { cambia(vini.find((v) => v.id === id)); manda(elenchi()); };
+  return document;
+}
 /** Il tasto, bottone o link, con quel testo o quell'etichetta. */
 export const tasto = (nodo, re) => [...nodo.querySelectorAll('button, a')].find((b) => re.test(b.getAttribute('aria-label') ?? testoDi(b)));
 

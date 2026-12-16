@@ -150,9 +150,10 @@ function fonti(m, ctx) {
 // Una bottiglia trovata in diretta nel catalogo non c'è: nella casa si salva da sola, per ritrovarla anche senza rete.
 const salvate = new Set();
 function salvaDaSola({ bottiglia: b }, { casa, caricati, archivio, utente }) {
-  if (!b?.inDiretta || b.casa || !casa?.id || !caricati || salvate.has(`${casa.id}/${b.voce.codice}`)) return;
-  salvate.add(`${casa.id}/${b.voce.codice}`);
-  archivio.salvaVino(casa.id, daSalvare(b.vino, utente.uid)).catch(segnaGuasto);
+  const k = `${casa?.id}/${b?.voce?.codice}`;
+  if (!b?.inDiretta || b.casa || !casa?.id || !caricati || salvate.has(k)) return;
+  salvate.add(k);
+  archivio.salvaVino(casa.id, daSalvare(b.vino, utente.uid)).catch((e) => { salvate.delete(k); segnaGuasto(e); }); // riaprendo la scheda si riprova
 }
 
 // Se la pagina si ridisegna mentre si aspetta, la domanda resta quella di prima.

@@ -41,10 +41,14 @@ export function proponiAnnulla(testo, annulla, ms = 8000) {
   const frase = el('p', { role: 'status' }, testo);
   const tasto = el('button', { type: 'button', class: 'tasto', onclick: async () => {
     tasto.remove();
-    try { await annulla(); togliAnnulla(); } catch (e) { segnaGuasto(e); frase.replaceChildren(NON_SALVATO); }
+    try {
+      await annulla();
+      if (striscia === mia) togliAnnulla(); // intanto può esserci già quella di un'altra mossa
+    } catch (e) { segnaGuasto(e); frase.replaceChildren(NON_SALVATO); }
   } }, 'Annulla');
-  striscia = el('div', { class: 'striscia annulla' }, icona('spunta'), frase, tasto);
-  document.body.append(striscia);
+  const mia = el('div', { class: 'striscia annulla' }, icona('spunta'), frase, tasto);
+  striscia = mia;
+  document.body.append(mia);
   orologio = setTimeout(togliAnnulla, ms);
   orologio.unref?.();
 }

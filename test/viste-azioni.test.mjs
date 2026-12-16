@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { casaFinta, disegnaVista, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { appFinta, casaFinta, disegnaVista, finche, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
 import { ricorda } from '../js/trovati.js';
 
 const VERDICCHIO = '8000000000102'; // zona e uva probabili
@@ -42,7 +42,7 @@ test('aggiungi alla lista: si vede subito, un tocco solo, e "In lista" solo quan
   const vera = c.archivio.salvaVino;
   c.archivio.salvaVino = (...a) => { chiamate++; return new Promise((r) => { finisci = () => r(vera(...a)); }); };
   const doc = await scheda(c);
-  const toccaTutto = () => { for (const b of azioni(doc).querySelectorAll('button')) b.click(); };
+  const toccaTutto = () => { for (const b of azioni(doc).querySelectorAll('button:not([aria-label])')) b.click(); }; // il contatore invece conta sempre
   tasto(azioni(doc), /Aggiungi alla lista/).click();
   assert.match(testoDi(azioni(doc)), /Salvo…/);
   assert.doesNotMatch(testoDi(azioni(doc)), /In lista/);
@@ -199,7 +199,142 @@ test('un vino trovato in diretta si salva da solo, in sottofondo e una volta sol
   assert.equal(fallita.scritto.length, 1);
 });
 
-test('nomi e produttori salvati restano testo', async () => {
-  const doc = await scheda(casaFinta({ vini: [vinoProva('x', { nome: '<img src=x onerror=alert(1)>', produttore: '<b>Zio</b>' })] }), 'casa', 'x');
-  assert.equal(doc.querySelector('main h1 img, main .produttore b'), null);
+test('se il salvataggio in sottofondo non riesce, riaprendo la scheda si riprova', async () => {
+  const voce = { codice: '4006381333931', nome: 'Trovato', marca: 'Prova', formato: null, gradi: null, tipologia: 'bianco', den: null, vit: null, foto: null };
+  ricorda(voce);
+  let rotto = true;
+  const c = casaFinta({ casa: { id: 'quarta', membri: ['io', 'lei'], nomi: {} } });
+  const vera = c.archivio.salvaVino;
+  c.archivio.salvaVino = (...a) => (rotto ? Promise.reject(Object.assign(new Error('x'), { code: 'x' })) : vera(...a));
+  await zitta(() => scheda(c, 'catalogo', voce.codice));
+  assert.equal(c.vini.length, 0);
+  rotto = false;
+  const doc = await scheda(c, 'catalogo', voce.codice);
+  await passa();
+  assert.deepEqual(c.vini.map((v) => v.codice), [voce.codice]);
+  await doc.ridisegna();
+  assert.equal(c.scritto.length, 1, 'poi basta');
+});
+
+// ── In due sullo stesso vino ── Un tocco cambia solo quello che si è toccato, partendo dai dati di adesso.
+
+/** La scheda di un vino della casa nell'app intera; `lei` è l'altra persona. */
+async function inDue(altro, tempi) {
+  const c = casaFinta({ vini: [vinoProva('rosso', { tipologia: 'rosso', ...altro })] });
+  const doc = await appFinta('#scheda/casa/rosso', c, tempi);
+  await finche(() => azioni(doc));
+  const [v] = c.vini;
+  return { c, doc, v, ora: () => [v.stato, v.inCasa], lei: (cambia) => doc.altra('rosso', cambia), tocca: (re) => tasto(azioni(doc), re).click(), annullo: () => tasto(annulla(doc), /Annulla/).click() };
+}
+
+test('contatore: sei tocchi veloci fanno sei, si vedono subito, e la bottiglia che intanto toglie l’altra persona conta', async () => {
+  const { c, doc, v, lei, tocca } = await inDue({ stato: 'comprato', inCasa: 1 }, { prima: { aggiornaVino: 40 }, dopo: { aggiornaVino: 20 } });
+  for (let i = 1; i <= 6; i++) {
+    tocca(/Una in più/);
+    assert.equal(quante(doc), String(1 + i));
+    await passa(10);
+  }
+  lei((x) => { x.inCasa--; });
+  await passa(150);
+  assert.equal(v.inCasa, 6);
+  await finche(() => quante(doc) === '6');
+  assert.ok(c.scritto.every(([, , , campi]) => !('inCasa' in campi)), 'mai il numero intero');
+});
+
+test('contatore: anche per un vino che nella casa non c’è ancora nessun tocco si perde; meno si ferma a zero', async () => {
+  const c = casaFinta();
+  const doc = await appFinta(`#scheda/catalogo/${CODICE_PECORINO}`, c, { prima: { salvaVino: 40 } });
+  await finche(() => azioni(doc));
+  for (let i = 1; i <= 6; i++) { tasto(azioni(doc), /Una in più/).click(); assert.equal(quante(doc), String(i)); await passa(5); }
+  await finche(() => c.vini[0]?.inCasa === 6);
+  await passa(60);
+  assert.deepEqual([c.vini.length, c.vini[0].inCasa, quante(doc)], [1, 6, '6']);
+  for (let i = 0; i < 8; i++) tasto(azioni(doc), /Una in meno/).click();
+  await passa(60);
+  assert.deepEqual([c.vini[0].inCasa, quante(doc)], [0, '0']);
+});
+
+test('lo stato nuovo si vede subito, e il tocco dopo conta anche se si sta ancora salvando', async () => {
+  const { doc, ora, lei, tocca } = await inDue({ stato: 'in-lista' }, { prima: { aggiornaVino: 40 } });
+  tocca(/Togli dalla lista/);
+  assert.ok(tasto(azioni(doc), /Aggiungi alla lista/), 'subito');
+  tocca(/abbiamo comprato/);
+  assert.ok(tasto(azioni(doc), /Rimetti in lista/));
+  assert.equal(quante(doc), '1');
+  lei((v) => { v.inCasa += 2; });
+  await passa(120);
+  assert.deepEqual(ora(), ['comprato', 3]);
+  await finche(() => quante(doc) === '3');
+});
+
+test('se non si salva, lo stato torna quello di prima e lo si dice', async () => {
+  const c = casaFinta({ vini: [vinoProva('rosso', { stato: 'in-lista', inCasa: 1 })], cambia: { aggiornaVino: async () => { throw Object.assign(new Error('x'), { code: 'x' }); } } });
+  const doc = await appFinta('#scheda/casa/rosso', c, { prima: { aggiornaVino: 20 } });
+  await finche(() => azioni(doc));
+  await zitta(async () => {
+    tasto(azioni(doc), /abbiamo comprato/).click();
+    assert.ok(tasto(azioni(doc), /Rimetti in lista/));
+    await passa(50);
+  });
+  assert.match(testoDi(azioni(doc).querySelector('[role="alert"]')), /Non sono riuscito a salvare/);
+  assert.match(testoDi(azioni(doc)), /In lista/);
+  assert.equal(quante(doc), '1');
+  assert.equal(annulla(doc), null, 'non c’è niente da annullare');
+});
+
+test('"Annulla": lo stato torna solo se è ancora quello messo da me; le bottiglie si disfano comunque', async () => {
+  // Tolgo dalla lista, lei lo compra: il suo acquisto resta.
+  const a = await inDue({ stato: 'in-lista' });
+  a.tocca(/Togli dalla lista/);
+  await passa(20);
+  a.lei((v) => Object.assign(v, { stato: 'comprato', inCasa: 1 }));
+  a.annullo();
+  await passa(20);
+  assert.deepEqual(a.ora(), ['comprato', 1]);
+  // Lo compro, lei lo rimette in lista: resta in lista, e la mia bottiglia si toglie.
+  const b = await inDue({ stato: 'visto' });
+  b.tocca(/abbiamo comprato/);
+  await passa(20);
+  b.lei((v) => { v.stato = 'in-lista'; });
+  b.annullo();
+  await passa(20);
+  assert.deepEqual(b.ora(), ['in-lista', 0]);
+  // Lo compro, lei ne aggiunge due: tolgo solo la mia.
+  const d = await inDue({ stato: 'in-lista' });
+  d.tocca(/abbiamo comprato/);
+  await passa(20);
+  d.lei((v) => { v.inCasa += 2; });
+  d.annullo();
+  await passa(20);
+  assert.deepEqual(d.ora(), ['in-lista', 2]);
+});
+
+test('"Togli dalla lista" con una bottiglia in casa, anche se l’ha appena messa l’altra persona: resta tra i comprati', async () => {
+  const { doc, ora, lei, tocca, annullo } = await inDue({ stato: 'in-lista' });
+  lei((v) => { v.inCasa = 1; });
+  tocca(/Togli dalla lista/);
+  await passa(20);
+  assert.deepEqual(ora(), ['comprato', 1]);
+  assert.match(testoDi(annulla(doc)), /Tolto dalla lista/);
+  annullo();
+  await passa(20);
+  assert.deepEqual(ora(), ['in-lista', 1]);
+});
+
+test('un "Annulla" che finisce non porta via quello di un’altra mossa', async () => {
+  const dopo = { aggiornaVino: 0 };
+  const { doc, ora, tocca, annullo } = await inDue({ stato: 'in-lista' }, { dopo });
+  const striscia = () => testoDi(annulla(doc) ?? document.createElement('p'));
+  tocca(/abbiamo comprato/);
+  await finche(() => annulla(doc));
+  await passa(20);
+  dopo.aggiornaVino = 60;
+  annullo(); // questo ci mette un po'
+  await passa(15);
+  dopo.aggiornaVino = 0;
+  tocca(/Togli dalla lista/);
+  await finche(() => /Tolto dalla lista/.test(striscia()));
+  await passa(80);
+  assert.match(striscia(), /Tolto dalla lista/);
+  assert.deepEqual(ora(), ['visto', 0]);
 });

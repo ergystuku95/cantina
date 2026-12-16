@@ -8,10 +8,9 @@ import { intero } from '../vini-casa.js';
 import { tipologiaDi } from '../modello-scheda.js';
 import { trovato } from '../trovati.js';
 import { ETICHETTE_VOTO, TIPOLOGIE } from '../vocabolario.js';
-import { euro, goccia, iconaVoto, indietro, maiuscola, rigaVino } from './parti.js';
-import { bottone } from './scansiona-parti.js';
+import { bottone, euro, goccia, iconaVoto, indietro, maiuscola, rigaVino } from './parti.js';
 import { primaLaCasa } from './casa-parti.js';
-import { contatore, guasto, muovi, quandoSiMuove } from './azioni.js';
+import { adesso, contatore, guasto, muovi, quandoSiMuove } from './azioni.js';
 
 export const personali = ['utente', 'casa', 'vini', 'assaggi', 'accesso', 'caricati'];
 
@@ -80,7 +79,7 @@ function tasti(ctx, v, scheda) {
   const mossa = (nome, segno, testo) => el('button', { type: 'button', class: 'tasto piccolo', name: `${nome}-${v.id}`, onclick: () => muovi(ctx, v.id, nome) }, icona(segno), testo);
   if (scheda === 'da-comprare') return el('div', { class: 'in-fila' }, mossa('comprato', 'comprato', 'L’abbiamo comprato'), mossa('togli', 'togli-lista', 'Togli'));
   if (scheda === 'comprati') return el('div', { class: 'in-fila' }, link('assaggio', [v.id], 'assaggiato', 'L’ho assaggiato', 'piccolo'), mossa('lista', 'aggiungi-lista', 'Rimetti in lista'));
-  return scheda === 'in-casa' ? contatore(ctx, v.id, v.inCasa, 'Bottiglie') : null;
+  return scheda === 'in-casa' ? contatore(ctx, v.id, 'Bottiglie').nodo : null;
 }
 
 function riga(ctx, v, scheda) {
@@ -98,7 +97,7 @@ function riempi(contenitore, ctx) {
   // `tipo`: la tipologia solo quando è sicura; quella dedotta non colora la goccia e non passa il filtro.
   const vini = ctx.vini.map((v) => {
     const t = tipologiaDi(intero(v, { dati: ctx.dati, trovato }), ctx.dati);
-    return { ...v, tipo: t?.sicura ? t.id : null };
+    return { ...v, ...adesso(ctx, v.id), tipo: t?.sicura ? t.id : null };
   });
   const tutte = schede(vini, ctx.assaggi);
   const qui = tutte[scheda];
@@ -110,7 +109,8 @@ function riempi(contenitore, ctx) {
   const lei = altro(ctx.casa, ctx.utente.uid)?.uid ?? null;
   const visti = conFiltri ? filtra(qui, ctx.assaggi, leggiFiltri(), { io: ctx.utente.uid, altro: lei, tipologia: (v) => v.tipo }) : qui;
 
-  const fuoco = contenitore.contains(document.activeElement) ? document.activeElement.textContent : null;
+  const segno = (b) => b.name || b.textContent;
+  const fuoco = contenitore.contains(document.activeElement) ? segno(document.activeElement) : null;
   contenitore.replaceChildren(...[
     indietro(ctx), el('h1', {}, TITOLO),
     el('div', { class: 'schede', role: 'group', 'aria-label': 'Quali vini' }, SCHEDE.map((s) => el('button', {
@@ -122,7 +122,7 @@ function riempi(contenitore, ctx) {
     qui.length > 0 && !visti.length && el('section', { class: 'vuota' }, el('p', { role: 'status' }, 'Nessun vino con questi filtri.'),
       el('div', { class: 'tasti' }, bottone('Togli i filtri', null, 'tonale', () => { segnaFiltri({}); rifai(); }))),
   ].filter(Boolean));
-  if (fuoco && !contenitore.contains(document.activeElement)) [...contenitore.querySelectorAll('button')].find((b) => b.textContent === fuoco)?.focus({ preventScroll: true });
+  if (fuoco && !contenitore.contains(document.activeElement)) [...contenitore.querySelectorAll('button')].find((b) => segno(b) === fuoco)?.focus({ preventScroll: true });
 }
 
 export function disegna(contenitore, ctx) {

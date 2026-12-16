@@ -5,7 +5,7 @@ import { ErroreFotocamera } from '../js/scanner.js';
 import { ErroreRete } from '../js/off.js';
 import { trovato } from '../js/trovati.js';
 import { casaFinta, datiProva, disegnaVista, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
-import { etichettaTenuta } from '../js/etichetta-letta.js';
+import { etichettaTenuta, tieniEtichetta } from '../js/etichetta-letta.js';
 
 const NUOVO = '8000128042847';
 const finche = async (condizione) => {
@@ -384,7 +384,7 @@ test('nella casa, il nome scelto sull’etichetta porta al modulo; la foto e il 
   a.doc.querySelector('a.vino .nome').click();
   await finche(() => window.location.hash);
   assert.equal(window.location.hash, '#nuovo/etichetta/den/chianti');
-  assert.deepEqual(etichettaTenuta(), { file: foto, codice: IGNOTO });
+  assert.deepEqual(etichettaTenuta(), { file: foto, codice: IGNOTO, testo: 'CHIANTI' });
 });
 
 test('fuori dalla casa il modulo non c’è: si apre la scheda, come prima', async () => {
@@ -405,6 +405,25 @@ test('cominciando un’altra bottiglia il codice di prima non resta attaccato', 
   scatta(a.doc, /Leggi l’etichetta/);
   await finche(() => a.doc.querySelector('a.vino'));
   assert.equal(etichettaTenuta().codice, null);
+});
+
+test('tornando ai nomi di una bottiglia, la foto e il codice di quella letta dopo non restano', async () => {
+  const torna = async (tenuta, codice) => {
+    const a = await apri({}, casaFinta());
+    tieniEtichetta(tenuta);
+    window.history.replaceState({ passo: 1, etichetta: 'CHIANTI', codice }, '');
+    const b = attrezzi();
+    await VISTE.scansiona.disegna(a.doc.getElementById('vista'), { ...casaFinta(), ...b.opzioni, dati: datiProva(), vista: 'scansiona', parametri: [] });
+    assert.ok(a.doc.querySelector('a.vino'));
+    return etichettaTenuta();
+  };
+  const ALTRO = '4012345678901';
+  assert.deepEqual(await torna({ file: 'foto2', codice: ALTRO, testo: 'PECORINO' }, IGNOTO), { file: null, codice: IGNOTO, testo: 'CHIANTI' });
+  assert.equal((await torna({ file: 'foto2', codice: ALTRO, testo: 'PECORINO' }, null))?.codice ?? null, null, 'la prima non aveva un codice');
+  assert.equal((await torna({ file: 'foto2', codice: null, testo: 'PECORINO' }, null))?.file ?? null, null, 'nessuna delle due: la foto non è sua');
+  const sua = { file: 'foto1', codice: IGNOTO, testo: 'CHIANTI' };
+  assert.deepEqual(await torna(sua, IGNOTO), sua, 'quella giusta resta');
+  tieniEtichetta(null);
 });
 
 test('Scansiona non si ridisegna da sola: la fotocamera si spegnerebbe', () => {

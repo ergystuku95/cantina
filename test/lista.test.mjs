@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assaggiDi, compra, conBottiglie, filtra, SCHEDE, schede, ultimoAssaggio } from '../js/lista.js';
+import { assaggiDi, COMPRA, conMossa, filtra, fuoriLista, SCHEDE, schede, ultimoAssaggio, rovescio } from '../js/lista.js';
 
 const quando = (ms) => ({ toMillis: () => ms });
 const vino = (id, altro = {}) => ({ id, nome: id, stato: 'visto', inCasa: 0, aggiunto: quando(0), ...altro });
@@ -54,9 +54,26 @@ test('filtri: di chi, voto (l’ultimo di ciascuno) e tipologia, insieme', () =>
   assert.deepEqual(con({ tipologia: 'rosso', voto: 'no' }), ['tutti']);
 });
 
-test('comprare aggiunge una bottiglia; il contatore non scende sotto zero', () => {
-  assert.deepEqual(compra({ inCasa: 2 }), { stato: 'comprato', inCasa: 3 });
-  assert.deepEqual(conBottiglie({ inCasa: 1 }, -1), { inCasa: 0 });
-  assert.deepEqual(conBottiglie({ inCasa: 0 }, -1), { inCasa: 0 });
-  assert.deepEqual(conBottiglie({ inCasa: 999 }, 1), { inCasa: 999 });
+test('i più recenti in alto: conta da quando il vino è in quello stato; un’ora che il server non ha ancora dato è adesso', () => {
+  const vini = [
+    vino('mai-cambiato', { aggiunto: quando(5) }), vino('spostato-prima', { aggiunto: quando(1), statoDal: quando(8) }),
+    vino('in-attesa', { aggiunto: quando(1), statoDal: null }), vino('spostato-tardi', { aggiunto: quando(1), statoDal: quando(9) }),
+  ].map((v) => ({ ...v, stato: 'in-lista' }));
+  assert.deepEqual(id(schede(vini, [])['da-comprare']), ['in-attesa', 'spostato-tardi', 'spostato-prima', 'mai-cambiato']);
+});
+
+test('le mosse: comprare aggiunge una bottiglia; togliere dalla lista lascia tra i comprati quello che è in casa', () => {
+  assert.deepEqual(conMossa({ stato: 'in-lista', inCasa: 2 }, COMPRA), { stato: 'comprato', inCasa: 3 });
+  assert.deepEqual(conMossa({ stato: 'visto', inCasa: 1 }, { bottiglie: -1 }), { stato: 'visto', inCasa: 0 });
+  assert.deepEqual(conMossa({ stato: 'visto', inCasa: 0 }, { bottiglie: -1 }), { stato: 'visto', inCasa: 0 }, 'mai sotto zero');
+  assert.deepEqual(fuoriLista({ inCasa: 0 }), { stato: 'visto' });
+  assert.deepEqual(fuoriLista({ inCasa: 1 }), { stato: 'comprato' });
+});
+
+test('annullare: lo stato torna solo se è ancora quello della mossa, le bottiglie sempre', () => {
+  const prima = { stato: 'in-lista', inCasa: 0 };
+  assert.deepEqual(rovescio(COMPRA, prima, { stato: 'comprato', inCasa: 3 }), { stato: 'in-lista', bottiglie: -1 });
+  assert.deepEqual(rovescio(COMPRA, prima, { stato: 'in-lista', inCasa: 1 }), { bottiglie: -1 });
+  assert.deepEqual(rovescio({ stato: 'visto' }, prima, { stato: 'comprato', inCasa: 1 }), {});
+  assert.deepEqual(rovescio({ bottiglie: -1 }, prima, { stato: 'visto', inCasa: 0 }), { bottiglie: 1 });
 });

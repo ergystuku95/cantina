@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
+import { assaggioDaSalvare, campiAssaggio, campiVino, diversi, unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
 
 const VINO = { codice: '8001234567890', nome: 'Rosso', aggiuntoDa: 'anna', stato: 'visto' };
 const ASSAGGIO = { autore: 'anna', vinoId: '8001234567890', data: '2026-12-16', voto: 'adoro' };
@@ -45,7 +45,10 @@ test('vino: tipi e valori sbagliati si rifiutano, senza ripetere il valore', () 
 });
 
 test('campiVino: solo quelli dati; null cancella; chi e quando non si cambiano', () => {
-  assert.deepEqual(campiVino({ inCasa: 2, prezzo: null, negozio: undefined, aggiuntoDa: 'dora', aggiunto: 1, codice: '1', id: 'x' }), { inCasa: 2, prezzo: null });
+  assert.deepEqual(campiVino({ bottiglie: -2, prezzo: null, negozio: undefined, aggiuntoDa: 'dora', aggiunto: 1, codice: '1', id: 'x' }), { bottiglie: -2, prezzo: null });
+  assert.deepEqual(campiVino({ bottiglie: 0, stato: undefined }), {}, 'nessuna bottiglia: niente da cambiare');
+  rifiuta(() => campiVino({ inCasa: 2 }), 'inCasa');
+  for (const n of [1.5, '1', 1000, null]) rifiuta(() => campiVino({ bottiglie: n }), 'bottiglie');
   rifiuta(() => campiVino({ stato: null }), 'stato');
   rifiuta(() => campiVino({ nome: null }), 'nome');
 });
@@ -55,7 +58,9 @@ test('lo stesso vino di nuovo: si aggiunge, non si peggiora', () => {
   assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, aggiuntoDa: 'dora', stato: 'in-lista', inCasa: 0 })), {});
   assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, prezzo: 9.5, negozio: 'Enoteca' })), { prezzo: 9.5, negozio: 'Enoteca' });
   assert.deepEqual(unisciVino({ ...vecchio, stato: 'visto' }, vinoDaSalvare({ ...VINO, stato: 'in-lista' })), { stato: 'in-lista' });
-  assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, stato: 'comprato', inCasa: 1 })), { inCasa: 3 }, 'una bottiglia in più, anche se qui non si sapeva che il vino c’era');
+  assert.deepEqual(unisciVino(vecchio, vinoDaSalvare({ ...VINO, stato: 'comprato', inCasa: 1 })), { bottiglie: 1 }, 'una bottiglia in più, anche se qui non si sapeva che il vino c’era');
+  assert.deepEqual(unisciVino({ ...vecchio, codice: null }, vinoDaSalvare(VINO)), { codice: VINO.codice });
+  assert.deepEqual(unisciVino({ ...vecchio, codice: '8000000000101' }, vinoDaSalvare(VINO)), {}, 'un codice che c’è non cambia');
 });
 
 test('lo stesso vino di nuovo: nome e produttore che ci sono già non cambiano, quelli che mancano si aggiungono', () => {
@@ -96,4 +101,10 @@ test('assaggio: valori sbagliati rifiutati; una nota troppo lunga non si taglia 
 
 test('campiAssaggio: l’autore, il vino e la data di creazione restano', () => {
   assert.deepEqual(campiAssaggio({ voto: 'no', autore: 'dora', vinoId: 'x', creato: 1, note: 'ok' }), { voto: 'no', note: 'ok' });
+});
+
+test('diversi: solo i campi che cambiano davvero', () => {
+  const vit = { id: 'pecorino', sicurezza: 'certo', manuale: true };
+  assert.deepEqual(diversi({ vit: { manuale: true, id: 'pecorino', sicurezza: 'certo' }, prezzo: 8 }, { vit, prezzo: 9, negozio: null }), { prezzo: 9 });
+  assert.deepEqual(diversi({ prezzo: 8 }, { prezzo: null }), { prezzo: null });
 });

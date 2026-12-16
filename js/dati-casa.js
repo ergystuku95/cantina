@@ -43,6 +43,7 @@ const VINO = {
   annata: { va: intero(1900, 2100), se: null }, stato: { va: unoDi(STATI) }, aggiuntoDa: { va: id }, inCasa: { va: intero(0, 999), se: 0 },
   prezzo: { va: numero(0, 100_000), se: null }, negozio: { va: testo, se: null }, miniatura: { va: foto, se: null },
 };
+const BOTTIGLIE = { bottiglie: { va: intero(-999, 999) } };
 const ASSAGGIO = {
   autore: { va: id }, vinoId: { va: id }, data: { va: data }, voto: { va: unoDi(Object.keys(VOTI)) },
   risposte: { va: risposte, se: {} }, profumi: { va: profumi, se: [] }, cibo: { va: unoDi(CIBI.map((c) => c.id)), se: null },
@@ -63,28 +64,36 @@ const parte = (forma, campi, fissi) => Object.fromEntries(Object.keys(forma)
 
 /** Un vino nuovo, con tutti i campi. Quelli non previsti si lasciano fuori. Lancia TypeError. */
 export const vinoDaSalvare = (vino) => intera(VINO, vino);
-/** Solo i campi che cambiano; null cancella il valore. Il codice e chi l'ha aggiunto restano. */
-export const campiVino = (campi) => parte(VINO, campi, ['codice', 'aggiuntoDa']);
+/**
+ * Solo i campi che cambiano; null cancella il valore. Il codice e chi l'ha aggiunto restano. Le bottiglie si cambiano con `bottiglie`,
+ * quante in più o in meno: scrivere `inCasa` cancellerebbe quello che intanto ha fatto l'altra persona.
+ */
+export function campiVino({ bottiglie = 0, inCasa, ...campi }) {
+  if (inCasa !== undefined) throw new TypeError('Non si può salvare: inCasa. Si usa bottiglie');
+  return { ...parte(VINO, campi, ['codice', 'aggiuntoDa']), ...(bottiglie !== 0 && { bottiglie: controlla(BOTTIGLIE, 'bottiglie', bottiglie) }) };
+}
 export const assaggioDaSalvare = (assaggio) => intera(ASSAGGIO, assaggio);
 export const campiAssaggio = (campi) => parte(ASSAGGIO, campi, ['autore', 'vinoId']);
 
 // Firestore può ridare i campi di den e vit in un altro ordine.
 const chiave = (v) => JSON.stringify(v && typeof v === 'object' ? Object.entries(v).sort() : v);
 const uguali = (a, b) => chiave(a) === chiave(b);
+/** Di `campi`, quelli che in `vecchio` sono diversi: il resto non si riscrive. */
+export const diversi = (vecchio, campi) => Object.fromEntries(Object.entries(campi).filter(([c, v]) => !uguali(v, vecchio[c] ?? null)));
 // La scelta fatta a mano vince sempre su quella automatica, e il certo sul probabile.
 export const peggiora = (vecchio, nuovo) => !!vecchio && !nuovo.manuale
   && (vecchio.manuale === true || (vecchio.sicurezza === 'certo' && nuovo.sicurezza === 'probabile'));
 
 /**
  * Lo stesso vino aggiunto di nuovo: i campi da cambiare in quello che c'è già, senza peggiorarlo. Chi l'ha aggiunto, nome e
- * produttore restano (li cambia solo aggiornaVino), le bottiglie nuove si sommano, lo stato non torna indietro, un valore che manca
- * non cancella quello che c'era.
+ * produttore restano (li cambia solo aggiornaVino), le bottiglie nuove si sommano (`bottiglie`), lo stato non torna indietro, un valore
+ * che manca non cancella quello che c'era. Il codice arriva a un vino che non l'aveva, e poi non cambia più.
  */
 export function unisciVino(vecchio, nuovo) {
   // Denominazione, vitigno e tipologia vanno insieme: se uno è scelto a mano, quelli automatici non cambiano più.
   const fermi = (vecchio.den?.manuale || vecchio.vit?.manuale) && !nuovo.den?.manuale && !nuovo.vit?.manuale;
   const cambia = {
-    nome: !vecchio.nome, produttore: !vecchio.produttore, annata: true, prezzo: true, negozio: true, miniatura: true,
+    codice: !vecchio.codice, nome: !vecchio.nome, produttore: !vecchio.produttore, annata: true, prezzo: true, negozio: true, miniatura: true,
     den: !fermi && nuovo.den && !peggiora(vecchio.den, nuovo.den),
     vit: !fermi && nuovo.vit && !peggiora(vecchio.vit, nuovo.vit),
     tipologia: !fermi,
@@ -92,5 +101,5 @@ export function unisciVino(vecchio, nuovo) {
   };
   const campi = Object.fromEntries(Object.keys(cambia)
     .filter((c) => cambia[c] && nuovo[c] !== null && !uguali(nuovo[c], vecchio[c])).map((c) => [c, nuovo[c]]));
-  return nuovo.inCasa > 0 ? { ...campi, inCasa: Math.min(999, vecchio.inCasa + nuovo.inCasa) } : campi;
+  return nuovo.inCasa > 0 ? { ...campi, bottiglie: nuovo.inCasa } : campi;
 }

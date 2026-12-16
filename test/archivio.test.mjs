@@ -14,13 +14,19 @@ const CODICE = '8001234567890';
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ── Con un Firestore finto: quello che con l'emulatore non si può far succedere a comando ──
-/** `diario`: le scritture. `guasto(codice)` e `dato(docs, dallaCopia)`: cosa riceve chi ascolta. `server`: la risposta a getDocFromServer. */
-function finto({ server = async () => ({ exists: () => false }) } = {}) {
+/**
+ * `diario`: le scritture. `guasto(codice)` e `dato(docs, dallaCopia)`: cosa riceve chi ascolta. `server`: la risposta a getDocFromServer.
+ * `copia`: i vini che questo telefono conosce, per id.
+ */
+function finto({ server = async () => ({ exists: () => false }), copia = {} } = {}) {
   const f = { diario: [], chieste: [] };
   const scrive = (nome) => async (rif, dati, opzioni) => { f.diario.push([nome, rif.id, dati, opzioni?.mergeFields]); };
+  const nota = (id) => ({ id, exists: () => true, data: () => copia[id] });
   f.F = {
-    collection: (db, ...p) => p.join('/'), doc: (_, id = 'nuovo') => ({ id }), query: () => 'domanda', where: () => {}, serverTimestamp: () => 'adesso',
-    getDocFromCache: async () => { throw new Error('non c’è'); },
+    collection: (db, ...p) => p.join('/'), doc: (_, id = 'nuovo') => ({ id }), query: (_, dove) => dove, where: (campo, __, valore) => [campo, valore],
+    serverTimestamp: () => 'adesso', increment: (n) => ({ piu: n }),
+    getDocFromCache: async ({ id }) => { if (!copia[id]) throw new Error('non c’è'); return nota(id); },
+    getDocsFromCache: async ([campo, valore]) => ({ docs: Object.keys(copia).filter((id) => copia[id][campo] === valore).map(nota) }),
     getDocFromServer: async (rif) => { f.chieste.push(rif.id); return server(rif); },
     setDoc: scrive('setDoc'), updateDoc: scrive('updateDoc'),
     onSnapshot: (_, opzioni, dato, guasto) => {
@@ -70,8 +76,8 @@ test('un vino che qui non si conosce: si chiede al server, ma non più a lungo d
     const da = Date.now();
     assert.deepEqual(await Promise.all([salvaVino('c1', { ...VINO, codice: CODICE }), salvaVino('c1', { ...VINO, id: 'altro' })]), [CODICE, 'altro']);
     assert.ok(Date.now() - da < 110, 'un vino non aspetta l’altro');
-    assert.deepEqual(f.chieste, [CODICE, 'altro']);
-    assert.deepEqual(f.diario.map(([n, id]) => [n, id]), [['setDoc', CODICE], ['setDoc', 'altro']]);
+    assert.deepEqual(f.chieste.sort(), [CODICE, 'altro']);
+    assert.deepEqual(f.diario.map(([n, id]) => [n, id]).sort(), [['setDoc', CODICE], ['setDoc', 'altro']]);
   }
 });
 
@@ -135,7 +141,62 @@ test('di un vino che non si conosce non si scrive quello che non dice niente', a
   await salvaVino('c1', { ...VINO, codice: CODICE });
   await salvaVino('c1', { ...VINO, id: 'b', stato: 'comprato', inCasa: 2 });
   assert.deepEqual(f.diario.map((d) => d[3].sort()), [
-    ['aggiunto', 'aggiuntoDa', 'codice', 'nome', 'produttore'], ['aggiunto', 'aggiuntoDa', 'inCasa', 'nome', 'produttore', 'stato']]);
+    ['aggiunto', 'aggiuntoDa', 'codice', 'nome', 'produttore'], ['aggiunto', 'aggiuntoDa', 'inCasa', 'nome', 'produttore', 'stato', 'statoDal']]);
+});
+
+test('le bottiglie si scrivono come differenza; solo se il numero è già sotto zero si riscrive intero', async () => {
+  const copia = { ce: { inCasa: 2 }, zero: {}, sotto: { inCasa: -1 } };
+  const f = finto({ copia });
+  const { aggiornaVino, salvaVino } = creaArchivio({}, f.F);
+  for (const [id, bottiglie] of [['ce', 1], ['ce', -1], ['zero', -1], ['sotto', 1], ['sotto', -1], ['ignoto', 1]]) await aggiornaVino('c1', id, { bottiglie });
+  assert.deepEqual(f.diario.map(([, id, dati]) => [id, dati.inCasa]), [
+    ['ce', { piu: 1 }], ['ce', { piu: -1 }], ['zero', { piu: -1 }], ['sotto', 1], ['sotto', 0], ['ignoto', { piu: 1 }]]);
+  f.diario.length = 0;
+  await salvaVino('c1', { ...VINO, id: 'ce', inCasa: 2 });
+  await salvaVino('c1', { ...VINO, id: 'nuovo', inCasa: 2 });
+  assert.deepEqual(f.diario.map(([nome, id, dati]) => [nome, id, dati.inCasa]), [['updateDoc', 'ce', { piu: 2 }], ['setDoc', 'nuovo', { piu: 2 }]], 'anche aggiungendolo di nuovo, o se qui non si sa che c’è');
+  await assert.rejects(aggiornaVino('c1', 'ce', { inCasa: 3 }), TypeError, 'il numero intero cancellerebbe quello che fa l’altro');
+});
+
+test('chi legge non vede mai meno di zero bottiglie', () => {
+  const f = finto();
+  let vini;
+  creaArchivio({}, f.F).osservaVini('c1', (v) => { vini = v; });
+  f.dato([{ id: 'a', data: () => ({ inCasa: -2 }) }, { id: 'b', data: () => ({ inCasa: 2 }) }, { id: 'c', data: () => ({}) }], true);
+  assert.deepEqual(vini.map((v) => v.inCasa), [0, 2, 0]);
+});
+
+test('statoDal: si segna quando lo stato cambia davvero, e solo allora', async () => {
+  const f = finto({ copia: { a: { stato: 'in-lista' }, b: {} } });
+  const { aggiornaVino, salvaVino } = creaArchivio({}, f.F);
+  await aggiornaVino('c1', 'a', { stato: 'in-lista' });
+  await aggiornaVino('c1', 'a', { stato: 'comprato', bottiglie: 1 });
+  await aggiornaVino('c1', 'a', { bottiglie: 1, prezzo: 3 });
+  await aggiornaVino('c1', 'b', { stato: 'visto' });
+  await salvaVino('c1', { ...VINO, id: 'b', stato: 'in-lista' });
+  await salvaVino('c1', { ...VINO, id: 'nuovo', stato: 'in-lista' });
+  assert.deepEqual(f.diario.map(([, , dati]) => dati.statoDal), [undefined, 'adesso', undefined, undefined, 'adesso', 'adesso']);
+});
+
+test('lo stesso codice è lo stesso vino, anche sotto un altro id; un codice che c’è non cambia mai', async () => {
+  const copia = { scritto: { nome: 'Rosso', produttore: 'Zio' }, altro: { nome: 'Rosso', codice: '8000000000101' } };
+  const f = finto({ copia });
+  const { salvaVino } = creaArchivio({}, f.F);
+  assert.equal(await salvaVino('c1', { ...VINO, codice: CODICE, id: 'scritto' }), 'scritto', 'scritto a mano: prende il codice');
+  assert.deepEqual(f.diario, [['updateDoc', 'scritto', { codice: CODICE }, undefined]]);
+  copia.scritto.codice = CODICE;
+  assert.equal(await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 5 }), 'scritto', 'ritrovato dal codice');
+  assert.deepEqual(f.diario.at(-1).slice(0, 3), ['updateDoc', 'scritto', { prezzo: 5 }]);
+  assert.equal(await salvaVino('c1', { ...VINO, codice: '4006381333931', id: 'altro' }), '4006381333931', 'un altro codice è un’altra bottiglia');
+  assert.equal(f.diario.at(-1)[0], 'setDoc');
+});
+
+test('scritte(): aspetta anche le modifiche', async () => {
+  const f = finto({ copia: { a: {} } });
+  const { aggiornaVino, scritte } = creaArchivio({}, f.F);
+  aggiornaVino('c1', 'a', { bottiglie: 1 });
+  await scritte();
+  assert.equal(f.diario.length, 1);
 });
 
 describe('archivio', { skip }, () => {
@@ -257,7 +318,7 @@ describe('archivio', { skip }, () => {
     const { salvaVino, aggiornaVino, osservaVini } = telefono('UID_ANNA');
     const vini = guarda((cb) => osservaVini('c1', cb));
     const id1 = await salvaVino('c1', { ...VINO, codice: CODICE, stato: 'in-lista', negozio: 'Enoteca' });
-    await aggiornaVino('c1', id1, { inCasa: 3 });
+    await aggiornaVino('c1', id1, { bottiglie: 3 });
     await finche(() => vini.adesso()?.[0]?.inCasa === 3);
     const id2 = await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 9.5, produttore: null, aggiuntoDa: 'UID_DORA' });
     assert.equal(id1, CODICE);
@@ -293,7 +354,7 @@ describe('archivio', { skip }, () => {
     const da = Date.now();
     const id = await salvaVino('c1', { ...VINO, codice: CODICE, stato: 'comprato', prezzo: 7 });
     await salvaVino('c1', { ...VINO, codice: CODICE, negozio: 'Enoteca' });
-    await aggiornaVino('c1', id, { inCasa: 1 });
+    await aggiornaVino('c1', id, { bottiglie: 1 });
     const idAssaggio = await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: id });
     assert.ok(Date.now() - da < 2000, 'non aspetta la rete');
     const vini = guarda((cb) => osservaVini('c1', cb));
@@ -348,9 +409,53 @@ describe('archivio', { skip }, () => {
     await finche(() => vini.adesso()?.length);
     for (const letto of [vini.adesso()[0], (await esporta('c1', 'UID_ANNA')).vini[0]]) assert.deepEqual([letto.stato, letto.inCasa, letto.prezzo], ['visto', 0, null]);
     await salvaVino('c1', { ...VINO, codice: CODICE, stato: 'comprato' });
-    await aggiornaVino('c1', CODICE, { inCasa: 1 });
+    await aggiornaVino('c1', CODICE, { bottiglie: 1 });
     await finche(() => vini.adesso()[0].inCasa === 1);
     assert.equal(vini.adesso()[0].stato, 'comprato');
+  });
+
+  test('due telefoni sullo stesso contatore, uno senza rete: si sommano; nessuno vede meno di zero', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    await semina('case/c1/vini/v', { ...VINO, inCasa: 2, aggiunto: F.Timestamp.fromMillis(1_700_000_000_000) });
+    const [a, b] = [telefono('UID_ANNA'), telefono('UID_DORA')];
+    const [vistiA, vistiB] = [a, b].map((x) => guarda((cb) => x.osservaVini('c1', cb)));
+    await finche(() => vistiA.adesso()?.length && vistiB.adesso()?.length);
+    await F.disableNetwork(a.db);
+    await Promise.all([1, 1, 1].map((bottiglie) => a.aggiornaVino('c1', 'v', { bottiglie })));
+    await finche(() => vistiA.adesso()[0].inCasa === 5);
+    await b.aggiornaVino('c1', 'v', { bottiglie: -1 });
+    await finche(async () => (await sulServer('case/c1/vini'))[0].inCasa === 1);
+    await F.enableNetwork(a.db);
+    await finche(() => vistiA.adesso()[0].inCasa === 4 && vistiB.adesso()[0].inCasa === 4);
+    // Tutti e due senza rete tolgono le ultime quattro: sul server si va sotto zero, e il primo che ne aggiunge una riparte da una.
+    for (const x of [a, b]) await F.disableNetwork(x.db);
+    for (const x of [a, b]) await x.aggiornaVino('c1', 'v', { bottiglie: -4 });
+    for (const x of [a, b]) await F.enableNetwork(x.db);
+    await finche(async () => (await sulServer('case/c1/vini'))[0].inCasa === -4);
+    await finche(() => vistiA.adesso()[0].inCasa === 0 && vistiB.adesso()[0].inCasa === 0);
+    await Promise.all([a, b].map((x) => F.waitForPendingWrites(x.db)));
+    await a.aggiornaVino('c1', 'v', { bottiglie: 1 });
+    await finche(() => vistiB.adesso()[0].inCasa === 1);
+  });
+
+  test('statoDal è l’ora del server; il codice arriva a un vino scritto a mano, e da lì si ritrova', async () => {
+    await casaDi('UID_ANNA');
+    const { db, salvaVino, aggiornaVino, osservaVini } = telefono('UID_ANNA');
+    const vini = guarda((cb) => osservaVini('c1', cb));
+    const id = await salvaVino('c1', VINO);
+    await finche(() => vini.adesso()?.length);
+    assert.equal(vini.adesso()[0].statoDal, undefined, 'non è mai cambiato: vale quando è stato aggiunto');
+    await F.disableNetwork(db);
+    await aggiornaVino('c1', id, { stato: 'in-lista' });
+    await finche(() => vini.adesso()[0].stato === 'in-lista');
+    assert.ok(Math.abs(vini.adesso()[0].statoDal.toMillis() - Date.now()) < 5000, 'anche prima che risponda il server');
+    assert.equal(await salvaVino('c1', { ...VINO, codice: CODICE, id }), id);
+    assert.equal(await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 6 }), id);
+    await F.enableNetwork(db);
+    await finche(async () => (await sulServer('case/c1/vini'))[0].prezzo === 6);
+    const [v, ...altri] = await sulServer('case/c1/vini');
+    assert.deepEqual([altri.length, v.codice, v.stato], [0, CODICE, 'in-lista']);
+    assert.ok(v.statoDal.toMillis() >= v.aggiunto.toMillis());
   });
 
   test('un rifiuto del server arriva a chi ascolta, e la modifica sparisce', async () => {
@@ -387,7 +492,7 @@ describe('archivio', { skip }, () => {
     await casaDi('UID_ANNA');
     const { salvaVino, aggiornaVino } = telefono('UID_ANNA');
     await assert.rejects(salvaVino('c1', { ...VINO, stato: 'bevuto' }), TypeError);
-    await assert.rejects(aggiornaVino('c1', 'x', { inCasa: -1 }), TypeError);
+    await assert.rejects(aggiornaVino('c1', 'x', { bottiglie: 1.5 }), TypeError);
     assert.equal(await aggiornaVino('c1', 'x', {}), 'x', 'niente da cambiare');
     assert.deepEqual(await sulServer('case/c1/vini'), []);
   });

@@ -1,10 +1,10 @@
 // "Non è questo": la denominazione o il vitigno giusti li sceglie chi ha in mano la bottiglia, e quella scelta resta.
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
+import { diversi } from '../dati-casa.js';
 import { cercaBottiglia, correzione, daSalvare } from '../vini-casa.js';
 import { trovato } from '../trovati.js';
-import { indietro, pagina, tastoCerca, tastoHome } from './parti.js';
-import { bottone } from './scansiona-parti.js';
+import { bottone, indietro, pagina, tastoCerca, tastoHome } from './parti.js';
 import { NON_SALVATO, primaLaCasa, segnaGuasto } from './casa-parti.js';
 import { GRUPPI_BASE, ricerca } from './ricerca.js';
 
@@ -19,10 +19,22 @@ export function disegna(contenitore, ctx) {
   const { dati, parametri: [, id, campo] } = ctx;
   const prima = primaLaCasa(ctx, 'Correggi il vino');
   if (prima) { contenitore.replaceChildren(...prima); return; }
-  const b = cercaBottiglia(id, { dati, vini: ctx.vini, trovato });
+  const comE = () => cercaBottiglia(id, { dati, vini: ctx.vini, trovato });
+  const b = comE();
   if (!b) { contenitore.replaceChildren(...pagina(ctx, 'Non trovo questo vino', 'Forse il link è vecchio. Prova a cercarlo per nome.', tastoHome(), tastoCerca())); return; }
   const cosa = COSA[campo];
   const adesso = cosa && b.vino[campo];
+
+  // Intanto l'altra persona può aver cambiato qualcosa: si parte dal vino com'è adesso, e si scrive solo quello che cambia.
+  async function correggi(nuova) {
+    const { vino, casa } = comE();
+    const rifiutato = cosa && vino[campo]?.id === adesso?.id ? campo : null; // si è rifiutata quella che si vedeva, non una nuova
+    if (!nuova && !rifiutato) return;
+    const campi = correzione(vino, rifiutato, nuova, dati);
+    if (!casa) { await ctx.archivio.salvaVino(ctx.casa.id, daSalvare(vino, ctx.utente.uid, campi)); return; }
+    const cambiati = diversi(casa, campi);
+    if (Object.keys(cambiati).length) await ctx.archivio.aggiornaVino(ctx.casa.id, casa.id, cambiati);
+  }
 
   const esito = el('div', { role: 'alert' });
   let salva = false;
@@ -31,10 +43,8 @@ export function disegna(contenitore, ctx) {
     salva = true;
     esito.className = 'nota';
     esito.replaceChildren('Salvo…');
-    const campi = correzione(b.vino, cosa ? campo : null, nuova, dati);
     try {
-      if (b.casa) await ctx.archivio.aggiornaVino(ctx.casa.id, b.casa.id, campi);
-      else await ctx.archivio.salvaVino(ctx.casa.id, daSalvare(b.vino, ctx.utente.uid, campi));
+      await correggi(nuova);
       if (!ctx.segnale.aborted) ctx.indietro();
     } catch (e) {
       segnaGuasto(e);

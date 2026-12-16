@@ -4,9 +4,8 @@ import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
 import { trova } from '../trova.js';
 import { paroleDaCercare } from '../candidati.js';
-import { avviso, daOpenFoodFacts, rigaDenominazione, rigaVitigno } from './parti.js';
+import { avviso, bottone, daOpenFoodFacts, rigaDenominazione, rigaVitigno } from './parti.js';
 
-export const bottone = (testo, segno, classe, fai) => el('button', { type: 'button', class: `tasto ${classe}`.trim(), onclick: fai }, segno && icona(segno), testo);
 export const cercaAMano = (classe, parole = '') => el('a', { class: `tasto ${classe}`, href: parole ? rotta('cerca', parole) : rotta('cerca') }, icona('cerca'), 'Cerca a mano');
 
 /** Un tasto che apre la fotocamera del telefono. `alTocco` prima che si apra, `alAnnullo` se si torna senza foto. */

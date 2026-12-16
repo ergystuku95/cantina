@@ -8,8 +8,7 @@ import { normalizza } from '../testo.js';
 import { scelta } from '../vini-casa.js';
 import { riduciMiniatura } from '../miniatura.js';
 import { etichettaTenuta, tieniEtichetta } from '../etichetta-letta.js';
-import { indietro, pagina, tastoCerca, tastoHome } from './parti.js';
-import { bottone } from './scansiona-parti.js';
+import { bottone, indietro, pagina, tastoCerca, tastoHome } from './parti.js';
 import { NON_SALVATO, primaLaCasa, segnaGuasto } from './casa-parti.js';
 
 export const personali = ['casa', 'accesso', 'caricati'];
@@ -18,9 +17,10 @@ const campo = (id, testo, segno, opzioni, nota) => el('div', { class: 'gruppo ca
   el('label', { class: 'etichetta-campo', for: id }, icona(segno), testo, nota && el('span', {}, nota)),
   el('input', { id, name: id, type: 'text', maxlength: 200, autocomplete: 'off', autocapitalize: 'words', ...opzioni }));
 
-/** La stessa bottiglia già nella casa: stesso nome, stesso produttore, stessa scelta. Senza produttore non si può sapere. */
+/** La stessa bottiglia già nella casa: stesso nome, produttore e scelta. Senza produttore non si può sapere; con due codici diversi sono due. */
 const giaNostra = (vini, nuovo) => (normalizza(nuovo.produttore) ? vini.find((v) => normalizza(v.nome) === normalizza(nuovo.nome)
-  && normalizza(v.produttore) === normalizza(nuovo.produttore) && v.den?.id === nuovo.den?.id) : null);
+  && normalizza(v.produttore) === normalizza(nuovo.produttore) && v.den?.id === nuovo.den?.id
+  && (!v.codice || !nuovo.codice || v.codice === nuovo.codice)) : null);
 
 export function disegna(contenitore, ctx) {
   const { dati, parametri: [da, tipo, id, tipologia] } = ctx;
@@ -63,7 +63,7 @@ export function disegna(contenitore, ctx) {
         codice: etichetta?.codice ?? null, miniatura: await miniatura, stato: daEtichetta ? 'visto' : IN_LISTA.stato, aggiuntoDa: utente.uid,
       };
       const gia = giaNostra(ctx.vini, vino);
-      const salvato = gia && !daEtichetta ? await archivio.aggiornaVino(casa.id, gia.id, IN_LISTA) : await archivio.salvaVino(casa.id, gia && !vino.codice ? { ...vino, id: gia.id } : vino);
+      const salvato = gia && !daEtichetta ? await archivio.aggiornaVino(casa.id, gia.id, IN_LISTA) : await archivio.salvaVino(casa.id, { ...vino, id: gia?.id });
       if (daEtichetta) tieniEtichetta(null);
       if (!ctx.segnale.aborted) ctx.vai(rotta('scheda', 'casa', salvato), { sostituisci: true });
     } catch (errore) {

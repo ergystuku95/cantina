@@ -27,13 +27,18 @@ const nelCatalogo = (codice, dati) => (codice && trovaPerCodice(codice, dati.per
 /** Un vino della casa con quello che ne sa il catalogo. */
 export const intero = (casa, { dati, trovato = () => undefined }) => unione(casa, nelCatalogo(casa.codice, dati) ?? (casa.codice && trovato(casa.codice)) ?? null);
 
+/** Il vino della casa con quell'id o codice a barre, o null. */
+export function nellaCasa(id, vini) {
+  const stessi = forme(id);
+  return vini.find((v) => v.id === id || stessi.includes(v.codice)) ?? null;
+}
+
 /**
  * La bottiglia con quell'id o codice a barre: { vino, casa, voce, inDiretta }, o null. `trovato(codice)`: i vini trovati in diretta;
  * `inDiretta`: la voce viene da lì, il catalogo non ce l'ha ancora.
  */
 export function cercaBottiglia(id, { dati, vini, trovato = () => undefined }) {
-  const stessi = forme(id);
-  const casa = vini.find((v) => v.id === id || stessi.includes(v.codice)) ?? null;
+  const casa = nellaCasa(id, vini);
   const codice = casa ? casa.codice : id;
   const delCatalogo = nelCatalogo(codice, dati);
   const voce = delCatalogo ?? ((codice && trovato(codice)) || null);
