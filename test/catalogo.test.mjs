@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { voceDaProdotto, eVino, creaContesto } from '../js/catalogo.js';
+import { tipologiaDa, fuoriZona } from '../js/collega.js';
 
 const leggi = (n) => JSON.parse(readFileSync(new URL(`../dati/${n}.json`, import.meta.url), 'utf8'));
 const ctx = creaContesto(leggi('denominazioni'), leggi('vitigni'));
@@ -69,4 +70,36 @@ test('eVino: en:beers da solo non esclude (Spätburgunder), la parola birra sì'
   assert.equal(eVino({ code: '4260025279133', product_name: 'Spatburgunder', categories_tags: ['en:wines', 'en:beers'] }), true);
   assert.equal(eVino({ code: '1', product_name: 'Birra chiara', categories_tags: ['en:wines'] }), false);
   assert.equal(eVino({ code: '1', product_name: 'Limoncello', categories_tags: ['en:wines', 'en:liqueurs'] }), false);
+});
+
+const vino = (nome, ...categorie) => voceDaProdotto({ code: '8000000000005', product_name: nome, categories_tags: ['en:wines', ...categorie] }, ctx);
+
+test('se il nome dice un vino che la zona non fa, vale il nome e la denominazione non è certa', () => {
+  for (const [nome, den, tipologia] of [['Frascati Rosato', 'frascati', 'rosato'], ['Chianti Spumante', 'chianti', 'spumante'], ['Copertino Passito', 'copertino', 'dolce'],
+    ['Vin santo Chianti', 'chianti', 'dolce'], ['Fuoco Rosso IGT Delle Venezie', 'delle-venezie', 'rosso']]) {
+    const v = vino(nome);
+    assert.deepEqual([v.den, v.tipologia], [{ id: den, sicurezza: 'probabile' }, tipologia], nome);
+  }
+  for (const [nome, den, tipologia] of [['Frascati', 'frascati', null], ['Chianti Vigna delle Rose', 'chianti', null], ['Custoza Dolce Vita Bianco', 'custoza', 'bianco'],
+    ['Cerasuolo di Vittoria', 'cerasuolo-di-vittoria', null], ['Gutturnio doc frizzante', 'gutturnio', 'spumante'], ['franciacorta rosé', 'franciacorta', null]]) {
+    const v = vino(nome);
+    assert.deepEqual([v.den, v.tipologia], [{ id: den, sicurezza: 'certo' }, tipologia], nome);
+  }
+});
+
+test('la zona conta anche per la categoria: un Asti "bianco" non è un bianco', () => {
+  assert.equal(vino('Asti DOCG', 'en:white-wines').tipologia, null);
+  assert.equal(vino('Frascati', 'en:white-wines').tipologia, 'bianco');
+});
+
+// Il nome generico di Open Food Facts nel catalogo non c'è: se un mese una bottiglia non torna, può essere quello.
+test('il catalogo segue le regole di adesso: ricalcolata dal nome, la tipologia non cambia', () => {
+  const CATEGORIA = { dolce: 'en:sweet-wines', spumante: 'en:sparkling-wines', rosato: 'en:rose-wines', bianco: 'en:white-wines', rosso: 'en:red-wines' };
+  const diverse = leggi('catalogo').flatMap((v) => {
+    const den = ctx.mappaDen.get(v.den?.id) ?? null;
+    const giusta = tipologiaDa(v.tipologia ? [CATEGORIA[v.tipologia]] : [], v.nome, den);
+    const troppoCerta = v.den?.sicurezza === 'certo' && fuoriZona(v.nome, den);
+    return giusta !== v.tipologia || troppoCerta ? [`${v.codice} ${v.nome}: ${v.tipologia}, ora ${giusta}${troppoCerta ? ', denominazione da non dare per certa' : ''}`] : [];
+  });
+  assert.deepEqual(diverse, []);
 });

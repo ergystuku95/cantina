@@ -105,7 +105,7 @@ export function collegaVitigno(testo, den, trovataDen, indiceVit) {
   return null;
 }
 
-// Dal più specifico al più generico.
+// Dal più specifico al più generico: se ne valgono due, conta la prima.
 const CATEGORIE = [
   ['dolce', ['en:sweet-wines', 'en:dessert-wines']],
   ['spumante', ['en:sparkling-wines']],
@@ -113,18 +113,75 @@ const CATEGORIE = [
   ['bianco', ['en:white-wines']],
   ['rosso', ['en:red-wines']],
 ];
+// "dolce" e "rose" hanno regole loro, in `dette`.
 const PAROLE = [
-  ['dolce', ['passito', 'dolce', 'vendemmia tardiva', 'vin santo']],
-  ['spumante', ['spumante', 'brut', 'frizzante', 'prosecco', 'metodo classico', 'extra dry']],
-  ['rosato', ['rosato', 'rose', 'cerasuolo', 'chiaretto']],
-  ['bianco', ['bianco', 'bianca']],
-  ['rosso', ['rosso', 'rossa']],
+  ['dolce', ['passito', 'vendemmia tardiva', 'vin santo']],
+  ['spumante', ['spumante', 'brut', 'frizzante', 'frizzantino', 'prosecco', 'metodo classico', 'extra dry']],
+  ['rosato', ['rosato', 'cerasuolo', 'chiaretto']],
+  ['bianco', ['bianco']],
+  ['rosso', ['rosso']],
 ];
+// Al femminile di solito è il nome della cantina o della vigna ("Vipra Rossa"): conta solo se non c'è altro.
+const FEMMINILI = [['bianco', 'bianca'], ['rosso', 'rossa']];
+const COLORI = ['rosato', 'bianco', 'rosso'];
+// Posti e modi di dire: lì dentro le parole non dicono la tipologia. Il Cerasuolo di Vittoria è un rosso, Bianco è un paese.
+const MODI_DI_DIRE = ['cerasuolo di vittoria', 'greco di bianco', 'dolce vita'];
+// Davanti a "rose" fanno un nome: "Vigna delle Rose", "Le Rose".
+const ARTICOLI = new Set(('il lo la le i gli l un una di del dello della dei degli delle d da dal dalla dai dagli dalle a al alla ai alle in nel nella nelle '
+  + 'con su sul sulla sulle per tra fra e the of de du des les').split(' '));
+// "Rosso dolce" è un vino dolce, "Dolce Stil Novo Rosso" no.
+const PRIMA_DI_DOLCE = ['bianco', 'rosso', 'vino', 'spumante', 'frizzante'];
 
-export function tipologiaDa(categorie, testo) {
+const ROSE_CON_ACCENTO = /^ros[éèê]$/;
+const conAccento = (testo) => String(testo ?? '').normalize('NFC').toLowerCase().split(/[^\p{L}]+/u).some((p) => ROSE_CON_ACCENTO.test(p));
+
+/** La zona fa soprattutto spumanti o dolci: la sua prima tipologia è la più comune. */
+export const zonaMossa = (den) => ['spumante', 'dolce'].includes(den?.tipologie[0]);
+
+// In quelle zone il colore non dice che il vino è fermo: un Asti "bianco" è uno spumante, un Franciacorta rosé anche. Vale solo se la zona
+// quel vino lo fa; e "bianco" solo se lo dice il nome di una zona di dolci ("Pantelleria Bianco").
+const diceFermo = (colore, den, nelNome) => !zonaMossa(den)
+  || (den.tipologie.includes(colore) && (colore !== 'bianco' || (nelNome && den.tipologie[0] === 'dolce')));
+
+// Le tipologie che il nome dice in modo chiaro.
+function dette(testo, den) {
+  const t = MODI_DI_DIRE.reduce((s, m) => s.replaceAll(` ${m} `, ' | '), ` ${normalizza(testo)} `);
+  const dice = (p) => t.includes(` ${p} `);
+  const parole = t.trim().split(' ');
+  const tipi = new Set(PAROLE.filter(([, lista]) => lista.some(dice)).map(([tip]) => tip));
+  const colore = tipi.has('bianco') || tipi.has('rosso');
+  if (conAccento(testo) || (!colore && parole.some((p, i) => p === 'rose' && !ARTICOLI.has(parole[i - 1])))) tipi.add('rosato');
+  const secco = dice('secco') || dice('secca');
+  if (!secco && parole.some((p, i) => p === 'dolce' && (!colore || PRIMA_DI_DOLCE.includes(parole[i - 1])))) tipi.add('dolce');
+  const tuttiEDue = tipi.has('bianco') && tipi.has('rosso'); // allora non dice quale
+  for (const c of COLORI) if (!diceFermo(c, den, true) || (tuttiEDue && c !== 'rosato')) tipi.delete(c);
+  if (dice('tranquillo')) {
+    tipi.delete('spumante');
+    if (dice('prosecco') || (zonaMossa(den) && den.tipologie.includes('bianco'))) tipi.add('bianco');
+  }
+  return tipi;
+}
+
+/**
+ * La tipologia dalle categorie di Open Food Facts e dal nome, o null. Tra i colori vale quello del nome; se no la più specifica: un
+ * "Lambrusco rosso" tra gli spumanti è uno spumante. `den`: la voce della denominazione, se c'è.
+ */
+export function tipologiaDa(categorie, testo, den = null) {
   const tag = (categorie ?? []).map((c) => String(c).toLowerCase());
-  for (const [tip, lista] of CATEGORIE) if (lista.some((c) => tag.includes(c))) return tip;
-  const t = normalizza(testo);
-  for (const [tip, lista] of PAROLE) if (lista.some((p) => trovaFrase(t, p, null))) return tip;
-  return null;
+  const nome = dette(testo, den);
+  const colore = COLORI.some((c) => nome.has(c));
+  const parole = normalizza(testo).split(' ');
+  const vale = (tip) => (COLORI.includes(tip) ? !colore && diceFermo(tip, den, false) : !(tip === 'spumante' && parole.includes('tranquillo')));
+  const trovata = CATEGORIE.find(([tip, lista]) => nome.has(tip) || (vale(tip) && lista.some((c) => tag.includes(c))))
+    ?? FEMMINILI.find(([tip, p]) => parole.includes(p) && diceFermo(tip, den, true));
+  return trovata?.[0] ?? null;
+}
+
+/**
+ * Il nome dice un vino che la zona non fa ("Chianti Spumante"): la bottiglia c'è, è la zona che può essere un'altra. Il frizzante non
+ * conta: nei dati non è una tipologia, e un Gutturnio frizzante è un Gutturnio.
+ */
+export function fuoriZona(testo, den) {
+  const fermo = String(testo ?? '').replace(/frizzantin[oi]|frizzant[ei]/gi, ' ');
+  return [...dette(fermo, den)].some((tip) => !den.tipologie.includes(tip));
 }

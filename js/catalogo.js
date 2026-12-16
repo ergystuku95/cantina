@@ -1,6 +1,6 @@
 // Da prodotto Open Food Facts a voce del catalogo. Pura: browser e Node.
 import { normalizza } from './testo.js';
-import { creaIndice, collegaDenominazione, collegaVitigno, tipologiaDa } from './collega.js';
+import { creaIndice, collegaDenominazione, collegaVitigno, fuoriZona, tipologiaDa } from './collega.js';
 
 const RE_CODICE = /^(\d{8}|\d{12}|\d{13})$/;
 
@@ -68,8 +68,8 @@ export function voceDaProdotto(p, ctx) {
     marca: testo(String(p.brands ?? '').split(',')[0]) || null,
     formato: testo(p.quantity) || null,
     gradi: gradiDa(p.nutriments),
-    tipologia: tipologiaDa(categorie, t),
-    den: d ? { id: d.id, sicurezza: d.sicurezza } : null,
+    tipologia: tipologiaDa(categorie, t, den),
+    den: d ? { id: d.id, sicurezza: fuoriZona(t, den) ? 'probabile' : d.sicurezza } : null,
     vit: v ? { id: v.id, sicurezza: v.sicurezza } : null,
     foto: foto ?? null,
   };

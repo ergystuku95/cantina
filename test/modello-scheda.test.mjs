@@ -34,9 +34,12 @@ test('tipologia: sicura solo se scritta, unica o di un’uva bianca', () => {
 
 // Le denominazioni vere con più tipologie, ridotte a quello che serve qui.
 const ZONE = { chianti: ['rosso', 'rosato'], bardolino: ['rosso', 'rosato', 'spumante'], custoza: ['bianco', 'spumante', 'dolce'], bolgheri: ['rosso', 'bianco', 'rosato'],
-  asti: ['spumante', 'dolce'], prosecco: ['spumante', 'bianco', 'rosato'] };
-const UVE = { corvina: 'rosso', 'moscato-bianco': 'bianco', 'pinot-grigio': 'bianco', sangiovese: 'rosso' };
-const zone = { mappaDen: new Map(Object.entries(ZONE).map(([id, tipologie]) => [id, { id, nome: id, tipo: 'DOC', regione: 'Veneto', tipologie, vitigni: Object.keys(UVE) }])),
+  asti: ['spumante', 'dolce'], prosecco: ['spumante', 'bianco', 'rosato'], pantelleria: ['dolce', 'bianco', 'spumante'], 'malvasia-di-bosa': ['dolce', 'bianco', 'spumante'],
+  noto: ['dolce', 'rosso', 'spumante'], frascati: ['bianco', 'spumante'], copertino: ['rosso', 'rosato'], barolo: ['rosso'], franciacorta: ['spumante'] };
+const UVE = { corvina: 'rosso', 'moscato-bianco': 'bianco', 'pinot-grigio': 'bianco', sangiovese: 'rosso', glera: 'bianco', zibibbo: 'bianco', malvasia: 'bianco', 'nero-d-avola': 'rosso' };
+// Le uve delle zone di spumanti e di dolci: la prima è quella del loro vino.
+const UVE_DI = { prosecco: ['glera'], asti: ['moscato-bianco'], pantelleria: ['zibibbo'], 'malvasia-di-bosa': ['malvasia'], noto: ['moscato-bianco', 'nero-d-avola'] };
+const zone = { mappaDen: new Map(Object.entries(ZONE).map(([id, tipologie]) => [id, { id, nome: id, tipo: 'DOC', regione: 'Veneto', tipologie, vitigni: UVE_DI[id] ?? Object.keys(UVE).slice(0, 4) }])),
   mappaVit: new Map(Object.entries(UVE).map(([id, colore]) => [id, { id, nome: id, colore }])) };
 const inZona = (nome, den, altro = {}) => ({ nome, den: c(den), vit: null, tipologia: null, ...altro });
 
@@ -46,10 +49,31 @@ test('tipologia: se la zona fa un solo vino fermo, è quello; gli altri sull’e
     assert.deepEqual(di(nome, den), [id, false, false], nome);
   }
   assert.deepEqual(di('Chianti', 'chianti', { vit: c('moscato-bianco') }), ['rosso', false, false], 'un’uva del colore sbagliato non c’entra');
-  // Due vini fermi, nessuno, o uno che non è il vino della zona: non si può dire.
+  // Due vini fermi, o nessuno: non si può dire.
   assert.deepEqual(di('Bolgheri', 'bolgheri'), ['rosso', false, true]);
   assert.deepEqual(di('Asti', 'asti', { vit: c('moscato-bianco') }), ['spumante', false, true]);
-  assert.deepEqual(di('Bollicine', 'prosecco'), ['spumante', false, true]);
+});
+
+test('tipologia: nelle zone di spumanti e di dolci l’uva non basta a dire bianco o rosso', () => {
+  const di = (...x) => { const t = tipologiaDi(inZona(...x), zone); return [t.id, t.sicura, t.indovinata]; };
+  for (const nome of ['VALDO CUVÉE', 'Proseco', 'Bottega gold', 'Secco Bianco']) assert.deepEqual(di(nome, 'prosecco', { vit: c('glera') }), ['spumante', false, false], nome);
+  assert.deepEqual(di('Bollicine', 'prosecco'), ['spumante', false, false]);
+  assert.deepEqual(di('Prosecco Tranquillo', 'prosecco', { vit: c('glera') }), ['bianco', false, false]);
+  assert.deepEqual(di('Moscato di Pantelleria', 'pantelleria', { vit: c('zibibbo') }), ['dolce', false, false]);
+  assert.deepEqual(di('Zibibbo secco', 'pantelleria', { vit: c('zibibbo') }), ['bianco', true, false], 'secco: non è il passito');
+  assert.deepEqual(di('Malvasia di bosa', 'malvasia-di-bosa', { vit: c('malvasia') }), ['dolce', false, false]);
+  // Il dolce di Noto è di Moscato: l'altra uva della zona dice ancora il suo colore.
+  assert.deepEqual(di('Noto Nero d’Avola', 'noto', { vit: c('nero-d-avola') }), ['rosso', false, false]);
+  assert.deepEqual(di('Noto', 'noto', { vit: c('moscato-bianco') }), ['dolce', false, false]);
+});
+
+test('tipologia: vale il nome anche se la zona quel vino non lo fa', () => {
+  const di = (...x) => { const t = tipologiaDi(inZona(...x), zone); return [t.id, t.sicura, t.indovinata]; };
+  for (const [nome, den, id] of [['Chianti Spumante', 'chianti', 'spumante'], ['Frascati Rosato', 'frascati', 'rosato'], ['Copertino Passito', 'copertino', 'dolce'], ['Bolgheri bianco', 'bolgheri', 'bianco'],
+    ['Barolo Rosé', 'barolo', 'rosato']]) assert.deepEqual(di(nome, den), [id, false, false], nome);
+  assert.deepEqual(di('Barolo', 'barolo'), ['rosso', true, false]);
+  assert.deepEqual(di('franciacorta rosé', 'franciacorta'), ['spumante', true, false], 'è uno spumante rosato');
+  assert.deepEqual(tipologiaDi({ nome: 'Negroamaro rosato', den: null, vit: c('corvina'), tipologia: null }, zone), { id: 'rosato', sicura: false, indovinata: false });
 });
 
 test('tipologia: rosato, spumante e dolce valgono se lo dice il nome, e se la zona li fa', () => {

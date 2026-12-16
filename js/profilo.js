@@ -1,6 +1,6 @@
 // Profilo al palato di una bottiglia: sceglie la scheda da mostrare e dice da dove viene.
 // Funzione pura, usabile nel browser e in Node.
-import { tipologiaDa } from './collega.js';
+import { tipologiaDa, zonaMossa } from './collega.js';
 
 const CAMPI = ['palato', 'profumi', 'parole', 'abbinamenti', 'temperatura', 'prezzo', 'provaAnche', 'fonti'];
 
@@ -13,20 +13,27 @@ function completo(tip, scheda, origine, avviso) {
 // Questi sull'etichetta si scrivono sempre: se il nome non li dice, il vino è fermo.
 const SI_SCRIVONO = ['rosato', 'spumante', 'dolce'];
 /**
- * La tipologia di un vino e da dove si sa: { id, da } o null. `da`: 'dati', 'unica' (la zona ne fa una sola), 'nome', 'uva', 'ferma' (il solo
- * vino fermo della zona), 'caso' (nessun indizio, è la prima possibile). `den` e `vit`: le voci dei dati, o null.
+ * La tipologia di un vino e da dove si sa: { id, da } o null. `da`: 'dati', 'unica' (la zona ne fa una sola), 'nome', 'uva', 'comune' (la
+ * più comune della zona, e il resto di solito è scritto), 'caso' (nessun indizio, è la prima possibile). `den` e `vit`: le voci dei dati, o null.
  */
 export function tipologiaDedotta({ tipologia, nome }, den, vit) {
   if (tipologia) return { id: tipologia, da: 'dati' };
+  // Il nome vale anche se la zona quel vino non lo fa: la bottiglia c'è, è la zona a essere dubbia.
+  const detta = tipologiaDa([], nome ?? '', den);
+  if (den?.tipologie.length === 1 && (detta ?? den.tipologie[0]) === den.tipologie[0]) return { id: den.tipologie[0], da: 'unica' };
+  if (detta) return { id: detta, da: 'nome' };
   if (!den) return vit ? { id: vit.colore, da: 'uva' } : null;
-  const { tipologie } = den;
-  if (tipologie.length === 1) return { id: tipologie[0], da: 'unica' };
-  const detta = tipologiaDa([], nome ?? '');
-  if (SI_SCRIVONO.includes(detta) && tipologie.includes(detta)) return { id: detta, da: 'nome' };
-  if (vit && tipologie.includes(vit.colore)) return { id: vit.colore, da: 'uva' };
-  // La prima è la più comune: se è uno spumante o un dolce (Prosecco, Asti), il fermo è l'eccezione e non si dà per buono.
+  // "Secco" su un Pantelleria: il dolce non è.
+  const secco = /\bsecc[oa]\b/i.test(nome ?? '');
+  const tipologie = secco && den.tipologie.length > 1 ? den.tipologie.filter((t) => t !== 'dolce') : den.tipologie;
+  const mossa = zonaMossa({ tipologie });
+  // Dove si fanno soprattutto spumanti o dolci la prima uva è la loro, e non dice che il vino è fermo (Glera, Zibibbo); le altre sì (Noto Nero d'Avola).
+  const diceIlColore = vit && (!mossa || den.vitigni?.indexOf(vit.id) > 0);
+  if (diceIlColore && tipologie.includes(vit.colore)) return { id: vit.colore, da: 'uva' };
   const ferme = tipologie.filter((t) => !SI_SCRIVONO.includes(t));
-  return { id: tipologie[0], da: ferme.length === 1 && ferme[0] === tipologie[0] ? 'ferma' : 'caso' };
+  // Tra spumante e dolce non si sceglie: l'Asti è spumante, il Moscato d'Asti è dolce.
+  const comune = mossa ? ferme.length > 0 : ferme.length === 1 && ferme[0] === tipologie[0];
+  return { id: tipologie[0], da: comune ? 'comune' : 'caso' };
 }
 
 export function profiloBottiglia(v, mappaDen, mappaVit) {
