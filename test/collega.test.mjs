@@ -209,6 +209,8 @@ test('R34: la categoria it:avola non salva Nero d\'Avola; it:sicilia sì', () =>
 });
 
 // ---- Parole che nel nome non dicono la tipologia ----
+const Z = (...tipologie) => ({ tipologie });
+const PROSECCO = Z('spumante', 'bianco', 'rosato'), ASTI = Z('spumante', 'dolce'), PANTELLERIA = Z('dolce', 'bianco', 'spumante');
 const rosati = (...nomi) => nomi.forEach((n) => assert.equal(tipologiaDa([], n), 'rosato', n));
 
 test('"rose" senza accento: rosato solo da sola, non nei nomi di vigne e cantine', () => {
@@ -239,6 +241,50 @@ test('il Cerasuolo di Vittoria è un rosso, il Greco di Bianco un dolce: il nome
   rosati('Cerasuolo d’abruzzo', 'Cerasuolo d\' Abbruzzo');
 });
 
+test('Moscato d’Asti è dolce; "Asti" da solo non dice se è spumante', () => {
+  for (const n of ['Moscato d\'Asti', 'Moscato D’Asti', 'Moscato d asti', 'Moscato di Asti', 'Duchessa Lia Moscato D\'asti 750ML', 'Vigna Senza  Nome- Muscato d’Asti docg', 'natale verga, miscato d\'asti', 'Moscato dasti']) {
+    assert.equal(tipologiaDa([], n, ASTI), 'dolce', n);
+  }
+  assert.equal(tipologiaDa(['en:sparkling-wines'], 'Moscato d’Asti', ASTI), 'dolce');
+  assert.equal(tipologiaDa([], 'Asti', ASTI), null);
+  assert.equal(tipologiaDa([], 'Asti secco', ASTI), null);
+  assert.equal(tipologiaDa([], 'Asti spumante', ASTI), 'spumante');
+});
+
+test('il Recioto è dolce, se non dice spumante', () => {
+  for (const n of ['Recioto di soave', 'Recioto della Valpolicella', 'Soave Recioto', 'Recioto di Gambellara', 'Vino reciotto di soave']) assert.equal(tipologiaDa([], n), 'dolce', n);
+  assert.equal(tipologiaDa([], 'Recioto di Gambellara spumante'), 'spumante');
+});
+
+test('parole straniere: dicono il colore se non c’è altro', () => {
+  for (const [n, tip] of [['Tavernello White Wine 1LT', 'bianco'], ['Sauvignon Blanc', 'bianco'], ['Soave weiss', 'bianco'], ['Weißwein', 'bianco'], ['Papale red wine', 'rosso'], ['vin rouge', 'rosso'],
+    ['Bucefalo Rotwein', 'rosso'], ['Lambrusco rojo', 'rosso'], ['Vino tinto', 'rosso'], ['Cremant d \'alsace.', 'spumante'], ['Champagne', 'spumante'], ['Sparkling wine', 'spumante'], ['Sweet Red', 'dolce']]) {
+    assert.equal(tipologiaDa([], n), tip, n);
+  }
+  // Una parola italiana o una categoria valgono di più, e anche la zona.
+  assert.equal(tipologiaDa([], 'White Label Rosso'), 'rosso');
+  assert.equal(tipologiaDa([], 'Red Passion Rosato'), 'rosato');
+  assert.equal(tipologiaDa(['en:red-wines'], 'White Hill'), 'rosso');
+  assert.equal(tipologiaDa([], 'Barolo White Label', Z('rosso')), null);
+  assert.equal(tipologiaDa([], 'Sparkling Rosso'), 'rosso');
+  assert.equal(tipologiaDa(['en:sparkling-wines'], 'Champagne Rosé'), 'spumante');
+  // Un blanc de blancs è quasi sempre uno spumante, ma non lo dice.
+  for (const n of ['blanc de blanc', 'Blanc de blancs', '24kt blanc de blanc nectar']) assert.equal(tipologiaDa([], n), null, n);
+  // "La Cava" da noi è un posto, non uno spumante.
+  assert.equal(tipologiaDa([], 'Vigna la Cava'), null);
+});
+
+test('se il nome dice un’uva, non si crede alla categoria dell’altro colore', () => {
+  const pecorino = { colore: 'bianco' }, sangiovese = { colore: 'rosso' };
+  assert.equal(tipologiaDa(['en:red-wines'], 'Pecorino', null, pecorino), null);
+  assert.equal(tipologiaDa(['en:white-wines'], 'Sangiovese', null, sangiovese), null);
+  assert.equal(tipologiaDa(['en:white-wines'], 'Pecorino', null, pecorino), 'bianco');
+  assert.equal(tipologiaDa([], 'Notte Rossa Fiano', null, pecorino), null);
+  assert.equal(tipologiaDa(['en:rose-wines'], 'Pinot Grigio', null, pecorino), 'rosato');
+  assert.equal(tipologiaDa(['en:sparkling-wines'], 'Pecorino', null, pecorino), 'spumante');
+  assert.equal(tipologiaDa([], 'Pinot nero bianco', null, sangiovese), 'bianco', 'il nome sì');
+});
+
 test('"bianca" e "rossa" sono quasi sempre il nome della cantina: contano solo se non c’è altro', () => {
   assert.equal(tipologiaDa([], 'Vipra bianca'), 'bianco');
   assert.equal(tipologiaDa([], 'Bigi Vipra Rossa Umbria Igt'), 'rosso');
@@ -253,9 +299,6 @@ test('frizzantino è frizzante', () => {
 });
 
 // ---- Il nome e la zona ----
-const Z = (...tipologie) => ({ tipologie });
-const PROSECCO = Z('spumante', 'bianco', 'rosato'), ASTI = Z('spumante', 'dolce'), PANTELLERIA = Z('dolce', 'bianco', 'spumante');
-
 test('nelle zone di spumanti e di dolci il colore da solo non dice che il vino è fermo', () => {
   assert.equal(tipologiaDa(['en:white-wines'], 'Valdobbiadene Superiore di Cartizze', Z('spumante', 'bianco')), null);
   assert.equal(tipologiaDa(['en:white-wines'], 'Asti DOCG', ASTI), null);
@@ -285,4 +328,5 @@ test('fuoriZona: il nome dice un vino che la zona non fa', () => {
     ['franciacorta rosé', Z('spumante')]]) assert.equal(fuoriZona(nome, z), false, nome);
   // I dati non dicono chi fa il frizzante: il Gutturnio frizzante è un Gutturnio.
   assert.equal(fuoriZona('Gutturnio doc frizzante', Z('rosso')), false);
+  assert.equal(fuoriZona('Vino rosato', null), false, 'senza zona non c’è niente da contraddire');
 });

@@ -10387,7 +10387,8 @@
    "rosso",
    "rosato",
    "bianco",
-   "spumante"
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "lambrusco"
@@ -10956,7 +10957,10 @@
   "regione": "Emilia-Romagna",
   "tipologie": [
    "rosso",
-   "bianco"
+   "bianco",
+   "rosato",
+   "spumante",
+   "dolce"
   ],
   "vitigni": [
    "sangiovese",

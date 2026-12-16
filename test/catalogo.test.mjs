@@ -87,19 +87,58 @@ test('se il nome dice un vino che la zona non fa, vale il nome e la denominazion
   }
 });
 
+test('la categoria Prosecco vale solo se lo dice anche l’etichetta: "Secco" non è Prosecco', () => {
+  for (const [nome, tipologia] of [['Secco Bianco', 'bianco'], ['michelangelo secco bianco', 'bianco'], ['Secco white', 'bianco'], ['secco rosato', 'rosato'], ['Vino spumante', 'spumante'], ['VALDO CUVÉE', null], ['Abb', null]]) {
+    const v = vino(nome, 'en:prosecco');
+    assert.deepEqual([v.den, v.vit, v.tipologia], [null, null, tipologia], nome);
+  }
+  for (const nome of ['Proseco', 'Procecco', 'Prosseco', 'Processco', 'Valdobbiadene millesimato']) assert.deepEqual(vino(nome, 'en:prosecco').den, { id: 'prosecco', sicurezza: 'probabile' }, nome);
+  assert.equal(vino('Valdobiadene superiore cartizze', 'en:prosecco').den.id, 'conegliano-valdobbiadene-prosecco');
+  const marca = voceDaProdotto({ code: '8000000000006', product_name: 'Bottega gold', brands: 'Prosecco origine contrôle brut', categories_tags: ['en:wines', 'en:prosecco'] }, ctx);
+  assert.equal(marca.den.id, 'prosecco', 'anche se lo dice la marca');
+});
+
+test('un’uva scritta nel nome smentisce la categoria, e il vitigno ereditato dalla zona non è certo se il colore non torna', () => {
+  assert.deepEqual([vino('Pecorino', 'en:red-wines').tipologia, vino('Pecorino', 'en:rose-wines').tipologia], [null, 'rosato']);
+  assert.equal(vino('Barolo', 'en:red-wines').tipologia, 'rosso');
+  for (const [nome, id] of [['Fuoco Rosso IGT Delle Venezie', 'pinot-grigio'], ['Etna bianco D.O.C', 'nerello-mascalese'], ['Colli maceratesi  rosso', 'ribona']]) {
+    assert.deepEqual(vino(nome).vit, { id, sicurezza: 'probabile' }, nome);
+  }
+  for (const [nome, id] of [['Etna rosso', 'nerello-mascalese'], ['Pinot Grigio delle Venezie rosato', 'pinot-grigio'], ['Barolo', 'nebbiolo']]) assert.deepEqual(vino(nome).vit, { id, sicurezza: 'certo' }, nome);
+});
+
+test('il nome generico di Open Food Facts conta come il nome', () => {
+  for (const [nome, generico, categoria, tipologia] of [['Torre del vescovi', 'Pinot nero rosato', 'en:red-wines', 'rosato'], ['Lambrusco Dell\'Emilia rojo', 'Vino frizzante', 'en:red-wines', 'spumante'],
+    ['Moscato', 'Vino Spumante - Dolce', 'en:wines', 'dolce'], ['Nun', 'Passito di Pantelleria', 'en:wines', 'dolce'], ['Sangue di Giuda', 'Vino de aguja tinto dulce', 'en:red-wines', null]]) {
+    const v = voceDaProdotto({ code: '8000000000007', product_name: nome, generic_name: generico, categories_tags: ['en:wines', categoria] }, ctx);
+    assert.equal(v.tipologia, tipologia, nome);
+  }
+});
+
+test('Rubicone e Reggiano fanno anche il rosato e il dolce', () => {
+  for (const [nome, den, tipologia] of [['Rosé Rubicone', 'rubicone', 'rosato'], ['Sangiovese Rubicone Passito', 'rubicone', 'dolce'], ['Reggiano Lambrusco dolce', 'reggiano', 'dolce']]) {
+    const v = vino(nome);
+    assert.deepEqual([v.den, v.tipologia], [{ id: den, sicurezza: 'certo' }, tipologia], nome);
+  }
+});
+
 test('la zona conta anche per la categoria: un Asti "bianco" non è un bianco', () => {
   assert.equal(vino('Asti DOCG', 'en:white-wines').tipologia, null);
   assert.equal(vino('Frascati', 'en:white-wines').tipologia, 'bianco');
 });
 
-// Il nome generico di Open Food Facts nel catalogo non c'è: se un mese una bottiglia non torna, può essere quello.
-test('il catalogo segue le regole di adesso: ricalcolata dal nome, la tipologia non cambia', () => {
+test('il catalogo segue le regole di adesso: ricalcolato dal nome, non cambia', () => {
   const CATEGORIA = { dolce: 'en:sweet-wines', spumante: 'en:sparkling-wines', rosato: 'en:rose-wines', bianco: 'en:white-wines', rosso: 'en:red-wines' };
-  const diverse = leggi('catalogo').flatMap((v) => {
-    const den = ctx.mappaDen.get(v.den?.id) ?? null;
-    const giusta = tipologiaDa(v.tipologia ? [CATEGORIA[v.tipologia]] : [], v.nome, den);
-    const troppoCerta = v.den?.sicurezza === 'certo' && fuoriZona(v.nome, den);
-    return giusta !== v.tipologia || troppoCerta ? [`${v.codice} ${v.nome}: ${v.tipologia}, ora ${giusta}${troppoCerta ? ', denominazione da non dare per certa' : ''}`] : [];
-  });
-  assert.deepEqual(diverse, []);
+  const legami = (v) => `${v.den?.id}:${v.den?.sicurezza} ${v.vit?.id}:${v.vit?.sicurezza}`;
+  const tipologie = [], collegamenti = [];
+  for (const v of leggi('catalogo')) {
+    // Quello che il nome non dice, l'ha detto Open Food Facts.
+    const categorie = [CATEGORIA[v.tipologia], v.den && `it:${v.den.id}`].filter(Boolean);
+    const ora = voceDaProdotto({ code: v.codice, product_name: v.nome, brands: v.marca, categories_tags: categorie }, ctx);
+    if (ora.tipologia !== v.tipologia) tipologie.push(`${v.codice} ${v.nome}: ${v.tipologia}, ora ${ora.tipologia}`);
+    if (legami(ora) !== legami(v)) collegamenti.push(`${v.codice} ${v.nome}: ${legami(v)}, ora ${legami(ora)}`);
+  }
+  assert.deepEqual(tipologie, []);
+  // Il nome generico di Open Food Facts nel catalogo non c'è: le poche bottiglie collegate da quello qui non possono tornare.
+  assert.ok(collegamenti.length <= 10, collegamenti.join('\n'));
 });

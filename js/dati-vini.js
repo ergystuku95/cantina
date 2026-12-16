@@ -6,7 +6,6 @@ export function componiDati({ denominazioni, vitigni, catalogo, meta }) {
   return {
     denominazioni, vitigni, catalogo, meta,
     ...creaContesto(denominazioni, vitigni),
-    mappaVit: new Map(vitigni.map((v) => [v.id, v])),
     perCodice: new Map(catalogo.map((v) => [v.codice, v])),
   };
 }

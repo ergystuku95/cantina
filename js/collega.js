@@ -113,27 +113,38 @@ const CATEGORIE = [
   ['bianco', ['en:white-wines']],
   ['rosso', ['en:red-wines']],
 ];
-// "dolce" e "rose" hanno regole loro, in `dette`.
+// "dolce", "recioto" e "rose" hanno regole loro, in `dette`. Gli errori di scrittura sono di bottiglie vere.
 const PAROLE = [
-  ['dolce', ['passito', 'vendemmia tardiva', 'vin santo']],
+  ['dolce', ['passito', 'vendemmia tardiva', 'vin santo', 'moscato d asti', 'moscato di asti', 'muscato d asti', 'miscato d asti', 'moscato dasti']],
   ['spumante', ['spumante', 'brut', 'frizzante', 'frizzantino', 'prosecco', 'metodo classico', 'extra dry']],
   ['rosato', ['rosato', 'cerasuolo', 'chiaretto']],
   ['bianco', ['bianco']],
   ['rosso', ['rosso']],
 ];
-// Al femminile di solito è il nome della cantina o della vigna ("Vipra Rossa"): conta solo se non c'è altro.
-const FEMMINILI = [['bianco', 'bianca'], ['rosso', 'rossa']];
+// Il femminile di solito è il nome della cantina o della vigna ("Vipra Rossa"), e così le parole straniere ("White Label"): contano solo se non
+// c'è altro, e se l'uva e la zona non dicono il contrario. "wei" è "weiß" normalizzato. "Cava" manca apposta: da noi è un posto.
+const DEBOLI = [
+  ['dolce', ['sweet']],
+  ['spumante', ['champagne', 'cremant', 'sparkling']],
+  ['bianco', ['bianca', 'white', 'blanc', 'weiss', 'weisswein', 'wei']],
+  ['rosso', ['rossa', 'red', 'rouge', 'rojo', 'tinto', 'rotwein']],
+];
 const COLORI = ['rosato', 'bianco', 'rosso'];
-// Posti e modi di dire: lì dentro le parole non dicono la tipologia. Il Cerasuolo di Vittoria è un rosso, Bianco è un paese.
-const MODI_DI_DIRE = ['cerasuolo di vittoria', 'greco di bianco', 'dolce vita'];
+// Posti e modi di dire: lì dentro le parole non dicono la tipologia. Il Cerasuolo di Vittoria è un rosso, Bianco è un paese, un blanc de blancs
+// di solito è uno spumante.
+const MODI_DI_DIRE = ['cerasuolo di vittoria', 'greco di bianco', 'dolce vita', 'blanc de blanc', 'blanc de blancs'];
 // Davanti a "rose" fanno un nome: "Vigna delle Rose", "Le Rose".
 const ARTICOLI = new Set(('il lo la le i gli l un una di del dello della dei degli delle d da dal dalla dai dagli dalle a al alla ai alle in nel nella nelle '
   + 'con su sul sulla sulle per tra fra e the of de du des les').split(' '));
 // "Rosso dolce" è un vino dolce, "Dolce Stil Novo Rosso" no.
 const PRIMA_DI_DOLCE = ['bianco', 'rosso', 'vino', 'spumante', 'frizzante'];
+const ROSE_CON_ACCENTO = /(^|[^\p{L}])ros[éèê](?!\p{L})/iu;
 
-const ROSE_CON_ACCENTO = /^ros[éèê]$/;
-const conAccento = (testo) => String(testo ?? '').normalize('NFC').toLowerCase().split(/[^\p{L}]+/u).some((p) => ROSE_CON_ACCENTO.test(p));
+/** Le parole del nome, e `dice(frase)`. I modi di dire sono tolti. */
+function leggiNome(testo) {
+  const t = MODI_DI_DIRE.reduce((s, m) => s.replaceAll(` ${m} `, ' | '), ` ${normalizza(testo)} `);
+  return { parole: t.trim().split(' '), dice: (p) => t.includes(` ${p} `) };
+}
 
 /** La zona fa soprattutto spumanti o dolci: la sua prima tipologia è la più comune. */
 export const zonaMossa = (den) => ['spumante', 'dolce'].includes(den?.tipologie[0]);
@@ -145,14 +156,14 @@ const diceFermo = (colore, den, nelNome) => !zonaMossa(den)
 
 // Le tipologie che il nome dice in modo chiaro.
 function dette(testo, den) {
-  const t = MODI_DI_DIRE.reduce((s, m) => s.replaceAll(` ${m} `, ' | '), ` ${normalizza(testo)} `);
-  const dice = (p) => t.includes(` ${p} `);
-  const parole = t.trim().split(' ');
+  const { parole, dice } = leggiNome(testo);
   const tipi = new Set(PAROLE.filter(([, lista]) => lista.some(dice)).map(([tip]) => tip));
   const colore = tipi.has('bianco') || tipi.has('rosso');
-  if (conAccento(testo) || (!colore && parole.some((p, i) => p === 'rose' && !ARTICOLI.has(parole[i - 1])))) tipi.add('rosato');
+  const rose = !colore && parole.some((p, i) => p === 'rose' && !ARTICOLI.has(parole[i - 1]));
+  if (rose || ROSE_CON_ACCENTO.test(String(testo ?? '').normalize('NFC'))) tipi.add('rosato');
   const secco = dice('secco') || dice('secca');
   if (!secco && parole.some((p, i) => p === 'dolce' && (!colore || PRIMA_DI_DOLCE.includes(parole[i - 1])))) tipi.add('dolce');
+  if ((dice('recioto') || dice('reciotto')) && !tipi.has('spumante')) tipi.add('dolce');
   const tuttiEDue = tipi.has('bianco') && tipi.has('rosso'); // allora non dice quale
   for (const c of COLORI) if (!diceFermo(c, den, true) || (tuttiEDue && c !== 'rosato')) tipi.delete(c);
   if (dice('tranquillo')) {
@@ -162,18 +173,21 @@ function dette(testo, den) {
   return tipi;
 }
 
+/** Il vino non è del colore dell'uva: un Pecorino rosso, un Sangiovese bianco. */
+export const coloreSbagliato = (tipologia, uva) => !!uva && ['bianco', 'rosso'].includes(tipologia) && tipologia !== uva.colore;
+
 /**
  * La tipologia dalle categorie di Open Food Facts e dal nome, o null. Tra i colori vale quello del nome; se no la più specifica: un
- * "Lambrusco rosso" tra gli spumanti è uno spumante. `den`: la voce della denominazione, se c'è.
+ * "Lambrusco rosso" tra gli spumanti è uno spumante. `den` e `uva`: le voci della denominazione e dell'uva scritta nel nome, se ci sono.
  */
-export function tipologiaDa(categorie, testo, den = null) {
+export function tipologiaDa(categorie, testo, den = null, uva = null) {
   const tag = (categorie ?? []).map((c) => String(c).toLowerCase());
+  const { dice } = leggiNome(testo);
   const nome = dette(testo, den);
   const colore = COLORI.some((c) => nome.has(c));
-  const parole = normalizza(testo).split(' ');
-  const vale = (tip) => (COLORI.includes(tip) ? !colore && diceFermo(tip, den, false) : !(tip === 'spumante' && parole.includes('tranquillo')));
+  const vale = (tip) => (COLORI.includes(tip) ? !colore && !coloreSbagliato(tip, uva) && diceFermo(tip, den, false) : !(tip === 'spumante' && dice('tranquillo')));
   const trovata = CATEGORIE.find(([tip, lista]) => nome.has(tip) || (vale(tip) && lista.some((c) => tag.includes(c))))
-    ?? FEMMINILI.find(([tip, p]) => parole.includes(p) && diceFermo(tip, den, true));
+    ?? DEBOLI.find(([tip, lista]) => lista.some(dice) && !coloreSbagliato(tip, uva) && diceFermo(tip, den, true) && (!den || den.tipologie.includes(tip)));
   return trovata?.[0] ?? null;
 }
 
@@ -182,6 +196,7 @@ export function tipologiaDa(categorie, testo, den = null) {
  * conta: nei dati non è una tipologia, e un Gutturnio frizzante è un Gutturnio.
  */
 export function fuoriZona(testo, den) {
+  if (!den) return false;
   const fermo = String(testo ?? '').replace(/frizzantin[oi]|frizzant[ei]/gi, ' ');
   return [...dette(fermo, den)].some((tip) => !den.tipologie.includes(tip));
 }

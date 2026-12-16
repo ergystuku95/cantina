@@ -19,7 +19,7 @@ const SI_SCRIVONO = ['rosato', 'spumante', 'dolce'];
 export function tipologiaDedotta({ tipologia, nome }, den, vit) {
   if (tipologia) return { id: tipologia, da: 'dati' };
   // Il nome vale anche se la zona quel vino non lo fa: la bottiglia c'è, è la zona a essere dubbia.
-  const detta = tipologiaDa([], nome ?? '', den);
+  const detta = tipologiaDa([], nome ?? '', den, vit);
   if (den?.tipologie.length === 1 && (detta ?? den.tipologie[0]) === den.tipologie[0]) return { id: den.tipologie[0], da: 'unica' };
   if (detta) return { id: detta, da: 'nome' };
   if (!den) return vit ? { id: vit.colore, da: 'uva' } : null;
@@ -31,7 +31,7 @@ export function tipologiaDedotta({ tipologia, nome }, den, vit) {
   const diceIlColore = vit && (!mossa || den.vitigni?.indexOf(vit.id) > 0);
   if (diceIlColore && tipologie.includes(vit.colore)) return { id: vit.colore, da: 'uva' };
   const ferme = tipologie.filter((t) => !SI_SCRIVONO.includes(t));
-  // Tra spumante e dolce non si sceglie: l'Asti è spumante, il Moscato d'Asti è dolce.
+  // Tra spumante e dolce non si sceglie: un Asti o un Brachetto possono essere l'uno o l'altro, se il nome non lo dice.
   const comune = mossa ? ferme.length > 0 : ferme.length === 1 && ferme[0] === tipologie[0];
   return { id: tipologie[0], da: comune ? 'comune' : 'caso' };
 }

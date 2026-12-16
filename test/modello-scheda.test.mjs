@@ -52,6 +52,7 @@ test('tipologia: se la zona fa un solo vino fermo, è quello; gli altri sull’e
   // Due vini fermi, o nessuno: non si può dire.
   assert.deepEqual(di('Bolgheri', 'bolgheri'), ['rosso', false, true]);
   assert.deepEqual(di('Asti', 'asti', { vit: c('moscato-bianco') }), ['spumante', false, true]);
+  assert.deepEqual(di('Moscato d’Asti', 'asti', { vit: c('moscato-bianco') }), ['dolce', false, false]);
 });
 
 test('tipologia: nelle zone di spumanti e di dolci l’uva non basta a dire bianco o rosso', () => {
@@ -74,6 +75,8 @@ test('tipologia: vale il nome anche se la zona quel vino non lo fa', () => {
   assert.deepEqual(di('Barolo', 'barolo'), ['rosso', true, false]);
   assert.deepEqual(di('franciacorta rosé', 'franciacorta'), ['spumante', true, false], 'è uno spumante rosato');
   assert.deepEqual(tipologiaDi({ nome: 'Negroamaro rosato', den: null, vit: c('corvina'), tipologia: null }, zone), { id: 'rosato', sicura: false, indovinata: false });
+  // "Rossa" è la marca: l'uva ne sa di più.
+  assert.deepEqual(tipologiaDi({ nome: 'Notte Rossa Fiano', den: null, vit: c('malvasia'), tipologia: null }, zone), { id: 'bianco', sicura: true, indovinata: false });
 });
 
 test('tipologia: rosato, spumante e dolce valgono se lo dice il nome, e se la zona li fa', () => {

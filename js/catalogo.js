@@ -1,15 +1,16 @@
 // Da prodotto Open Food Facts a voce del catalogo. Pura: browser e Node.
 import { normalizza } from './testo.js';
-import { creaIndice, collegaDenominazione, collegaVitigno, fuoriZona, tipologiaDa } from './collega.js';
+import { creaIndice, collegaDenominazione, collegaVitigno, coloreSbagliato, fuoriZona, tipologiaDa } from './collega.js';
 
 const RE_CODICE = /^(\d{8}|\d{12}|\d{13})$/;
 
-/** Indici e mappa per `voceDaProdotto`, uguali per il browser e per lo script. */
+/** Indici e mappe per `voceDaProdotto`, uguali per il browser e per lo script. */
 export function creaContesto(denominazioni, vitigni) {
   return {
     indiceDen: creaIndice(denominazioni),
     indiceVit: creaIndice(vitigni),
     mappaDen: new Map(denominazioni.map((d) => [d.id, d])),
+    mappaVit: new Map(vitigni.map((v) => [v.id, v])),
   };
 }
 
@@ -49,18 +50,27 @@ function gradiDa(n) {
   return null;
 }
 
+// "Secco" non è Prosecco, ma su Open Food Facts finisce lì: quella categoria vale se lo dice anche l'etichetta, pure scritto male (Proseco).
+const DICE_PROSECCO = /\b(pro[cs]+e[cs]+o|cartizze|valdobb?iadene)\b/;
+
 export function voceDaProdotto(p, ctx) {
   const codice = String(p?.code ?? '');
   if (!RE_CODICE.test(codice)) return null;
   const nome = testo(p.product_name_it) || testo(p.product_name);
   if (!nome) return null;
-  const categorie = p.categories_tags || [];
   const generico = testo(p.generic_name_it) || testo(p.generic_name);
   const t = `${nome} ${generico}`.trim();
+  const prosecco = DICE_PROSECCO.test(normalizza(`${t} ${p.brands ?? ''}`));
+  const categorie = (p.categories_tags || []).filter((c) => prosecco || !/:prosecco$/i.test(c));
 
   const d = collegaDenominazione(t, categorie, ctx.indiceDen, ctx.indiceVit, ctx.mappaDen);
   const den = d ? ctx.mappaDen.get(d.id) : null;
   const v = collegaVitigno(t, den, d, ctx.indiceVit);
+  const uva = v ? ctx.mappaVit.get(v.id) : null;
+  const uvaNelNome = !!v && ctx.indiceVit.some((e) => e.id === v.id && ` ${normalizza(t)} `.includes(` ${e.frase} `));
+  const tipologia = tipologiaDa(categorie, t, den, uvaNelNome ? uva : null);
+  // Un'uva che viene dalla zona non è certa se il colore non torna: l'Etna bianco non è di Nerello.
+  const uvaDubbia = !uvaNelNome && coloreSbagliato(tipologia, uva);
   const foto = [p.image_front_small_url, p.image_small_url].find((u) => typeof u === 'string' && u.startsWith('https'));
   return {
     codice,
@@ -68,9 +78,9 @@ export function voceDaProdotto(p, ctx) {
     marca: testo(String(p.brands ?? '').split(',')[0]) || null,
     formato: testo(p.quantity) || null,
     gradi: gradiDa(p.nutriments),
-    tipologia: tipologiaDa(categorie, t, den),
+    tipologia,
     den: d ? { id: d.id, sicurezza: fuoriZona(t, den) ? 'probabile' : d.sicurezza } : null,
-    vit: v ? { id: v.id, sicurezza: v.sicurezza } : null,
+    vit: v ? { id: v.id, sicurezza: uvaDubbia ? 'probabile' : v.sicurezza } : null,
     foto: foto ?? null,
   };
 }
