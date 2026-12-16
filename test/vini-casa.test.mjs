@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cercaBottiglia, correzione, daSalvare, scelta, unione } from '../js/vini-casa.js';
 import { unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
+import { voceDaProdotto } from '../js/catalogo.js';
 import { datiProva, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { datiVeri } from './aiuti-gusto.mjs';
 
 const VOCE = { codice: CODICE_PECORINO, nome: 'Nome di OFF', marca: 'Marca', formato: '0,75 l', gradi: 13, tipologia: null, den: { id: 'chianti', sicurezza: 'certo' }, vit: { id: 'sangiovese', sicurezza: 'certo' }, foto: 'https://example.org/x.jpg' };
 const CASA = { id: CODICE_PECORINO, codice: CODICE_PECORINO, nome: 'Nome corretto', produttore: 'Zio', den: null, vit: null, tipologia: null, stato: 'visto', inCasa: 2, miniatura: null };
@@ -65,7 +67,8 @@ const VERD = { nome: 'Verdicchio Riserva', den: { id: 'verdicchio-dei-castelli-d
 test('correggere la denominazione: scelta a mano, e il vitigno si ricalcola', () => {
   const dati = datiProva();
   assert.deepEqual(correzione({ ...VERD, nome: 'Rosso', vit: { id: 'verdicchio', sicurezza: 'probabile' }, tipologia: 'bianco' }, 'den', { den: 'chianti' }, dati), {
-    den: { id: 'chianti', sicurezza: 'certo', manuale: true }, vit: { id: 'sangiovese', sicurezza: 'certo' }, tipologia: null }, 'l’uva principale del Chianti; bianco non può essere');
+    den: { id: 'chianti', sicurezza: 'certo', manuale: true }, vit: { id: 'sangiovese', sicurezza: 'certo' }, tipologia: 'rosso' }, 'l’uva principale del Chianti; il nome dice rosso');
+  assert.equal(correzione({ ...VERD, nome: 'Riserva', tipologia: 'bianco' }, 'den', { den: 'chianti' }, dati).tipologia, null, 'bianco non può essere');
   assert.deepEqual(correzione(VERD, 'den', { den: 'terre-di-chieti' }, dati).vit, { id: 'verdicchio', sicurezza: 'certo' }, 'lo dice il nome');
   assert.equal(correzione({ ...VERD, tipologia: 'bianco' }, 'den', { den: 'terre-di-chieti' }, dati).tipologia, 'bianco', 'possibile: resta');
   assert.deepEqual(correzione({ ...VERD, vit: AMANO }, 'den', { den: 'chianti' }, dati).vit, AMANO, 'già scelto a mano');
@@ -95,4 +98,58 @@ test('scelta: den e vit di un vino nuovo, presi dalla scheda che si guardava', (
   assert.equal(scelta('Boh', { den: 'terre-di-chieti' }, dati).tipologia, null, 'sono due: non si tira a indovinare');
   assert.equal(scelta('Boh', { den: 'chianti' }, dati).tipologia, 'rosso', 'ce n’è una sola');
   assert.deepEqual(scelta('Boh', { vit: 'pecorino' }, dati), { den: null, vit: { id: 'pecorino', sicurezza: 'certo', manuale: true }, tipologia: null });
+});
+
+// Con i dati veri: la zona scelta a mano, il nome com'è scritto sull'etichetta.
+const aMano = (nome, den, tipologia = null) => { const v = scelta(nome, { den, tipologia }, datiVeri()); return [v.tipologia, v.vit?.id ?? null]; };
+const corretto = (nome, den, altro = {}) => { const v = correzione({ nome, den: null, vit: null, tipologia: null, ...altro }, null, { den }, datiVeri()); return [v.tipologia, v.vit?.id ?? null]; };
+
+test('a mano: il nome chiaro vince sulla zona', () => {
+  for (const nota of [null, 'rosso']) assert.deepEqual(aMano('Barolo Rosé', 'barolo', nota), ['rosato', 'nebbiolo'], `guardava ${nota}`);
+  assert.deepEqual(aMano('Barolo', 'barolo'), ['rosso', 'nebbiolo']);
+  assert.deepEqual(aMano('Franciacorta rosé', 'franciacorta'), ['spumante', null], 'in una zona di spumanti il colore non dice che è fermo');
+  assert.equal(aMano('Etna spumante', 'etna', 'rosso')[0], 'spumante');
+  assert.equal(aMano('Etna Vigna Rossa', 'etna', 'bianco')[0], 'bianco', '"rossa" è un nome: vale la scheda che si guardava');
+  assert.equal(aMano('Riserva di Dora', 'etna', 'rosato')[0], 'rosato');
+  assert.deepEqual(corretto('Barolo Rosé', 'barolo', { tipologia: 'rosso' }), ['rosato', 'nebbiolo']);
+  assert.deepEqual(corretto('Barolo', 'barolo'), [null, 'nebbiolo'], 'la zona ne fa uno solo: lo dice già la scheda');
+  assert.equal(corretto('Riserva di Dora', 'etna', { tipologia: 'rosato' })[0], 'rosato', 'possibile: resta');
+  assert.equal(corretto('Riserva di Dora', 'barolo', { tipologia: 'bianco' })[0], null, 'il Barolo bianco non c’è');
+});
+
+test('a mano: l’uva della zona non si mette se è dell’altro colore', () => {
+  for (const fai of [aMano, corretto]) {
+    assert.deepEqual(fai('Etna bianco', 'etna'), ['bianco', null]);
+    assert.deepEqual(fai('Etna rosso', 'etna'), ['rosso', 'nerello-mascalese']);
+    assert.deepEqual(fai('Etna rosato', 'etna'), ['rosato', 'nerello-mascalese']);
+    assert.deepEqual(fai('Etna bianco Carricante', 'etna'), ['bianco', 'carricante']);
+    assert.deepEqual(fai('Nerello Mascalese bianco', 'etna'), ['bianco', 'nerello-mascalese'], 'scritta nel nome: si può fare');
+  }
+  assert.deepEqual(aMano('Riserva di Dora', 'etna', 'bianco'), ['bianco', null], 'guardava l’Etna bianco');
+  assert.deepEqual(corretto('Riserva di Dora', 'etna', { tipologia: 'bianco' }), ['bianco', null]);
+  const mia = { id: 'nerello-mascalese', sicurezza: 'certo', manuale: true };
+  assert.deepEqual(correzione({ nome: 'Etna bianco', den: null, vit: mia, tipologia: null }, null, { den: 'etna' }, datiVeri()).vit, mia, 'scelta a mano: resta');
+});
+
+test('a mano: il nome della zona non dice l’uva', () => {
+  for (const fai of [aMano, corretto]) {
+    for (const [nome, den, uva] of [['Vino Nobile di Montepulciano', 'vino-nobile-di-montepulciano', 'sangiovese'], ['Rosso di Montepulciano', 'rosso-di-montepulciano', 'sangiovese'],
+      ['Montepulciano d’Abruzzo', 'montepulciano-d-abruzzo', 'montepulciano'], ['Montepulciano della casa', 'terre-di-chieti', 'montepulciano']]) assert.equal(fai(nome, den)[1], uva, nome);
+  }
+});
+
+test('a mano come nel catalogo: stesso nome e stessa zona, stesso tipo e stessa uva', () => {
+  const dati = datiVeri();
+  const diversi = [];
+  let provati = 0;
+  for (const { codice, nome, den } of dati.catalogo) {
+    const voce = voceDaProdotto({ code: codice, product_name: nome, categories_tags: ['en:wines'] }, dati);
+    if (voce?.den?.sicurezza !== 'certo' || voce.den.id !== den?.id) continue;
+    provati++;
+    const { tipologie } = dati.mappaDen.get(den.id);
+    const atteso = [voce.tipologia ?? (tipologie.length === 1 ? tipologie[0] : null), voce.vit?.id ?? null];
+    if (String(aMano(nome, den.id)) !== String(atteso)) diversi.push(`${nome}: ${aMano(nome, den.id)}, nel catalogo ${atteso}`);
+  }
+  assert.ok(provati > 1000, String(provati));
+  assert.deepEqual(diversi, []);
 });

@@ -109,6 +109,11 @@ test('un’uva bianca scritta nel nome smentisce la categoria "rosso"; l’uva d
   for (const [nome, id] of [['Etna rosso', 'nerello-mascalese'], ['Pinot Grigio delle Venezie rosato', 'pinot-grigio'], ['Barolo', 'nebbiolo']]) assert.deepEqual(vino(nome).vit, { id, sicurezza: 'certo' }, nome);
 });
 
+test('White Zinfandel, Merlot white: l’uva sì, il tipo no', () => {
+  for (const [nome, id] of [['White Zinfandel', 'primitivo'], ['Merlot white', 'merlot'], ['Pinot noir blanc', 'pinot-nero']]) assert.deepEqual([vino(nome).tipologia, vino(nome).vit.id], [null, id], nome);
+  assert.equal(vino('White Zinfandel', 'en:rose-wines').tipologia, 'rosato');
+});
+
 test('il nome generico di Open Food Facts conta come il nome', () => {
   for (const [nome, generico, categoria, tipologia] of [['Torre del vescovi', 'Pinot nero rosato', 'en:red-wines', 'rosato'], ['Lambrusco Dell\'Emilia rojo', 'Vino frizzante', 'en:red-wines', 'spumante'],
     ['Moscato', 'Vino Spumante - Dolce', 'en:wines', 'dolce'], ['Nun', 'Passito di Pantelleria', 'en:wines', 'dolce'], ['Sangue di Giuda', 'Vino de aguja tinto dulce', 'en:red-wines', null]]) {

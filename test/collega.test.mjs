@@ -269,7 +269,8 @@ test('parole straniere: dicono il colore se non c’è altro', () => {
   assert.equal(tipologiaDa([], 'Sparkling Rosso'), 'rosso');
   assert.equal(tipologiaDa(['en:sparkling-wines'], 'Champagne Rosé'), 'spumante');
   // Un blanc de blancs è quasi sempre uno spumante, ma non lo dice.
-  for (const n of ['blanc de blanc', 'Blanc de blancs', '24kt blanc de blanc nectar']) assert.equal(tipologiaDa([], n), null, n);
+  for (const n of ['blanc de blanc', 'Blanc de blancs', '24kt blanc de blanc nectar', 'Blanc de noir', 'Blanc de Noirs Extra', 'Pinot nero blanc de noirs']) assert.equal(tipologiaDa([], n), null, n);
+  assert.equal(tipologiaDa([], 'Blanc de Noirs Brut'), 'spumante');
   // "La Cava" da noi è un posto, non uno spumante.
   assert.equal(tipologiaDa([], 'Vigna la Cava'), null);
 });
@@ -278,12 +279,23 @@ test('se il nome dice un’uva bianca, non si crede a chi dice rosso; da un’uv
   const pecorino = { colore: 'bianco' }, sangiovese = { colore: 'rosso' };
   assert.equal(tipologiaDa(['en:red-wines'], 'Pecorino', null, pecorino), null);
   assert.equal(tipologiaDa(['en:white-wines'], 'Pinot nero', null, sangiovese), 'bianco');
-  assert.equal(tipologiaDa([], 'Pinot noir blanc', null, sangiovese), 'bianco');
   assert.equal(tipologiaDa(['en:white-wines'], 'Pecorino', null, pecorino), 'bianco');
   assert.equal(tipologiaDa([], 'Notte Rossa Fiano', null, pecorino), null);
   assert.equal(tipologiaDa(['en:rose-wines'], 'Pinot Grigio', null, pecorino), 'rosato');
   assert.equal(tipologiaDa(['en:sparkling-wines'], 'Pecorino', null, pecorino), 'spumante');
   assert.equal(tipologiaDa([], 'Pinot nero bianco', null, sangiovese), 'bianco', 'il nome sì');
+});
+
+test('"white", "blanc" e "weiss" con un’uva rossa nel nome non dicono bianco: di solito è un rosato', () => {
+  const primitivo = { nome: 'Primitivo', varianti: ['Zinfandel'], colore: 'rosso' }, merlot = { nome: 'Merlot', colore: 'rosso' };
+  const pinotNero = { nome: 'Pinot nero', varianti: ['Pinot noir'], colore: 'rosso' }, sauvignon = { nome: 'Sauvignon', colore: 'bianco' };
+  for (const [n, uva] of [['White Zinfandel', primitivo], ['Merlot white', merlot], ['Pinot noir blanc', pinotNero], ['Merlot weiss', merlot], ['Merlot Weiß', merlot]]) assert.equal(tipologiaDa([], n, null, uva), null, n);
+  assert.equal(tipologiaDa(['en:rose-wines'], 'White Zinfandel', null, primitivo), 'rosato');
+  assert.equal(tipologiaDa(['en:white-wines'], 'Merlot white', null, merlot), 'bianco', 'lo dice la categoria');
+  assert.equal(tipologiaDa([], 'Merlot bianco', null, merlot), 'bianco', 'in italiano è chiaro');
+  assert.equal(tipologiaDa([], 'Merlot Weißwein', null, merlot), 'bianco', 'vuol dire vino bianco');
+  assert.equal(tipologiaDa([], 'Sauvignon blanc', null, sauvignon), 'bianco');
+  assert.equal(tipologiaDa([], 'Etna white', Z('rosso', 'bianco'), { nome: 'Nerello Mascalese', colore: 'rosso' }), 'bianco', 'l’uva viene dalla zona, nel nome non c’è');
 });
 
 test('"bianca" e "rossa" sono quasi sempre il nome della cantina: contano solo se non c’è altro', () => {

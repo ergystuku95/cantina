@@ -105,6 +105,16 @@ export function collegaVitigno(testo, den, trovataDen, indiceVit) {
   return null;
 }
 
+/** L'uva del collegamento `vit`, se è scritta nel nome; se no null: viene dalla zona. */
+export const uvaNelNome = (testo, vit, { indiceVit, mappaVit }) => (
+  vit && indiceVit.some((e) => e.id === vit.id && ` ${normalizza(testo)} `.includes(` ${e.frase} `)) ? mappaVit.get(vit.id) : null);
+
+/** `vit`, o null se quell'uva viene solo dalla zona ed è dell'altro colore: l'Etna bianco non è di Nerello. */
+export function uvaDelVino(testo, vit, tipologia, dati) {
+  const altroColore = ['bianco', 'rosso'].includes(tipologia) && tipologia !== dati.mappaVit.get(vit?.id)?.colore;
+  return vit && (!altroColore || uvaNelNome(testo, vit, dati)) ? vit : null;
+}
+
 // Dal più specifico al più generico: se ne valgono due, conta la prima.
 const CATEGORIE = [
   ['dolce', ['en:sweet-wines', 'en:dessert-wines']],
@@ -126,13 +136,15 @@ const PAROLE = [
 const DEBOLI = [
   ['dolce', ['sweet']],
   ['spumante', ['champagne', 'cremant', 'sparkling']],
-  ['bianco', ['bianca', 'white', 'blanc', 'weiss', 'weisswein', 'wei']],
+  ['bianco', ['bianca', 'white', 'blanc', 'weiss', 'weisswein', 'wei', 'wei wein']],
   ['rosso', ['rossa', 'red', 'rouge', 'rojo', 'tinto', 'rotwein']],
 ];
 const COLORI = ['rosato', 'bianco', 'rosso'];
 // Posti e modi di dire: lì dentro le parole non dicono la tipologia. Il Cerasuolo di Vittoria è un rosso, Bianco è un paese, un blanc de blancs
 // di solito è uno spumante.
-const MODI_DI_DIRE = ['cerasuolo di vittoria', 'greco di bianco', 'dolce vita', 'blanc de blanc', 'blanc de blancs'];
+const MODI_DI_DIRE = ['cerasuolo di vittoria', 'greco di bianco', 'dolce vita', 'blanc de blanc', 'blanc de blancs', 'blanc de noir', 'blanc de noirs'];
+// Con un'uva rossa nel nome non dicono bianco: un White Zinfandel di solito è un rosato. "Weisswein" sì: vuol dire vino bianco.
+const BIANCO_PER_MODO_DI_DIRE = ['white', 'blanc', 'weiss', 'wei'];
 // Davanti a "rose" fanno un nome: "Vigna delle Rose", "Le Rose".
 const ARTICOLI = new Set(('il lo la le i gli l un una di del dello della dei degli delle d da dal dalla dai dagli dalle a al alla ai alle in nel nella nelle '
   + 'con su sul sulla sulle per tra fra e the of de du des les').split(' '));
@@ -176,9 +188,12 @@ function dette(testo, den) {
 /** Da un'uva bianca non si fa un rosso. Da una rossa un bianco sì: il Pinot nero in bianco. */
 export const impossibile = (tipologia, uva) => tipologia === 'rosso' && uva?.colore === 'bianco';
 
+/** La categoria di Open Food Facts di una tipologia. */
+export const categoriaDi = (tipologia) => CATEGORIE.find(([tip]) => tip === tipologia)[1][0];
+
 /**
  * La tipologia dalle categorie di Open Food Facts e dal nome, o null. Tra i colori vale quello del nome; se no la più specifica: un
- * "Lambrusco rosso" tra gli spumanti è uno spumante. `den` e `uva`: le voci della denominazione e dell'uva scritta nel nome, se ci sono.
+ * "Lambrusco rosso" tra gli spumanti è uno spumante. `den` e `uva`: le voci della denominazione e dell'uva, se ci sono.
  */
 export function tipologiaDa(categorie, testo, den = null, uva = null) {
   const tag = (categorie ?? []).map((c) => String(c).toLowerCase());
@@ -186,8 +201,10 @@ export function tipologiaDa(categorie, testo, den = null, uva = null) {
   const nome = dette(testo, den);
   const colore = COLORI.some((c) => nome.has(c));
   const vale = (tip) => (COLORI.includes(tip) ? !colore && !impossibile(tip, uva) && diceFermo(tip, den, false) : !(tip === 'spumante' && dice('tranquillo')));
+  const rossaNelNome = uva?.colore === 'rosso' && [uva.nome, ...(uva.varianti ?? [])].some((n) => n && dice(normalizza(n)));
+  const diceDebole = (p) => dice(p) && !(rossaNelNome && BIANCO_PER_MODO_DI_DIRE.includes(p));
   const trovata = CATEGORIE.find(([tip, lista]) => nome.has(tip) || (vale(tip) && lista.some((c) => tag.includes(c))))
-    ?? DEBOLI.find(([tip, lista]) => lista.some(dice) && !impossibile(tip, uva) && diceFermo(tip, den, true) && (!den || den.tipologie.includes(tip)));
+    ?? DEBOLI.find(([tip, lista]) => lista.some(diceDebole) && !impossibile(tip, uva) && diceFermo(tip, den, true) && (!den || den.tipologie.includes(tip)));
   return trovata?.[0] ?? null;
 }
 

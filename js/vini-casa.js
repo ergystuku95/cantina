@@ -1,6 +1,6 @@
 // Un vino solo, una scheda sola: quello della casa unito a quello del catalogo, e le correzioni fatte a mano. Pura.
 import { forme, trovaPerCodice } from './codici.js';
-import { collegaVitigno } from './collega.js';
+import { categoriaDi, collegaDenominazione, collegaVitigno, impossibile, tipologiaDa, uvaDelVino, uvaNelNome } from './collega.js';
 import { peggiora } from './dati-casa.js';
 
 /** "Non lo so", detto a mano: il collegamento è tolto, e nessun automatismo lo rimette. */
@@ -50,13 +50,29 @@ export const daSalvare = ({ codice, nome, produttore, marca, den, vit, tipologia
   codice, nome, produttore: produttore ?? marca, den, vit, tipologia, stato: 'visto', aggiuntoDa: uid, ...campi,
 });
 
-const vitignoDaNome = (nome, den, dati) => collegaVitigno(nome, den, den && { id: den.id, sicurezza: 'certo', da: null, a: null }, dati.indiceVit);
+/** L'uva, dal nome e dalla zona scelta a mano. Il nome di una zona non dice l'uva: un Rosso di Montepulciano non è di Montepulciano. */
+function vitignoDaNome(nome, den, dati) {
+  const { da = null, a = null } = (den && collegaDenominazione(nome, [], dati.indiceDen, dati.indiceVit, dati.mappaDen)) ?? {};
+  return collegaVitigno(nome, den, den && { id: den.id, sicurezza: 'certo', da, a }, dati.indiceVit);
+}
+
+/**
+ * Tipologia e vitigno di un vino di cui si è scelta la zona, con le regole del catalogo: il nome chiaro vince, e l'uva della zona non si mette
+ * se è dell'altro colore. `nota`: la tipologia che si sapeva, e vale come una categoria di Open Food Facts.
+ */
+function conZona(nome, d, vit, nota, dati) {
+  const uva = vit?.manuale ? dati.mappaVit.get(vit.id) : uvaNelNome(nome, vit, dati);
+  const possibile = d.tipologie.includes(nota) && !impossibile(nota, uva) ? nota : null;
+  const tipologia = tipologiaDa(possibile ? [categoriaDi(possibile)] : [], nome, d, uva) ?? possibile;
+  return { vit: vit?.manuale ? vit : uvaDelVino(nome, vit, tipologia, dati), tipologia };
+}
 
 /** den, vit e tipologia di un vino nuovo di cui si è scelta la denominazione o il vitigno. */
 export function scelta(nome, { den = null, vit = null, tipologia = null }, dati) {
   if (vit) return { den: null, vit: amano(vit), tipologia };
   const d = dati.mappaDen.get(den);
-  return { den: amano(den), vit: vitignoDaNome(nome, d, dati), tipologia: tipologia ?? (d.tipologie.length === 1 ? d.tipologie[0] : null) };
+  const unica = d.tipologie.length === 1 ? d.tipologie[0] : null;
+  return { den: amano(den), ...conZona(nome, d, vitignoDaNome(nome, d, dati), tipologia ?? unica, dati) };
 }
 
 /**
@@ -67,12 +83,12 @@ export function correzione(vino, rifiutato, nuova, dati) {
   const d = nuova?.den ? dati.mappaDen.get(nuova.den) : null;
   if (nuova?.vit) {
     // Da un'uva bianca non si fa un rosso: lì era sbagliata anche la tipologia.
-    const impossibile = dati.mappaVit.get(nuova.vit).colore === 'bianco' && ['rosso', 'rosato'].includes(vino.tipologia);
-    return { ...(rifiutato === 'den' && { den: NESSUNA }), vit: amano(nuova.vit), ...(impossibile && { tipologia: null }) };
+    const sbagliata = dati.mappaVit.get(nuova.vit).colore === 'bianco' && ['rosso', 'rosato'].includes(vino.tipologia);
+    return { ...(rifiutato === 'den' && { den: NESSUNA }), vit: amano(nuova.vit), ...(sbagliata && { tipologia: null }) };
   }
   if (!d && rifiutato === 'vit') return { vit: NESSUNA };
   let vit = vino.vit?.manuale ? vino.vit : vitignoDaNome(vino.nome, d, dati);
   if (rifiutato === 'vit' && vit && !vit.manuale && vit.id === vino.vit?.id) vit = NESSUNA;
   if (!d) return { den: NESSUNA, vit };
-  return { den: amano(d.id), vit, tipologia: d.tipologie.includes(vino.tipologia) ? vino.tipologia : null };
+  return { den: amano(d.id), ...conZona(vino.nome, d, vit, vino.tipologia, dati) };
 }
