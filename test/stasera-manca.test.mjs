@@ -26,6 +26,14 @@ test('in casa: di una bottiglia sconosciuta non si dice che non va bene', () => 
   const boh = () => ({ stato: 'sconosciuto', tipologia: null });
   assert.equal(dice('inCasa', {}, { vini: [in2('a')], profiloDi: boh }), 'In casa non avete niente adatto alla pizza, che io sappia.');
   assert.equal(dice('inCasa', { tipologia: 'rosso' }, { vini: [in2('a')], profiloDi: boh }), 'In casa non avete nessun rosso, che io sappia.');
+  // Un rosso che con la pizza non va c'è, ma l'altra bottiglia può essere quella giusta.
+  const misto = (v) => (v.nome === 'boh' ? boh() : profilo('13333', 'rosso', { abbinamenti: ['pesce'] }));
+  assert.equal(dice('inCasa', { tipologia: 'rosso' }, { vini: [in2('a'), in2('boh')], profiloDi: misto }), 'In casa non avete nessun rosso adatto alla pizza, che io sappia.');
+  assert.equal(dice('inCasa', {}, { vini: [in2('a'), in2('boh')], profiloDi: misto }), 'In casa non avete niente adatto alla pizza, che io sappia.');
+  const senzaScheda = (v) => (v.nome === 'boh' ? { stato: 'in-arrivo', tipologia: 'rosso' } : misto(v));
+  assert.equal(dice('inCasa', { tipologia: 'rosso' }, { vini: [in2('a'), in2('boh')], profiloDi: senzaScheda }), 'In casa non avete nessun rosso adatto alla pizza, che io sappia.');
+  // Di un bianco senza scheda si sa che non è un rosso.
+  assert.equal(dice('inCasa', { tipologia: 'rosso' }, { vini: [in2('a'), in2('boh', { tipologia: 'bianco' })], profiloDi: misto }), 'In casa non avete nessun rosso adatto alla pizza.');
   // Se la tipologia è scritta nella casa, si sa.
   assert.equal(dice('inCasa', { tipologia: 'rosso' }, { vini: [in2('a', { tipologia: 'bianco' })], profiloDi: boh }), 'In casa non avete nessun rosso.');
 });
@@ -35,9 +43,21 @@ test('un vino sicuro: nessuno è piaciuto, o nessuno va bene stasera', () => {
   assert.equal(dice('sicuro', { perChi: 'io' }), 'Non hai ancora votato un vino che ti piace.');
   const [a, b] = [voce('a', 'adoro', '13333'), voce('a', 'mi-piace', '13333')];
   assert.equal(dice('sicuro', {}, { vociIo: [a], vociAltro: [b] }), 'Tra i vini piaciuti a tutti e due non ne trovo uno adatto alla pizza, fino a 10 €.');
-  assert.equal(dice('sicuro', { perChi: 'io', tipologia: 'bianco', spesa: 'oltre-20' }, { vociIo: [a] }), 'Tra i bianchi che ti piacciono non ne trovo uno adatto alla pizza, oltre i 20 €.');
+  const bianco = () => profilo('13333', 'bianco');
+  assert.equal(dice('sicuro', { perChi: 'io', tipologia: 'bianco', spesa: 'oltre-20' }, { vociIo: [a], profiloDi: bianco }), 'Tra i bianchi che ti piacciono non ne trovo uno adatto alla pizza, oltre i 20 €.');
   assert.equal(dice('sicuro', { cibo: 'niente', spesa: '10-20' }, { vociIo: [a], vociAltro: [b] }), 'Tra i vini piaciuti a tutti e due non ne trovo uno da 10 a 20 €.');
   assert.equal(dice('sicuro', {}, { vociIo: [a], vociAltro: [b] }, { inCasa: { voce: a.vino } }), 'Oltre a quello in casa, tra i vini piaciuti a tutti e due non ne trovo un altro adatto alla pizza, fino a 10 €.');
+});
+
+test('un vino sicuro: se di quel tipo non ne è piaciuto nessuno si dice quello', () => {
+  const [a, b] = [voce('a', 'adoro', '13333'), voce('a', 'mi-piace', '13333')];
+  const insieme = { vociIo: [a], vociAltro: [b] };
+  assert.equal(dice('sicuro', { tipologia: 'rosato' }, insieme), 'Non avete ancora un rosato piaciuto a tutti e due.');
+  assert.equal(dice('sicuro', { tipologia: 'spumante', perChi: 'io' }, insieme), 'Non hai ancora votato uno spumante che ti piace.');
+  assert.match(dice('sicuro', { tipologia: 'rosso' }, insieme), /^Tra i rossi piaciuti a tutti e due non ne trovo uno/);
+  // Di quello piaciuto non si sa che vino è: potrebbe essere un rosato.
+  const boh = () => ({ stato: 'tipologia-incerta', tipologia: null });
+  assert.equal(dice('sicuro', { tipologia: 'rosato' }, { ...insieme, profiloDi: boh }), 'Non avete ancora un rosato piaciuto a tutti e due, che io sappia.');
 });
 
 test('uno da esplorare: quello che si è cercato, coi cibi al loro posto', () => {

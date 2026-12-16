@@ -129,6 +129,7 @@ export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {
       togliBozze();
       tieniEtichetta(null);
       stasera.dimentica();
+      info.dimentica();
     }
     if (!VISTE[rottaDa(location.hash).vista].personali?.some((c) => c in campi)) return;
     invecchia();

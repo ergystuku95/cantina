@@ -5,7 +5,7 @@ import { casaConVoti } from './aiuti-casa.mjs';
 import { PERSONE } from './aiuti-gusto.mjs';
 import { candidati } from '../js/gusto.js';
 import { gustiCasa } from '../js/gusti-casa.js';
-import { daFarProvare, mancanoInsieme, novitaComuni, sicuriComuni, somiglianze } from '../js/insieme.js';
+import { daFarProvare, novitaComuni, sicuriComuni, somiglianze } from '../js/insieme.js';
 
 const vista = (opzioni) => disegnaVista('insieme', [], opzioni);
 const sezione = (doc, titolo) => [...doc.querySelectorAll('main section')].find((s) => s.querySelector('h2') && testoDi(s.querySelector('h2')) === titolo);
@@ -17,12 +17,8 @@ const tanti = (altro) => casaConVoti({ io: { ...PERSONE.leggeri, ...PERSONE.fres
 
 test('insieme, con pochi assaggi: quanti ne mancano, cosa conviene, e quelli già assaggiati insieme', async () => {
   const ctxPochi = casaConVoti({ io: { 'vit:pinot-nero': 'adoro', 'vit:fiano': 'mi-piace' }, lei: { 'vit:pinot-nero': 'no' } });
-  const { vociIo, vociAltro } = gustiCasa(ctxPochi);
-  const m = mancanoInsieme(vociIo, vociAltro);
   const doc = await disegnaVista('insieme', [], ctxPochi);
-  assert.match(doc.body.textContent, /Vi mancano ancora \d+ assaggi/);
-  assert.match(testoDi(doc.body), new RegExp(`Vi mancano ancora ${m.io + m.altro} assaggi: ${m.io} tuoi e ${m.altro} di Dora\\.`));
-  assert.match(testoDi(doc.body), /Se sono rossi, ci arrivate prima\./);
+  assert.match(testoDi(doc.body), /Vi mancano ancora 7 assaggi: 3 tuoi e 4 di Dora\. .*In tutto ne servono 5 a testa, e almeno 3 dello stesso tipo per tutti e due\./);
   assert.ok(tasto(doc, /Scansiona/));
   assert.deepEqual(hrefs(sezione(doc, 'Già assaggiati insieme')), [casa('vit:pinot-nero')]);
   assert.match(testoDi(sezione(doc, 'Già assaggiati insieme')), /Tu: Lo adoro Dora: Non mi piace/);
@@ -37,7 +33,11 @@ test('insieme, con pochi assaggi: i casi di confine', async () => {
   assert.match(testoDi((await vista(casaConVoti({ io: cinque, lei: { 'vit:barbera': 'no' }, nomi: {} }))).body), /Vi mancano ancora 4 assaggi, tutti dell’altra persona\./);
   const zero = testoDi((await vista(casaConVoti())).body);
   assert.match(zero, /Vi mancano ancora 10 assaggi: 5 tuoi e 5 di Dora\./);
-  assert.doesNotMatch(zero, /ci arrivate prima|Già assaggiati/);
+  assert.doesNotMatch(zero, /rossi|Già assaggiati/);
+  // Cinque rossi e cinque bianchi: i tre che mancano può farli uno qualsiasi dei due.
+  const bianchi = ['ribolla-gialla', 'muller-thurgau', 'cortese', 'carricante', 'chardonnay'];
+  const opposti = testoDi((await vista(casaConVoti({ io: cinque, lei: Object.fromEntries(bianchi.map((x) => [`vit:${x}`, 'adoro'])) }))).body);
+  assert.match(opposti, /Vi mancano ancora 3 assaggi\. Poi/);
 });
 
 test('insieme, da soli: come aggiungere l’altra persona', async () => {
@@ -45,18 +45,20 @@ test('insieme, da soli: come aggiungere l’altra persona', async () => {
   assert.match(testoDi(doc.body), /ci sei solo tu/);
   assert.equal(tasto(doc, /Aggiungi l’altra persona/).getAttribute('href'), '#info');
   assert.doesNotMatch(testoDi(doc.body), /mancano|Dora/);
-  assert.ok(tasto(await vista({ accesso: { stato: 'pronto' } }), /^Accedi$/));
+  const fuori = await vista({ accesso: { stato: 'pronto' } });
+  assert.ok(tasto(fuori, /^Accedi$/));
+  assert.match(testoDi(fuori.body), /Entra per vedere i vini giusti per tutti e due\./);
 });
 
 test('insieme: i nostri sicuri e quelli da far provare, coi voti e il giudizio', async () => {
   const c = tanti();
   const { vociIo, vociAltro } = gustiCasa(c);
   const doc = await vista(c);
-  assert.deepEqual([...doc.querySelectorAll('h2')].map(testoDi), ['I nostri sicuri', 'Da far provare all’altro', 'Novità per tutti e due', 'Dove vi somigliate e dove no']);
+  assert.deepEqual([...doc.querySelectorAll('h2')].map(testoDi), ['I nostri sicuri', 'Da far provare', 'Novità per tutti e due', 'Dove vi somigliate e dove no']);
   const sicuri = sezione(doc, 'I nostri sicuri');
   assert.deepEqual(hrefs(sicuri), sicuriComuni(vociIo, vociAltro).map((v) => casa(v.id)));
   assert.match(testoDi(righe(sicuri)[0]), /Tu: Lo adoro Dora: Lo adoro/);
-  const provare = sezione(doc, 'Da far provare all’altro');
+  const provare = sezione(doc, 'Da far provare');
   const [aLei, aMe] = [daFarProvare(vociIo, vociAltro), daFarProvare(vociAltro, vociIo)];
   assert.deepEqual([...provare.querySelectorAll('h3')].map(testoDi), [aLei.length && 'A Dora', aMe.length && 'A te'].filter(Boolean));
   assert.deepEqual(hrefs(provare), [...aLei.slice(0, 5), ...aMe.slice(0, 5)].map((x) => casa(x.vino.id)));
@@ -109,5 +111,15 @@ test('insieme: niente di sicuro e nessuna novità si dice, senza riquadri vuoti'
   const doc = await vista(casaConVoti({ io: di(0), lei: di(1) }));
   assert.match(testoDi(sezione(doc, 'I nostri sicuri')), /Ancora nessun vino piaciuto a tutti e due/);
   for (const s of doc.querySelectorAll('main section')) assert.ok(s.querySelector('p, li'), testoDi(s));
-  assert.equal(sezione(doc, 'Da far provare all’altro'), undefined);
+  assert.equal(sezione(doc, 'Da far provare'), undefined);
+  // Nessuna frase: coi gusti di tutti e due resta il confronto, se a uno non piace niente solo la riga.
+  const sette = [...rossi, 'vit:primitivo', 'vit:schiava'];
+  const somiglianza = async (lei) => sezione(await vista(casaConVoti({ io: Object.fromEntries(sette.map((r) => [r, 'adoro'])), lei: Object.fromEntries(sette.map((r) => [r, lei])) })), 'Dove vi somigliate e dove no');
+  const NIENTE = /^Dove vi somigliate e dove no Per ora non c’è niente di netto da dire\./;
+  const uguali = await somiglianza('adoro');
+  assert.match(testoDi(uguali), NIENTE);
+  assert.ok(uguali.querySelector('.duo'));
+  const aVuoto = await somiglianza('no');
+  assert.match(testoDi(aVuoto), NIENTE);
+  assert.equal(aVuoto.querySelector('.duo'), null);
 });

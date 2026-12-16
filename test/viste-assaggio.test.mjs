@@ -371,14 +371,14 @@ test('app: gli elenchi che arrivano mentre si salva non fanno perdere niente; do
   tasto(doc, /Torna alla scheda/).click();
   await finche(() => location.hash === scheda);
   assert.equal(history.length, lunga);
-  await finche(() => doc.querySelector('.voti'));
+  await finche(() => doc.querySelector('.gusti a.voto'));
 });
 
 test('app: eliminare riporta indietro, e chi sta scrivendo non perde niente se l’altra persona cambia qualcosa', async () => {
   const c = casaFinta({ vini: [rosso()], assaggi: [{ ...assaggioProva('rosso'), id: 'un-altro' }] });
   const doc = await app('#scheda/casa/rosso', c);
-  await finche(() => doc.querySelector('.voti a'));
-  location.hash = doc.querySelector('.voti a').getAttribute('href');
+  await finche(() => doc.querySelector('.gusti a.voto'));
+  location.hash = doc.querySelector('.gusti a.voto').getAttribute('href');
   await finche(() => doc.querySelector('[data-salva]'));
   scegli(doc, 'voto', 'adoro');
   doc.altra('rosso', (v) => { v.prezzo = 12; });
@@ -394,7 +394,7 @@ test('app: eliminare riporta indietro, e chi sta scrivendo non perde niente se l
   tasto(doc, /^Elimina l’assaggio$/).click();
   tasto(doc, /^Elimina$/).click();
   await finche(() => location.hash === '#scheda/casa/rosso' && doc.querySelector('.azioni'));
-  await finche(() => !doc.querySelector('.voti'));
+  await finche(() => !doc.querySelector('.gusti a.voto'));
   assert.equal(c.assaggi.length, 0);
 });
 
@@ -555,13 +555,13 @@ test('app: "Togline una" si ricorda di averla tolta anche se gli elenchi arrivan
 
 // ── I voti nella scheda ──
 
-test('scheda: "I vostri voti" solo quando c’è un assaggio, sopra i tasti', async () => {
+test('scheda: il voto di chi l’ha assaggiato, che porta al suo assaggio, sopra i tasti', async () => {
   const vini = [rosso()];
-  assert.equal((await disegnaVista('scheda', ['casa', 'rosso'], casaFinta({ vini }))).querySelector('.voti'), null);
+  assert.equal((await disegnaVista('scheda', ['casa', 'rosso'], casaFinta({ vini }))).querySelector('.gusti a.voto'), null);
   const assaggi = [assaggioProva('rosso', { autore: 'lei', voto: 'mi-piace', data: '2025-11-14' })];
   const doc = await disegnaVista('scheda', ['casa', 'rosso'], casaFinta({ vini, assaggi }));
-  const voti = doc.querySelector('.voti');
-  assert.match(testoDi(voti), /I vostri voti.*Tu Non l’hai ancora assaggiato.*Dora Mi piace · 14 novembre 2025/);
+  const voti = doc.querySelector('.gusti .persone');
+  assert.match(testoDi(voti), /^Tu .+ Dora Mi piace · 14 novembre 2025$/);
   assert.equal(voti.querySelector('a').getAttribute('href'), '#assaggio/rosso/rosso-lei');
   assert.ok(voti.compareDocumentPosition(doc.querySelector('.azioni')) & 4, 'prima dei tasti');
 });

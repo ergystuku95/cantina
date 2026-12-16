@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { appFinta, disegnaVista, finche, tasto, testoDi } from './aiuti-dom.mjs';
+import { appFinta, assaggioProva, disegnaVista, finche, tasto, testoDi, vinoProva } from './aiuti-dom.mjs';
 import { casaConVoti } from './aiuti-casa.mjs';
 import { PERSONE } from './aiuti-gusto.mjs';
+import { candidati } from '../js/gusto.js';
 import { dimentica } from '../js/viste/stasera.js';
 
 const vista = (opzioni) => { dimentica(); return disegnaVista('stasera', [], opzioni); };
@@ -70,6 +71,40 @@ test('stasera: per me, le domande e le risposte sono per uno solo', async () => 
   assert.doesNotMatch(testoDi(solo.querySelector('main')), /Per chi\?|Insieme/, 'da soli non si chiede');
 });
 
+test('stasera: "Vale solo se è davvero" solo quando quel profilo serve a qualcosa', async () => {
+  const forse = (altro = {}) => vinoProva('p', { nome: 'Pigiato', tipologia: 'rosso', vit: { id: 'barbera', sicurezza: 'probabile' }, inCasa: 1, ...altro });
+  const votato = [assaggioProva('p', { voto: 'adoro' }), assaggioProva('p', { autore: 'lei', voto: 'adoro' })];
+  const avviso = async (casa, nome, ...scelte) => {
+    const doc = await vista(casaConVoti({ io: { ...PERSONE.leggeri, ...PERSONE.freschi }, lei: { ...PERSONE.potenti, ...PERSONE.morbidi }, ...casa }));
+    tocca(doc, ...scelte);
+    const x = idea(doc, nome);
+    assert.match(testoDi(x), /Pigiato/);
+    return x.querySelector('.avviso') && testoDi(x.querySelector('.avviso'));
+  };
+  const VALE = 'Vale solo se è davvero Barbera.';
+  assert.equal(await avviso({ vini: [forse()], assaggi: votato }, 'In casa', 'Niente', 'Fino a 10 €'), null, 'sono due voti');
+  assert.equal(await avviso({ vini: [forse()], assaggi: votato }, 'In casa', 'Pizza', 'Fino a 10 €'), VALE, 'il cibo lo dice il profilo');
+  assert.equal(await avviso({ vini: [forse({ inCasa: 0 })], assaggi: votato }, 'Un vino sicuro', 'Niente', 'Fino a 10 €'), VALE, 'il prezzo è quello del profilo');
+  assert.equal(await avviso({ vini: [forse({ inCasa: 0, prezzo: 8 })], assaggi: votato }, 'Un vino sicuro', 'Niente', 'Fino a 10 €'), null, 'il prezzo è quello pagato');
+  assert.equal(await avviso({ vini: [forse()], assaggi: votato.slice(0, 1) }, 'In casa', 'Niente', 'Fino a 10 €'), VALE, 'per Dora è un calcolo');
+  // Non si sa nemmeno di che tipo è: nessun giudizio, niente da avvisare.
+  const boh = vinoProva('p', { nome: 'Pigiato', den: { id: 'terre-di-chieti', sicurezza: 'probabile' }, inCasa: 1 });
+  assert.equal(await avviso({ vini: [boh] }, 'In casa', 'Niente', 'Fino a 10 €'), null);
+});
+
+test('stasera, per me: un’uva che ha assaggiato solo l’altra persona è nuova per te, non "mai assaggiata"', async () => {
+  const scelte = ['Per me', 'Rosso', 'Niente', 'Fino a 10 €'];
+  const io = PERSONE.leggeri;
+  const meta = async (c) => { const doc = await vista(c); tocca(doc, ...scelte); return testoDi(idea(doc, 'Uno da esplorare').querySelector('.formato')); };
+  const nessuno = casaConVoti({ io });
+  assert.match(await meta(nessuno), / · mai assaggiat[oa]$/);
+  const doc = await vista(nessuno);
+  tocca(doc, ...scelte);
+  const nome = testoDi(idea(doc, 'Uno da esplorare').querySelector('.nome-vino'));
+  const { tipo, id, tipologia } = candidati(nessuno.dati).find((c) => c.nome === nome);
+  assert.match(await meta(casaConVoti({ io, lei: { [`${tipo}:${id}${tipo === 'den' ? `:${tipologia}` : ''}`]: 'no' } })), / · nuov[oa] per te$/);
+});
+
 test('stasera: quello che manca si dice, non sparisce', async () => {
   const doc = await vista(tanti({ inCasa: {} }));
   tocca(doc, 'Pizza', 'Fino a 10 €');
@@ -128,4 +163,6 @@ test('stasera: chi non è nella casa', async () => {
   const doc = await vista({ accesso: { stato: 'pronto' } });
   assert.equal(testoDi(doc.querySelector('h1')), 'Stasera');
   assert.ok(tasto(doc, /^Accedi$/));
+  assert.match(testoDi(doc.body), /Entra per avere tre idee per stasera\./);
+  assert.doesNotMatch(testoDi(doc.body), /lista/);
 });

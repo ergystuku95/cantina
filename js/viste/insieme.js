@@ -6,7 +6,8 @@ import { candidati } from '../gusto.js';
 import { fascia } from '../gusto-voci.js';
 import { VINO } from '../gusto-parole.js';
 import { gustiCasa } from '../gusti-casa.js';
-import { assaggiatiInsieme, confrontoGusti, daFarProvare, mancanoInsieme, novitaComuni, sicuriComuni, somiglianze } from '../insieme.js';
+import { assaggiatiInsieme, confrontoGusti, daFarProvare, novitaComuni, sicuriComuni, somiglianze } from '../insieme.js';
+import { mancanoAVoi } from '../mancano.js';
 import { tipoSicuro } from '../modello-scheda.js';
 import { chi, conPreposizione } from '../persone.js';
 import { DOMANDE } from '../vocabolario.js';
@@ -29,16 +30,12 @@ const rigaCasa = ({ dati }, vino, ...sotto) => rigaVino({
   href: rotta('scheda', 'casa', vino.id), segno: goccia(tipoSicuro(vino, dati)), nome: vino.nome, meta: vino.produttore, sotto: el('span', { class: 'sotto' }, sotto),
 });
 
-/** Prima della soglia: quanti assaggi mancano, quali conviene fare, e i vini che hanno già il voto di tutti e due. */
-function ancoraPochi(ctx, { io, altro, tipologia }, { lei, vociIo, vociAltro }) {
-  const n = io + altro;
-  const diLei = conPreposizione(lei.nome).di;
-  const diChi = io && altro ? `: ${io} ${io === 1 ? 'tuo' : 'tuoi'} e ${altro} ${diLei}` : `, ${n > 1 ? 'tutti ' : ''}${io ? (n > 1 ? 'tuoi' : 'tuo') : diLei}`;
+/** Prima della soglia: quanti assaggi mancano, di che vini, e quelli che hanno già il voto di tutti e due. */
+function ancoraPochi(ctx, { testo, nota }, { vociIo, vociAltro }) {
   const gia = assaggiatiInsieme(vociIo, vociAltro);
   return [
     el('section', { class: 'vuota' }, icona('insieme', 'xg'),
-      el('p', {}, `${n === 1 ? 'Vi manca ancora 1 assaggio' : `Vi mancano ancora ${n} assaggi`}${diChi}. Poi qui trovate i vini giusti per tutti e due.`), ' ',
-      tipologia && el('p', { class: 'nota' }, n === 1 ? `Se è ${VINO[tipologia].un}, basta quello.` : `Se sono ${VINO[tipologia].tanti}, ci arrivate prima.`),
+      el('p', {}, `${testo} Poi qui trovate i vini giusti per tutti e due.`), ' ', nota && el('p', { class: 'nota' }, nota),
       el('div', { class: 'tasti' }, tastoScansiona())),
     gia.length > 0 && riquadro('gia', 'assaggiato', 'Già assaggiati insieme', aPezzi('gia', gia, (v) => rigaCasa(ctx, v, votiDi(ctx, v.id)), ALTRI)),
   ];
@@ -54,7 +51,7 @@ function farProvare(ctx, { lei, vociIo, vociAltro }) {
   const { casa, utente: { uid } } = ctx;
   const riga = (da, per) => (x) => rigaCasa(ctx, x.vino, votoDi(ctx, da, x.voto), ' ', giudizio(x.giudizio, { chi: chi(casa, uid, per) }));
   const [aLei, aMe] = [daFarProvare(vociIo, vociAltro), daFarProvare(vociAltro, vociIo)];
-  return (aLei.length > 0 || aMe.length > 0) && riquadro('provare', 'far-provare', 'Da far provare all’altro',
+  return (aLei.length > 0 || aMe.length > 0) && riquadro('provare', 'far-provare', 'Da far provare',
     aLei.length > 0 && gruppo(maiuscola(conPreposizione(lei.nome).a), aPezzi('a-lei', aLei, riga(uid, lei.uid), ALTRI)),
     aMe.length > 0 && gruppo('A te', aPezzi('a-me', aMe, riga(lei.uid, uid), ALTRI)));
 }
@@ -92,17 +89,18 @@ function confronto({ tipologia, io, altro }, suo) {
 function doveSomigliate({ casa, utente: { uid } }, { lei, vociIo, vociAltro }) {
   const frasi = somiglianze(vociIo, vociAltro, lei.nome);
   const gusti = confrontoGusti(vociIo, vociAltro);
-  return (frasi.length > 0 || gusti) && riquadro('somiglianze', 'somiglianze', 'Dove vi somigliate e dove no',
-    frasi.length > 0 && el('ul', { class: 'somiglianze' }, frasi.map(({ tipo, testo }) => el('li', {}, el('span', { class: tipo }, icona(tipo)), el('span', {}, testo)))),
+  return riquadro('somiglianze', 'somiglianze', 'Dove vi somigliate e dove no',
+    frasi.length ? el('ul', { class: 'somiglianze' }, frasi.map(({ tipo, testo }) => el('li', {}, el('span', { class: tipo }, icona(tipo)), el('span', {}, testo))))
+      : el('p', {}, 'Per ora non c’è niente di netto da dire.'),
     gusti && confronto(gusti, chi(casa, uid, lei.uid)));
 }
 
 export function disegna(contenitore, ctx) {
-  const prima = primaLaCasa(ctx, TITOLO);
+  const prima = primaLaCasa(ctx, TITOLO, 'Entra per vedere i vini giusti per tutti e due.');
   if (prima) { contenitore.replaceChildren(...prima); return; }
   const gusti = gustiCasa(ctx);
-  const mancano = gusti.lei && mancanoInsieme(gusti.vociIo, gusti.vociAltro);
-  const corpo = !gusti.lei ? daSoli() : mancano.io + mancano.altro > 0 ? ancoraPochi(ctx, mancano, gusti)
+  const mancano = gusti.lei && mancanoAVoi(gusti.vociIo, gusti.vociAltro, gusti.lei.nome);
+  const corpo = !gusti.lei ? daSoli() : mancano ? ancoraPochi(ctx, mancano, gusti)
     : [iSicuri, farProvare, leNovita, doveSomigliate].map((sezione) => sezione(ctx, gusti));
   contenitore.replaceChildren(...[indietro(ctx), el('h1', {}, TITOLO), ...corpo].filter(Boolean));
 }

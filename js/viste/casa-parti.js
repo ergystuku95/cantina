@@ -13,15 +13,16 @@ export const segnaGuasto = (e) => console.error('Non salvato:', e?.code ?? e?.na
 
 const aspetta = ({ accesso, casa, caricati }) => accesso?.stato !== 'guasto' && (accesso?.stato === 'in-arrivo' || casa?.attesa || (casa?.id && !caricati));
 
-function cosaManca(ctx) {
+function cosaManca(ctx, invito) {
   if (!ctx.accesso) return [el('p', {}, 'Qui serve l’accesso, che arriva presto.')];
   if (aspetta(ctx)) return [el('p', { class: 'attesa', role: 'status' }, 'Un attimo…')];
-  const [testo, tasto] = ctx.utente ? ['Prima serve la casa: nel tuo account c’è scritto cosa manca.', 'Vai al tuo account'] : ['Entra per vedere la lista e salvare i vini.', 'Accedi'];
+  const [testo, tasto] = ctx.utente ? ['Prima serve la casa: nel tuo account c’è scritto cosa manca.', 'Vai al tuo account'] : [invito, 'Accedi'];
   return [el('p', {}, testo), el('a', { class: 'tasto primario', href: rotta('accesso') }, icona('accedi'), tasto)];
 }
 
-/** I nodi da mostrare al posto di una pagina della casa, o null se ci si è dentro e i dati ci sono. */
-export const primaLaCasa = (ctx, titolo) => (ctx.casa?.id && ctx.caricati ? null : [indietro(ctx), el('h1', {}, titolo), ...cosaManca(ctx)]);
+/** I nodi da mostrare al posto di una pagina della casa, o null se ci si è dentro e i dati ci sono. `invito`: cosa c'è qui per chi entra. */
+export const primaLaCasa = (ctx, titolo, invito = 'Entra per vedere la lista e salvare i vini.') => (
+  ctx.casa?.id && ctx.caricati ? null : [indietro(ctx), el('h1', {}, titolo), ...cosaManca(ctx, invito)]);
 
 /** La riga al posto dei tasti in una scheda, o null se l'accesso non c'è o non si sa ancora chi c'è. */
 export function invito(ctx) {

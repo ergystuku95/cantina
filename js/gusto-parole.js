@@ -42,11 +42,13 @@ export const VINO = {
   dolce: nomi('Vino dolce', 'vini dolci'),
 };
 
+/** 'Serve ancora 1 assaggio', 'Servono ancora 3 assaggi'. */
+export const ancora = (n) => (n === 1 ? 'Serve ancora 1 assaggio' : `Servono ancora ${n} assaggi`);
 /** Da quantiMancano: 'Servono ancora 3 assaggi, almeno 1 di un rosso.' */
 export function servono({ mancano, dellaTipologia }, tipologia) {
   const di = `di ${dellaTipologia === 1 ? VINO[tipologia].un : VINO[tipologia].vini}`;
   const quali = !dellaTipologia ? '' : dellaTipologia === mancano ? ` ${di}` : `, almeno ${dellaTipologia} ${di}`;
-  return `${mancano === 1 ? 'Serve ancora 1 assaggio' : `Servono ancora ${mancano} assaggi`}${quali}.`;
+  return `${ancora(mancano)}${quali}.`;
 }
 
 /** Quello che vale per quasi tutti i vini di una tipologia: dirlo non insegna niente. */

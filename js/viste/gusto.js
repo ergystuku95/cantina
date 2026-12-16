@@ -2,10 +2,11 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
-import { frasiGusto, preferiti, quantiMancano, scoperte, SOGLIE } from '../gusto.js';
-import { servono, VINO } from '../gusto-parole.js';
+import { frasiGusto, preferiti, scoperte, SOGLIE } from '../gusto.js';
+import { VINO } from '../gusto-parole.js';
 import { gustiCasa } from '../gusti-casa.js';
-import { ETICHETTE_VOTO, TIPOLOGIE } from '../vocabolario.js';
+import { mancanoATe } from '../mancano.js';
+import { ETICHETTE_VOTO } from '../vocabolario.js';
 import { apribile } from './aperti.js';
 import { coloreUva, goccia, gruppo, iconaVoto, indietro, riquadro, rigaVino, tastoScansiona } from './parti.js';
 import { primaLaCasa } from './casa-parti.js';
@@ -19,11 +20,10 @@ const nessuno = () => el('section', { class: 'vuota' }, icona('gusto', 'xg'),
   el('p', {}, `Ancora nessun assaggio. Vota ${SOGLIE.minimoTotale} vini, almeno ${SOGLIE.minimoTipologia} dello stesso tipo: qui trovi cosa ti piace.`),
   el('div', { class: 'tasti' }, tastoScansiona()));
 
-/** Quanti assaggi mancano per la tipologia a cui ne mancano meno; null se di una si può già parlare. */
+/** Quanti assaggi mancano; null se di una tipologia si può già parlare. */
 function ancoraPochi(voci) {
-  const quante = (t) => voci.filter((v) => v.tipologia === t).length;
-  const [prima] = TIPOLOGIE.map((t) => ({ t, ...quantiMancano(voci, t) })).sort((a, b) => a.mancano - b.mancano || quante(b.t) - quante(a.t));
-  return prima.mancano ? riquadro('pochi', 'assaggiato', 'Ancora pochi assaggi', el('p', {}, `${servono(prima, prima.t)} Poi ti dico cosa ti piace.`), tastoScansiona()) : null;
+  const mancano = mancanoATe(voci);
+  return mancano && riquadro('pochi', 'assaggiato', 'Ancora pochi assaggi', el('p', {}, `${mancano} Poi ti dico cosa ti piace.`), tastoScansiona());
 }
 
 /** Una frase, e a un tocco i vini da cui viene. */
@@ -67,7 +67,7 @@ function leScoperte(voci) {
 }
 
 export function disegna(contenitore, ctx) {
-  const prima = primaLaCasa(ctx, TITOLO);
+  const prima = primaLaCasa(ctx, TITOLO, 'Entra per vedere cosa ti piace.');
   if (prima) { contenitore.replaceChildren(...prima); return; }
   const { vociIo } = gustiCasa(ctx);
   const pochi = vociIo.length ? ancoraPochi(vociIo) : null;

@@ -27,5 +27,10 @@ export function giudizio({ livello }, { di = null, chi = null, soloPallino = fal
     segno && soloPallino ? el('span', { class: 'nascosto' }, parola) : parola);
 }
 
+/** Un giudizio che viene dai conti sul profilo del vino: non un voto già dato, e non "non si sa". */
+export const calcolato = (g) => !!g?.perche && !g.assaggiato;
+/** Il profilo può venire da una zona o da un'uva solo probabili: quello che lo usa (`usato`) vale solo se sono quelle. */
+export const seDavvero = (m, usato) => (usato && m.dipendeDa ? `Vale solo se è davvero ${m.dipendeDa}.` : null);
+
 /** Cosa vogliono dire i tre pallini. */
 export const legenda = () => el('p', { class: 'legenda legenda-giudizi' }, Object.keys(FORME).map((livello) => [giudizio({ livello }), ' ']));

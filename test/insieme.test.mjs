@@ -2,8 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { candidati, perTe } from '../js/gusto.js';
 import {
-  assaggiatiInsieme, confrontoGusti, daFarProvare, daVotare, mancanoInsieme, novitaComuni, perVoi, sicuriComuni, somiglianze,
+  assaggiatiInsieme, confrontoGusti, daFarProvare, daVotare, novitaComuni, perVoi, sicuriComuni, somiglianze,
 } from '../js/insieme.js';
+import { VOTI } from '../js/vocabolario.js';
 import { assaggio, datiVeri, palato, persona, PERSONE, profilo, vino, voce } from './aiuti-gusto.mjs';
 
 const nomi = (vini) => vini.map((v) => v.nome);
@@ -25,6 +26,19 @@ test('per voi: serve il giudizio di tutti e due; nessuno lontano e almeno uno vi
   assert.equal(perVoi(POCHI, VICINO), null);
   assert.equal(perVoi(LONTANO, { livello: 'sconosciuto' }), null);
   assert.equal(perVoi(VICINO, null), null, 'una persona sola nella casa');
+});
+
+test('per voi: un vino già assaggiato conta per il suo voto, su tutte le coppie', () => {
+  const p = profilo('13233');
+  const con = (voto) => [voce('w1', voto, '13233')];
+  const buone = [];
+  for (const a of Object.keys(VOTI)) for (const b of Object.keys(VOTI)) if (perVoi(perTe(p, vino('w1'), con(a)), perTe(p, vino('w1'), con(b)))) buone.push(`${a} ${b}`);
+  assert.deepEqual(buone, ['adoro adoro', 'adoro mi-piace', 'mi-piace adoro', 'mi-piace mi-piace']);
+  const COSI_COSI = perTe(p, vino('w1'), con('cosi-cosi'));
+  assert.equal(perVoi(VICINO, COSI_COSI), false, 'vicino per chi non l’ha assaggiato, così così per chi sì');
+  assert.equal(perVoi(COSI_COSI, POCHI), false, 'del suo voto si sa già');
+  assert.equal(perVoi(COSI_COSI, null), null);
+  assert.equal(perVoi(perTe(p, vino('w1'), con('adoro')), DA_PROVARE), true);
 });
 
 test('i nostri sicuri: piaciuti a tutti e due, prima i voti più alti', () => {
@@ -131,15 +145,7 @@ test('il confronto dei gusti: la tipologia di cui tutti e due hanno più assaggi
   assert.deepEqual(confrontoGusti(a, b), { tipologia: 'bianco', io: palato('14-33'), altro: palato('13-23') });
 });
 
-// ── Quanto manca, e cosa c'è da votare ──
-test('quanti assaggi mancano a ciascuno: contano quelli della stessa tipologia', () => {
-  assert.deepEqual(mancanoInsieme([], []), { io: 5, altro: 5, tipologia: null });
-  assert.deepEqual(mancanoInsieme(ANNA, DORA), { io: 0, altro: 0, tipologia: 'rosso' });
-  assert.deepEqual(mancanoInsieme(ANNA, DORA.slice(0, 2)), { io: 0, altro: 3, tipologia: 'rosso' });
-  const [rossi, bianchi] = [[...tre('13233'), ...tre('13333')], [...tre('13-33', 'bianco'), ...tre('14-33', 'bianco')]];
-  assert.deepEqual(mancanoInsieme(rossi, [...bianchi, voce('r', 'no', '13333')]), { io: 0, altro: 2, tipologia: 'rosso' }, 'bastano di numero, ma non si incontrano');
-});
-
+// ── Cosa c'è da votare ──
 test('da votare: i vini che l’altra persona ha assaggiato con me e che non ho votato, i più recenti prima', () => {
   const vini = ['v1', 'v2', 'v3', 'v4', 'v5'].map((id) => vino(id, { id }));
   const assaggi = [

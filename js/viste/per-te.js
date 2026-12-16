@@ -9,9 +9,9 @@ import { chi } from '../persone.js';
 import { cercaBottiglia, daSalvare } from '../vini-casa.js';
 import { trovato } from '../trovati.js';
 import { NON_SALVATO, proponiAnnulla, segnaGuasto } from './casa-parti.js';
-import { giudizio, pillola } from './giudizi.js';
+import { calcolato, giudizio, pillola, seDavvero } from './giudizi.js';
 import { avviso, iconaTipologia, maiuscola } from './parti.js';
-import { voti } from './voti.js';
+import { votoUltimo, voti } from './voti.js';
 
 /** Come si giudica quello che c'è nella pagina: una bottiglia, o una denominazione o un vitigno come se fossero una novità da proporre. */
 function giudice({ dati, parametri: [, id] }, m) {
@@ -52,8 +52,11 @@ function cheVino(ctx, { bottiglia, tipologia, altreTipologie }) {
     el('div', { class: 'chips', role: 'group', 'aria-label': 'Che vino è?' }, tasti), esito);
 }
 
-// Il profilo può venire da una denominazione o da un'uva solo probabili: allora il giudizio vale solo se sono quelle.
-const seDavvero = (m, g) => !!m.dipendeDa && !!g?.perche && !g.assaggiato && avviso('avviso', `Vale solo se è davvero ${m.dipendeDa}.`);
+/** L'avviso se il giudizio poggia su un collegamento solo probabile. */
+function avvisoSe(m, g) {
+  const testo = seDavvero(m, calcolato(g));
+  return testo && avviso('avviso', testo);
+}
 
 function bloccoPerTe(ctx, m, mio) {
   const manca = m.profilo.stato !== 'completo' && !m.tipologia?.indovinata; // se non si sa che vino è, non si sa nemmeno se la sua scheda manca
@@ -61,18 +64,16 @@ function bloccoPerTe(ctx, m, mio) {
     pochi: () => [el('p', {}, 'Ancora pochi assaggi per dirlo.'), ' ', el('p', { class: 'nota' }, servono(mio, m.tipologia.id))],
     sconosciuto: () => [el('p', {}, 'Non ne so ancora abbastanza per dirti se ti piacerà.', manca && ' La scheda non c’è ancora.')],
   }[mio.livello] ?? (() => [!mio.assaggiato && pillola(mio.livello), ' ', el('p', { class: mio.assaggiato ? null : 'perche' }, mio.perche)]);
-  return el('div', { class: 'blocco' }, el('h2', {}, icona('gusto'), 'Per te'), ' ', testo(), seDavvero(m, mio), cheVino(ctx, m));
+  return el('div', { class: 'blocco' }, el('h2', {}, icona('gusto'), 'Per te'), ' ', testo(), avvisoSe(m, mio), cheVino(ctx, m));
 }
 
-function bloccoPerVoi({ casa, utente }, m, lei, mio, suo, iVoti) {
-  const nome = (uid) => el('span', { class: 'chi' }, chi(casa, utente.uid, uid));
-  // Chi l'ha già assaggiato ha il voto, che è qui sotto. Se del vino non si sa niente non c'è niente da dire nemmeno qui.
-  const righe = [[utente.uid, mio, 'tuoi'], [lei.uid, suo, 'suoi']].filter(([, g]) => !g.assaggiato && g.livello !== 'sconosciuto')
-    .map(([uid, g, di]) => [nome(uid), ' ', giudizio(g, { di }), ' ']);
-  const sigillo = perVoi(mio, suo) && [el('p', { class: 'sigillo' }, icona('spunta'), 'Buono per tutti e due'), ' '];
-  if (!righe.length && !sigillo && !iVoti) return null;
-  return el('div', { class: 'blocco' }, el('h2', {}, icona('insieme'), 'Per voi'), ' ', righe.length > 0 && el('div', { class: 'persone' }, righe), sigillo,
-    !seDavvero(m, mio) && seDavvero(m, suo), iVoti);
+/** Una riga a testa: il voto di chi l'ha assaggiato, il giudizio per chi no. null se del vino non si sa niente e nessuno l'ha assaggiato. */
+function bloccoPerVoi(ctx, m, lei, mio, suo, iVoti) {
+  if ([mio, suo].every((g) => g.livello === 'sconosciuto')) return null;
+  const righe = [[ctx.utente.uid, mio, 'tuoi'], [lei.uid, suo, 'suoi']].map(([uid, g, di]) => [
+    el('span', { class: 'chi' }, chi(ctx.casa, ctx.utente.uid, uid)), ' ', g.assaggiato ? votoUltimo(ctx, m.bottiglia.casa, uid) : giudizio(g, { di }), ' ']);
+  return el('div', { class: 'blocco' }, el('h2', {}, icona('insieme'), 'Per voi'), ' ', el('div', { class: 'persone' }, righe),
+    perVoi(mio, suo) && [el('p', { class: 'sigillo' }, icona('spunta'), 'Buono per tutti e due'), ' '], !avvisoSe(m, mio) && avvisoSe(m, suo), iVoti);
 }
 
 /** Il riquadro coi gusti, da un modello di modelloScheda; null se non si è nella casa. */

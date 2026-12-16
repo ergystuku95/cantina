@@ -2,13 +2,17 @@
 // Ovunque `vociIo` e `vociAltro` sono le voci di gusto.js; se nella casa c'è una persona sola, quelle dell'altra sono un elenco vuoto.
 import { confronto, dilloDi, ovvia, perImportanza, VINO } from './gusto-parole.js';
 import { distacco, fascia, piaciuta, vale } from './gusto-voci.js';
-import { maiAssaggiati, perGusto, perTe, perTeNovita, profiloPreferito, quantiMancano, senzaDoppioni, SOGLIE } from './gusto.js';
+import { maiAssaggiati, perGusto, perTe, perTeNovita, profiloPreferito, senzaDoppioni, SOGLIE } from './gusto.js';
 import { assaggiDi, schede, ultimoAssaggio } from './lista.js';
 import { CARATTERISTICHE, TIPOLOGIE, VOTI } from './vocabolario.js';
 
 const SI_SA = ['vicino', 'da-provare', 'lontano'];
-/** "Buono per tutti e due": nessuno lontano e almeno uno vicino. null se di uno dei due non si può ancora dire. */
+/**
+ * "Buono per tutti e due": nessuno lontano e almeno uno vicino; a chi l'ha già assaggiato dev'essere piaciuto. null se di uno dei due non si
+ * può ancora dire.
+ */
 export function perVoi(a, b) {
+  if (a && b && [a, b].some((g) => g.assaggiato && g.livello !== 'vicino')) return false;
   const livelli = [a?.livello, b?.livello];
   if (!livelli.every((l) => SI_SA.includes(l))) return null;
   return !livelli.includes('lontano') && livelli.includes('vicino');
@@ -54,17 +58,6 @@ export function novitaComuni(candidati, vociIo, vociAltro) {
   return senzaDoppioni(maiAssaggiati(candidati, [...vociIo, ...vociAltro])
     .map((c) => ({ ...c, giudizi: { io: perTeNovita(c, vociIo), altro: perTeNovita(c, vociAltro) } })).filter((c) => perVoi(c.giudizi.io, c.giudizi.altro)))
     .map((c) => ({ ...c, punteggio: Math.min(c.giudizi.io.punteggio, c.giudizi.altro.punteggio) })).sort(perGusto);
-}
-
-/**
- * Quanti assaggi mancano a ciascuno perché di una stessa tipologia si sappia il gusto di tutti e due: { io, altro, tipologia }.
- * `tipologia`: quella a cui manca meno, null se nessuno ha ancora assaggiato niente.
- */
-export function mancanoInsieme(vociIo, vociAltro) {
-  const quante = (t) => [...vociIo, ...vociAltro].filter((v) => v.tipologia === t).length;
-  const [prima] = TIPOLOGIE.map((t) => ({ io: quantiMancano(vociIo, t).mancano, altro: quantiMancano(vociAltro, t).mancano, tipologia: t }))
-    .sort((a, b) => (a.io + a.altro) - (b.io + b.altro) || quante(b.tipologia) - quante(a.tipologia));
-  return { ...prima, tipologia: quante(prima.tipologia) ? prima.tipologia : null };
 }
 
 // ── Dove vi somigliate ──

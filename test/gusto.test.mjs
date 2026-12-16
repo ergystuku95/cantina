@@ -294,14 +294,31 @@ test('il perché: se una bottiglia della stessa uva non è piaciuta, si dice', (
 });
 
 // ── Il mio gusto ──
-test('preferiti: al massimo tre, solo con una media positiva; prima la media, poi quanti vini', () => {
-  const scritta = (id) => id && { id, nome: id.toUpperCase() };
-  const con = (nome, voto, vit, den = null) => ({ ...voce(nome, voto, '13333'), vit: scritta(vit), den: scritta(den) });
-  const { vitigni, denominazioni } = preferiti([con('1', 'mi-piace', 'a'), con('2', 'mi-piace', 'a'), con('3', 'mi-piace', 'b'), con('4', 'adoro', 'c'), con('5', 'mi-piace', 'd'),
-    con('6', 'no', 'e'), con('7', 'adoro', 'e'), con('8', 'mi-piace', null, 'z')]);
-  assert.deepEqual(vitigni.map((x) => [x.id, x.nome, nomi(x.vini)]), [['c', 'C', ['4']], ['a', 'A', ['1', '2']], ['b', 'B', ['3']]]);
+const scritta = (id) => id && { id, nome: id.toUpperCase() };
+const con = (nome, voto, vit, den = null) => ({ ...voce(nome, voto, '13333'), sicuri: { vit: scritta(vit), den: scritta(den) } });
+test('preferiti: almeno due vini piaciuti, al massimo tre, solo con una media positiva; prima la media, poi quanti vini', () => {
+  const due = (id, primo, secondo) => [con(`${id}1`, primo, id), con(`${id}2`, secondo, id)];
+  const { vitigni, denominazioni } = preferiti([...due('a', 'mi-piace', 'mi-piace'), con('a3', 'mi-piace', 'a'), ...due('b', 'mi-piace', 'mi-piace'), ...due('c', 'adoro', 'mi-piace'),
+    ...due('d', 'mi-piace', 'mi-piace'), ...due('e', 'no', 'adoro'), con('f', 'adoro', 'f'), con('8', 'mi-piace', null, 'z'), con('9', 'adoro', null, 'z')]);
+  assert.deepEqual(vitigni.map((x) => [x.id, x.nome, nomi(x.vini)]), [['c', 'C', ['c1', 'c2']], ['a', 'A', ['a1', 'a2', 'a3']], ['b', 'B', ['b1', 'b2']]]);
   assert.deepEqual(denominazioni.map((x) => x.id), ['z']);
+  // Uno adorato e due così così: ne è piaciuto uno solo.
+  assert.deepEqual(preferiti([con('1', 'adoro', 'a'), con('2', 'cosi-cosi', 'a'), con('3', 'cosi-cosi', 'a')]), { denominazioni: [], vitigni: [] });
   assert.deepEqual(preferiti([]), { denominazioni: [], vitigni: [] });
+});
+
+test('preferiti e scoperte: un collegamento solo probabile non conta', () => {
+  const dati = datiProva();
+  const forse = (v) => ({ ...v, den: v.den && { ...v.den, sicurezza: 'probabile' }, vit: v.vit && { ...v.vit, sicurezza: 'probabile' } });
+  const vini = [vino('1', { den: 'chianti', vit: 'sangiovese' }), vino('2', { den: 'chianti', vit: 'sangiovese' })];
+  const voci = (elenco) => vociDi('a', elenco.map((v) => assaggio(v.id, 'a', 'adoro')), elenco, dati);
+  assert.deepEqual([preferiti(voci(vini)).denominazioni.length, preferiti(voci(vini)).vitigni.length], [1, 1]);
+  for (const incerti of [vini.map(forse), [vini[0], forse(vini[1])]]) assert.deepEqual(preferiti(voci(incerti)), { denominazioni: [], vitigni: [] });
+  assert.deepEqual(scoperte(voci(vini.map(forse))), { denominazioni: 0, regioni: 0, vitigni: 0 });
+  assert.deepEqual(scoperte(voci([vini[0], forse(vini[1])])), { denominazioni: 1, regioni: 1, vitigni: 1 });
+  // Scelto a mano è certo.
+  const amano = { ...vino('3'), den: { id: 'chianti', sicurezza: 'certo', manuale: true } };
+  assert.equal(scoperte(voci([amano])).denominazioni, 1);
 });
 
 test('scoperte: denominazioni, regioni e vitigni diversi; quello che non si sa non conta', () => {

@@ -54,8 +54,9 @@ export function valoriAssaggio({ risposte }, { palato, tipologia }) {
 }
 
 /**
- * Le voci di una persona, dall'assaggio più recente: { vino, assaggio, profilo, valori, tipologia, den, vit }. `vino`: quello della casa
- * unito al catalogo; `tipologia`: il suo id, null se non si sa o se è indovinata; `den` e `vit`: le voci dei dati, o null.
+ * Le voci di una persona, dall'assaggio più recente: { vino, assaggio, profilo, valori, tipologia, den, vit, sicuri }. `vino`: quello della
+ * casa unito al catalogo; `tipologia`: il suo id, null se non si sa o se è indovinata; `den` e `vit`: le voci dei dati, o null; `sicuri`:
+ * { den, vit }, le stesse ma null anche se il collegamento è solo probabile.
  */
 export function vociDi(uid, assaggi, vini, dati) {
   const suoi = assaggi.filter((a) => a.autore === uid);
@@ -65,7 +66,11 @@ export function vociDi(uid, assaggi, vini, dati) {
     const assaggio = ultimi.get(v.id);
     const m = modelloVino(vino, dati);
     const profilo = profiloCerto(m);
-    return { vino, assaggio, profilo, valori: valoriAssaggio(assaggio, profilo), tipologia: profilo.tipologia, den: m.den?.voce ?? null, vit: m.vit?.voce ?? null };
+    const sicura = (x) => (x?.sicura ? x.voce : null);
+    return {
+      vino, assaggio, profilo, valori: valoriAssaggio(assaggio, profilo), tipologia: profilo.tipologia, den: m.den?.voce ?? null, vit: m.vit?.voce ?? null,
+      sicuri: { den: sicura(m.den), vit: sicura(m.vit) },
+    };
   });
 }
 

@@ -101,22 +101,27 @@ export function perTe(profilo, vino, voci) {
 }
 
 // ── Il mio gusto ──
-/** Le denominazioni e i vitigni che piacciono di più, al massimo tre per elenco: { id, nome, vini }. */
+const MINIMO_PREFERITI = 2; // con un vino solo è piaciuto quel vino, non la zona o l'uva
+/** Le denominazioni e i vitigni certi che piacciono di più, al massimo tre per elenco: { id, nome, vini }. */
 export function preferiti(voci) {
   const migliori = (campo) => {
     const gruppi = new Map();
-    for (const v of voci) if (v[campo]) gruppi.set(v[campo].id, [...(gruppi.get(v[campo].id) ?? []), v]);
-    return [...gruppi.values()].map((g) => ({ voto: media(g.map((v) => VOTI[v.assaggio.voto])), g })).filter((x) => x.voto > 0)
-      .sort((a, b) => b.voto - a.voto || b.g.length - a.g.length || a.g[0][campo].nome.localeCompare(b.g[0][campo].nome, 'it')).slice(0, 3)
-      .map(({ g }) => ({ id: g[0][campo].id, nome: g[0][campo].nome, vini: g.map((v) => v.vino) }));
+    for (const v of voci) {
+      const voce = v.sicuri[campo];
+      if (voce) gruppi.set(voce.id, { voce, g: [...(gruppi.get(voce.id)?.g ?? []), v] });
+    }
+    return [...gruppi.values()].map(({ voce, g }) => ({ voce, voto: media(g.map((v) => VOTI[v.assaggio.voto])), g }))
+      .filter((x) => x.voto > 0 && x.g.filter(piaciuta).length >= MINIMO_PREFERITI)
+      .sort((a, b) => b.voto - a.voto || b.g.length - a.g.length || a.voce.nome.localeCompare(b.voce.nome, 'it')).slice(0, 3)
+      .map(({ voce: { id, nome }, g }) => ({ id, nome, vini: g.map((v) => v.vino) }));
   };
   return { denominazioni: migliori('den'), vitigni: migliori('vit') };
 }
 
-/** Quante denominazioni, regioni e vitigni diversi ha provato. */
+/** Quante denominazioni, regioni e vitigni diversi ha provato di sicuro. */
 export function scoperte(voci) {
-  const diversi = (valore) => new Set(voci.map(valore).filter(Boolean)).size;
-  return { denominazioni: diversi((v) => v.den?.id), regioni: diversi((v) => v.den?.regione), vitigni: diversi((v) => v.vit?.id) };
+  const diversi = (valore) => new Set(voci.map((v) => valore(v.sicuri)).filter(Boolean)).size;
+  return { denominazioni: diversi((s) => s.den?.id), regioni: diversi((s) => s.den?.regione), vitigni: diversi((s) => s.vit?.id) };
 }
 
 // ── Cosa si può proporre ──

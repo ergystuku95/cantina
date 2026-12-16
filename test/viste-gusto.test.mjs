@@ -9,7 +9,10 @@ import { gustiCasa } from '../js/gusti-casa.js';
 const vista = (opzioni) => disegnaVista('gusto', [], opzioni);
 const sezione = (doc, titolo) => [...doc.querySelectorAll('main section')].find((s) => testoDi(s.querySelector('h2') ?? s) === titolo);
 const hrefs = (nodo) => [...nodo.querySelectorAll('a.vino')].map((a) => a.getAttribute('href'));
-const mia = () => casaConVoti({ io: { ...PERSONE.leggeri, ...PERSONE.freschi }, lei: PERSONE.potenti });
+// Due bottiglie in più: senza, di ogni zona e di ogni uva ce n'è una sola.
+const IN_PIU = [vinoProva('lacrima-2', { nome: 'Lacrima', den: { id: 'lacrima-di-morro-d-alba', sicurezza: 'certo' }, tipologia: 'rosso' }),
+  vinoProva('corvina-2', { nome: 'Corvina', vit: { id: 'corvina', sicurezza: 'certo' }, tipologia: 'rosso' })];
+const mia = () => casaConVoti({ io: { ...PERSONE.leggeri, ...PERSONE.freschi }, lei: PERSONE.potenti, vini: IN_PIU, assaggi: IN_PIU.map((v) => assaggioProva(v.id)) });
 
 test('il mio gusto: ogni frase coi vini che la provano, che portano alla scheda', async () => {
   const c = mia();
@@ -35,6 +38,7 @@ test('il mio gusto: le zone e le uve preferite, e quante cose si sono scoperte',
   const { vociIo } = gustiCasa(c);
   const doc = await vista(c);
   const { denominazioni, vitigni } = preferiti(vociIo);
+  assert.deepEqual([denominazioni.map((d) => d.id), vitigni.map((v) => v.id)], [['lacrima-di-morro-d-alba'], ['corvina']]);
   assert.deepEqual(hrefs(sezione(doc, 'Le tue preferite')), [...denominazioni.map((d) => `#scheda/den/${d.id}`), ...vitigni.map((v) => `#scheda/vit/${v.id}`)]);
   assert.match(testoDi(sezione(doc, 'Le tue preferite')), new RegExp(`Denominazioni ${denominazioni[0].nome}.*Vitigni ${vitigni[0].nome}`));
   const s = scoperte(vociIo);
@@ -45,10 +49,10 @@ test('il mio gusto: con pochi assaggi quanti ne mancano, e quello che già si sa
   const pochi = { 'vit:pinot-nero': 'adoro', 'vit:nebbiolo': 'no' };
   const doc = await vista(casaConVoti({ io: pochi }));
   const manca = sezione(doc, 'Ancora pochi assaggi');
-  assert.match(testoDi(manca), /Servono ancora 3 assaggi, almeno 1 di un rosso\./);
+  assert.match(testoDi(manca), /Servono ancora 3 assaggi, e in tutto almeno 3 dello stesso tipo\. Poi ti dico cosa ti piace\./);
   assert.ok(tasto(manca, /Scansiona/));
   assert.equal(sezione(doc, 'Cosa ti piace'), undefined);
-  assert.match(testoDi(sezione(doc, 'Le tue preferite')), /Pinot nero/);
+  assert.equal(sezione(doc, 'Le tue preferite'), undefined, 'con un vino solo non è una preferenza');
   assert.ok(sezione(doc, 'Le tue scoperte'));
   // Tre rossi simili bastano già per una frase.
   const tre = { 'vit:nebbiolo': 'adoro', 'den:barolo:rosso': 'adoro', 'vit:aglianico': 'mi-piace' };
@@ -72,6 +76,8 @@ test('il mio gusto: nessun assaggio, e chi non è nella casa', async () => {
   assert.equal(doc.querySelectorAll('.riquadro').length, 0);
   const fuori = await vista({ accesso: { stato: 'pronto' } });
   assert.equal(testoDi(fuori.querySelector('h1')), 'Il mio gusto');
+  assert.match(testoDi(fuori.body), /Entra per vedere cosa ti piace\./);
+  assert.doesNotMatch(testoDi(fuori.body), /lista/);
   assert.ok(tasto(fuori, /^Accedi$/));
 });
 

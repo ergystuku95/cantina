@@ -3,6 +3,7 @@ import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
 import { dataEstesa, oggi } from '../assaggio.js';
+import { altro } from '../persone.js';
 import { bottone, indietro, riquadro } from './parti.js';
 import { risposta } from './scansiona-parti.js';
 import { segnaGuasto } from './casa-parti.js';
@@ -18,51 +19,63 @@ const CODICE = /^[A-Za-z0-9]{28}$/;
 const fatto = () => el('div', { class: 'riquadro risposta' }, icona('con-amici', 'xg'), el('h2', { tabindex: '-1' }, 'Fatto: ora siete in due.'), ' ',
   el('p', {}, 'L’altra persona vede la casa appena apre l’app.'));
 
+// Quello che si è scritto e a che punto si è: la pagina può ridisegnarsi in ogni momento, e non si deve ricominciare.
+// { pagina, codice, errore, fase: 'scrive' | 'conferma' | 'manda', da: quando è arrivata la domanda, rifai: ridisegna la zona che si vede }
+let inCorso = null;
+/** Chi esce dall'account non lascia il codice a chi entra dopo. */
+export const dimentica = () => { inCorso = null; };
+
+const DOPPIO_TOCCO_MS = 500; // "Sì, aggiungi" sta dove stava "Aggiungi alla casa": il secondo di due tocchi non conferma
+
 /** Il codice dell'altra persona, una conferma, e com'è andata. Che è andata bene si scrive con la pagina: resta anche se arriva la casa nuova. */
 function aggiungi(ctx) {
+  const pagina = history.state?.passo;
+  if (!inCorso || inCorso.pagina !== pagina) inCorso = { pagina, codice: '', errore: null, fase: 'scrive' };
+  const a = inCorso;
   const zona = el('section', { 'data-aggiungi-membro': '', 'aria-label': 'Aggiungi alla casa' });
-  const campo = el('input', { id: 'codice-membro', name: 'codice-membro', type: 'text', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done' });
-  const guasto = el('p', { class: 'errore', role: 'alert' });
-  const codice = () => campo.value.replace(/\s/g, '');
-  const modulo = el('form', { class: 'riquadro', novalidate: true, onsubmit: controlla }, el('h2', {}, icona('crea-account'), 'Aggiungi alla casa'),
+  const campo = el('input', { id: 'codice-membro', name: 'codice-membro', type: 'text', autocomplete: 'off', autocapitalize: 'none', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'done',
+    value: a.codice, oninput: () => { a.codice = campo.value; } });
+  const codice = () => a.codice.replace(/\s/g, '');
+  const passa = (fase, errore = null) => { Object.assign(a, { fase, errore }); a.rifai(); };
+
+  const modulo = () => el('form', { class: 'riquadro', novalidate: true, onsubmit: controlla }, el('h2', {}, icona('crea-account'), 'Aggiungi alla casa'),
     el('p', {}, 'Chiedi all’altra persona il suo codice personale: lo trova nell’app, in «Il tuo account».'),
     el('div', { class: 'campo' }, el('label', { class: 'etichetta-campo', for: 'codice-membro' }, icona('codice-personale'), 'Il suo codice'), campo),
-    guasto, el('button', { type: 'submit', class: 'tasto primario' }, 'Aggiungi alla casa'));
-
-  function correggi(testo) {
-    zona.replaceChildren(modulo);
-    guasto.replaceChildren(...errore(testo));
-    campo.focus();
+    el('p', { class: 'errore', role: 'alert' }, a.errore && errore(a.errore)), el('button', { type: 'submit', class: 'tasto primario' }, 'Aggiungi alla casa'));
+  function domanda() {
+    const manda = a.fase === 'manda';
+    const si = bottone(manda ? 'Un attimo…' : 'Sì, aggiungi', manda ? null : 'spunta', 'primario', () => { if (Date.now() - a.da >= DOPPIO_TOCCO_MS) invia(); });
+    const no = bottone('Annulla', null, '', () => passa('scrive'));
+    si.disabled = no.disabled = manda;
+    return risposta({ segno: 'con-amici', titolo: 'Aggiungere questa persona?', testo: 'Vedrà la lista e i tuoi voti. Poi dall’app non si può togliere.' }, si, no);
   }
+  const mostra = () => zona.replaceChildren(history.state?.aggiunta ? fatto() : a.fase === 'scrive' ? modulo() : domanda());
+  a.rifai = () => { mostra(); (a.fase === 'scrive' && !history.state?.aggiunta ? campo : zona.querySelector('h2')).focus(); };
+
   function controlla(e) {
     e.preventDefault();
-    guasto.replaceChildren();
-    if (!CODICE.test(codice())) { correggi('Il codice ha 28 lettere e numeri: copialo tutto.'); return; }
-    if (codice() === ctx.utente.uid) { correggi('È il tuo codice: serve quello dell’altra persona.'); return; }
-    const si = bottone('Sì, aggiungi', 'spunta', 'primario', () => manda(si, no));
-    const no = bottone('Annulla', null, '', () => { zona.replaceChildren(modulo); campo.focus(); });
-    const domanda = risposta({ segno: 'con-amici', titolo: 'Aggiungere questa persona?', testo: 'Vedrà la lista e i tuoi voti. Poi dall’app non si può togliere.' }, si, no);
-    zona.replaceChildren(domanda);
-    domanda.querySelector('h2').focus();
+    if (!CODICE.test(codice())) { passa('scrive', 'Il codice ha 28 lettere e numeri: copialo tutto.'); return; }
+    if (codice() === ctx.utente.uid) { passa('scrive', 'È il tuo codice: serve quello dell’altra persona.'); return; }
+    a.da = Date.now();
+    passa('conferma');
   }
-  async function manda(si, no) {
-    const { passo } = history.state ?? {};
-    si.disabled = no.disabled = true;
-    si.replaceChildren('Un attimo…');
+  async function invia() {
+    passa('manda');
+    const quiAncora = () => inCorso === a && history.state?.passo === pagina; // se no si è andati altrove, o si è usciti
     try {
       await ctx.archivio.aggiungiMembro(ctx.casa.id, codice());
     } catch (e) {
       segnaGuasto(e);
-      correggi(e?.code === 'permission-denied' ? 'Questo codice non è ancora autorizzato.' : NON_RIUSCITO);
+      const testo = e?.code === 'permission-denied' ? 'Questo codice non è ancora autorizzato.' : NON_RIUSCITO;
+      if (quiAncora()) passa('scrive', testo); else Object.assign(a, { fase: 'scrive', errore: testo });
       return;
     }
-    if (history.state?.passo !== passo) return; // intanto si è andati altrove
+    if (!quiAncora()) return;
+    dimentica();
     history.replaceState({ ...history.state, aggiunta: true }, '');
-    if (!zona.isConnected) { ctx.rinfresca(); return; } // la casa nuova è arrivata prima della risposta
-    zona.replaceChildren(fatto());
-    zona.querySelector('h2').focus();
+    if (document.querySelector('[data-aggiungi-membro]')) a.rifai(); else ctx.rinfresca(); // la casa nuova può essere arrivata prima della risposta
   }
-  zona.replaceChildren(history.state?.aggiunta ? fatto() : modulo);
+  mostra();
   return zona;
 }
 
@@ -104,7 +117,7 @@ function iMieiDati(ctx) {
     tasto.disabled = false;
   });
   return el('section', { class: 'riquadro miei-dati', 'aria-labelledby': 't-miei' }, el('h2', { id: 't-miei' }, icona('lista'), 'I tuoi dati'), ' ',
-    el('p', {}, 'Una copia dei vini della casa e dei tuoi assaggi, in un file.'), guasto, tasto, detto);
+    el('p', {}, `Un file con i vini della casa, i tuoi assaggi e il tuo nome.${altro(ctx.casa, ctx.utente.uid) ? ' Il nome e i voti dell’altra persona non ci sono.' : ''}`), guasto, tasto, detto);
 }
 
 // ── Le fonti ──

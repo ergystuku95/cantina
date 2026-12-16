@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { oggi } from '../js/assaggio.js';
 import { appFinta, casaFinta, datiProva, disegnaVista, finche, tasto, testoDi } from './aiuti-dom.mjs';
+import { dimentica } from '../js/viste/info.js';
 
+const apri = (opzioni) => { dimentica(); return disegnaVista('info', [], opzioni); };
 const CODICE = 'AbCdEfGhIjKlMnOpQrStUvWxYz12';
 const daSola = (cambia = {}, altro = {}) => casaFinta({ membri: ['io'], nomi: { io: 'Anna' }, cambia, ...altro });
 const rifiuta = (codice) => async () => { throw Object.assign(new Error('dettagli interni'), { code: codice }); };
@@ -12,11 +14,13 @@ function scrivi(doc, testo) {
   campo.value = testo;
   campo.dispatchEvent(new window.Event('input', { bubbles: true }));
 }
+const ATTESA = 520; // "Sì" non ascolta i tocchi per il primo mezzo secondo
+const conferma = async (doc) => { await new Promise((r) => setTimeout(r, ATTESA)); tasto(zona(doc), /^Sì, aggiungi$/).click(); };
 /** Il navigatore finto con cui un telefono condivide i file, o no. */
 const navigatore = (altro = {}) => Object.defineProperty(globalThis, 'navigator', { value: { onLine: true, ...altro }, configurable: true, writable: true });
 
 test('info: con una persona sola si aggiunge l’altra; le fonti ci sono, parola per parola', async () => {
-  const info = await disegnaVista('info', [], daSola());
+  const info = await apri(daSola());
   assert.ok(info.querySelector('[data-aggiungi-membro]'));
   assert.match(info.body.textContent, /Big Data Cogn\. Comput\. 2023, 7, 20/);
   assert.match(info.body.textContent, /ODbL/);
@@ -28,12 +32,12 @@ test('info: con una persona sola si aggiunge l’altra; le fonti ci sono, parola
 });
 
 test('info: in due non si aggiunge nessuno; senza accesso ci sono le fonti, non i dati di qualcuno', async () => {
-  const due = await disegnaVista('info', [], casaFinta());
+  const due = await apri(casaFinta());
   assert.equal(zona(due), null);
   assert.ok(tasto(due, /^Scarica i miei dati$/));
   assert.equal(tasto(due, /^Il tuo account$/).getAttribute('href'), '#accesso');
   for (const opzioni of [{ accesso: { stato: 'pronto' } }, { accesso: { stato: 'in-arrivo' } }, { accesso: null }]) {
-    const fuori = await disegnaVista('info', [], opzioni);
+    const fuori = await apri(opzioni);
     assert.equal(testoDi(fuori.querySelector('h1')), 'Info');
     assert.equal(zona(fuori), null);
     assert.equal(tasto(fuori, /Scarica/), undefined);
@@ -43,7 +47,7 @@ test('info: in due non si aggiunge nessuno; senza accesso ci sono le fonti, non 
 
 test('info: quanto è nuovo il catalogo, per esteso; prima che arrivi non si dice', async () => {
   const dati = datiProva((g) => { g.meta = { ...g.meta, aggiornato: '2026-12-16', controllato: '2026-12-20', vini: 3686 }; });
-  assert.match(testoDi((await disegnaVista('info', [], { dati })).body), /3\.686 vini.*aggiornat\S* il 16 dicembre 2026/);
+  assert.match(testoDi((await apri({ dati })).body), /3\.686 vini.*aggiornat\S* il 16 dicembre 2026/);
   let arriva;
   const doc = await (async () => {
     const avviata = appFinta('#info', casaFinta(), { carica: () => new Promise((r) => { arriva = r; }) });
@@ -57,14 +61,14 @@ test('info: quanto è nuovo il catalogo, per esteso; prima che arrivi non si dic
 
 test('info: un codice sbagliato si dice subito, senza chiedere al server', async () => {
   const c = daSola();
-  const doc = await disegnaVista('info', [], c);
+  const doc = await apri(c);
   for (const [scritto, detto] of [['', /28 lettere e numeri/], ['abc', /28 lettere e numeri/], [`${CODICE.slice(0, 27)}-`, /28 lettere e numeri/]]) {
     scrivi(doc, scritto);
     tasto(zona(doc), /^Aggiungi alla casa$/).click();
     assert.match(testoDi(zona(doc).querySelector('[role=alert]')), detto);
     assert.equal(doc.activeElement, zona(doc).querySelector('input'));
   }
-  const suo = await disegnaVista('info', [], daSola({}, { utente: { uid: CODICE, email: 'anna@example.com' } }));
+  const suo = await apri(daSola({}, { utente: { uid: CODICE, email: 'anna@example.com' } }));
   scrivi(suo, CODICE);
   tasto(zona(suo), /^Aggiungi alla casa$/).click();
   assert.match(testoDi(zona(suo).querySelector('[role=alert]')), /È il tuo codice/);
@@ -73,7 +77,7 @@ test('info: un codice sbagliato si dice subito, senza chiedere al server', async
 
 test('info: si aggiunge dopo una conferma che dice cosa vedrà; ci si può ripensare', async () => {
   const c = daSola({ aggiungiMembro: async () => {} });
-  const doc = await disegnaVista('info', [], c);
+  const doc = await apri(c);
   scrivi(doc, `  ${CODICE.slice(0, 10)} ${CODICE.slice(10)}\n`); // incollato con degli spazi
   tasto(zona(doc), /^Aggiungi alla casa$/).click();
   assert.match(testoDi(zona(doc)), /Vedrà la lista e i tuoi voti/);
@@ -82,7 +86,7 @@ test('info: si aggiunge dopo una conferma che dice cosa vedrà; ci si può ripen
   tasto(zona(doc), /^Annulla$/).click();
   assert.equal(zona(doc).querySelector('input').value.replace(/\s/g, ''), CODICE, 'il codice resta scritto');
   tasto(zona(doc), /^Aggiungi alla casa$/).click();
-  tasto(zona(doc), /^Sì, aggiungi$/).click();
+  await conferma(doc);
   await finche(() => /Fatto: ora siete in due\./.test(testoDi(zona(doc))));
   assert.deepEqual(c.scritto, [['aggiungiMembro', 'c', CODICE]]);
   assert.equal(zona(doc).querySelector('input'), null);
@@ -90,10 +94,10 @@ test('info: si aggiunge dopo una conferma che dice cosa vedrà; ci si può ripen
 
 test('info: se il server dice di no, solo che il codice non è autorizzato; per il resto si riprova', async () => {
   for (const [codice, detto] of [['permission-denied', 'Questo codice non è ancora autorizzato.'], ['unavailable', 'Non ci sono riuscito. Controlla la rete e riprova.']]) {
-    const doc = await disegnaVista('info', [], daSola({ aggiungiMembro: rifiuta(codice) }));
+    const doc = await apri(daSola({ aggiungiMembro: rifiuta(codice) }));
     scrivi(doc, CODICE);
     tasto(zona(doc), /^Aggiungi alla casa$/).click();
-    tasto(zona(doc), /^Sì, aggiungi$/).click();
+    await conferma(doc);
     await finche(() => zona(doc).querySelector('[role=alert]')?.textContent);
     assert.equal(testoDi(zona(doc).querySelector('[role=alert]')), detto);
     assert.doesNotMatch(testoDi(doc.body), /dettagli interni|denied/);
@@ -101,8 +105,72 @@ test('info: se il server dice di no, solo che il codice non è autorizzato; per 
   }
 });
 
+test('info: un doppio tocco non conferma', async () => {
+  const c = daSola({ aggiungiMembro: async () => {} });
+  const doc = await apri(c);
+  scrivi(doc, CODICE);
+  tasto(zona(doc), /^Aggiungi alla casa$/).click();
+  tasto(zona(doc), /^Sì, aggiungi$/).click();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.equal(c.scritto.length, 0);
+  assert.match(testoDi(zona(doc)), /Aggiungere questa persona\?/, 'la domanda resta');
+  await conferma(doc);
+  await finche(() => /Fatto/.test(testoDi(zona(doc))));
+  assert.equal(c.scritto.length, 1);
+});
+
+test('info: se la pagina si ridisegna non si perdono né il codice, né la domanda, né la risposta', async () => {
+  let rispondi;
+  const c = daSola({ aggiungiMembro: () => new Promise((_, no) => { rispondi = () => no(Object.assign(new Error(), { code: 'permission-denied' })); }) });
+  const doc = await apri(c);
+  scrivi(doc, CODICE);
+  await doc.ridisegna();
+  assert.equal(zona(doc).querySelector('input').value, CODICE, 'mentre si scrive');
+  tasto(zona(doc), /^Aggiungi alla casa$/).click();
+  await doc.ridisegna();
+  assert.match(testoDi(zona(doc)), /Aggiungere questa persona\?/, 'mentre si legge la domanda');
+  await conferma(doc);
+  await doc.ridisegna();
+  assert.match(testoDi(zona(doc)), /Un attimo…/, 'mentre si aspetta');
+  assert.ok([...zona(doc).querySelectorAll('button')].every((b) => b.disabled), 'non si manda due volte');
+  rispondi();
+  await finche(() => zona(doc).querySelector('[role=alert]')?.textContent);
+  for (const quando of ['subito', 'dopo un altro disegno']) {
+    assert.equal(testoDi(zona(doc).querySelector('[role=alert]')), 'Questo codice non è ancora autorizzato.', quando);
+    assert.equal(zona(doc).querySelector('input').value, CODICE, quando);
+    await doc.ridisegna();
+  }
+  assert.equal(c.scritto.length, 1);
+});
+
+test('info: il codice di prima non resta a un’altra visita, né a chi entra dopo', async () => {
+  dimentica();
+  const doc = await appFinta('#info', daSola());
+  await finche(() => zona(doc));
+  const scritto = () => zona(doc).querySelector('input').value;
+  scrivi(doc, CODICE);
+  location.hash = '#home';
+  await finche(() => doc.querySelector('.scansiona'));
+  location.hash = '#info';
+  await finche(() => zona(doc));
+  assert.equal(scritto(), '');
+  scrivi(doc, CODICE);
+  doc.esci();
+  await finche(() => !zona(doc));
+  doc.entra();
+  await finche(() => zona(doc));
+  assert.equal(scritto(), '');
+});
+
+test('info: cosa c’è nel file, detto com’è', async () => {
+  const testo = (doc) => testoDi(doc.querySelector('.miei-dati'));
+  assert.match(testo(await apri(casaFinta())), /Un file con i vini della casa, i tuoi assaggi e il tuo nome\. Il nome e i voti dell’altra persona non ci sono\./);
+  assert.doesNotMatch(testo(await apri(daSola())), /altra persona/);
+});
+
 test('info: "Fatto" resta anche quando arriva la casa con due persone, e alla visita dopo non c’è più', async () => {
   for (const primaLaCasaNuova of [true, false]) {
+    dimentica();
     const c = daSola({ aggiungiMembro: async (casaId, uid) => {
       const arriva = () => { c.casa = Object.assign(c.casa, { membri: ['io', uid] }); document.entra(); };
       if (primaLaCasaNuova) arriva(); else setTimeout(arriva, 20);
@@ -111,7 +179,7 @@ test('info: "Fatto" resta anche quando arriva la casa con due persone, e alla vi
     await finche(() => zona(doc));
     scrivi(doc, CODICE);
     tasto(zona(doc), /^Aggiungi alla casa$/).click();
-    tasto(zona(doc), /^Sì, aggiungi$/).click();
+    await conferma(doc);
     await finche(() => /Fatto: ora siete in due\./.test(testoDi(doc.body)));
     await new Promise((r) => setTimeout(r, 50));
     assert.match(testoDi(doc.body), /Fatto: ora siete in due\./);
@@ -129,7 +197,7 @@ const conCopia = (esporta = async () => COPIA) => casaFinta({ cambia: { esporta 
 
 test('info: i miei dati passano dalla condivisione del telefono, se sa condividere un file', async () => {
   const dati = [];
-  const doc = await disegnaVista('info', [], conCopia());
+  const doc = await apri(conCopia());
   navigatore({ canShare: ({ files }) => files.length === 1, share: async (x) => { dati.push(x); } });
   tasto(doc, /^Scarica i miei dati$/).click();
   await finche(() => /Fatto/.test(testoDi(doc.querySelector('.miei-dati'))));
@@ -142,7 +210,7 @@ test('info: i miei dati passano dalla condivisione del telefono, se sa condivide
 });
 
 test('info: chi chiude la condivisione non vede né "Fatto" né un errore', async () => {
-  const doc = await disegnaVista('info', [], conCopia());
+  const doc = await apri(conCopia());
   navigatore({ canShare: () => true, share: async () => { throw Object.assign(new Error(), { name: 'AbortError' }); } });
   const giu = tasto(doc, /^Scarica i miei dati$/);
   giu.click();
@@ -153,7 +221,7 @@ test('info: chi chiude la condivisione non vede né "Fatto" né un errore', asyn
 });
 
 test('info: se il telefono vuole un tocco nuovo, il file aspetta pronto', async () => {
-  const doc = await disegnaVista('info', [], conCopia());
+  const doc = await apri(conCopia());
   let volte = 0;
   navigatore({ canShare: () => true, share: async () => { if (++volte === 1) throw Object.assign(new Error(), { name: 'NotAllowedError' }); } });
   tasto(doc, /^Scarica i miei dati$/).click();
@@ -166,7 +234,7 @@ test('info: se il telefono vuole un tocco nuovo, il file aspetta pronto', async 
 });
 
 test('info: se il telefono non lascia condividere neanche al tocco dopo, il file si scarica', async () => {
-  const doc = await disegnaVista('info', [], conCopia());
+  const doc = await apri(conCopia());
   navigatore({ canShare: () => true, share: async () => { throw Object.assign(new Error(), { name: 'NotAllowedError' }); } });
   const scaricati = [];
   const vero = window.HTMLAnchorElement.prototype.click;
@@ -182,7 +250,7 @@ test('info: se il telefono non lascia condividere neanche al tocco dopo, il file
 });
 
 test('info: senza condivisione il file si scarica da un link; se non si riesce si dice', async () => {
-  const doc = await disegnaVista('info', [], conCopia());
+  const doc = await apri(conCopia());
   navigatore();
   const scaricati = [];
   const vero = window.HTMLAnchorElement.prototype.click;
@@ -192,7 +260,7 @@ test('info: senza condivisione il file si scarica da un link; se non si riesce s
   window.HTMLAnchorElement.prototype.click = vero;
   assert.deepEqual(scaricati, [[`cantina-${oggi()}.json`, 'blob:']]);
 
-  const senza = await disegnaVista('info', [], conCopia(rifiuta('unavailable')));
+  const senza = await apri(conCopia(rifiuta('unavailable')));
   tasto(senza, /^Scarica i miei dati$/).click();
   await finche(() => senza.querySelector('.miei-dati [role=alert]')?.textContent);
   assert.equal(testoDi(senza.querySelector('.miei-dati [role=alert]')), 'Non ci sono riuscito. Controlla la rete e riprova.');
@@ -203,7 +271,7 @@ test('info: la versione, corta, dalla copia dell’app; se non c’è non si dic
   const versione = async (nomi) => {
     if (nomi) globalThis.caches = { keys: async () => nomi };
     try {
-      const doc = await disegnaVista('info', [], {});
+      const doc = await apri({});
       await new Promise((r) => setTimeout(r, 10));
       return testoDi(doc.body).match(/Versione (\S+)/)?.[1] ?? null;
     } finally { delete globalThis.caches; }

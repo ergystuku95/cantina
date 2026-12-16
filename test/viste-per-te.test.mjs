@@ -37,7 +37,7 @@ test('scheda: un riquadro solo coi gusti, tra il vino e i tasti', async () => {
   assert.equal(gusti(doc).getAttribute('aria-label'), 'I vostri gusti');
   const sezioni = [...doc.querySelectorAll('main > section')].map((s) => s.className);
   assert.deepEqual(sezioni.slice(0, 3), ['riquadro etichetta', 'riquadro gusti', 'azioni']);
-  assert.deepEqual([...gusti(doc).querySelectorAll('h2, h3')].map(testoDi), ['Per te', 'Per voi', 'I vostri voti']);
+  assert.deepEqual([...gusti(doc).querySelectorAll('h2, h3')].map(testoDi), ['Per te', 'Per voi']);
 });
 
 test('per te: la pillola col livello e il perché, per ognuno dei tre', async () => {
@@ -57,7 +57,7 @@ test('per te: di un vino già assaggiato niente pillola, il voto è lì sotto', 
   const doc = await scheda(mille(), 'casa', 'vit:pinot-nero');
   assert.equal(perTe(doc).querySelector('.giudizio'), null);
   assert.match(testoDi(perTe(doc)), /L’hai già assaggiato e lo hai adorato\./);
-  assert.match(testoDi(gusti(doc).querySelector('.voti')), /Tu Lo adoro/);
+  assert.match(testoDi(perVoi(doc)), /Tu Lo adoro/);
 });
 
 test('per te: con pochi assaggi dice quanti ne mancano, e di che vino', async () => {
@@ -128,12 +128,38 @@ test('per voi: i due giudizi, e "Buono per tutti e due" quando è vero', async (
 test('per voi: chi l’ha già assaggiato ha il suo voto, l’altra persona il giudizio', async () => {
   const c = mille();
   const doc = await scheda(c, 'casa', 'vit:corvina'); // solo io
-  assert.equal(perVoi(doc).querySelectorAll('.giudizio').length, 1);
-  assert.match(testoDi(perVoi(doc)), /^Per voi Dora (Vicino|Da provare|Lontano).*I vostri voti Tu Lo adoro.*Dora Non l’ha ancora assaggiato$/);
+  assert.equal(perVoi(doc).querySelectorAll('.persone .giudizio').length, 1);
+  assert.match(testoDi(perVoi(doc)), /^Per voi Tu Lo adoro · \d+ \S+( \d{4})? Dora (Vicino ai suoi gusti|Da provare|Lontano dai suoi gusti)( Buono per tutti e due)?$/);
   const tutti = casaConVoti({ io: { 'vit:pinot-nero': 'adoro' }, lei: { 'vit:pinot-nero': 'mi-piace' } });
   const due = await scheda(tutti, 'casa', 'vit:pinot-nero');
   assert.equal(perVoi(due).querySelector('.giudizio'), null);
-  assert.match(testoDi(perVoi(due)), /^Per voi Buono per tutti e due I vostri voti/);
+  assert.match(testoDi(perVoi(due)), /^Per voi Tu Lo adoro · \d+ \S+( \d{4})? Dora Mi piace · \d+ \S+( \d{4})? Buono per tutti e due$/, 'i voti una volta sola');
+  // Il voto porta al suo assaggio, e chi usa VoiceOver sente di chi è.
+  const voti = [...perVoi(due).querySelectorAll('.persone a.voto')];
+  assert.deepEqual(voti.map((a) => a.getAttribute('href')), tutti.assaggi.map((a) => `#assaggio/${encodeURIComponent('vit:pinot-nero')}/${encodeURIComponent(a.id)}`));
+  assert.match(voti[1].getAttribute('aria-label'), /^Dora: Mi piace · /);
+  assert.ok(voti[1].querySelector('svg'));
+});
+
+test('per voi: sempre due righe, e "Buono per tutti e due" solo se è piaciuto a chi l’ha assaggiato', async () => {
+  const buoni = ['adoro', 'mi-piace'];
+  for (const a of [...buoni, 'cosi-cosi', 'no']) for (const b of [...buoni, 'cosi-cosi', 'no']) {
+    const doc = await scheda(casaConVoti({ io: { 'vit:pinot-nero': a }, lei: { 'vit:pinot-nero': b } }), 'casa', 'vit:pinot-nero');
+    assert.deepEqual([...perVoi(doc).querySelectorAll('.persone .chi')].map(testoDi), ['Tu', 'Dora'], `${a} ${b}`);
+    assert.equal(/Buono per tutti e due/.test(testoDi(gusti(doc))), buoni.includes(a) && buoni.includes(b), `${a} ${b}`);
+  }
+  // Uno dei due ha votato, dell'altro si sa il giudizio, o ancora niente.
+  const uno = await scheda(casaConVoti({ io: { 'vit:pinot-nero': 'adoro' } }), 'casa', 'vit:pinot-nero');
+  assert.match(testoDi(perVoi(uno)), /^Per voi Tu Lo adoro .* Dora Ancora pochi assaggi$/);
+  const ignoto = casaConVoti({ vini: [vinoProva('x')], assaggi: [assaggioProva('x', { autore: 'lei', voto: 'no' })] });
+  assert.match(testoDi(perVoi(await scheda(ignoto, 'casa', 'x'))), /^Per voi Tu Non si sa ancora Dora Non mi piace · /);
+});
+
+test('per voi: "I vostri voti" resta solo per gli assaggi di prima', async () => {
+  const c = casaConVoti({ io: { 'vit:pinot-nero': 'adoro' }, lei: { 'vit:pinot-nero': 'mi-piace' }, assaggi: [assaggioProva('vit:pinot-nero', { voto: 'no', data: '2026-01-10' })] });
+  const doc = await scheda(c, 'casa', 'vit:pinot-nero');
+  assert.match(testoDi(perVoi(doc)), /Buono per tutti e due I vostri voti Assaggi di prima \(1\) Tu Non mi piace · 10 gennaio( \d{4})?$/);
+  assert.equal(gusti(doc).querySelectorAll('.voti a.voto').length, 1);
 });
 
 test('per voi: con pochi assaggi lo dice di chi li ha; se del vino non si sa niente non c’è', async () => {

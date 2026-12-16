@@ -516,15 +516,32 @@ describe('archivio', { skip }, () => {
   test('esporta: la casa, i vini e solo i propri assaggi, in JSON', async () => {
     await casaDi('UID_ANNA', 'UID_DORA');
     const { salvaVino, salvaAssaggio, esporta } = telefono('UID_ANNA');
+    await semina('case/c1', { membri: ['UID_ANNA', 'UID_DORA'], nomi: { UID_ANNA: 'Anna', UID_DORA: 'Dora' } });
     await semina('case/c1/assaggi/di-dora', { ...ASSAGGIO, autore: 'UID_DORA' });
+    await semina('case/c1/vini/di-dora', { ...VINO, aggiuntoDa: 'UID_DORA' });
     await salvaVino('c1', { ...VINO, codice: CODICE });
-    await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: CODICE });
+    await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: CODICE, conChi: 'altro' });
     await finche(async () => (await sulServer('case/c1/assaggi')).length === 2);
     const e = JSON.parse(JSON.stringify(await esporta('c1', 'UID_ANNA')));
-    assert.deepEqual(e.casa, { id: 'c1', membri: ['UID_ANNA', 'UID_DORA'], nomi: {} });
-    assert.deepEqual(e.vini.map((v) => v.id), [CODICE]);
-    assert.match(e.vini[0].aggiunto, /^\d{4}-\d{2}-\d{2}T/);
+    assert.deepEqual(e.casa, { id: 'c1', nome: 'Anna' });
+    const mio = e.vini.find((v) => v.id === CODICE);
+    assert.equal(e.vini.length, 2);
+    assert.equal(mio.aggiuntoDa, 'UID_ANNA');
+    assert.equal('aggiuntoDa' in e.vini.find((v) => v.id !== CODICE), false);
+    assert.equal(e.assaggi[0].conChi, 'altro', 'chi c’era, senza dire chi è');
+    assert.doesNotMatch(JSON.stringify(e), /UID_DORA|Dora/, 'dell’altra persona né il nome né il codice');
+    assert.match(mio.aggiunto, /^\d{4}-\d{2}-\d{2}T/);
     assert.deepEqual(e.assaggi.map((a) => a.autore), ['UID_ANNA']);
     assert.match(e.esportato, /^\d{4}-/);
+  });
+
+  test('esporta: l’id della casa è il codice di chi l’ha creata, e all’altra persona non si dà', async () => {
+    await semina('case/UID_ANNA', { membri: ['UID_ANNA', 'UID_DORA'], nomi: { UID_ANNA: 'Anna', UID_DORA: 'Dora' } });
+    await semina('case/UID_ANNA/vini/suo', { ...VINO, aggiuntoDa: 'UID_ANNA' });
+    const e = JSON.parse(JSON.stringify(await telefono('UID_DORA').esporta('UID_ANNA', 'UID_DORA')));
+    assert.deepEqual(e.casa, { nome: 'Dora' });
+    assert.equal(e.vini.length, 1);
+    assert.doesNotMatch(JSON.stringify(e), /UID_ANNA|Anna/);
+    assert.deepEqual((await telefono('UID_ANNA').esporta('UID_ANNA', 'UID_ANNA')).casa, { id: 'UID_ANNA', nome: 'Anna' });
   });
 });

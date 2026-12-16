@@ -2,7 +2,7 @@
 import * as SDK from '../vendor/firebase.js';
 import { entro } from './firebase.js';
 import { assaggioDaSalvare, campiAssaggio, campiVino, unisciVino, vinoDaSalvare } from './dati-casa.js';
-import { pulisciNome } from './persone.js';
+import { nomeDi, pulisciNome } from './persone.js';
 
 // Quello che vale quando nel documento manca: chi legge passa sempre da leggiVino. `statoDal`, da quando il vino è in quello stato, può
 // mancare: non è mai cambiato, e vale `aggiunto`.
@@ -195,14 +195,16 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     await scrivi(rif, 'assaggio', F.deleteDoc(rif));
   }
 
-  // ── Copia dei propri dati ──
+  // ── Copia dei propri dati ── Della casa e dei vini, niente che dica chi è l'altra persona. `conChi` dice solo 'altro', non chi.
+  // L'id della casa è il codice di chi l'ha creata (vedi creaCasa): se è dell'altra persona resta fuori.
   async function esporta(casaId, uid) {
     const [casa, vini, assaggi] = await Promise.all([
       trovaCasa(uid), F.getDocs(raccolta(casaId, 'vini')), F.getDocs(F.query(raccolta(casaId, 'assaggi'), F.where('autore', '==', uid)))]);
     const inIso = (dati) => Object.fromEntries(Object.entries(dati).map(([c, v]) => [c, v?.toDate ? v.toDate().toISOString() : v]));
+    const soloMio = ({ aggiuntoDa, ...vino }) => (aggiuntoDa === uid ? { ...vino, aggiuntoDa } : vino);
     return {
-      esportato: new Date().toISOString(), casa,
-      vini: vini.docs.map(leggiVino).map(inIso), assaggi: assaggi.docs.map(leggi).map(inIso),
+      esportato: new Date().toISOString(), casa: { ...((casaId === uid || !casa?.membri?.includes(casaId)) && { id: casaId }), nome: nomeDi(casa, uid) },
+      vini: vini.docs.map(leggiVino).map(soloMio).map(inIso), assaggi: assaggi.docs.map(leggi).map(inIso),
     };
   }
 

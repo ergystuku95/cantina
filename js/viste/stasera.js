@@ -2,7 +2,7 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
-import { candidati } from '../gusto.js';
+import { candidati, maiAssaggiati } from '../gusto.js';
 import { gustiCasa } from '../gusti-casa.js';
 import { ultimoAssaggio } from '../lista.js';
 import { modelloVino } from '../modello-scheda.js';
@@ -12,7 +12,7 @@ import { percheManca } from '../stasera-manca.js';
 import { trovato } from '../trovati.js';
 import { intero } from '../vini-casa.js';
 import { CIBI, SPESE, TIPOLOGIE } from '../vocabolario.js';
-import { giudizio } from './giudizi.js';
+import { calcolato, giudizio, seDavvero } from './giudizi.js';
 import { avviso, bottone, coloreUva, euro, euroDaA, iconaTipologia, indietro, maiuscola } from './parti.js';
 import { primaLaCasa, votoDi } from './casa-parti.js';
 
@@ -31,32 +31,36 @@ export const dimentica = () => { scelte = DA_CAPO; };
 
 const quanto = ({ prezzo, dove }) => prezzo !== null && el('span', {}, icona(dove ?? 'prezzo'), dove ? `${euroDaA(prezzo)} ${DOVE[dove]}` : euro(prezzo));
 
-/** Un candidato: { meta, spesa, verso }, come quelli di un vino della casa. */
-function delCandidato({ voce: { tipo, id, tipologia }, ...x }, dati) {
+/** Un candidato: { meta, spesa, verso }, come quelli di un vino della casa. `vociAltro`: per me può essere nuovo e per l'altra persona no. */
+function delCandidato({ voce, ...x }, dati, vociAltro) {
+  const { tipo, id, tipologia } = voce;
   const den = tipo === 'den' && dati.mappaDen.get(id);
+  const nuovo = (o) => (maiAssaggiati([voce], vociAltro).length ? `mai assaggiat${o}` : `nuov${o} per te`);
   return {
-    meta: den ? [maiuscola(tipologia), den.tipo, den.regione, 'mai assaggiato'] : [coloreUva(tipologia), 'mai assaggiata'],
+    meta: den ? [maiuscola(tipologia), den.tipo, den.regione, nuovo('o')] : [coloreUva(tipologia), nuovo('a')],
     spesa: quanto(x), verso: rotta('scheda', tipo, id, ...(den ? [tipologia] : [])),
   };
 }
 
 /** Un vino della casa: { meta, spesa, verso, daSapere }. Quanto costa si dice solo se è da comprare. */
-function dellaCasa(quale, { voce, ...x }, dati) {
+function dellaCasa(quale, { voce, giudizi, ...x }, dati) {
   const m = modelloVino(voce, dati);
+  // Cosa viene dal profilo: se va bene col cibo, la fascia di prezzo, un giudizio. Due voti no.
+  const usato = scelte.cibo !== 'niente' || (quale === 'sicuro' && !!x.dove) || calcolato(giudizi.io) || calcolato(giudizi.altro);
   const bottiglie = `${voce.inCasa} ${voce.inCasa === 1 ? 'bottiglia' : 'bottiglie'}`;
   const dove = quale === 'inCasa' ? bottiglie : voce.inCasa > 0 ? `${bottiglie} in casa` : voce.stato === 'in-lista' ? 'nella lista' : 'da comprare';
   return {
     meta: [voce.produttore, m.den?.sicura && m.den.voce.tipo, dove], spesa: quale === 'sicuro' && quanto(x), verso: rotta('scheda', 'casa', voce.id),
-    daSapere: m.dipendeDa ? `Vale solo se è davvero ${m.dipendeDa}.` : m.profilo.avviso && `${m.profilo.avviso}.`,
+    daSapere: seDavvero(m, usato) ?? (usato && m.profilo.avviso && `${m.profilo.avviso}.`),
   };
 }
 
 /** Una delle tre idee. `manca`: la frase da mettere al suo posto, se non c'è. */
-function idea(ctx, quale, x, lei, manca) {
+function idea(ctx, quale, x, { lei, vociAltro }, manca) {
   const [segno, titolo] = IDEE[quale];
   const tipo = el('h3', { class: 'tipo' }, icona(segno), titolo);
   if (!x) return el('section', { class: 'riquadro proposta', 'aria-label': titolo }, tipo, ' ', el('p', {}, manca));
-  const { meta, spesa, verso, daSapere } = quale === 'esplora' ? delCandidato(x, ctx.dati) : dellaCasa(quale, x, ctx.dati);
+  const { meta, spesa, verso, daSapere } = quale === 'esplora' ? delCandidato(x, ctx.dati, vociAltro) : dellaCasa(quale, x, ctx.dati);
   // Chi l'ha già assaggiato ha il suo voto, gli altri il giudizio. Un candidato non è un vino della casa: voti non ne ha.
   const persona = (uid, g) => {
     const suo = quale !== 'esplora' && ultimoAssaggio(ctx.assaggi, x.voce.id, uid);
@@ -70,12 +74,12 @@ function idea(ctx, quale, x, lei, manca) {
 }
 
 /** Se non c'è proprio niente: cosa cambiare. `prove`: [cambio, nome del tasto], solo quelle che portano a qualcosa. */
-const nessuna = (s, prove, scegli) => el('section', { class: 'vuota' }, icona('stasera', 'xg'), el('h2', { tabindex: '-1' }, 'Nessuna idea'), ' ',
-  el('p', {}, `Con queste scelte non trovo niente. ${prove.length ? 'Cambiane una:' : `Prova a cambiare che vino e cosa ${s.perChi === 'io' ? 'mangi' : 'mangiate'}.`}`),
+const nessuna = (prove, scegli) => el('section', { class: 'vuota' }, icona('stasera', 'xg'), el('h2', { tabindex: '-1' }, 'Nessuna idea'), ' ',
+  el('p', {}, `Con queste scelte non trovo niente. ${prove.length ? 'Cambiane una:' : 'Prova a cambiare il vino e il cibo.'}`),
   prove.length > 0 && el('div', { class: 'tasti' }, prove.map(([cambio, nome]) => bottone(nome, null, 'tonale', () => scegli(cambio)))));
 
 export function disegna(contenitore, ctx) {
-  const prima = primaLaCasa(ctx, TITOLO);
+  const prima = primaLaCasa(ctx, TITOLO, 'Entra per avere tre idee per stasera.');
   if (prima) { contenitore.replaceChildren(...prima); return; }
   const { dati } = ctx;
   const gusti = gustiCasa(ctx);
@@ -110,9 +114,9 @@ export function disegna(contenitore, ctx) {
   function leIdee(s) {
     const trovate = proponi(s);
     const quante = Object.values(trovate).filter(Boolean).length;
-    if (!quante) return [nessuna(s, prove(s), cambia)];
+    if (!quante) return [nessuna(prove(s), cambia)];
     return [el('h2', { class: 'titolo-risposte', tabindex: '-1' }, `${['Un’idea', 'Due idee', 'Tre idee'][quante - 1]} per ${s.perChi === 'io' ? 'te' : 'voi'}`),
-      ...Object.keys(IDEE).map((quale) => idea(ctx, quale, trovate[quale], lei, !trovate[quale] && percheManca(quale, s, conti, trovate)))];
+      ...Object.keys(IDEE).map((quale) => idea(ctx, quale, trovate[quale], gusti, !trovate[quale] && percheManca(quale, s, conti, trovate)))];
   }
 
   /** Le prime idee arrivano sotto lo schermo, dopo l'ultima domanda: ci si porta lì. Dopo no, per non spostare la pagina a ogni tocco. */

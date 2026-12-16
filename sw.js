@@ -39,6 +39,7 @@ const ELENCO = [
   'js/insieme.js',
   'js/italiano.js',
   'js/lista.js',
+  'js/mancano.js',
   'js/miniatura.js',
   'js/modello-scheda.js',
   'js/ocr.js',
