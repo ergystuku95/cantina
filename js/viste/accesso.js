@@ -1,6 +1,7 @@
 // Entrare, il codice personale, la casa, uscire.
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
+import { rotta } from '../rotte.js';
 import { iniziale, nomeDi, NOME_MAX, pulisciNome } from '../persone.js';
 import { bottone, indietro, pagina } from './parti.js';
 import { risposta } from './scansiona-parti.js';
@@ -30,8 +31,9 @@ function codicePersonale(uid) {
 
 function conCodice(segno, titolo, spiega, uid, ...altri) {
   const { testo, detto, copia } = codicePersonale(uid);
-  return el('section', { class: 'riquadro risposta' }, icona(segno, 'xg'), titolo && el('h2', { tabindex: '-1' }, titolo),
-    testo, el('p', {}, spiega), detto, el('div', { class: 'tasti' }, copia, altri));
+  const frase = el('p', {}, spiega);
+  return el('section', { class: 'riquadro risposta' }, icona(segno, 'xg'), titolo ? [el('h2', {}, titolo), frase, testo] : [testo, frase], detto,
+    el('div', { class: 'tasti' }, copia, altri));
 }
 
 const campoNome = (valore) => el('div', { class: 'campo' },
@@ -73,7 +75,7 @@ function ilMioNome(ctx) {
 function senzaCasa(ctx) {
   const nome = campoNome('');
   const guasto = el('p', { class: 'errore', role: 'alert' });
-  const crea = bottone('Crea la casa', 'in-casa', 'primario', async () => {
+  const crea = bottone('Crea la casa', 'in-casa', 'tonale', async () => {
     guasto.replaceChildren();
     crea.disabled = true;
     crea.replaceChildren('Creo la casa…');
@@ -81,7 +83,7 @@ function senzaCasa(ctx) {
       await ctx.accesso.creaCasa(nome.querySelector('input').value); // la casa arriva da sola, e la pagina si ridisegna
     } catch (e) {
       if (e?.code === 'permission-denied') {
-        const chiedi = conCodice('con-amici', 'Chiedi di essere aggiunto alla casa', 'Mandalo a chi l’ha creata: poi questa pagina si aggiorna da sola.', ctx.utente.uid);
+        const chiedi = risposta({ segno: 'con-amici', titolo: 'La casa la crea l’altra persona', testo: 'Mandale il codice qui sopra.' });
         sezione.replaceWith(chiedi);
         chiedi.querySelector('h2').focus({ preventScroll: true });
         return;
@@ -91,8 +93,9 @@ function senzaCasa(ctx) {
       crea.replaceChildren(icona('in-casa'), 'Crea la casa');
     }
   });
-  const sezione = risposta({ segno: 'in-casa', titolo: 'Non hai ancora una casa', testo: 'La casa tiene insieme la lista, i vini e i voti di tutti e due.' }, nome, guasto, crea);
-  return sezione;
+  const sezione = risposta({ segno: 'in-casa', titolo: 'Se no, crea tu la casa', testo: 'Tiene insieme la lista, i vini e i voti di tutti e due.' }, nome, guasto, crea);
+  return el('div', {},
+    conCodice('codice-personale', 'L’altra persona ha già la casa?', 'Mandale questo codice. Quando ti aggiunge, questa pagina si aggiorna da sola.', ctx.utente.uid), sezione);
 }
 
 function laCasa(ctx) {
@@ -110,8 +113,10 @@ function laCasa(ctx) {
   }
   if (casa.errore) return risposta({ segno: 'non-risponde', titolo: 'Non riesco a leggere la casa', testo: 'Riprova tra poco.' }, riprova());
   if (!casa.id) return unAttimo();
+  const sola = casa.membri.length === 1;
   return el('section', { class: 'riquadro' }, el('div', { class: 'casa' }, icona('in-casa', 'g'),
-    el('p', {}, el('b', {}, 'La casa è pronta'), casa.membri.length > 1 ? 'Siete in due.' : 'Per ora ci sei solo tu.')), ilMioNome(ctx));
+    el('div', {}, el('p', {}, el('b', {}, 'La casa è pronta'), sola ? 'Per ora ci sei solo tu.' : 'Siete in due.'),
+      sola && el('a', { class: 'collegamento', href: rotta('info') }, 'Aggiungi l’altra persona', icona('avanti', 'm')))), ilMioNome(ctx));
 }
 
 /** "Esci", con una domanda se ci sono modifiche che il server non ha ancora: uscendo si perderebbero. */

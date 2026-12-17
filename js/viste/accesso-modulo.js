@@ -12,6 +12,7 @@ const FRASI = {
   'auth/invalid-credential': CREDENZIALI, 'auth/wrong-password': CREDENZIALI, 'auth/user-not-found': CREDENZIALI, 'auth/user-disabled': CREDENZIALI,
   'auth/invalid-email': 'Controlla l’email: sembra scritta male.',
   'auth/email-already-in-use': 'C’è già un account con questa email: tocca «Ho già un account».',
+  'auth/admin-restricted-operation': 'Non si possono creare nuovi account.',
   'auth/weak-password': 'Password troppo facile: prova con una più lunga.',
   'auth/too-many-requests': 'Troppi tentativi. Aspetta qualche minuto e riprova.',
 };

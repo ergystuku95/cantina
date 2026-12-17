@@ -105,6 +105,14 @@ test('gli errori: una frase semplice, e il tasto torna', async () => {
   assert.match(avvisi(doc), /Sei senza rete/);
 });
 
+test('se dalla console non si fanno più account nuovi, lo si dice', async () => {
+  const doc = await apri(accesso({ registra: async () => { throw errore('auth/admin-restricted-operation'); } }));
+  tasto(doc, /^Crea account$/).click();
+  riempi(doc, EMAIL, PAROLA);
+  await invia(doc);
+  assert.equal(avvisi(doc), 'Non si possono creare nuovi account.');
+});
+
 test('campi vuoti o sbagliati: si dice prima di chiedere al server', async () => {
   const a = accesso();
   const doc = await apri(a);
@@ -211,21 +219,31 @@ test('copia: lo dice; se non si può, il codice si seleziona', async () => {
   }
 });
 
-test('senza casa: si crea; se non si può, "Chiedi di essere aggiunto alla casa"', async () => {
+test('senza casa: il codice per chi ce l’ha già si vede subito, prima di "Crea la casa"', async () => {
+  const doc = await apri({ ...accesso(), utente: UTENTE, casa: null });
+  const testo = testoDi(doc.body);
+  assert.match(testo, /L’altra persona ha già la casa\? ?Mandale questo codice/);
+  assert.match(testo, /Il tuo codice personale: abc/);
+  assert.ok(tasto(doc, /^Copia$/));
+  assert.ok(testo.indexOf('abc') < testo.indexOf('Crea la casa'));
+  assert.ok(!tasto(doc, /Crea la casa/).classList.contains('primario'), 'è la seconda strada');
+});
+
+test('senza casa: si crea; se non si può, si dice che la crea l’altra persona, e il codice resta', async () => {
   const a = accesso({ creaCasa: async () => { throw errore('permission-denied'); } });
   const doc = await apri({ ...a, utente: UTENTE, casa: null });
-  assert.doesNotMatch(testoDi(doc.body), /codice personale/);
   campo(doc, 'nome').value = 'Anna';
   tasto(doc, /Crea la casa/).click();
   assert.equal(tasto(doc, /Creo la casa/).disabled, true);
   await passa();
   assert.deepEqual(a.detto, [['creaCasa', 'Anna']]);
-  assert.match(testoDi(doc.body), /Chiedi di essere aggiunto alla casa/);
-  assert.match(testoDi(doc.body), /Il tuo codice personale: abc/, 'serve a chi lo aggiunge');
+  assert.match(testoDi(doc.activeElement), /La casa la crea l’altra persona/);
+  assert.equal(testoDi(doc.body).match(/Il tuo codice personale: abc/g).length, 1, 'serve a chi lo aggiunge');
+  assert.equal(tasto(doc, /Crea la casa/), undefined);
   const giu = await apri({ ...accesso({ creaCasa: async () => { throw errore('unavailable'); } }), utente: UTENTE, casa: null });
   tasto(giu, /Crea la casa/).click();
   await passa();
-  assert.doesNotMatch(testoDi(giu.body), /Chiedi di essere aggiunto/);
+  assert.doesNotMatch(testoDi(giu.body), /la crea l’altra persona/);
   assert.ok(tasto(giu, /Crea la casa/), 'si può riprovare');
 });
 
@@ -246,6 +264,14 @@ test('se l’archivio non si apre si vede il guasto, non un’attesa senza fine;
   assert.ok(tasto(doc, /^Esci$/));
   tasto(doc, /Riprova/).click();
   assert.deepEqual(a.detto.map(([n]) => n), ['riprova']);
+});
+
+test('nella casa da soli: un collegamento porta dove si aggiunge l’altra persona; in due non c’è', async () => {
+  const aggiungi = (doc) => [...doc.querySelectorAll('main a')].find((a) => /Aggiungi l’altra persona/.test(a.textContent));
+  const sola = await apri({ ...accesso(), utente: UTENTE, casa: { id: 'c', membri: ['abc'] } });
+  assert.equal(aggiungi(sola).getAttribute('href'), '#info');
+  assert.ok(sola.querySelector('.riquadro').contains(aggiungi(sola)), 'accanto a "Per ora ci sei solo tu"');
+  assert.equal(aggiungi(await apri({ ...accesso(), utente: UTENTE, casa: { id: 'c', membri: ['abc', 'def'] } })), undefined);
 });
 
 test('nella casa: quanti si è, e chi è entrato', async () => {
