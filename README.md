@@ -14,8 +14,9 @@ Con gli emulatori accesi, `http://127.0.0.1:8080/?emulatore=1` prova l'accesso s
 
 ## Attribuzioni e licenze
 
-- Dati: [Open Food Facts](https://world.openfoodfacts.org/), licenza ODbL.
+- Vini: [Open Food Facts](https://world.openfoodfacts.org/), licenza ODbL. Il file `dati/catalogo.json` deriva da Open Food Facts ed è distribuito con la stessa licenza, [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- Foto delle bottiglie: Open Food Facts, licenza [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/deed.it).
+- Denominazioni: Wikipedia, i siti delle Regioni (per esempio Regione Piemonte e BuonaLombardia), Federdoc, Quattrocalici e altri siti del vino. Non è l'elenco ufficiale del Ministero.
+- Schede e prezzi: indicativi, scritti con l'aiuto di Claude (un'intelligenza artificiale) e controllati sulle fonti scritte in ogni scheda.
 - X-Wines: de Azambuja, R.X.; Morais, A.J.; Filipe, V. X-Wines: A Wine Dataset for Recommender Systems and Machine Learning. Big Data Cogn. Comput. 2023, 7, 20. https://doi.org/10.3390/bdcc7010020
-- L'elenco delle denominazioni proviene dal MASAF (Ministero dell'agricoltura, della sovranità alimentare e delle foreste).
-- Il file `dati/catalogo.json`, derivato da queste fonti, è distribuito con licenza [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - Icone: [Lucide](https://lucide.dev/) (licenza ISC), alcune ridisegnate nello stesso stile.

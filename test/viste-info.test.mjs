@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { oggi } from '../js/assaggio.js';
 import { appFinta, casaFinta, datiProva, disegnaVista, finche, tasto, testoDi } from './aiuti-dom.mjs';
 import { dimentica } from '../js/viste/info.js';
@@ -27,8 +28,20 @@ test('info: con una persona sola si aggiunge l’altra; le fonti ci sono, parola
   assert.ok(testoDi(info.body).includes('de Azambuja, R.X.; Morais, A.J.; Filipe, V. X-Wines: A Wine Dataset for Recommender Systems and Machine Learning. Big Data Cogn. Comput. 2023, 7, 20'));
   assert.ok(info.querySelector('a[href="https://world.openfoodfacts.org/"]'));
   assert.ok(info.querySelector('a[href="https://opendatacommons.org/licenses/odbl/1-0/"]'));
-  assert.match(info.body.textContent, /MASAF/);
   for (const a of info.querySelectorAll('a[href^="http"]')) assert.match(a.getAttribute('rel'), /noopener/);
+});
+
+test('info: di denominazioni, schede e foto si dice la fonte vera, qui e nel README', async () => {
+  const testo = testoDi((await apri({})).querySelector('[aria-labelledby="t-fonti"]'));
+  const readme = readFileSync('README.md', 'utf8');
+  for (const t of [testo, readme]) {
+    assert.doesNotMatch(t, /MASAF/);
+    assert.match(t, /Wikipedia.*Region.*Federdoc.*Quattrocalici/);
+    assert.match(t, /[Nn]on è l.elenco ufficiale del Ministero/);
+    assert.match(t, /indicativi.*Claude.*intelligenza artificiale.*fonti/);
+    assert.match(t, /CC BY-SA/);
+  }
+  assert.match(readme, /catalogo\.json`[^.]* deriva da Open Food Facts/);
 });
 
 test('info: in due non si aggiunge nessuno; senza accesso ci sono le fonti, non i dati di qualcuno', async () => {

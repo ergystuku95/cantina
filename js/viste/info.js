@@ -130,7 +130,9 @@ function fonti(dati) {
     fonte('Vini', ['Dati: Open Food Facts, licenza ODbL. Il catalogo dell’app deriva da questi dati e ha la stessa licenza.',
       aggiornato && `Ci sono ${vini.toLocaleString('it-IT', { useGrouping: 'always' })} vini, aggiornati il ${dataEstesa(aggiornato)}.`],
     fuori('https://world.openfoodfacts.org/', 'Open Food Facts'), fuori('https://opendatacommons.org/licenses/odbl/1-0/', 'Licenza ODbL')),
-    fonte('Denominazioni', ['L’elenco viene dal MASAF (Ministero dell’agricoltura, della sovranità alimentare e delle foreste).']),
+    fonte('Foto delle bottiglie', ['Open Food Facts, licenza CC BY-SA.'], fuori('https://creativecommons.org/licenses/by-sa/3.0/deed.it', 'Licenza CC BY-SA')),
+    fonte('Denominazioni', ['L’elenco viene da Wikipedia, dai siti delle Regioni (per esempio Piemonte e Lombardia), da Federdoc, Quattrocalici e altri siti del vino. Non è l’elenco ufficiale del Ministero.']),
+    fonte('Schede e prezzi', ['Sono indicativi: scritti con l’aiuto di Claude, un’intelligenza artificiale, e controllati sulle fonti che trovi in ogni scheda.']),
     fonte('X-Wines', ['de Azambuja, R.X.; Morais, A.J.; Filipe, V. X-Wines: A Wine Dataset for Recommender Systems and Machine Learning. Big Data Cogn. Comput. 2023, 7, 20'],
       fuori('https://doi.org/10.3390/bdcc7010020', 'Apri l’articolo')),
     fonte('Icone', ['Lucide, licenza ISC. Alcune sono ridisegnate nello stesso stile.'], fuori('https://lucide.dev/', 'Lucide')));
