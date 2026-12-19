@@ -1,7 +1,7 @@
 // I tasti di un vino: la lista, comprato, quante in casa. Le righe della lista usano le stesse mosse.
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
-import { rotta } from '../rotte.js';
+import { conCodice, rotta } from '../rotte.js';
 import { COMPRA, conMossa, fuoriLista, IN_LISTA, rovescio } from '../lista.js';
 import { cercaBottiglia, daSalvare, nellaCasa } from '../vini-casa.js';
 import { trovato } from '../trovati.js';
@@ -172,7 +172,7 @@ export function azioni(ctx) {
   if (!casa?.id || !caricati) return null;
   const nodo = el('section', { class: 'azioni', 'aria-label': 'Cosa vuoi fare' });
   if (fonte === 'den' || fonte === 'vit') {
-    nodo.append(el('a', { class: 'tasto primario', href: rotta('nuovo', 'scheda', fonte, id, ...(tipologia ? [tipologia] : [])) }, icona('aggiungi-lista'), 'Aggiungi alla lista'));
+    nodo.append(el('a', { class: 'tasto primario', href: conCodice(rotta('nuovo', 'scheda', fonte, id, ...(tipologia ? [tipologia] : [])), ctx) }, icona('aggiungi-lista'), 'Aggiungi alla lista'));
     return nodo;
   }
   const quante = contatore(ctx, id, 'In casa');

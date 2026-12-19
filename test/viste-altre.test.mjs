@@ -139,3 +139,26 @@ test('cerca: il testo sta nell’indirizzo, così Indietro lo ritrova', async ()
 });
 // jsdom segue il link in un secondo momento: qui l'indirizzo è ancora quello della ricerca.
 const rottaPrecedente = () => location.hash;
+
+test('cerca: un codice a barre si cerca come se fosse scansionato', async () => {
+  const doc = await disegnaVista('cerca');
+  scrivi(doc, '8 000000 000101');
+  assert.deepEqual(hrefs(doc, 'a.vino'), ['#scheda/catalogo/8000000000101']);
+  assert.match(testoDi(doc.querySelector('[role="status"]')), /^1 risultato$/);
+  scrivi(doc, '4012345678901');
+  assert.doesNotMatch(testoDi(doc.body), /Nessun risultato|meno lettere/);
+  assert.deepEqual(hrefs(doc, 'main a.tasto'), ['#scheda/catalogo/4012345678901'], 'la scheda lo chiede al catalogo online');
+  scrivi(doc, '4012345678902');
+  assert.match(testoDi(doc.body), /controlla le cifre/i);
+  assert.equal(doc.querySelector('main a.tasto'), null);
+});
+
+test('cerca: il codice che nessuno conosce segue solo chi un codice non ce l’ha, e resta tornando indietro', async () => {
+  const codice = '4012345678901';
+  const vini = [vinoProva('a-mano', { nome: 'Pecorino di zio' }), vinoProva('8000000000106', { codice: '8000000000106', nome: 'Pecorino due' })];
+  const doc = await disegnaVista('cerca', [], { ...casaFinta({ vini }), codice });
+  scrivi(doc, 'pecorino');
+  assert.deepEqual(hrefs(doc, 'a.vino').sort(), ['#scheda/casa/8000000000106', `#scheda/casa/a-mano?codice=${codice}`, '#scheda/catalogo/8000000000101', `#scheda/vit/pecorino?codice=${codice}`]);
+  doc.querySelector('a.vino').click();
+  assert.equal(rottaPrecedente(), `#cerca/pecorino?codice=${codice}`);
+});

@@ -1,5 +1,7 @@
 // Ricerca a mano tra i vini della casa, le denominazioni, i vitigni e i vini del catalogo. Pura.
+import { codiceScritto, trovaPerCodice } from './codici.js';
 import { normalizza } from './testo.js';
+import { nellaCasa } from './vini-casa.js';
 
 const MAX = 20;
 const GRUPPI = ['nostri', 'denominazioni', 'vitigni', 'vini'];
@@ -30,12 +32,18 @@ function indiceDi(dati) {
 /**
  * { nostri, denominazioni, vitigni, vini }, al massimo 20 per gruppo, più `altri` con quanti ne restano fuori.
  * `nostri`: i vini della casa; la stessa bottiglia non si ripete tra quelli del catalogo.
- * Ogni parola scritta deve essere l'inizio di una parola della voce; prima i nomi che iniziano col testo.
+ * Un codice a barre trova solo la sua bottiglia. Se no ogni parola scritta deve essere l'inizio di una parola della voce; prima i nomi che iniziano col testo.
  */
 export function trova(dati, testo, nostri = []) {
   const t = normalizza(testo);
   const esito = { nostri: [], denominazioni: [], vitigni: [], vini: [], altri: { nostri: 0, denominazioni: 0, vitigni: 0, vini: 0 } };
   if (t.length < 2) return esito;
+  const codice = codiceScritto(testo);
+  if (codice) {
+    const nostro = nellaCasa(codice, nostri);
+    const voce = trovaPerCodice(codice, dati.perCodice);
+    return { ...esito, ...(nostro ? { nostri: [nostro] } : voce && { vini: [voce] }) };
+  }
   const parole = t.split(' ').map((p) => ` ${p}`);
   const posto = (r) => (r.nome.startsWith(` ${t}`) ? 0 : r.nome.includes(` ${t}`) ? 1 : 2);
   const codici = new Set(nostri.map((v) => v.codice));

@@ -1,12 +1,14 @@
 // I pezzi della pagina Scansiona.
 import { el, elSvg } from '../dom.js';
 import { icona } from '../icone.js';
-import { rotta } from '../rotte.js';
+import { conCodice, rotta } from '../rotte.js';
 import { trova } from '../trova.js';
 import { paroleDaCercare } from '../candidati.js';
 import { avviso, bottone, daOpenFoodFacts, rigaDenominazione, rigaVitigno } from './parti.js';
 
-export const cercaAMano = (classe, parole = '') => el('a', { class: `tasto ${classe}`, href: parole ? rotta('cerca', parole) : rotta('cerca') }, icona('cerca'), 'Cerca a mano');
+/** `codice`: quello che nessuno conosce, se c'è; segue la ricerca. */
+const versoCerca = (parole, codice) => conCodice(rotta('cerca', ...[parole].filter(Boolean)), { codice });
+export const cercaAMano = (classe, { parole = '', codice = null } = {}) => el('a', { class: `tasto ${classe}`, href: versoCerca(parole, codice) }, icona('cerca'), 'Cerca a mano');
 
 /** Un tasto che apre la fotocamera del telefono. `alTocco` prima che si apra, `alAnnullo` se si torna senza foto. */
 export function tastoFoto(testo, segno, classe, { alFile, alTocco, alAnnullo }) {
@@ -55,10 +57,10 @@ function rigaCandidato({ tipo, id }, { mappaDen, mappaVit }) {
 }
 
 /** Le ipotesi lette sull'etichetta: si sceglie con un tocco. */
-export const elencoCandidati = (candidati, testo, dati, altraFoto) => [
+export const elencoCandidati = (candidati, testo, dati, codice, altraFoto) => [
   avviso('avviso', 'L’ho letto sulla foto: non è sicuro. Tocca il nome che vedi anche tu sull’etichetta.'),
   el('section', { class: 'riquadro candidati' }, el('ul', { class: 'elenco' }, candidati.map((c) => rigaCandidato(c, dati)))),
   el('div', { class: 'tasti' },
-    el('a', { class: 'tasto tonale', href: rotta('cerca', ...[daCercare(testo, dati)].filter(Boolean)) }, icona('cerca'), 'Nessuno di questi'),
+    el('a', { class: 'tasto tonale', href: versoCerca(daCercare(testo, dati), codice) }, icona('cerca'), 'Nessuno di questi'),
     altraFoto),
 ];

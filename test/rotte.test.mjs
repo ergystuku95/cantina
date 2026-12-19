@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rottaDa, rotta, NOMI_VISTE } from '../js/rotte.js';
+import { conCodice, rottaDa, rotta, NOMI_VISTE } from '../js/rotte.js';
 
 const HOME = { vista: 'home', parametri: [] };
 
@@ -25,6 +25,14 @@ test('rotta e rottaDa sono una l’inverso dell’altra', () => {
   const parametri = ['casa', "è un/vino d'oro #1 100%"];
   assert.deepEqual(rottaDa(rotta('scheda', ...parametri)), { vista: 'scheda', parametri });
   assert.equal(rotta('home'), '#home');
+});
+
+test('il codice a barre che segue la ricerca sta in fondo all’indirizzo, e non è un parametro', () => {
+  const scansionato = conCodice(rotta('cerca', 'cos’è?'), { codice: '4012345678901' });
+  assert.deepEqual(rottaDa(scansionato), { vista: 'cerca', parametri: ['cos’è?'], codice: '4012345678901', digitato: false });
+  assert.deepEqual(rottaDa(conCodice('#cerca', { codice: '96385074', digitato: true })), { vista: 'cerca', parametri: [], codice: '96385074', digitato: true });
+  assert.equal(conCodice(rotta('cerca', 'x?'), {}), rotta('cerca', 'x?'));
+  for (const h of ['#cerca?codice=abc', '#cerca?boh=4012345678901', '#cerca?']) assert.deepEqual(rottaDa(h), { vista: 'cerca', parametri: [] }, h);
 });
 
 test('tutte le rotte del progetto', () => {

@@ -41,7 +41,7 @@ export function disegna(contenitore, ctx) {
   let attivita = new AbortController();
   let modo = 'fermo'; // 'scanner' acceso, 'sospeso' in secondo piano, 'foto' mentre si sceglie una foto
   let cercato = null; // il codice che si sta cercando
-  let ignoto = null; // un codice che nessuno conosce: se poi si legge l'etichetta, è di quella bottiglia
+  let ignoto = null; // un codice che nessuno conosce: se poi si legge l'etichetta, o si cerca a mano, è di quella bottiglia
   let inizio = true; // prima schermata: Indietro esce; dalle altre ci riporta qui
   function comincia(nuovoModo = 'fermo') {
     attivita.abort();
@@ -156,10 +156,10 @@ export function disegna(contenitore, ctx) {
     }
     if (esito.errore && !(esito.errore instanceof ErroreRete)) console.error(esito.errore);
     const m = spiegaCodice(esito);
-    if (!m.riprova) ignoto = codice;
-    if (m.riprova) mostra('Scansiona', risposta(m, bottone('Riprova', 'ricomprerei', 'primario', () => cerca(codice)), cercaAMano('tonale')));
-    else if (esito.esito === 'non-vino') mostra('Scansiona', risposta(m, altraBottiglia('primario'), scattaEtichetta('tonale'), cercaAMano('tonale')));
-    else mostra('Scansiona', risposta(m, scattaEtichetta('primario'), cercaAMano('tonale'), altraBottiglia('')));
+    ignoto = esito.esito === 'non-vino' ? null : codice;
+    if (m.riprova) mostra('Scansiona', risposta(m, bottone('Riprova', 'ricomprerei', 'primario', () => cerca(codice)), cercaAMano('tonale', { codice })));
+    else if (!ignoto) mostra('Scansiona', risposta(m, altraBottiglia('primario'), scattaEtichetta('tonale'), cercaAMano('tonale')));
+    else mostra('Scansiona', risposta(m, scattaEtichetta('primario'), cercaAMano('tonale', { codice }), altraBottiglia('')));
   }
 
   async function daFoto(file) {
@@ -199,7 +199,7 @@ export function disegna(contenitore, ctx) {
     const m = testo.trim()
       ? { segno: 'non-so', titolo: 'Non riconosco nessun vino', testo: 'Ho letto la foto, ma non trovo zone o uve che conosco. Prova con la parte dove c’è il nome del vino.' }
       : { segno: 'etichetta', titolo: 'Non riesco a leggere l’etichetta', testo: 'Scattala dritta, da vicino, con tanta luce e senza riflessi.' };
-    mostra('Scansiona', risposta(m, scattaEtichetta('primario', 'Scatta un’altra foto'), cercaAMano('tonale', daCercare(testo, dati)), altraBottiglia('')));
+    mostra('Scansiona', risposta(m, scattaEtichetta('primario', 'Scatta un’altra foto'), cercaAMano('tonale', { parole: daCercare(testo, dati), codice: ignoto }), altraBottiglia('')));
   }
 
   // Qui la foto va bene: è mancata la rete. Si riprova con la stessa.
@@ -207,14 +207,14 @@ export function disegna(contenitore, ctx) {
     const m = tipo === 'senza-rete'
       ? { segno: 'senza-rete', titolo: 'Sei senza rete', testo: 'Per leggere le etichette la prima volta serve internet. Dopo funziona anche senza.' }
       : { segno: 'non-risponde', titolo: 'Non riesco a scaricare il lettore', testo: 'Serve solo la prima volta. Riprova tra poco.' };
-    mostra('Scansiona', risposta(m, bottone('Riprova', 'ricomprerei', 'primario', () => daEtichetta(file)), cercaAMano('tonale'), altraBottiglia('')));
+    mostra('Scansiona', risposta(m, bottone('Riprova', 'ricomprerei', 'primario', () => daEtichetta(file)), cercaAMano('tonale', { codice: ignoto }), altraBottiglia('')));
   }
 
   /** Mostra le ipotesi lette nel testo; falso se non ce ne sono. */
   function candidati(testo) {
     const trovati = estraiCandidati(testo, dati.indiceDen, dati.indiceVit, dati.mappaDen);
     if (!trovati.length) return false;
-    mostra('È uno di questi?', ...elencoCandidati(trovati, testo, dati, scattaEtichetta('', 'Scatta un’altra foto')));
+    mostra('È uno di questi?', ...elencoCandidati(trovati, testo, dati, ignoto, scattaEtichetta('', 'Scatta un’altra foto')));
     // Nella casa, prima della scheda si può salvare la bottiglia. Si guarda al tocco: la casa può arrivare dopo l'elenco.
     contenitore.querySelector('.candidati').addEventListener('click', (e) => {
       const a = e.target.closest('a');

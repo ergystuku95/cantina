@@ -68,8 +68,9 @@ export const modelloVino = (v, dati) => daVino(v, 'casa', dati);
 /** Una bottiglia, della casa o del catalogo: in più ha `bottiglia` (cercaBottiglia), e `tolti` ('den', 'vit') se si è detto "non lo so". */
 function daBottiglia(b, fonte, dati) {
   const tolti = ['den', 'vit'].filter((c) => b.vino[c]?.manuale && b.vino[c].id === null);
-  // Se l'ha letta chi scrive, il nome non viene da Open Food Facts.
-  const daOff = !!b.voce || !!(b.casa.codice && !b.casa.miniatura);
+  // Se l'ha letta o scritta chi la salva, il nome non viene da Open Food Facts: lì una zona o un'uva è sempre scelta a mano.
+  const aMano = b.casa?.miniatura || b.casa?.den?.manuale || b.casa?.vit?.manuale;
+  const daOff = !!b.voce || !!(b.casa.codice && !aMano);
   return { ...daVino(b.vino, fonte, dati), bottiglia: b, tolti, daOff };
 }
 

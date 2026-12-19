@@ -429,3 +429,34 @@ test('tornando ai nomi di una bottiglia, la foto e il codice di quella letta dop
 test('Scansiona non si ridisegna da sola: la fotocamera si spegnerebbe', () => {
   assert.equal(VISTE.scansiona.personali, undefined);
 });
+
+test('il codice che nessuno conosce segue chi cerca a mano; quello di un non-vino no', async () => {
+  const cerca = (a) => tasto(a.doc, /Cerca a mano/).getAttribute('href');
+  const dopo = async (cercaCodice, altro = {}) => {
+    const a = await apri({ cercaCodice, ...altro }, casaFinta());
+    a.leggi(IGNOTO);
+    await attimo();
+    return a;
+  };
+  const a = await dopo(async () => ({ esito: 'non-trovato' }), { leggiTesto: async () => testi.shift() });
+  assert.equal(cerca(a), `#cerca?codice=${IGNOTO}`);
+  const testi = ['Zzyx', 'CHIANTI'];
+  scatta(a.doc, /Leggi l’etichetta/);
+  await finche(() => ha(a.doc, /Non riconosco nessun vino/));
+  assert.equal(cerca(a), `#cerca/Zzyx?codice=${IGNOTO}`);
+  scatta(a.doc, /un’altra foto/);
+  await finche(() => a.doc.querySelector('a.vino'));
+  assert.equal(tasto(a.doc, /Nessuno di questi/).getAttribute('href'), `#cerca/CHIANTI?codice=${IGNOTO}`);
+
+  const senza = await dopo(async () => { throw new ErroreRete('senza-rete'); });
+  assert.equal(cerca(senza), `#cerca?codice=${IGNOTO}`, 'senza rete il codice resta da collegare');
+  const birra = await dopo(async () => ({ esito: 'non-vino', nome: 'Birra' }), { leggiTesto: async () => 'CHIANTI' });
+  assert.equal(cerca(birra), '#cerca');
+  scatta(birra.doc, /Leggi l’etichetta/);
+  await finche(() => birra.doc.querySelector('a.vino'));
+  assert.equal(etichettaTenuta().codice, null);
+  const altra = await dopo(async () => ({ esito: 'non-trovato' }));
+  tasto(altra.doc, /un’altra bottiglia/).click();
+  await attimo();
+  assert.equal(cerca(altra), '#cerca', 'un’altra bottiglia, un altro codice');
+});

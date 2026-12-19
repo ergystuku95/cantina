@@ -73,3 +73,13 @@ test('i vini della casa: per nome corretto e produttore, e la stessa bottiglia u
   assert.deepEqual(nomi(trova(datiProva(), 'pecorino', casa).nostri), ['Il nostro bianco'], 'si trova anche col nome del catalogo');
   assert.deepEqual(trova(datiProva(), 'pecorino').nostri, []);
 });
+
+test('un codice a barre trova la sua bottiglia: quella della casa, se no quella del catalogo', () => {
+  const d = datiProva((g) => { g.catalogo[3].codice = '0036000291452'; });
+  assert.deepEqual(nomi(trova(d, '8 000000 000101').vini), ['Pecorino Terre di Chieti']);
+  assert.deepEqual(nomi(trova(d, '036000291452').vini), ['Chianti'], 'con 12 cifre è lo stesso');
+  const casa = [{ id: 'x', codice: '8000000000101', nome: 'Il nostro bianco', produttore: null }];
+  const r = trova(d, '8000000000101', casa);
+  assert.deepEqual([nomi(r.nostri), r.vini], [['Il nostro bianco'], []]);
+  assert.deepEqual(trova(d, '4012345678901', casa), { nostri: [], denominazioni: [], vitigni: [], vini: [], altri: { nostri: 0, denominazioni: 0, vitigni: 0, vini: 0 } });
+});

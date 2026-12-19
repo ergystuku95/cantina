@@ -1,18 +1,18 @@
 // La scheda di un vino, di una denominazione o di un vitigno.
 import { el, elSvg, soloHttps } from '../dom.js';
 import { icona } from '../icone.js';
-import { rotta } from '../rotte.js';
+import { conCodice, rotta } from '../rotte.js';
 import { modelloScheda } from '../modello-scheda.js';
 import { cifraGiusta } from '../codici.js';
 import { cercaCodice } from '../off.js';
 import { ricorda, trovato } from '../trovati.js';
 import { spiegaCodice } from '../esiti-codice.js';
-import { daSalvare } from '../vini-casa.js';
+import { daSalvare, nellaCasa } from '../vini-casa.js';
 import { azioni } from './azioni.js';
 import { perTePerVoi } from './per-te.js';
 import { mettiVotoAltri } from './altri.js';
-import { invito, primaLaCasa, segnaGuasto } from './casa-parti.js';
-import { avviso, coloreUva, daOpenFoodFacts, elencoO, iconaTipologia, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
+import { invito, NON_SALVATO, primaLaCasa, segnaGuasto } from './casa-parti.js';
+import { avviso, bottone, coloreUva, daOpenFoodFacts, elencoO, iconaTipologia, indietro, maiuscola, pagina, rigaVitigno, tastoCerca, tastoHome } from './parti.js';
 import { palato, profumiEAbbinamenti, provaAnche, temperaturaEPrezzi } from './profilo-vino.js';
 
 export const personali = ['utente', 'casa', 'vini', 'assaggi', 'accesso', 'caricati'];
@@ -102,7 +102,7 @@ function testata(m, ctx) {
 const scelta = ({ den, scelte, tipologia }, ctx) => el('div', { class: 'chips scelta-tipologia', role: 'group', 'aria-label': 'Quale tipologia' },
   scelte.map((t) => el('button', {
     type: 'button', class: 'chip', 'aria-pressed': String(t === tipologia.id),
-    onclick: () => ctx.vai(rotta('scheda', 'den', den.voce.id, t), { sostituisci: true }),
+    onclick: () => ctx.vai(conCodice(rotta('scheda', 'den', den.voce.id, t), ctx), { sostituisci: true }),
   }, iconaTipologia({ id: t, sicura: true }), maiuscola(t))));
 
 function inArrivo({ uve, dipendeDa }) {
@@ -154,6 +154,25 @@ function salvaDaSola({ bottiglia: b }, { casa, caricati, archivio, utente }) {
   archivio.salvaVino(casa.id, daSalvare(b.vino, utente.uid)).catch((e) => { salvate.delete(k); segnaGuasto(e); }); // riaprendo la scheda si riprova
 }
 
+/** Cercando il codice che nessuno conosce si è arrivati a un vostro vino che un codice non ce l'ha: se è la stessa bottiglia lo prende. */
+function suoCodice({ bottiglia: b }, ctx) {
+  const { casa, caricati, vini, archivio, utente, codice } = ctx;
+  if (!codice || !caricati || !b?.casa || b.casa.codice || nellaCasa(codice, vini)) return null;
+  const guasto = el('p', { class: 'errore', role: 'alert' });
+  const si = bottone('Sì, collegalo', 'spunta', 'tonale', async () => {
+    guasto.replaceChildren();
+    si.disabled = true;
+    try {
+      await archivio.salvaVino(casa.id, daSalvare(b.casa, utente.uid, { id: b.casa.id, codice })); // il vino nuovo arriva da solo, e la domanda sparisce
+    } catch (e) {
+      segnaGuasto(e);
+      guasto.replaceChildren(icona('attenzione'), NON_SALVATO);
+      si.disabled = false;
+    }
+  });
+  return el('section', { class: 'riquadro' }, el('p', {}, `Il codice che hai ${ctx.digitato ? 'scritto' : 'scansionato'} è di questo vino?`), guasto, si);
+}
+
 // Se la pagina si ridisegna mentre si aspetta, la domanda resta quella di prima.
 const domande = new Map();
 function chiedi(codice, ctx) {
@@ -177,7 +196,8 @@ async function inDiretta(contenitore, ctx) {
   }
   const { titolo, testo, riprova, daOff } = spiegaCodice(esito);
   const riprovaQui = () => el('button', { type: 'button', class: 'tasto primario', onclick: () => inDiretta(contenitore, ctx) }, 'Riprova');
-  contenitore.replaceChildren(...pagina(ctx, titolo, testo, riprova ? riprovaQui() : tastoHome(), tastoCerca()));
+  contenitore.replaceChildren(...pagina(ctx, titolo, testo, riprova ? riprovaQui() : tastoHome(),
+    tastoCerca(conCodice(rotta('cerca'), { codice: esito.esito !== 'non-vino' && codice, digitato: true }))));
   if (daOff) contenitore.append(daOpenFoodFacts());
 }
 
@@ -197,6 +217,7 @@ function mostra(contenitore, ctx, m) {
   contenitore.replaceChildren(...[
     indietro(ctx),
     testata(m, ctx),
+    suoCodice(m, ctx),
     m.scelte.length > 0 && scelta(m, ctx),
     perTePerVoi(ctx, m),
     azioni(ctx) ?? invito(ctx),

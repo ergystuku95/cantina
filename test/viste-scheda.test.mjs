@@ -256,7 +256,7 @@ test('la scheda in diretta che non arriva: non trovato, non è un vino, senza re
   for (const [cercaCodice, testo] of casi) {
     const doc = await disegnaVista('scheda', ['catalogo', '4000000000051'], { strumenti: { cercaCodice } });
     assert.match(testoDi(doc.querySelector('h1')), testo);
-    assert.ok(doc.querySelector('a.tasto[href="#cerca"]'));
+    assert.ok(doc.querySelector('a.tasto[href^="#cerca"]'));
     assert.equal(/licenza ODbL/.test(testoDi(doc.body)), /un vino/.test(testo.source), 'da dove viene, se c’è un dato');
   }
   // dopo la rete torna: Riprova
@@ -278,4 +278,16 @@ test('se si esce mentre la scheda aspetta, non scrive più niente', async () => 
   rispondi({ esito: 'vino', voce: inDiretta('4000000000075') });
   await attesa;
   assert.doesNotMatch(testoDi(document.body), /Riesling/);
+});
+
+test('un codice scritto in Cerca che nessuno conosce: da lì si continua a cercare col codice; se non è un vino no', async () => {
+  const codice = '4012345678901';
+  const cerca = async (esito) => {
+    const doc = await disegnaVista('scheda', ['catalogo', codice], { strumenti: { cercaCodice: async () => { if (esito instanceof Error) throw esito; return esito; } } });
+    await new Promise((r) => setTimeout(r, 5));
+    return [...doc.querySelectorAll('main a')].find((a) => /^Cerca$/.test(testoDi(a))).getAttribute('href');
+  };
+  assert.equal(await cerca({ esito: 'non-trovato' }), `#cerca?digitato=${codice}`);
+  assert.equal(await cerca(new ErroreRete('senza-rete')), `#cerca?digitato=${codice}`);
+  assert.equal(await cerca({ esito: 'non-vino', nome: 'Birra' }), '#cerca');
 });

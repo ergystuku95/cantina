@@ -25,7 +25,7 @@ export function indietro(ctx) {
 export const bottone = (testo, segno, classe, fai) => el('button', { type: 'button', class: `tasto ${classe}`.trim(), onclick: fai }, segno && icona(segno), testo);
 export const tastoHome = () => el('a', { class: 'tasto primario', href: '#home' }, 'Torna alla home');
 export const tastoScansiona = () => el('a', { class: 'tasto primario', href: '#scansiona' }, icona('scansiona'), 'Scansiona');
-export const tastoCerca = () => el('a', { class: 'tasto tonale', href: '#cerca' }, icona('cerca'), 'Cerca');
+export const tastoCerca = (verso = '#cerca') => el('a', { class: 'tasto tonale', href: verso }, icona('cerca'), 'Cerca');
 
 /** Una pagina con solo un titolo, una frase e qualche tasto. */
 export const pagina = (ctx, titolo, testo, ...tasti) => [

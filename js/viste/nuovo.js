@@ -2,10 +2,10 @@
 // Ci si arriva dall'etichetta letta ('etichetta', con la sua foto) o da "Aggiungi alla lista" in una scheda ('scheda').
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
-import { rotta } from '../rotte.js';
+import { conCodice, rotta } from '../rotte.js';
 import { IN_LISTA } from '../lista.js';
 import { normalizza } from '../testo.js';
-import { scelta } from '../vini-casa.js';
+import { nellaCasa, scelta } from '../vini-casa.js';
 import { riduciMiniatura } from '../miniatura.js';
 import { etichettaTenuta, tieniEtichetta } from '../etichetta-letta.js';
 import { bottone, indietro, pagina, tastoCerca, tastoHome } from './parti.js';
@@ -17,10 +17,9 @@ const campo = (id, testo, segno, opzioni, nota) => el('div', { class: 'gruppo ca
   el('label', { class: 'etichetta-campo', for: id }, icona(segno), testo, nota && el('span', {}, nota)),
   el('input', { id, name: id, type: 'text', maxlength: 200, autocomplete: 'off', autocapitalize: 'words', ...opzioni }));
 
-/** La stessa bottiglia già nella casa: stesso nome, produttore e scelta. Senza produttore non si può sapere; con due codici diversi sono due. */
-const giaNostra = (vini, nuovo) => (normalizza(nuovo.produttore) ? vini.find((v) => normalizza(v.nome) === normalizza(nuovo.nome)
-  && normalizza(v.produttore) === normalizza(nuovo.produttore) && v.den?.id === nuovo.den?.id
-  && (!v.codice || !nuovo.codice || v.codice === nuovo.codice)) : null);
+/** La stessa bottiglia: stesso nome, produttore e scelta. Senza produttore non si può sapere; con due codici diversi sono due. */
+const stessa = (v, nuovo) => normalizza(nuovo.produttore) && normalizza(v.nome) === normalizza(nuovo.nome)
+  && normalizza(v.produttore) === normalizza(nuovo.produttore) && v.den?.id === nuovo.den?.id && (!v.codice || !nuovo.codice || v.codice === nuovo.codice);
 
 export function disegna(contenitore, ctx) {
   const { dati, parametri: [da, tipo, id, tipologia] } = ctx;
@@ -33,6 +32,9 @@ export function disegna(contenitore, ctx) {
 
   // La foto si prepara mentre si scrive; se non riesce, il vino si salva senza.
   const etichetta = daEtichetta ? etichettaTenuta() : null;
+  // Quello della bottiglia scansionata, se nessuno lo conosce.
+  const codice = (daEtichetta ? etichetta?.codice : ctx.codice) ?? null;
+  const diChi = () => (codice ? nellaCasa(codice, ctx.vini) : null);
   const foto = el('div', { class: 'foto vera ritaglio', hidden: true });
   const riduci = ctx.strumenti?.riduciMiniatura ?? riduciMiniatura;
   const miniatura = !etichetta?.file ? Promise.resolve(null) : riduci(etichetta.file).then((indirizzo) => {
@@ -60,10 +62,13 @@ export function disegna(contenitore, ctx) {
       const { archivio, casa, utente } = ctx;
       const vino = {
         nome: nome.value, produttore: produttore.value, ...scelta(nome.value, { [tipo]: id, tipologia }, dati),
-        codice: etichetta?.codice ?? null, miniatura: await miniatura, stato: daEtichetta ? 'visto' : IN_LISTA.stato, aggiuntoDa: utente.uid,
+        codice, miniatura: await miniatura, stato: daEtichetta ? 'visto' : IN_LISTA.stato, aggiuntoDa: utente.uid,
       };
-      const gia = giaNostra(ctx.vini, vino);
-      const salvato = gia && !daEtichetta ? await archivio.aggiornaVino(casa.id, gia.id, IN_LISTA) : await archivio.salvaVino(casa.id, { ...vino, id: gia?.id });
+      if (diChi() && !stessa(diChi(), vino)) vino.codice = null; // è di un altro vino: non si tocca
+      const gia = ctx.vini.find((v) => stessa(v, vino));
+      let salvato = gia?.id;
+      if (!gia || daEtichetta || vino.codice) salvato = await archivio.salvaVino(casa.id, { ...vino, id: gia?.id });
+      if (gia && !daEtichetta) await archivio.aggiornaVino(casa.id, salvato, IN_LISTA);
       if (daEtichetta) tieniEtichetta(null);
       if (!ctx.segnale.aborted) ctx.vai(rotta('scheda', 'casa', salvato), { sostituisci: true });
     } catch (errore) {
@@ -74,12 +79,13 @@ export function disegna(contenitore, ctx) {
     }
   }
 
-  const salta = () => ctx.vai(rotta('scheda', tipo, id, ...(tipologia ? [tipologia] : [])), { sostituisci: true });
+  const salta = () => ctx.vai(conCodice(rotta('scheda', tipo, id, ...(tipologia ? [tipologia] : [])), { codice }), { sostituisci: true });
   contenitore.replaceChildren(
     indietro(ctx), el('h1', {}, titolo),
     el('form', { class: 'riquadro modulo', novalidate: true, onsubmit: invia },
       el('div', { class: 'nuovo-vino' }, foto, el('p', { class: 'formato' },
         tipo === 'den' ? [`Denominazione: ${voce.nome} `, el('span', { class: 'sigla' }, voce.tipo)] : `Vitigno: ${voce.nome}`)),
-      gNome, gProduttore, guasto,
+      gNome, gProduttore,
+      codice && !diChi() && el('p', { class: 'nota' }, `Lo colleghiamo al codice che hai ${ctx.digitato ? 'scritto' : 'scansionato'}.`), guasto,
       el('div', { class: 'tasti' }, salva, daEtichetta && bottone('Salta', null, '', salta))));
 }

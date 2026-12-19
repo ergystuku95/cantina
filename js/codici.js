@@ -9,6 +9,12 @@ export function cifraGiusta(codice) {
   return (10 - (somma % 10)) % 10 === controllo;
 }
 
+/** Il codice a barre scritto in un campo, anche con gli spazi che ha sull'etichetta; null se è un altro testo. */
+export function codiceScritto(testo) {
+  const cifre = String(testo ?? '').replace(/\s/g, '');
+  return /^(\d{8}|\d{12}|\d{13})$/.test(cifre) ? cifre : null;
+}
+
 /** Un UPC-A è un EAN-13 con lo zero davanti: lo stesso prodotto si può trovare scritto nei due modi. Prima quello a 13. */
 export function forme(codice) {
   if (/^\d{12}$/.test(codice)) return [`0${codice}`, codice];

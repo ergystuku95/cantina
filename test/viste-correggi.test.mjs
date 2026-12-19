@@ -208,3 +208,77 @@ test('Cerca trova i vini della casa, in cima', async () => {
   assert.deepEqual([...doc.querySelectorAll('a.vino')].map((a) => a.getAttribute('href')), [`#scheda/casa/${CODICE_PECORINO}`, '#scheda/vit/pecorino']);
   assert.equal(doc.querySelector('.vino b'), null);
 });
+
+// ── Il codice scansionato ──
+const SCANSIONATO = '4011112222330';
+const chianti = { id: 'chianti', sicurezza: 'certo', manuale: true };
+const righe = (doc) => [...doc.querySelectorAll('a.vino')];
+
+test('dal codice sconosciuto alla lista passando da Cerca: il vino prende il codice; tornando a cercare altro, no', async () => {
+  const c = casaFinta();
+  const doc = await appFinta(`#cerca?codice=${SCANSIONATO}`, c);
+  await finche(() => doc.querySelector('input[type="search"]'));
+  scrivi(doc, 'terre di chieti');
+  righe(doc).find((a) => /den/.test(a.getAttribute('href'))).click();
+  await finche(() => tasto(doc, /^Rosso$/));
+  tasto(doc, /^Rosso$/).click(); // cambiare tipologia non lo perde
+  await finche(() => tasto(doc, /Aggiungi alla lista/) && /rosso/.test(location.hash));
+  tasto(doc, /Aggiungi alla lista/).click();
+  await finche(() => campo(doc, 'produttore'));
+  assert.match(testoDi(doc.querySelector('form')), /Lo colleghiamo al codice che hai scansionato\./);
+  await invia(doc);
+  await finche(() => location.hash.startsWith('#scheda/casa'));
+  assert.deepEqual(c.vini.map((v) => [v.id, v.codice, v.stato, v.tipologia]), [[SCANSIONATO, SCANSIONATO, 'in-lista', 'rosso']]);
+  assert.doesNotMatch(testoDi(doc.querySelector('.fonti')), /Open Food Facts/, 'il nome l’ha scritto chi ha la bottiglia');
+
+  location.hash = '#home';
+  await finche(() => doc.querySelector('.scansiona'));
+  doc.querySelector('a.cerca').click();
+  await finche(() => doc.querySelector('input[type="search"]'));
+  scrivi(doc, 'chianti');
+  righe(doc).find((a) => /den/.test(a.getAttribute('href'))).click();
+  await finche(() => tasto(doc, /Aggiungi alla lista/));
+  assert.equal(tasto(doc, /Aggiungi alla lista/).getAttribute('href'), '#nuovo/scheda/den/chianti');
+});
+
+test('il codice di un altro vino della casa non si ruba, e non si dice che si collega', async () => {
+  const c = casaFinta({ vini: [vinoProva('altro', { codice: SCANSIONATO, nome: 'Pecorino di zio', produttore: 'Zio' })] });
+  const doc = await disegnaVista('nuovo', ['scheda', 'den', 'chianti'], { ...c, codice: SCANSIONATO });
+  assert.doesNotMatch(testoDi(doc.body), /Lo colleghiamo/);
+  campo(doc, 'produttore').value = 'Zio';
+  await invia(doc);
+  assert.deepEqual(c.vini.map((v) => [v.nome, v.codice]), [['Pecorino di zio', SCANSIONATO], ['Chianti', null]]);
+});
+
+test('la stessa bottiglia, scritta a mano senza codice: lo prende, e torna in lista', async () => {
+  const c = casaFinta({ vini: [vinoProva('x', { nome: 'Chianti', produttore: 'Zio', stato: 'comprato', inCasa: 1, den: chianti })] });
+  const doc = await disegnaVista('nuovo', ['scheda', 'den', 'chianti'], { ...c, codice: SCANSIONATO });
+  campo(doc, 'produttore').value = 'Zio';
+  await invia(doc);
+  assert.deepEqual(c.vini.map((v) => [v.id, v.codice, v.stato, v.inCasa]), [['x', SCANSIONATO, 'in-lista', 1]]);
+});
+
+test('"Salta" non perde il codice dell’etichetta letta', async () => {
+  tieniEtichetta({ file: null, codice: SCANSIONATO });
+  const andati = [];
+  const doc = await disegnaVista('nuovo', ['etichetta', 'den', 'chianti'], { ...casaFinta(), vai: (...x) => andati.push(x) });
+  assert.match(testoDi(doc.querySelector('form')), /Lo colleghiamo al codice che hai scansionato\./);
+  tasto(doc, /^Salta$/).click();
+  assert.equal(andati[0][0], `#scheda/den/chianti?codice=${SCANSIONATO}`);
+  tieniEtichetta(null);
+});
+
+test('uno dei nostri vini, senza codice, trovato cercando: si collega con un tocco', async () => {
+  const c = casaFinta({ vini: [vinoProva('x', { nome: 'Chianti', produttore: 'Zio', stato: 'comprato', inCasa: 2, den: chianti })] });
+  const doc = await appFinta(`#scheda/casa/x?codice=${SCANSIONATO}`, c);
+  await finche(() => tasto(doc, /Sì, collegalo/));
+  assert.match(testoDi(doc.body), /Il codice che hai scansionato è di questo vino\?/);
+  tasto(doc, /Sì, collegalo/).click();
+  await finche(() => !tasto(doc, /Sì, collegalo/));
+  assert.deepEqual(c.vini.map((v) => [v.id, v.codice, v.nome, v.stato, v.inCasa]), [['x', SCANSIONATO, 'Chianti', 'comprato', 2]]);
+  const suo = [vinoProva('x', { nome: 'Chianti' }), vinoProva('y', { codice: SCANSIONATO })];
+  for (const [id, codice] of [['x', SCANSIONATO], ['y', '8001234567890'], ['x', undefined]]) {
+    const altro = await disegnaVista('scheda', ['casa', id], { ...casaFinta({ vini: suo }), codice });
+    assert.equal(tasto(altro, /Sì, collegalo/), undefined, `${id} ${codice}`);
+  }
+});
