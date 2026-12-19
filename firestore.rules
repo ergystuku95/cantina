@@ -1,7 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function elenco() { return ['UID_ANNA']; }            // Task 18 aggiunge UID_DORA
+    // Gli uid che entrano nell'app: il primo crea la casa; il secondo lo aggiunge il controllore quando la seconda persona manda il suo codice.
+    function elenco() { return ['UID_ANNA']; }
     function consentito() { return request.auth != null && request.auth.uid in elenco(); }
     function membro(casaId) {
       return consentito() && request.auth.uid in get(/databases/$(db)/documents/case/$(casaId)).data.membri;
@@ -9,8 +10,11 @@ service cloud.firestore {
     match /case/{casaId} {
       allow read: if consentito() && request.auth.uid in resource.data.membri;
       allow create: if consentito() && request.auth.uid == elenco()[0]
+                    && request.resource.data.membri is list
                     && request.resource.data.membri == [request.auth.uid];
       allow update: if consentito() && request.auth.uid in resource.data.membri
+                    && request.resource.data.membri is list
+                    && request.resource.data.membri.toSet().size() == request.resource.data.membri.size()
                     && request.resource.data.membri.hasAll(resource.data.membri)
                     && request.resource.data.membri.toSet().difference(resource.data.membri.toSet()).hasOnly(elenco().toSet())
                     && request.resource.data.membri.size() <= 2;
@@ -24,6 +28,5 @@ service cloud.firestore {
         allow delete: if membro(casaId) && resource.data.autore == request.auth.uid;
       }
     }
-    match /utenti/{uid} { allow read, write: if consentito() && request.auth.uid == uid; }
   }
 }

@@ -17,13 +17,22 @@ export const saltaSeSpento = ({ host, port }) => new Promise((ok) => {
   presa.setTimeout(300, spento).once('error', spento).once('connect', () => fine(false));
 });
 
-const SEGNAPOSTO = "function elenco() { return ['UID_ANNA']; }";
+const DEFINIZIONE = /function\s+elenco\s*\(/g;
+const ELENCO = /function\s+elenco\s*\(\s*\)\s*\{\s*return\s*\[[^\]]*\]\s*;?\s*\}/g;
+
+/** Il testo delle regole con questi uid in elenco(), qualunque cosa ci fosse prima (il segnaposto, uno o due uid veri). */
+export function conElenco(regole, uid) {
+  const definizioni = regole.match(DEFINIZIONE)?.length ?? 0;
+  const righe = regole.match(ELENCO)?.length ?? 0;
+  if (definizioni !== 1 || righe !== 1) {
+    throw new Error(`firestore.rules: serve una e una sola elenco(), nella forma "function elenco() { return [...]; }" (trovate ${definizioni}, ${righe} in questa forma)`);
+  }
+  return regole.replace(ELENCO, () => `function elenco() { return [${uid.map((u) => `'${u}'`).join(', ')}]; }`);
+}
 
 /** firestore.rules con altri uid nell'elenco, per le prove. */
 export function regoleCon(...uid) {
-  const originale = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
-  if (!originale.includes(SEGNAPOSTO)) throw new Error('segnaposto UID_ANNA non trovato in firestore.rules');
-  return originale.replace(SEGNAPOSTO, `function elenco() { return ${JSON.stringify(uid).replaceAll('"', "'")}; }`);
+  return conElenco(readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8'), uid);
 }
 
 export async function finche(condizione, ms = 5000) {
