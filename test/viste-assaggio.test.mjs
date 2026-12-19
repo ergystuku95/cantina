@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { appFinta, assaggioProva, casaFinta, disegnaVista, finche, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
+import { appFinta, assaggioProva, casaFinta, datiProva, disegnaVista, finche, passa, tasto, testoDi, vinoProva, CODICE_PECORINO } from './aiuti-dom.mjs';
 import { oggi } from '../js/assaggio.js';
 import { salvaAssaggio } from '../js/viste/assaggio-salva.js';
 import { tieniBozza, togliBozze } from '../js/bozze.js';
+import { modulo } from '../js/viste/assaggio-modulo.js';
+import { cercaBottiglia } from '../js/vini-casa.js';
 
 const SANGIOVESE = { id: 'sangiovese', sicurezza: 'certo' };
 const rosso = (altro = {}) => vinoProva('rosso', { nome: 'Rosso di zio', produttore: 'Zio', vit: SANGIOVESE, tipologia: 'rosso', ...altro });
@@ -551,6 +553,73 @@ test('app: "Togline una" si ricorda di averla tolta anche se gli elenchi arrivan
   assert.match(t(doc), /Non ne avete più in casa/);
   assert.equal(tasto(doc, /Togline una/), undefined);
   assert.equal(c.vini[0].inCasa, 0);
+});
+
+// ── Bevuto insieme ──
+
+/** Salva il voto di `io` e apre "Salvato", come dopo il salvataggio. */
+async function salvaEApri(c, doc) {
+  await salva(doc);
+  const stato = history.state;
+  const mio = c.assaggi.find((a) => a.autore === 'io');
+  const dopo = await disegnaVista('assaggio', [mio.vinoId, mio.id], c);
+  history.replaceState(stato, '');
+  await dopo.ridisegna();
+  return { mio, dopo };
+}
+
+test('il voto in risposta a un assaggio insieme: la data è quella, e niente "Togline una"', async () => {
+  const suo = assaggioProva('rosso', { autore: 'lei', conChi: 'altro', data: '2026-12-15' });
+  const c = casaFinta({ vini: [rosso({ inCasa: 2, stato: 'comprato' })], assaggi: [suo] });
+  const doc = await apri(c, 'rosso');
+  assert.equal(doc.querySelector('[name="data"]').value, '2026-12-15', 'il giorno in cui l’avete bevuto');
+  scegli(doc, 'voto', 'mi-piace');
+  const { mio, dopo } = await salvaEApri(c, doc);
+  assert.equal(mio.data, '2026-12-15');
+  assert.match(t(dopo), /Salvato/);
+  assert.match(t(dopo), /Ne avete ancora 2 in casa/);
+  assert.equal(tasto(dopo, /Togline una/), undefined, 'la bottiglia l’ha già tolta chi ha bevuto con te');
+  assert.equal(c.vini[0].inCasa, 2);
+});
+
+test('il voto in risposta: la data si può cambiare; e se l’altra persona ha bevuto da sola, oggi e "Togline una"', async () => {
+  const c = casaFinta({ vini: [rosso({ inCasa: 2, stato: 'comprato' })], assaggi: [assaggioProva('rosso', { autore: 'lei', conChi: 'altro', data: '2026-12-15' })] });
+  const doc = await apri(c, 'rosso');
+  scrivi(doc, 'data', '2026-12-14');
+  scegli(doc, 'voto', 'mi-piace');
+  assert.equal((await salvaEApri(c, doc)).mio.data, '2026-12-14');
+  const sola = casaFinta({ vini: [rosso({ inCasa: 2, stato: 'comprato' })], assaggi: [assaggioProva('rosso', { autore: 'lei', conChi: 'solo', data: '2026-12-15' })] });
+  const altro = await apri(sola, 'rosso');
+  assert.equal(altro.querySelector('[name="data"]').value, oggi());
+  scegli(altro, 'voto', 'mi-piace');
+  assert.ok(tasto((await salvaEApri(sola, altro)).dopo, /Togline una/));
+});
+
+test('salvato resta salvato: se dopo il salvataggio qualcosa si rompe, non dice "non salvato"', async () => {
+  const c = casaFinta({ vini: [rosso()] });
+  const doc = await apri(c, 'rosso');
+  scegli(doc, 'voto', 'adoro');
+  const vera = history.replaceState;
+  history.replaceState = () => { throw new DOMException('no', 'SecurityError'); };
+  try { await zitta(() => salva(doc)); } finally { history.replaceState = vera; }
+  assert.equal(c.assaggi.length, 1);
+  assert.doesNotMatch(t(doc), /Non sono riuscito a salvare/);
+  assert.deepEqual(doc.andati, [[`#assaggio/rosso/${c.assaggi[0].id}`, { sostituisci: true }]]);
+});
+
+test('salvato resta salvato: anche se si rompe chi aspetta l’assaggio salvato', async () => {
+  togliBozze();
+  const c = casaFinta({ vini: [rosso()] });
+  const andati = [];
+  const doc = await disegnaVista('home', [], c);
+  const ctx = { ...c, dati: datiProva(), parametri: ['rosso'], vai: (...x) => andati.push(x), indietro() {}, rinfresca() {}, segnale: new AbortController().signal };
+  const cerca = () => cercaBottiglia('rosso', { dati: ctx.dati, vini: c.vini });
+  modulo(doc.getElementById('vista'), ctx, cerca, null, { quandoSalvato: () => { throw new Error('rotto'); }, quandoEliminato() {} });
+  scegli(doc, 'voto', 'adoro');
+  await zitta(() => salva(doc));
+  assert.equal(c.assaggi.length, 1);
+  assert.doesNotMatch(t(doc), /Non sono riuscito a salvare/);
+  assert.deepEqual(andati, [[`#assaggio/rosso/${c.assaggi[0].id}`, { sostituisci: true }]]);
 });
 
 // ── I voti nella scheda ──

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assaggiDi, COMPRA, conMossa, filtra, fuoriLista, SCHEDE, schede, ultimoAssaggio, rovescio } from '../js/lista.js';
+import { assaggiDi, COMPRA, conMossa, filtra, fuoriLista, inRisposta, SCHEDE, schede, ultimoAssaggio, rovescio } from '../js/lista.js';
 
 const quando = (ms) => ({ toMillis: () => ms });
 const vino = (id, altro = {}) => ({ id, nome: id, stato: 'visto', inCasa: 0, aggiunto: quando(0), ...altro });
@@ -80,4 +80,18 @@ test('annullare: lo stato torna solo se è ancora quello della mossa, le bottigl
   assert.deepEqual(rovescio(COMPRA, prima, { stato: 'in-lista', inCasa: 1 }), { bottiglie: -1 });
   assert.deepEqual(rovescio({ stato: 'visto' }, prima, { stato: 'comprato', inCasa: 1 }), {});
   assert.deepEqual(rovescio({ bottiglie: -1 }, prima, { stato: 'visto', inCasa: 0 }), { bottiglie: 1 });
+});
+
+test('in risposta: l’ultimo assaggio dell’altra persona è insieme, e dopo io non ho scritto niente', () => {
+  const insieme = assaggio('v', 'lei', { data: '2026-12-15', conChi: 'altro', creato: quando(10) });
+  assert.equal(inRisposta([insieme], 'v', 'io'), insieme);
+  assert.equal(inRisposta([insieme], 'altro-vino', 'io'), null);
+  assert.equal(inRisposta([insieme], 'v', 'lei'), null, 'non si risponde a sé');
+  assert.equal(inRisposta([{ ...insieme, conChi: 'solo' }], 'v', 'io'), null);
+  assert.equal(inRisposta([assaggio('v', 'lei', { data: '2026-12-20', creato: quando(20) }), insieme], 'v', 'io'), null, 'vale il suo ultimo');
+  const prima = assaggio('v', 'io', { data: '2026-10-01', creato: quando(5) });
+  assert.equal(inRisposta([prima, insieme], 'v', 'io'), insieme, 'un mio voto di prima non è la risposta');
+  const risposta = assaggio('v', 'io', { data: '2026-12-14', creato: quando(30) });
+  assert.equal(inRisposta([insieme, risposta], 'v', 'io'), null, 'ho già risposto, anche con una data di prima');
+  assert.equal(inRisposta([insieme, risposta], 'v', 'io', risposta.id), insieme, 'quella appena salvata non conta');
 });

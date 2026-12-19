@@ -11,6 +11,16 @@ const perData = (a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : millis(b
 export const assaggiDi = (assaggi, vinoId) => assaggi.filter((a) => a.vinoId === vinoId).sort(perData);
 /** L'ultimo assaggio di una persona: è il suo voto di adesso. null se non l'ha assaggiato. */
 export const ultimoAssaggio = (assaggi, vinoId, uid) => assaggiDi(assaggi, vinoId).find((a) => a.autore === uid) ?? null;
+/**
+ * L'assaggio dell'altra persona a cui risponde un voto di `io`: il suo ultimo su quel vino, se l'ha bevuto con `io` e se dopo `io` non ha
+ * scritto niente; se no null. `tranne`: l'id di un assaggio che non conta, quello appena salvato.
+ */
+export function inRisposta(assaggi, vinoId, io, tranne = null) {
+  const tutti = assaggiDi(assaggi, vinoId).filter((a) => a.id !== tranne);
+  const suo = tutti.find((a) => a.autore !== io);
+  const dopo = suo && tutti.some((a) => a.autore === io && millis(a.creato) > millis(suo.creato));
+  return suo?.conChi === 'altro' && !dopo ? suo : null;
+}
 
 // Da quando un vino è dove si trova. Un'ora che il server non ha ancora dato è adesso; chi non ha mai cambiato stato è lì da quando è entrato.
 const arrivato = (v) => (v.statoDal === null ? Infinity : millis(v.statoDal ?? v.aggiunto));

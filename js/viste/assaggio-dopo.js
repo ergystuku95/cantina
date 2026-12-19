@@ -3,6 +3,7 @@ import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
 import { domandePer, livello } from '../assaggio.js';
+import { inRisposta } from '../lista.js';
 import { modelloVino } from '../modello-scheda.js';
 import { nomeDi } from '../persone.js';
 import { CIBI, ETICHETTE_VOTO, PROFUMI } from '../vocabolario.js';
@@ -17,11 +18,12 @@ export const appenaSalvato = (id) => history.state?.salvato === id;
 
 const votoDato = (a) => el('p', { class: 'voto-dato' }, iconaVoto(a.voto), ETICHETTE_VOTO[a.voto]);
 
-/** Le bottiglie rimaste e la lista, solo se servono. */
+/** Le bottiglie rimaste e la lista, solo se servono. Il voto in risposta a chi l'ha bevuto con te non toglie bottiglie: era la stessa. */
 function daFare(ctx, casa, a) {
   if (!casa) return null;
   const { stato, inCasa } = adesso(ctx, casa.id);
   const tolta = history.state?.tolta === a.id; // una bottiglia per assaggio
+  const risposta = inRisposta(ctx.assaggi, casa.id, ctx.utente.uid, a.id);
   const togli = async () => {
     const qui = location.hash;
     segna({ tolta: a.id }); // prima: gli elenchi nuovi possono ridisegnare la pagina mentre si salva
@@ -32,7 +34,7 @@ function daFare(ctx, casa, a) {
   const riga = (segno, testo, tasto) => el('div', { class: 'contatore' }, el('span', { class: 'cosa' }, icona(segno), testo), ' ', tasto);
   const righe = [
     (inCasa > 0 || tolta) && riga('in-casa', inCasa > 0 ? `Ne avete ancora ${inCasa} in casa` : 'Non ne avete più in casa',
-      !tolta && bottone('Togline una', 'meno', 'piccolo', togli)),
+      !tolta && !risposta && bottone('Togline una', 'meno', 'piccolo', togli)),
     a.ricomprerei && (stato === 'in-lista' ? riga('lista', 'In lista')
       : riga('ricomprerei', 'Lo ricompreresti', bottone('Rimetti in lista', 'aggiungi-lista', 'piccolo', () => muovi(ctx, casa.id, 'lista')))),
     guasto(ctx, casa.id),

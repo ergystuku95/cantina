@@ -5,6 +5,7 @@ import { rotta } from '../rotte.js';
 import { domandePer, leggiPrezzo, oggi, PREZZO_SBAGLIATO, scriviPrezzo, valoreDi } from '../assaggio.js';
 import { leggiBozza, tieniBozza, togliBozza } from '../bozze.js';
 import { forme } from '../codici.js';
+import { inRisposta } from '../lista.js';
 import { LUNGHEZZE } from '../dati-casa.js';
 import { modelloVino, tipologiaDi } from '../modello-scheda.js';
 import { altro, conAltro } from '../persone.js';
@@ -21,12 +22,15 @@ const PRIMA_DATA = '2000-01-01';
 const lavori = new Map(); // la chiave della bozza → 'salvo' o 'guasto': la pagina può ridisegnarsi mentre si salva
 let mostraLavoro = () => {}; // quello della pagina di adesso
 
-/** Com'è il modulo prima di toccare qualcosa. `nostro`: il vino della casa; `a`: l'assaggio da cambiare, null se è nuovo. */
-const iniziale = (nostro, a) => ({
+/**
+ * Com'è il modulo prima di toccare qualcosa. `nostro`: il vino della casa; `a`: l'assaggio da cambiare, null se è nuovo; `data`: quella da
+ * proporre a uno nuovo.
+ */
+const iniziale = (nostro, a, data = oggi()) => ({
   tipologia: nostro?.tipologia ?? null, prezzo: scriviPrezzo(nostro?.prezzo ?? null), negozio: nostro?.negozio ?? '',
   voto: a?.voto ?? null, risposte: a ? Object.fromEntries(DOMANDE.map((d) => [d.id, a.risposte[d.id] ?? 'non-so'])) : {},
   profumi: a?.profumi ?? [], cibo: a?.cibo ?? null, conChi: a?.conChi ?? null, ricomprerei: a?.ricomprerei ?? null,
-  data: a?.data ?? oggi(), note: a?.note ?? '',
+  data: a?.data ?? data, note: a?.note ?? '',
 });
 
 /**
@@ -43,7 +47,8 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
   const k = chiavi.find((c) => lavori.has(c) || leggiBozza(c)) ?? chiavi[0];
   // Nella bozza solo quello che si è toccato: il resto segue i dati della casa.
   const bozza = leggiBozza(k) ?? {};
-  const partenza = iniziale(nostro, a);
+  // Il voto in risposta a chi l'ha bevuto con te: il giorno è quello.
+  const partenza = iniziale(nostro, a, !a && nostro ? inRisposta(ctx.assaggi, nostro.id, utente.uid)?.data : undefined);
   const s = { ...partenza, ...bozza };
   // Che vino era si chiede finché non lo dice il catalogo: se lo si è detto qui si può ancora correggere.
   const chiede = !tipologiaDi({ ...vino, tipologia: voce?.tipologia ?? null }, dati)?.sicura;
@@ -160,24 +165,28 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
     const qui = location.hash;
     lavori.set(k, 'salvo');
     mostra();
+    let salvato;
     try {
       const campi = {
         voto: s.voto, risposte: risposte(), profumi: s.profumi, cibo: s.cibo, conChi: s.conChi, ricomprerei: s.ricomprerei, data: s.data || oggi(), note: s.note,
       };
-      const salvato = await salvaAssaggio(ctx, cerca(), { id: a?.id, bozza: { ...bozza, tipologia: chiede ? bozza.tipologia : undefined }, campi });
-      quandoSalvato({ ...salvato, tipologia: tipologia() });
-      lavori.delete(k);
-      togliBozza(k);
-      if (location.hash !== qui) return; // intanto si è andati altrove
-      segnaSalvato(salvato.id);
-      ctx.vai(rotta('assaggio', salvato.vinoId, salvato.id), { sostituisci: true });
-      window.scrollTo(0, 0);
-      document.querySelector('#vista h1')?.focus({ preventScroll: true });
+      salvato = await salvaAssaggio(ctx, cerca(), { id: a?.id, bozza: { ...bozza, tipologia: chiede ? bozza.tipologia : undefined }, campi });
     } catch (e) {
       segnaGuasto(e);
       lavori.set(k, 'guasto');
       mostraLavoro();
+      return;
     }
+    // Da qui è salvato: quello che segue serve solo a mostrarlo, e se si rompe non lo fa diventare "non salvato".
+    const intanto = (fai) => { try { fai(); } catch (e) { console.error('Salvato, ma:', e?.name); } };
+    lavori.delete(k);
+    togliBozza(k);
+    intanto(() => quandoSalvato({ ...salvato, tipologia: tipologia() }));
+    if (location.hash !== qui) return; // intanto si è andati altrove
+    intanto(() => segnaSalvato(salvato.id));
+    ctx.vai(rotta('assaggio', salvato.vinoId, salvato.id), { sostituisci: true });
+    window.scrollTo(0, 0);
+    document.querySelector('#vista h1')?.focus({ preventScroll: true });
   }
 
   async function via() {
