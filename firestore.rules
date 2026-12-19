@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
     // Gli uid che entrano nell'app: il primo crea la casa; il secondo lo aggiunge il controllore quando la seconda persona manda il suo codice.
-    function elenco() { return ['UID_ANNA']; }
+    function elenco() { return ['JTwxCXj077N2xCCc9h6Ky3HPBjO2']; }
     function consentito() { return request.auth != null && request.auth.uid in elenco(); }
     function membro(casaId) {
       return consentito() && request.auth.uid in get(/databases/$(db)/documents/case/$(casaId)).data.membri;
