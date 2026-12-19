@@ -34,6 +34,11 @@ test('le porte degli emulatori sono quelle di firebase.json, e non quella di npm
   assert.notEqual(emulators.firestore.port, 8080);
 });
 
-test('nel repository non ci sono chiavi finché il progetto vero non esiste', () => {
-  assert.equal(firebaseConfig, null);
+test('la configurazione è quella del progetto vero, coi soli campi pubblici', () => {
+  assert.equal(firebaseConfig.projectId, 'cantina-rubino-26');
+  assert.equal(firebaseConfig.authDomain, 'cantina-rubino-26.firebaseapp.com');
+  assert.match(firebaseConfig.apiKey, /^AIza[\w-]{35}$/);
+  assert.deepEqual(Object.keys(firebaseConfig).sort(), ['apiKey', 'appId', 'authDomain', 'messagingSenderId', 'projectId', 'storageBucket']);
+  assert.equal(JSON.parse(readFileSync('.firebaserc', 'utf8')).projects.default, firebaseConfig.projectId);
+  assert.deepEqual(scegli('https://ergystuku95.github.io/cantina/', firebaseConfig), { config: firebaseConfig });
 });
