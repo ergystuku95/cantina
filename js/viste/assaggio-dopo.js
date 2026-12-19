@@ -58,7 +58,7 @@ export function fatto(contenitore, ctx, cerca, a, tipologia) {
   ].flat().filter(Boolean));
 }
 
-const COMPAGNIA = { solo: 'Da solo', altro: 'Con te', amici: 'Con amici' };
+const COMPAGNIA = { solo: 'In solitaria', altro: 'Con te', amici: 'Con amici' };
 
 /** L'assaggio dell'altra persona: tutto testo, niente da toccare. */
 export function leggi(contenitore, ctx, { vino }, a, tipologia) {

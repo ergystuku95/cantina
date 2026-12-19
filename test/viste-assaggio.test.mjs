@@ -301,10 +301,10 @@ test('eliminare chiede conferma', async () => {
 test('chi ha bevuto senza nessuno: la stessa parola nel modulo e nel riassunto', async () => {
   const a = assaggioProva('rosso', { autore: 'lei', conChi: 'solo' });
   const c = casaFinta({ vini: [rosso()], assaggi: [a] });
-  assert.match(testoDi(gruppo(await apri(c, 'rosso'), 'conChi')), /^Da solo/);
+  assert.match(testoDi(gruppo(await apri(c, 'rosso'), 'conChi')), /^In solitaria/);
   const letto = t(await apri(c, 'rosso', a.id));
-  assert.ok(letto.includes('Da solo'), letto);
-  assert.equal(letto.includes('solitaria'), false);
+  assert.ok(letto.includes('In solitaria'), letto);
+  assert.equal(letto.includes('Da solo'), false);
 });
 
 test('l’assaggio dell’altra persona si legge e basta', async () => {

@@ -101,7 +101,7 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
   const lei = altro(casa, utente.uid);
   const conLei = lei && maiuscola(conAltro(lei));
   const conChi = scelte('conChi', 'Con chi', [
-    ['solo', 'Da solo', () => icona('da-solo')], lei && ['altro', conLei, () => icona('insieme')], ['amici', 'Con amici', () => icona('con-amici')],
+    ['solo', 'In solitaria', () => icona('da-solo')], lei && ['altro', conLei, () => icona('insieme')], ['amici', 'Con amici', () => icona('con-amici')],
   ].filter(Boolean), accendi('conChi'), { gruppo: 'segmentato', tasto: '' });
   const campo = (nome, testo, segno, tag, opzioni, ...dentro) => el('div', { class: 'campo' },
     el('label', { class: 'etichetta-campo', for: nome }, icona(segno), testo),
