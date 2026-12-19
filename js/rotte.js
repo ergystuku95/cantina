@@ -3,13 +3,14 @@
 // cerca per nome fino al vino che si salva. Sta nell'indirizzo, così vale solo per quella ricerca.
 
 export const NOMI_VISTE = new Set(['home', 'scansiona', 'scheda', 'assaggio', 'lista', 'gusto', 'insieme', 'stasera',
-  'cerca', 'impara', 'info', 'accesso', 'correggi', 'nuovo']);
+  'cerca', 'impara', 'info', 'accesso', 'correggi', 'nuovo', 'modifica']);
 // I parametri obbligatori di ogni vista: quelli con un elenco accettano solo quei valori, gli altri (null) vanno bene tutti.
 const OBBLIGATORI = {
   scheda: [['catalogo', 'casa', 'den', 'vit'], null],
   assaggio: [null],
   correggi: [['catalogo', 'casa'], null],
   nuovo: [['etichetta', 'scheda'], ['den', 'vit'], null],
+  modifica: [null],
 };
 
 const HOME = () => ({ vista: 'home', parametri: [] });

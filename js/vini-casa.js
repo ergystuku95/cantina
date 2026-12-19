@@ -1,6 +1,6 @@
 // Un vino solo, una scheda sola: quello della casa unito a quello del catalogo, e le correzioni fatte a mano. Pura.
 import { forme, trovaPerCodice } from './codici.js';
-import { categoriaDi, collegaDenominazione, collegaVitigno, impossibile, tipologiaDa, uvaDelVino, uvaNelNome } from './collega.js';
+import { categoriaDi, collegaDenominazione, collegaVitigno, fuoriZona, impossibile, tipologiaDa, uvaDelVino, uvaNelNome } from './collega.js';
 import { peggiora } from './dati-casa.js';
 
 /** "Non lo so", detto a mano: il collegamento è tolto, e nessun automatismo lo rimette. */
@@ -73,6 +73,23 @@ export function scelta(nome, { den = null, vit = null, tipologia = null }, dati)
   const d = dati.mappaDen.get(den);
   const unica = d.tipologie.length === 1 ? d.tipologie[0] : null;
   return { den: amano(den), ...conZona(nome, d, vitignoDaNome(nome, d, dati), tipologia ?? unica, dati) };
+}
+
+/**
+ * Zona, uva e tipo di un vino a cui si cambia il nome. Quelli scelti a mano restano; gli altri si rifanno dal nome nuovo, come per un vino
+ * del catalogo. Il tipo che si sapeva vale come una categoria di Open Food Facts: resta, se il nome non dice un altro colore.
+ */
+export function rinomina({ den, vit, tipologia }, nome, dati) {
+  const trovata = den?.manuale ? null : collegaDenominazione(nome, [], dati.indiceDen, dati.indiceVit, dati.mappaDen);
+  const d = dati.mappaDen.get((den?.manuale ? den : trovata)?.id) ?? null;
+  const zona = den?.manuale ? den : trovata && { id: trovata.id, sicurezza: fuoriZona(nome, d) ? 'probabile' : trovata.sicurezza };
+  if (d) {
+    const uva = vit?.manuale ? vit : den?.manuale ? vitignoDaNome(nome, d, dati) : collegaVitigno(nome, d, trovata, dati.indiceVit);
+    return { den: zona, ...conZona(nome, d, uva, tipologia, dati) };
+  }
+  const uva = vit?.manuale ? vit : collegaVitigno(nome, null, null, dati.indiceVit);
+  const tipo = tipologiaDa(tipologia ? [categoriaDi(tipologia)] : [], nome, null, vit?.manuale ? dati.mappaVit.get(vit.id) : uvaNelNome(nome, uva, dati));
+  return { den: zona ?? null, vit: vit?.manuale ? vit : uvaDelVino(nome, uva, tipo, dati), tipologia: tipo };
 }
 
 /**

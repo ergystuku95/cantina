@@ -92,6 +92,7 @@ export function casaFinta({ vini = [], assaggi = [], nomi = { io: 'Anna', lei: '
     salvaAssaggio: async (casaId, a) => { const id = `assaggio-${++numero}`; assaggi.push({ ...assaggioDaSalvare(a), id, creato: quando(1000 + numero) }); return id; },
     aggiornaAssaggio: async (casaId, id, campi) => { Object.assign(trova(assaggi, id), campiAssaggio(campi)); return id; },
     eliminaAssaggio: async (casaId, id) => { assaggi.splice(assaggi.indexOf(trova(assaggi, id)), 1); },
+    eliminaVino: async (casaId, id) => { vini.splice(vini.indexOf(trova(vini, id)), 1); },
     salvaNome: async () => {},
     ...cambia,
   };

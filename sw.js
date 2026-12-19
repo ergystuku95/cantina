@@ -79,6 +79,7 @@ const ELENCO = [
   'js/viste/info.js',
   'js/viste/insieme.js',
   'js/viste/lista.js',
+  'js/viste/modifica.js',
   'js/viste/nuovo.js',
   'js/viste/parti.js',
   'js/viste/per-te.js',

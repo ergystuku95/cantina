@@ -17,6 +17,7 @@ import * as accesso from './viste/accesso.js';
 import * as lista from './viste/lista.js';
 import * as correggi from './viste/correggi.js';
 import * as nuovo from './viste/nuovo.js';
+import * as modifica from './viste/modifica.js';
 import * as assaggio from './viste/assaggio.js';
 import * as gusto from './viste/gusto.js';
 import * as insieme from './viste/insieme.js';
@@ -36,10 +37,10 @@ import * as info from './viste/info.js';
  * per chi si mostra senza aspettarlo e lo usa quando arriva.
  */
 export const VISTE = {
-  home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo, assaggio,
+  home, scheda, cerca, scansiona, accesso, lista, correggi, nuovo, modifica, assaggio,
   gusto, insieme, stasera, impara, info,
 };
-const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo', 'assaggio', 'gusto', 'insieme', 'stasera']);
+const SERVONO_DATI = new Set(['scheda', 'cerca', 'scansiona', 'lista', 'correggi', 'nuovo', 'modifica', 'assaggio', 'gusto', 'insieme', 'stasera']);
 
 /** `apriSessione({ alCambio, alGuasto })`: accesso e archivio, da caricare dopo il primo disegno; senza, l'app funziona lo stesso. */
 export async function avvia({ carica = caricaDati, apriSessione = null } = {}) {

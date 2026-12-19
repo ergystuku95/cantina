@@ -66,5 +66,7 @@ export function leggiPrezzo(testo) {
   const n = COL_PUNTO.test(t) ? Number(t) : ITALIANO.test(t) ? Number(t.replaceAll('.', '').replace(',', '.')) : NaN;
   return n <= 10_000 ? n : undefined;
 }
+/** Cosa si dice quando leggiPrezzo non lo capisce. */
+export const PREZZO_SBAGLIATO = 'Il prezzo non va bene. Scrivilo così: 8,50.';
 /** Come lo si scriverebbe nel campo: '8,50', '8', '' se non c'è. */
 export const scriviPrezzo = (n) => (n === null ? '' : Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));

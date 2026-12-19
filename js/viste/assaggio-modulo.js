@@ -2,7 +2,7 @@
 import { el } from '../dom.js';
 import { icona } from '../icone.js';
 import { rotta } from '../rotte.js';
-import { domandePer, leggiPrezzo, oggi, scriviPrezzo, valoreDi } from '../assaggio.js';
+import { domandePer, leggiPrezzo, oggi, PREZZO_SBAGLIATO, scriviPrezzo, valoreDi } from '../assaggio.js';
 import { leggiBozza, tieniBozza, togliBozza } from '../bozze.js';
 import { forme } from '../codici.js';
 import { LUNGHEZZE } from '../dati-casa.js';
@@ -144,7 +144,7 @@ export function modulo(contenitore, ctx, cerca, a, { quandoSalvato, quandoElimin
 
   /** Il primo campo che non va, e perché; null se vanno tutti. */
   function sbagliato() {
-    if (leggiPrezzo(s.prezzo) === undefined) return ['prezzo', 'Il prezzo non va bene. Scrivilo così: 8,50.'];
+    if (leggiPrezzo(s.prezzo) === undefined) return ['prezzo', PREZZO_SBAGLIATO];
     return s.data && (s.data > oggi() || s.data < PRIMA_DATA) ? ['data', 'La data non va bene: controllala.'] : null;
   }
 

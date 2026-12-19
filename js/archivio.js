@@ -136,6 +136,12 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     });
   }
 
+  /** Toglie un vino, dopo le scritture che lo aspettano. Come le altre, senza rete aspetta solo la copia. */
+  async function eliminaVino(casaId, id) {
+    const rif = F.doc(raccolta(casaId, 'vini'), id);
+    return inFila(id, () => scrivi(rif, 'vino', F.deleteDoc(rif)));
+  }
+
   /** Quello che dice il server entro `serverMs`, o null. Se la pagina va in secondo piano si smette di aspettare: il telefono può fermarla. */
   function dalServer(rif) {
     const pagina = globalThis.document;
@@ -209,7 +215,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
   }
 
   return {
-    osservaCasa, trovaCasa, creaCasa, aggiungiMembro, salvaNome, osservaVini, salvaVino, aggiornaVino, scritte,
+    osservaCasa, trovaCasa, creaCasa, aggiungiMembro, salvaNome, osservaVini, salvaVino, aggiornaVino, eliminaVino, scritte,
     osservaAssaggi, salvaAssaggio, aggiornaAssaggio, eliminaAssaggio, osservaErrori, esporta, chiudi,
   };
 }

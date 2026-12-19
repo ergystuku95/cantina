@@ -370,6 +370,28 @@ describe('archivio', { skip }, () => {
     assert.equal((await sulServer('case/c1/assaggi'))[0].id, idAssaggio);
   });
 
+  test('un vino si toglie anche senza rete, dopo le scritture che aspettano; l’altra persona lo può togliere', async () => {
+    await casaDi('UID_ANNA', 'UID_DORA');
+    const { db, salvaVino, aggiornaVino, eliminaVino, osservaVini } = telefono('UID_ANNA');
+    const id = await salvaVino('c1', { ...VINO, codice: CODICE });
+    await finche(async () => (await sulServer('case/c1/vini')).length === 1);
+    await F.disableNetwork(db);
+    const da = Date.now();
+    aggiornaVino('c1', id, { prezzo: 9 });
+    assert.equal(await eliminaVino('c1', id), id);
+    assert.ok(Date.now() - da < 2000, 'non aspetta la rete');
+    const vini = guarda((cb) => osservaVini('c1', cb));
+    await finche(() => vini.visti.length);
+    assert.deepEqual(vini.adesso(), []);
+    await F.enableNetwork(db);
+    await finche(async () => (await sulServer('case/c1/vini')).length === 0);
+    const dora = telefono('UID_DORA');
+    const altro = await dora.salvaVino('c1', VINO);
+    await finche(async () => (await sulServer('case/c1/vini')).length === 1);
+    await dora.eliminaVino('c1', altro);
+    await finche(async () => (await sulServer('case/c1/vini')).length === 0);
+  });
+
   // Il vino com'è per la casa, e lo stesso codice salvato da un telefono che non l'ha mai visto.
   const DELLA_CASA = {
     ...VINO, codice: CODICE, nome: 'Nome corretto', produttore: 'Zio Corretto', stato: 'comprato', inCasa: 3, den: { id: 'offida', sicurezza: 'certo', manuale: true },

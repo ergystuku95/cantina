@@ -145,6 +145,10 @@ function fonti(m, ctx) {
     daOff && el('p', {}, 'Bottiglia: Open Food Facts (ODbL).'), daDove);
 }
 
+// In fondo, per cambiare nome, produttore, prezzo e negozio di un vino della casa, o toglierlo.
+const modifica = ({ bottiglia: b }, ctx) => b?.casa && ctx.casa?.id && ctx.caricati
+  && el('p', { class: 'modifica' }, el('a', { class: 'collegamento', href: rotta('modifica', b.casa.id) }, icona('note'), 'Modifica'));
+
 // Una bottiglia trovata in diretta nel catalogo non c'è: nella casa si salva da sola, per ritrovarla anche senza rete.
 const salvate = new Set();
 function salvaDaSola({ bottiglia: b }, { casa, caricati, archivio, utente }) {
@@ -225,6 +229,7 @@ function mostra(contenitore, ctx, m) {
     stato === 'in-arrivo' && inArrivo(m),
     stato === 'sconosciuto' && sconosciuto(m, ctx),
     fonti(m, ctx),
+    modifica(m, ctx),
   ].filter(Boolean));
   mettiVotoAltri(contenitore, ctx, m);
   salvaDaSola(m, ctx);

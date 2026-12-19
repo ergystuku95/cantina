@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cercaBottiglia, correzione, daSalvare, scelta, unione } from '../js/vini-casa.js';
+import { cercaBottiglia, correzione, daSalvare, rinomina, scelta, unione } from '../js/vini-casa.js';
 import { unisciVino, vinoDaSalvare } from '../js/dati-casa.js';
 import { voceDaProdotto } from '../js/catalogo.js';
 import { datiProva, CODICE_PECORINO } from './aiuti-dom.mjs';
@@ -152,4 +152,26 @@ test('a mano come nel catalogo: stesso nome e stessa zona, stesso tipo e stessa 
   }
   assert.ok(provati > 1000, String(provati));
   assert.deepEqual(diversi, []);
+});
+
+// ── Un nome nuovo ──
+
+test('un nome nuovo: zona, uva e tipo si rifanno dal nome, come per un vino del catalogo', () => {
+  const dati = datiVeri();
+  assert.deepEqual(rinomina({ nome: 'Rosso Conreo', den: null, vit: null, tipologia: 'rosso' }, 'Rosso Conero', dati),
+    { den: { id: 'rosso-conero', sicurezza: 'certo' }, vit: { id: 'montepulciano', sicurezza: 'certo' }, tipologia: 'rosso' });
+  assert.deepEqual(rinomina({ nome: 'Rosso Conero', den: { id: 'rosso-conero', sicurezza: 'certo' }, vit: { id: 'montepulciano', sicurezza: 'certo' }, tipologia: 'rosso' },
+    'Vino di casa', dati), { den: null, vit: null, tipologia: 'rosso' }, 'il tipo che si sapeva resta, se il nome non dice un altro colore');
+  assert.equal(rinomina({ nome: 'Vino di casa', den: null, vit: null, tipologia: 'rosso' }, 'Bianco di casa', dati).tipologia, 'bianco', 'il nome chiaro vince');
+});
+
+test('un nome nuovo: quello che è scelto a mano resta', () => {
+  const dati = datiVeri();
+  const zona = { id: 'rosso-conero', sicurezza: 'certo', manuale: true };
+  assert.deepEqual(rinomina({ nome: 'Rosso Conreo', den: zona, vit: { id: 'montepulciano', sicurezza: 'certo' }, tipologia: 'rosso' }, 'Il nostro rosso', dati),
+    { den: zona, vit: { id: 'montepulciano', sicurezza: 'certo' }, tipologia: 'rosso' }, 'come quando si sceglie la zona: scelta()');
+  assert.deepEqual(rinomina({ nome: 'X', den: NESSUNA, vit: null, tipologia: 'rosso' }, 'Chianti Classico', dati).den, NESSUNA, '"Non lo so" resta');
+  const uva = { id: 'pecorino', sicurezza: 'certo', manuale: true };
+  const v = rinomina({ nome: 'Bianco', den: null, vit: uva, tipologia: 'bianco' }, 'Offida Pecorino', dati);
+  assert.deepEqual([v.den, v.vit], [{ id: 'offida', sicurezza: 'certo' }, uva], 'la zona no: non era scelta a mano');
 });
