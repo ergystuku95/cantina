@@ -71,7 +71,7 @@ export const daOpenFoodFacts = () => el('details', { class: 'altro dati-off' },
 
 let contatore = 0;
 
-/** Il testo di una scheda: ogni parola del glossario è un tasto che apre la sua spiegazione qui sotto. */
+/** Il testo di una scheda: ogni parola del glossario è un tasto che apre la sua spiegazione qui sotto. Gli apostrofi dei dati diventano tipografici. */
 export function testoSpiegato(testo, classe) {
   const spiega = el('p', { class: 'spiega sotto-testo', id: `spiega-${++contatore}`, hidden: true });
   const tasti = [];
@@ -81,7 +81,7 @@ export function testoSpiegato(testo, classe) {
     spiega.replaceChildren(el('b', {}, `${voce.nome}: `), voce.spiegazione);
     spiega.hidden = !apri;
   };
-  const pezzi = spezza(testo);
+  const pezzi = spezza(testo?.replaceAll("'", '’'));
   const nodi = [];
   for (let i = 0; i < pezzi.length; i++) {
     if (typeof pezzi[i] === 'string') { nodi.push(pezzi[i]); continue; }

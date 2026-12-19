@@ -1,6 +1,6 @@
 // Profilo al palato di una bottiglia: sceglie la scheda da mostrare e dice da dove viene.
 // Funzione pura, usabile nel browser e in Node.
-import { tipologiaDa, zonaMossa } from './collega.js';
+import { biancoDiUvaRossa, tipologiaDa, zonaMossa } from './collega.js';
 
 const CAMPI = ['palato', 'profumi', 'parole', 'abbinamenti', 'temperatura', 'prezzo', 'provaAnche', 'fonti'];
 
@@ -22,14 +22,15 @@ export function tipologiaDedotta({ tipologia, nome }, den, vit) {
   const detta = tipologiaDa([], nome ?? '', den, vit);
   if (den?.tipologie.length === 1 && (detta ?? den.tipologie[0]) === den.tipologie[0]) return { id: den.tipologie[0], da: 'unica' };
   if (detta) return { id: detta, da: 'nome' };
-  if (!den) return vit ? { id: vit.colore, da: 'uva' } : null;
+  const colore = vit && !biancoDiUvaRossa(nome ?? '', vit) ? vit.colore : null;
+  if (!den) return colore ? { id: colore, da: 'uva' } : null;
   // "Secco" su un Pantelleria: il dolce non è.
   const secco = /\bsecc[oa]\b/i.test(nome ?? '');
   const tipologie = secco && den.tipologie.length > 1 ? den.tipologie.filter((t) => t !== 'dolce') : den.tipologie;
   const mossa = zonaMossa({ tipologie });
   // Dove si fanno soprattutto spumanti o dolci la prima uva è la loro, e non dice che il vino è fermo (Glera, Zibibbo); le altre sì (Noto Nero d'Avola).
-  const diceIlColore = vit && (!mossa || den.vitigni?.indexOf(vit.id) > 0);
-  if (diceIlColore && tipologie.includes(vit.colore)) return { id: vit.colore, da: 'uva' };
+  const diceIlColore = colore && (!mossa || den.vitigni?.indexOf(vit.id) > 0);
+  if (diceIlColore && tipologie.includes(colore)) return { id: colore, da: 'uva' };
   const ferme = tipologie.filter((t) => !SI_SCRIVONO.includes(t));
   // Tra spumante e dolce non si sceglie: un Asti o un Brachetto possono essere l'uno o l'altro, se il nome non lo dice.
   const comune = mossa ? ferme.length > 0 : ferme.length === 1 && ferme[0] === tipologie[0];

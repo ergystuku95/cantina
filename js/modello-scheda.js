@@ -46,6 +46,18 @@ function uveDi(den, tipologia, dati) {
 
 const numero = (n) => n.toLocaleString('it-IT');
 
+// Un numero e ml, cl, dl o litri, magari col segno ℮ ("750 ml e"), o tante bottiglie per quella ("3 x 20 cl"). Il resto non si capisce.
+const QUANTITA = /^(?:(\d+)\s*[x×*]\s*)?(\d+(?:[.,]\d+)?)\s*(ml|cl|dl|l|litri|litro|liter|litre)\.?(?:\s*[e℮])?$/i;
+
+/** La quantità scritta bene ("0,75 l", "3 × 20 cl"), o null se non si capisce. */
+function quantita(testo) {
+  const m = String(testo ?? '').trim().match(QUANTITA);
+  if (!m) return null;
+  const [, quante, n, unita] = m;
+  const giusta = `${String(Number(n.replace(',', '.'))).replace('.', ',')} ${unita.toLowerCase().replace(/^l.*/, 'l')}`;
+  return quante ? `${quante} × ${giusta}` : giusta;
+}
+
 function daVino(v, fonte, dati) {
   const den = collegamento(v.den, dati.mappaDen);
   const vit = collegamento(v.vit, dati.mappaVit);
@@ -55,7 +67,7 @@ function daVino(v, fonte, dati) {
   const appoggi = profilo.origine?.tipo === 'vitigno' ? [vit, den] : [den];
   return {
     fonte, nome: v.nome, produttore: v.marca ?? v.produttore ?? null,
-    misura: [v.formato, v.gradi ? `${numero(v.gradi)} % vol` : null].filter(Boolean).join(' · ') || null,
+    misura: [quantita(v.formato), v.gradi ? `${numero(v.gradi)} % vol` : null].filter(Boolean).join(' · ') || null,
     foto: soloHttps(v.foto), miniatura: soloImmagine(v.miniatura), den, vit, tipologia, uve: uveDi(den, tipologia, dati), scelte: [], profilo,
     dipendeDa: appoggi.find((x) => x && !x.sicura)?.voce.nome ?? null,
     altreTipologie: tipologia?.indovinata ? den.voce.tipologie.filter((t) => t !== tipologia.id) : [],

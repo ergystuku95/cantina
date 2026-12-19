@@ -298,6 +298,15 @@ test('eliminare chiede conferma', async () => {
   assert.equal(tasto(await apri(c, 'rosso'), /Elimina/), undefined, 'uno nuovo non si elimina');
 });
 
+test('chi ha bevuto senza nessuno: la stessa parola nel modulo e nel riassunto', async () => {
+  const a = assaggioProva('rosso', { autore: 'lei', conChi: 'solo' });
+  const c = casaFinta({ vini: [rosso()], assaggi: [a] });
+  assert.match(testoDi(gruppo(await apri(c, 'rosso'), 'conChi')), /^Da solo/);
+  const letto = t(await apri(c, 'rosso', a.id));
+  assert.ok(letto.includes('Da solo'), letto);
+  assert.equal(letto.includes('solitaria'), false);
+});
+
 test('l’assaggio dell’altra persona si legge e basta', async () => {
   const a = assaggioProva('rosso', { autore: 'lei', voto: 'adoro', risposte: { tannino: 5 }, profumi: ['miele'], conChi: 'altro', note: '<img src=x> buono', ricomprerei: true });
   const c = casaFinta({ vini: [rosso()], assaggi: [a] });

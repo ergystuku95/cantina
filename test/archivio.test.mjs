@@ -474,7 +474,7 @@ describe('archivio', { skip }, () => {
     assert.equal(await salvaVino('c1', { ...VINO, codice: CODICE, id }), id);
     assert.equal(await salvaVino('c1', { ...VINO, codice: CODICE, prezzo: 6 }), id);
     await F.enableNetwork(db);
-    await finche(async () => (await sulServer('case/c1/vini'))[0].prezzo === 6);
+    await finche(async () => (await sulServer('case/c1/vini'))[0]?.prezzo === 6);
     const [v, ...altri] = await sulServer('case/c1/vini');
     assert.deepEqual([altri.length, v.codice, v.stato], [0, CODICE, 'in-lista']);
     assert.ok(v.statoDal.toMillis() >= v.aggiunto.toMillis());
@@ -545,7 +545,7 @@ describe('archivio', { skip }, () => {
     await salvaAssaggio('c1', { ...ASSAGGIO, vinoId: CODICE, conChi: 'altro' });
     await finche(async () => (await sulServer('case/c1/assaggi')).length === 2);
     const e = JSON.parse(JSON.stringify(await esporta('c1', 'UID_ANNA')));
-    assert.deepEqual(e.casa, { id: 'c1', nome: 'Anna' });
+    assert.deepEqual(e.casa, { nome: 'Anna' }, 'l’id resta solo se è il proprio codice');
     const mio = e.vini.find((v) => v.id === CODICE);
     assert.equal(e.vini.length, 2);
     assert.equal(mio.aggiuntoDa, 'UID_ANNA');

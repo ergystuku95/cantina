@@ -50,10 +50,14 @@ export const daSalvare = ({ codice, nome, produttore, marca, den, vit, tipologia
   codice, nome, produttore: produttore ?? marca, den, vit, tipologia, stato: 'visto', aggiuntoDa: uid, ...campi,
 });
 
-/** L'uva, dal nome e dalla zona scelta a mano. Il nome di una zona non dice l'uva: un Rosso di Montepulciano non è di Montepulciano. */
+/**
+ * L'uva, dal nome e dalla zona scelta a mano (o null: non si sa). Il nome di una zona non dice l'uva, nemmeno se la zona non si sa: un Rosso di
+ * Montepulciano non è di Montepulciano.
+ */
 function vitignoDaNome(nome, den, dati) {
-  const { da = null, a = null } = (den && collegaDenominazione(nome, [], dati.indiceDen, dati.indiceVit, dati.mappaDen)) ?? {};
-  return collegaVitigno(nome, den, den && { id: den.id, sicurezza: 'certo', da, a }, dati.indiceVit);
+  const nelNome = collegaDenominazione(nome, [], dati.indiceDen, dati.indiceVit, dati.mappaDen);
+  const zona = den ?? nelNome;
+  return collegaVitigno(nome, den, zona && { id: zona.id, sicurezza: 'certo', da: nelNome?.da ?? null, a: nelNome?.a ?? null }, dati.indiceVit);
 }
 
 /**
@@ -87,7 +91,7 @@ export function rinomina({ den, vit, tipologia }, nome, dati) {
     const uva = vit?.manuale ? vit : den?.manuale ? vitignoDaNome(nome, d, dati) : collegaVitigno(nome, d, trovata, dati.indiceVit);
     return { den: zona, ...conZona(nome, d, uva, tipologia, dati) };
   }
-  const uva = vit?.manuale ? vit : collegaVitigno(nome, null, null, dati.indiceVit);
+  const uva = vit?.manuale ? vit : vitignoDaNome(nome, null, dati);
   const tipo = tipologiaDa(tipologia ? [categoriaDi(tipologia)] : [], nome, null, vit?.manuale ? dati.mappaVit.get(vit.id) : uvaNelNome(nome, uva, dati));
   return { den: zona ?? null, vit: vit?.manuale ? vit : uvaDelVino(nome, uva, tipo, dati), tipologia: tipo };
 }

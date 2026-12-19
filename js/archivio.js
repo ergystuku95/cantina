@@ -209,7 +209,7 @@ export function creaArchivio(db, F = SDK, { silenzioMs = SILENZIO_MS, serverMs =
     const inIso = (dati) => Object.fromEntries(Object.entries(dati).map(([c, v]) => [c, v?.toDate ? v.toDate().toISOString() : v]));
     const soloMio = ({ aggiuntoDa, ...vino }) => (aggiuntoDa === uid ? { ...vino, aggiuntoDa } : vino);
     return {
-      esportato: new Date().toISOString(), casa: { ...((casaId === uid || !casa?.membri?.includes(casaId)) && { id: casaId }), nome: nomeDi(casa, uid) },
+      esportato: new Date().toISOString(), casa: { ...(casaId === uid && { id: casaId }), nome: nomeDi(casa, uid) },
       vini: vini.docs.map(leggiVino).map(soloMio).map(inIso), assaggi: assaggi.docs.map(leggi).map(inIso),
     };
   }

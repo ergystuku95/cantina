@@ -196,6 +196,12 @@ test('parole difficili: tasto vero che apre e chiude la spiegazione', async () =
   assert.equal(spiega.hidden, true);
 });
 
+test('apostrofi tipografici nel testo della scheda, e il glossario funziona ancora', async () => {
+  const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO], { dati: conParole("Un po' sapido; apri la bottiglia un'ora prima, è l'ideale.") });
+  assert.equal(testoDi(doc.querySelector('.parole')), 'Un po’ sapido; apri la bottiglia un’ora prima, è l’ideale.');
+  assert.deepEqual([...doc.querySelectorAll('button.termine')].map(testoDi), ['sapido']);
+});
+
 test('prova anche: link con la tipologia giusta, ids sconosciuti saltati', async () => {
   const dati = datiProva((g) => { g.vitigni[0].righe[1].provaAnche = ['terre-di-chieti', 'prosecco', 'sparita']; });
   const doc = await disegnaVista('scheda', ['catalogo', CODICE_PECORINO], { dati });

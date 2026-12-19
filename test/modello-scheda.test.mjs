@@ -114,6 +114,19 @@ test('vino del catalogo', () => {
   assert.deepEqual(m.scelte, []);
 });
 
+test('la quantità: solo un numero con ml, cl, dl o litri, scritta bene; se no niente', () => {
+  const misura = (formato, gradi = null) => modelloVino({ nome: 'X', den: null, vit: null, tipologia: null, formato, gradi }, dati).misura;
+  for (const [scritto, giusto] of [['750 ml', '750 ml'], ['750ml', '750 ml'], ['750 mL', '750 ml'], ['75 cl e', '75 cl'], ['750 ml ℮', '750 ml'],
+    ['0.75l', '0,75 l'], ['0,75 Liter', '0,75 l'], ['0.7500 l', '0,75 l'], ['1 l.', '1 l'], ['1,5 litri', '1,5 l'], ['37,5 cl', '37,5 cl'], ['5 dl', '5 dl'],
+    ['3 x 20 cl', '3 × 20 cl'], ['3 x 20 cL', '3 × 20 cl'], [' 1500 ml ', '1500 ml']]) assert.equal(misura(scritto), giusto, scritto);
+  for (const x of ['75unknown', '1pcs', 'bbghk', '75', '0,75', '750 g', 'Flasche 0,75 l', 'litri 1,5', '0;75', '1 l\n14,4% vol.', '75 cl / 750 ml / 0,75 l']) {
+    assert.equal(misura(x), null, x);
+  }
+  assert.equal(misura('1pcs', 12), '12 % vol');
+  const inDiretta = { codice: '4011112222330', nome: 'Trovato ora', formato: '75unknown', gradi: 12, den: null, vit: null, tipologia: null };
+  assert.equal(modelloScheda(['catalogo', inDiretta.codice], { dati, vini: [], trovato: () => inDiretta }).misura, '12 % vol', 'anche trovato in diretta');
+});
+
 test('un collegamento probabile rende incerto anche il profilo', () => {
   const m = modello('catalogo', '8000000000102');
   assert.equal(m.den.sicura, false);

@@ -188,6 +188,14 @@ function dette(testo, den) {
 /** Da un'uva bianca non si fa un rosso. Da una rossa un bianco sì: il Pinot nero in bianco. */
 export const impossibile = (tipologia, uva) => tipologia === 'rosso' && uva?.colore === 'bianco';
 
+const rossaNelNome = (dice, uva) => uva?.colore === 'rosso' && [uva.nome, ...(uva.varianti ?? [])].some((n) => n && dice(normalizza(n)));
+
+/** White, blanc o weiss accanto a un'uva rossa del nome: può essere un bianco o un rosato, il colore dell'uva non lo dice. */
+export function biancoDiUvaRossa(testo, uva) {
+  const { dice } = leggiNome(testo);
+  return rossaNelNome(dice, uva) && BIANCO_PER_MODO_DI_DIRE.some(dice);
+}
+
 /** La categoria di Open Food Facts di una tipologia. */
 export const categoriaDi = (tipologia) => CATEGORIE.find(([tip]) => tip === tipologia)[1][0];
 
@@ -201,8 +209,8 @@ export function tipologiaDa(categorie, testo, den = null, uva = null) {
   const nome = dette(testo, den);
   const colore = COLORI.some((c) => nome.has(c));
   const vale = (tip) => (COLORI.includes(tip) ? !colore && !impossibile(tip, uva) && diceFermo(tip, den, false) : !(tip === 'spumante' && dice('tranquillo')));
-  const rossaNelNome = uva?.colore === 'rosso' && [uva.nome, ...(uva.varianti ?? [])].some((n) => n && dice(normalizza(n)));
-  const diceDebole = (p) => dice(p) && !(rossaNelNome && BIANCO_PER_MODO_DI_DIRE.includes(p));
+  const rossa = rossaNelNome(dice, uva);
+  const diceDebole = (p) => dice(p) && !(rossa && BIANCO_PER_MODO_DI_DIRE.includes(p));
   const trovata = CATEGORIE.find(([tip, lista]) => nome.has(tip) || (vale(tip) && lista.some((c) => tag.includes(c))))
     ?? DEBOLI.find(([tip, lista]) => lista.some(diceDebole) && !impossibile(tip, uva) && diceFermo(tip, den, true) && (!den || den.tipologie.includes(tip)));
   return trovata?.[0] ?? null;

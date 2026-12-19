@@ -15,7 +15,8 @@ export const GLOSSARIO = Object.freeze([
   voce('passito', 'Passito', agg('passit'), 'fatto con uva lasciata appassire, che diventa più dolce e concentrata.'),
   voce('amarognolo', 'Amarognolo', agg('amarognol'), 'appena amaro alla fine del sorso, come una mandorla.'),
   voce('rotondo', 'Rotondo', agg('rotond', 'rotondità'), 'equilibrato e liscio: nessun sapore spunta sugli altri.'),
-  voce('asciutto', 'Asciutto', agg('asciutt'), 'per niente dolce: dopo il sorso la bocca resta pulita.'),
+  // Solo "secco": "albicocca secca" e "dolci secchi" sono cibo. "Asciutto" no: nelle barre è il tannino.
+  voce('secco', 'Secco', ['secco'], 'per niente dolce: dopo il sorso la bocca resta pulita.'),
   voce('aromatico', 'Aromatico', ['aromatico', 'aromatica', 'aromatici', 'aromatiche'],
     'molto profumato: senti l’uva, i fiori o le spezie appena avvicini il naso.'),
   voce('affinamento', 'Affinamento', ['affinamento', ...agg('affinat')],

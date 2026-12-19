@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { profiloBottiglia } from '../js/profilo.js';
+import { profiloBottiglia, tipologiaDedotta } from '../js/profilo.js';
 import { controllaDenominazioni, controllaVitigni } from '../strumenti/controlla-dati.mjs';
 
 const leggi = (f) => JSON.parse(readFileSync(new URL(`./fixture/${f}`, import.meta.url), 'utf8'));
@@ -98,6 +98,18 @@ test('riga di regione contro riga generica', () => {
   altra.set('terre-di-chieti', { ...D.get('terre-di-chieti'), regione: 'Marche' });
   const p = profiloBottiglia({ den: c('terre-di-chieti'), vit: c('pecorino'), tipologia: 'bianco' }, altra, V);
   assert.equal(p.origine.nome, 'In generale');
+});
+
+test('white, blanc o weiss accanto a un’uva rossa: il colore non si sa, come senza tipo', () => {
+  const vino = (nome, den = null) => profiloBottiglia({ nome, den: c(den), vit: c('montepulciano'), tipologia: null }, D, V);
+  for (const nome of ['Montepulciano Blanc', 'Montepulciano White', 'Montepulciano Weiss', 'Montepulciano Weiß']) {
+    assert.equal(tipologiaDedotta({ nome }, null, V.get('montepulciano')), null, nome);
+    assert.equal(vino(nome).stato, 'sconosciuto', nome);
+  }
+  assert.deepEqual(tipologiaDedotta({ nome: 'Montepulciano Blanc' }, D.get('terre-di-chieti'), V.get('montepulciano')), { id: 'rosso', da: 'caso' },
+    'come un Terre di Chieti senza uva');
+  assert.deepEqual(tipologiaDedotta({ nome: 'Montepulciano Weisswein' }, null, V.get('montepulciano')), { id: 'bianco', da: 'nome' }, 'vino bianco');
+  assert.equal(vino('Montepulciano').tipologia, 'rosso');
 });
 
 test('senza denominazione, vitigno noto → riga generica', () => {

@@ -91,6 +91,16 @@ test('"Non lo so": toglie il collegamento, e resta tolto', () => {
   assert.deepEqual(correzione({ ...VERD, nome: 'Riserva' }, 'den', null, dati), { den: NESSUNA, vit: null }, 'il vitigno veniva dalla denominazione');
 });
 
+test('"Non lo so" sulla zona: l’uva che fa parte del nome di una denominazione non conta', () => {
+  const veri = datiVeri();
+  const NOBILE = { nome: 'Vino Nobile di Montepulciano', den: { id: 'vino-nobile-di-montepulciano', sicurezza: 'certo' }, vit: { id: 'sangiovese', sicurezza: 'certo' }, tipologia: 'rosso' };
+  assert.deepEqual(correzione(NOBILE, 'den', null, veri), { den: NESSUNA, vit: null });
+  assert.deepEqual(correzione({ ...VERD, nome: 'Verdicchio dei Castelli di Jesi' }, 'den', null, datiProva()), { den: NESSUNA, vit: null });
+  assert.equal(rinomina({ ...NOBILE, den: NESSUNA, vit: null }, 'Nobile di Montepulciano Riserva', veri).vit, null, 'anche cambiando il nome');
+  assert.deepEqual(correzione({ ...NOBILE, nome: 'Montepulciano, Vino Nobile di Montepulciano' }, 'den', null, veri).vit, { id: 'montepulciano', sicurezza: 'certo' },
+    'fuori dal nome della zona sì');
+});
+
 test('scelta: den e vit di un vino nuovo, presi dalla scheda che si guardava', () => {
   const dati = datiProva();
   assert.deepEqual(scelta('Il mio Pecorino', { den: 'terre-di-chieti', tipologia: 'bianco' }, dati),
